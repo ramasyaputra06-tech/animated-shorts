@@ -199,7 +199,11 @@ export const GlobeRoom: React.FC<M & {needle?: number; ring?: number}> = ({m, ne
 const waveGeo = (() => { const s = new THREE.Shape();
   s.moveTo(-16, 0); s.lineTo(-11, 8); s.quadraticCurveTo(-5, 15.5, 2, 13.5); s.quadraticCurveTo(4.5, 12, 3, 9.6);
   s.quadraticCurveTo(0.5, 10.6, -0.8, 7.5); s.quadraticCurveTo(1.5, 2.5, 7, 0); s.lineTo(-16, 0);
-  const g = new THREE.ExtrudeGeometry(s, {depth: 90, bevelEnabled: false}); g.translate(0, 0, -45); return g; })();
+  const g = new THREE.ExtrudeGeometry(s, {depth: 90, bevelEnabled: false}); g.translate(0, 0, -45);
+  // painted gradient: deep blue at the foot, light teal under the crest (used with the unlit waveFace material)
+  const pos = g.attributes.position, col = new Float32Array(pos.count * 3), a = new THREE.Color('#0f3557'), b = new THREE.Color('#3f9cc8'), c = new THREE.Color();
+  for (let i = 0; i < pos.count; i++) { c.copy(a).lerp(b, Math.min(1, Math.max(0, pos.getY(i) / 13)) ** 1.3); col.set([c.r, c.g, c.b], i * 3); }
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3)); return g; })();
 const foamGeo = (() => { const s = new THREE.Shape();
   s.moveTo(-8, 12.4); s.quadraticCurveTo(-3, 16.2, 2.2, 14.0); s.quadraticCurveTo(5.2, 12.2, 3.4, 9.0); s.lineTo(1.8, 9.4); s.quadraticCurveTo(2.6, 11.4, 0.4, 12.2); s.quadraticCurveTo(-3.4, 13.2, -8, 12.4);   // white lip, seen from the front too
   const g = new THREE.ExtrudeGeometry(s, {depth: 90.4, bevelEnabled: false}); g.translate(0, 0, -45.2); return g; })();
@@ -218,9 +222,9 @@ export const Coast: React.FC<M & {wave?: number}> = ({m, wave = 0}) => (<group>
   {[[-8, 6], [-2.5, 9], [1.5, 1], [5.5, 9], [10, 3]].map(([x, z], i) => <Palm key={i} m={m} p={[x, 0, z]} h={5 + (i % 3) * 0.8} lean={(i % 2 ? 1 : -1) * 0.12} />)}
   {Array.from({length: 4}, (_, i) => <Box key={i} mat={m.wood} p={[-6 + i * 4.2, 0.12, -3.6 - (i % 2)]} s={[0.6, 0.25, 2.6]} r={[0, 0.3 * (i - 1.5), 0]} />)}   {/* beached canoes */}
   {wave > 0 && <group position={[0, -0.4, -70 + wave * 58]} rotation={[0, -Math.PI / 2, 0]}>
-    <mesh geometry={waveGeo} material={m.seaDeep} castShadow receiveShadow />
-    <mesh geometry={foamGeo} material={m.foam} castShadow />
-    {[[7.4, 2.2, 0.0], [5.3, 1.2, 0.5], [3.6, 0.9, -0.4], [1.8, 0.2, 0.3]].map(([y, x, r], i) => <mesh key={i} material={m.foam} position={[x + (y < 4 ? 3 : 0), y, 0]} rotation={[0, 0, 0.35 + r * 0.2]}><boxGeometry args={[0.35, 1.4, 90.6]} /></mesh>)}   {/* foam streaks on the face */}
+    <mesh geometry={waveGeo} material={m.waveFace} castShadow />
+    <mesh geometry={foamGeo} material={m.waveFoam} castShadow />
+    {/* (foam streaks removed: at a distance they merged into one pale wall) */}
   </group>}
 </group>);
 

@@ -6,7 +6,6 @@
 // Finds the bad frames, re-renders each one as a still (one tab), checks it, and rewrites the part in place.
 import {execFileSync} from 'node:child_process';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import {openBrowser, renderStill, selectComposition} from '@remotion/renderer';
 
@@ -36,13 +35,15 @@ const bad = frames.map((d, k) => (tiled(d) ? k : -1)).filter((k) => k >= 0);
 console.log(`${part}: ${frames.length} frames, ${bad.length} bad`, bad.map((k) => k + off).join(','));
 if (flag === '--check' || !bad.length) process.exit(0);
 
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'fix-'));
+const tmp = path.join(path.dirname(part), 'fix_' + path.basename(part, '.mp4'));   // kept until the part is rebuilt, so a rerun skips finished stills
+fs.mkdirSync(tmp, {recursive: true});
 const browser = await openBrowser('chrome', {browserExecutable: CHROME, chromiumOptions: {gl: 'angle'}});
 const comp = await selectComposition({serveUrl: bundle, id: 'Video', puppeteerInstance: browser, browserExecutable: CHROME, chromiumOptions: {gl: 'angle'}});
 const fixed = {};
 for (const k of bad) {
+  const f = path.join(tmp, `s_${k}.png`);
+  if (fs.existsSync(f) && !tiled(execFileSync('ffmpeg', ['-v', 'error', '-i', f, '-vf', `scale=${W}:${H}`, '-f', 'rawvideo', '-pix_fmt', 'gray', '-']))) { fixed[k] = f; continue; }
   for (let tries = 0; tries < 4; tries++) {
-    const f = path.join(tmp, `s_${k}.png`);
     await renderStill({serveUrl: bundle, composition: comp, frame: k + off, output: f, puppeteerInstance: browser, timeoutInMilliseconds: 240000, overwrite: true});
     const g = execFileSync('ffmpeg', ['-v', 'error', '-i', f, '-vf', `scale=${W}:${H}`, '-f', 'rawvideo', '-pix_fmt', 'gray', '-']);
     if (!tiled(g)) { fixed[k] = f; break; }
@@ -54,6 +55,7 @@ await browser.close({silent: true});
 
 // rebuild: decode all frames, swap in the fixes (or the previous good frame), encode again
 const seq = path.join(tmp, 'seq');
+fs.rmSync(seq, {recursive: true, force: true});
 fs.mkdirSync(seq);
 execFileSync('ffmpeg', ['-v', 'error', '-i', part, path.join(seq, 'f_%05d.png')]);
 const badSet = new Set(bad);
@@ -65,7 +67,7 @@ for (const k of bad) {
     if (j >= 0) fs.copyFileSync(path.join(seq, `f_${String(j + 1).padStart(5, '0')}.png`), dst);
   }
 }
-const fps = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=r_frame_rate', '-of', 'csv=p=0', part]).toString().trim();
+const fps = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=r_frame_rate', '-of', 'csv=p=0', part]).toString().trim().replace(/,+$/, '');
 const outTmp = part.replace(/\.mp4$/, '.fixed.mp4');
 execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', fps, '-i', path.join(seq, 'f_%05d.png'), '-c:v', 'libx264', '-crf', '16', '-pix_fmt', 'yuv420p', '-preset', 'medium', outTmp]);
 fs.renameSync(outTmp, part);

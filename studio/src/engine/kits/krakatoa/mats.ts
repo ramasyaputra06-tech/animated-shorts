@@ -89,6 +89,8 @@ export function useKrakMats() {
     seed = 3;
     return {
       sea: toon({map: seaTex()}, 0.4), foam: toon({color: '#eef6f4', fog: false}), seaDeep: toon({color: '#1d4b6c', fog: false}),   // wave: no haze, it must read at distance
+      // the tsunami is painted flat (unlit): a low morning sun on its face otherwise clips it to cream
+      waveFace: new THREE.MeshBasicMaterial({vertexColors: true, fog: false}), waveFoam: new THREE.MeshBasicMaterial({color: '#e9f4f6', fog: false}),
       plank: toon({map: plankTex('#9a6a3e', 8)}), plankD: toon({map: plankTex('#6e4528', 5, true)}), deck: toon({map: plankTex('#c09a62', 10)}),
       wood: toon({color: '#8a5a32'}), woodD: toon({color: '#5a3a22'}), rope: toon({color: '#c9a46a'}),
       whitewash: toon({map: whitewashTex()}), roofRed: toon({color: '#a8442e'}), thatch: toon({map: thatchTex()}), shutter: toon({color: '#2f6f73'}),
