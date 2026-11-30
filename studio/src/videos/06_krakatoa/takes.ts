@@ -11,7 +11,7 @@ export const TAKES: Take[] = [
   {name: 'report', why: 'porch: chief at the report book, push into the page, then the locals at an empty sea', keys: [
     K(R.report, ['cop', BOOK], 'MS', 200, 10, 36, {push: 1.06}),
     K(T('report', 'like'), BOOK, 'CU', 200, 48, 32, {move: 'dolly', lead: 0.25, dur: 0.9, ecu: true}),
-    K(T('report', 'But'), ['grandma', 'shopper2'], 'FS', 165, 6, 36, {move: 'arc', lead: 0.2, dur: 1.0, push: 1.06})]},
+    K(T('report', 'But'), ['grandma', 'shopper2'], 'FS', 165, 6, 36, {move: 'whip', lead: 0.15, push: 1.06})]},
   {name: 'ship', why: 'establish the steamer at sea, then travel onto the deck', keys: [
     K(R.ship, 'pos:0,1,0,9', 'WS', 35, 16, 40, {dof: 2}),
     K(T('ship', 'Sunda'), ['youngman', 'man'], 'FS', 28, 8, 38, {move: 'dolly', lead: 0.6, dur: 1.4})]},
