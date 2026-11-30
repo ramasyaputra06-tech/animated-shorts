@@ -5,7 +5,7 @@
 import React from 'react';
 import * as THREE from 'three';
 import {faceMaterial, type FaceDims} from './faceLight';   // FACE-AGENT
-import {CART_K, SHAPES, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, PartTex, InkFill, limbTex, handTex, footTex, bodyTex, headTex, hatTex, eyesTex, browsTex, mouthTex, accTex, basketTex, sweatTex, setInkFlip} from './charparts';   // LINE-AGENT: setInkFlip
+import {CART_K, SHAPES, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, PartTex, InkFill, limbTex, handTex, footTex, bodyTex, headTex, hatTex, eyesTex, eyeFor, browsTex, mouthTex, accTex, basketTex, sweatTex, setInkFlip} from './charparts';   // LINE-AGENT: setInkFlip
 
 type V3 = [number, number, number];
 export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'flex' | 'shrug' | 'slump' | 'bounce' | 'cheer' | 'tired' | 'tiredWalk'
@@ -433,8 +433,8 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
                 <Part p={headTex(c.who, view)} />
                 {/* FACES: 3/4 turn - features slide up to ~0.16 m*turn toward the look side and compress; eyes sit low and close under the brows */}
                 {!back && <group position={[(side ? 0.12 : 0.16) * turn * hk, p.lookY * hk, 0.002]} scale={[hk * (1 - 0.22 * Math.min(1, Math.abs(turn))), hk, 1]}>
-                  <Part p={eyesTex(eyeK, p.look * 2.2)} x={p.look * 0.024} y={-0.004} z={0.001} />
-                  <Part p={browsTex(ex.b)} x={p.look * 0.014} y={0.066 + p.brow} z={0.0015} />
+                  <Part p={eyesTex(eyeFor(c.who, eyeK), p.look * 2.2)} x={p.look * 0.024} y={-0.004} z={0.001} />
+                  <Part p={browsTex(ex.b)} x={p.look * 0.014} y={0.084 + p.brow} z={0.0015} />
                   <Part p={mouthTex(ex.m, p.vis)} x={p.look * 0.016 + (side ? 0.012 : 0)} y={-0.112} z={0.001} />
                   <Part p={accTex(c.who)} z={0.002} />
                 </group>}

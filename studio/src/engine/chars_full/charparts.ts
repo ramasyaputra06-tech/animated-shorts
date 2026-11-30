@@ -20,10 +20,11 @@ export const LEG_DROP = 0.23;
 export const CART_K = 0.65;
 /** FACES: every head is an unlit near-white ball (RC #fcf7f4, luma 0.97-1.0); Look.skin is kept for big bare arms only */
 export const FACE = '#fdf9f6';
-const OUT = 0.0135;                     // main outline width (m) ~2.8% of head width (reference 2.5-3.2%)
+const OUT = 0.0115;                     // STYLE v2: lighter outline (was 13.5 mm)
+const OUT_OLD = 0.0135;                     // main outline width (m) ~2.8% of head width (reference 2.5-3.2%)
 const INK_DX = 0.005, INK_DY = 0.007;   // SHAPE: brush weight - ink is heavier on the lower/back edge (offset ink under the fill)
 const LIMB = '#3a2a2c';                 // stick limbs (reference: dark sticks + ball hands)
-const LIMB_INK = 0.0105;                // limb/hand/foot outline (was 9 mm)
+const LIMB_INK = 0.0062;                // STYLE v2: thin stick limbs (was 10.5 mm)                // limb/hand/foot outline (was 9 mm)
 
 export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngwoman' | 'shopper' | 'shopper2' | 'kid' | 'magee' | 'preacher' | 'rancher' | 'cop' | 'mason';
 export type View = 'front' | 'side' | 'back';
@@ -33,7 +34,7 @@ type Outfit = 'suit' | 'vest' | 'overalls' | 'dress' | 'kid' | 'tunic';
 export type Look = {
   skin: string; hair: string; hairStyle: HairStyle; hat?: HatKind; hatCol?: string; hatBand?: string;
   outfit: Outfit; main: string; second: string; accent: string; pants?: string; apron?: boolean; dots?: string; lace?: boolean;
-  glasses?: boolean; mustache?: boolean; goatee?: boolean; headband?: boolean; bigArms?: boolean; scale?: number; headK?: number; wide?: number; shoe?: string;
+  glasses?: boolean; eyes?: 'ring' | 'lid'; mustache?: boolean; goatee?: boolean; headband?: boolean; bigArms?: boolean; scale?: number; headK?: number; wide?: number; shoe?: string;
 };
 // 1930s Oklahoma cast, palette kept to the set's oranges / teals / creams
 export const LOOKS: Record<Who, Look> = {
@@ -313,7 +314,7 @@ export type InkFill = ReturnType<typeof primTex>;
 
 /** a limb segment hanging DOWN from its pivot (length len). kinds: arm / leg / bigU (strong upper arm) / bigF */
 // SHAPE: limbs taper toward the extremity (thigh 32->28 mm, shin 28->23, upper arm 27->23, forearm 23->19); widths match at the joints
-const LIMB_W: Record<string, [number, number]> = {leg: [0.032, 0.028], shin: [0.028, 0.023], arm: [0.027, 0.023], fore: [0.023, 0.019], bigU: [0.095, 0.08], bigF: [0.082, 0.062]};
+const LIMB_W: Record<string, [number, number]> = {leg: [0.016, 0.014], shin: [0.014, 0.012], arm: [0.014, 0.012], fore: [0.012, 0.011], bigU: [0.095, 0.08], bigF: [0.082, 0.062]};
 export function limbTex(kind: 'arm' | 'fore' | 'leg' | 'shin' | 'bigU' | 'bigF', len: number, skin = '#f2d6bd'): InkFill {
   const [w, w1] = LIMB_W[kind];
   const col = kind === 'bigU' || kind === 'bigF' ? skin : LIMB;
@@ -332,7 +333,7 @@ export function limbTex(kind: 'arm' | 'fore' | 'leg' | 'shin' | 'bigU' | 'bigF',
 }
 export type HandK = 'fist' | 'open' | 'point' | 'thumb';
 export function handTex(kind: HandK, big = false, skin = '#f2d6bd'): InkFill {
-  const r = big ? 0.048 : 0.03, col = big ? skin : LIMB;
+  const r = big ? 0.048 : 0.021, col = big ? skin : LIMB;   // STYLE v2: small hands
   const ps: Prim[] = [];
   if (kind === 'fist') ps.push({c: [0, 0.008, r]});
   if (kind === 'open') ps.push({e: [0, 0.018, r * 1.05, r * 1.3, 0]}, {e: [r * 0.95, 0.0, r * 0.38, r * 0.62, -0.7]});
@@ -342,7 +343,7 @@ export function handTex(kind: HandK, big = false, skin = '#f2d6bd'): InkFill {
 }
 /** shoe at the ankle; side view points to +x. SHAPE: a wedge - square heel, tapered toe that tips up (was an ellipse) */
 export function footTex(view: View, col: string, small = false): InkFill {
-  const k = small ? 0.8 : 1;
+  const k = small ? 0.68 : 0.82;   // STYLE v2: smaller wedge feet
   const ps: Prim[] = view === 'side'
     ? [{p: [[-0.03 * k, -0.002], [0.025 * k, -0.006], [0.07 * k, 0.004], [0.098 * k, 0.012 * k], [0.09 * k, 0.03 * k], [-0.026 * k, 0.03 * k], [-0.034 * k, 0.02 * k]]}, {t: [0, -0.01, 0, 0.006, 0.025, 0.025]}]
     : [{p: [[-0.024 * k, -0.002], [0.024 * k, -0.002], [0.044 * k, 0.026 * k], [0.03 * k, 0.034 * k], [-0.03 * k, 0.034 * k], [-0.044 * k, 0.026 * k]]}, {t: [0, -0.01, 0, 0.006, 0.025, 0.025]}];
@@ -727,7 +728,7 @@ export function hatTex(who: Who, view: View): PartTex | null {
 // ---------- face layers (shared by everybody; anchor = their own centre) ----------
 export type Expr = 'neutral' | 'happy' | 'fake' | 'sad' | 'smirk' | 'worried' | 'surprised' | 'closed' | 'wink' | 'angry' | 'smug' | 'tired' | 'proud'
   | 'rage' | 'grin' | 'shock';   // FACES: peak-only expressions (teeth grid / big open mouth) - the defaults are small asymmetric mouths
-type EyeK = 'dot' | 'happy' | 'wide' | 'half' | 'closed' | 'wink' | 'tired' | 'blink' | 'lid';
+type EyeK = 'dot' | 'happy' | 'wide' | 'half' | 'closed' | 'wink' | 'tired' | 'blink' | 'lid' | 'ring' | 'ringWide' | 'ringHalf';
 type BrowK = 'flat' | 'up' | 'high' | 'worried' | 'angry' | 'smirk';
 export type MouthK = 'line' | 'smile' | 'grin' | 'teeth' | 'frown' | 'smirk' | 'o' | 'wavy' | 'pant' | 'grit';
 // FACES: RC default = lidded deadpan eye + thick angled brow + small (10-15 % HW) asymmetric mouth; teeth grids only for rage / fake / grin
@@ -741,9 +742,14 @@ export const EXPR: Record<Expr, {e: EyeK; b: BrowK; m: MouthK}> = {
 export type Vis = 'M' | 'A' | 'E' | 'O';
 const EX = 0.075;   // eye half spacing
 /** q = pupil offset step (-2..2, toward the gaze target) for eyes that have whites; black-oval eyes move as a whole (rig) */
+/** STYLE v2: big white eyes with pupils are the default look; a character with Look.eyes = 'lid' keeps the old black deadpan ovals */
+export function eyeFor(who: Who, k: EyeK): EyeK {
+  if (LOOKS[who].eyes === 'lid') return k;
+  return k === 'lid' || k === 'dot' ? 'ring' : k === 'wide' ? 'ringWide' : k === 'half' || k === 'tired' ? 'ringHalf' : k;
+}
 export function eyesTex(k: EyeK, q = 0): PartTex {
   q = Math.max(-2, Math.min(2, Math.round(q))); const px = q * 0.0085;
-  return mk(`eyes:${k}:${q}`, 0.32, 0.16, 0.16, 0.08, 1300, (g) => {
+  return mk(`eyes2:${k}:${q}`, 0.34, 0.2, 0.17, 0.1, 1300, (g) => {
     for (const s of [-1, 1]) {
       const x = s * EX; let kk = k;
       if (k === 'wink') kk = s > 0 ? 'happy' : 'dot';
@@ -754,6 +760,18 @@ export function eyesTex(k: EyeK, q = 0): PartTex {
         g.save(); g.beginPath(); g.moveTo(x - 0.05, -0.006 + s * 0.002); g.lineTo(x + 0.05, -0.006 - s * 0.002); g.lineTo(x + 0.05, 0.06); g.lineTo(x - 0.05, 0.06); g.closePath(); g.clip();
         g.beginPath(); ell(g, x, 0.004, 0.0205, 0.03); g.fillStyle = INK; g.fill(); g.restore();
         brush(g, [x - s * 0.031, -0.0075 - 0.0005], [x, -0.0075], [x + s * 0.031, -0.0055], 0.009, 0.0095, 0.004); }
+      else if (kk === 'ring' || kk === 'ringWide' || kk === 'ringHalf') {   // STYLE v2: white eye, ink ring, round pupil (follows the gaze)
+        const rx = kk === 'ringWide' ? 0.053 : 0.047, ry = kk === 'ringWide' ? 0.06 : 0.053, pr = kk === 'ringWide' ? 0.012 : 0.0145, cy = 0.002;
+        const py = kk === 'ringHalf' ? cy + 0.017 : cy + 0.004, ppx = Math.max(-rx + pr + 0.006, Math.min(rx - pr - 0.006, px * 1.6));
+        g.beginPath(); ell(g, x, cy, rx, ry); g.fillStyle = '#fff'; g.fill();
+        g.save(); g.beginPath(); ell(g, x, cy, rx, ry); g.clip();
+        g.beginPath(); g.arc(x + ppx, py, pr, 0, 7); g.fillStyle = INK; g.fill();
+        g.beginPath(); g.arc(x + ppx - pr * 0.35, py - pr * 0.35, pr * 0.3, 0, 7); g.fillStyle = '#fff'; g.fill();
+        if (kk === 'ringHalf') { const ly = cy - ry * 0.02 + s * 0.004; g.beginPath(); g.rect(x - rx - 0.01, cy - ry - 0.01, rx * 2 + 0.02, ly - (cy - ry - 0.01)); g.fillStyle = '#ece7ee'; g.fill(); }
+        g.restore();
+        g.beginPath(); ell(g, x, cy, rx, ry); g.lineWidth = 0.0068; g.strokeStyle = INK; g.stroke();
+        if (kk === 'ringHalf') brush(g, [x - rx - 0.004, cy - ry * 0.02 - s * 0.004], [x, cy - ry * 0.02 - 0.002], [x + rx + 0.004, cy - ry * 0.02 + s * 0.004], 0.006, 0.0085, 0.005);
+      }
       else if (kk === 'happy') brush(g, [x - 0.026, 0.0075], [x, -0.0315], [x + 0.026, 0.0075], 0.004, 0.013, 0.004);   // SHAPE: tapered arcs
       else if (kk === 'closed') brush(g, [x - 0.0224, -0.003], [x, 0.027], [x + 0.0224, -0.003], 0.004, 0.012, 0.004);
       else if (kk === 'blink') { g.moveTo(x - 0.022, 0.004); g.quadraticCurveTo(x, 0.01, x + 0.022, 0.004); g.lineWidth = 0.01; g.strokeStyle = INK; g.stroke(); }
@@ -830,14 +848,14 @@ export function mouthTex(m: MouthK, v: Vis): PartTex {
 /** per-character face accessories that move with the face: glasses, mustache, blush (anchor = head centre) */
 export function accTex(who: Who): PartTex {
   const L = LOOKS[who];
-  return mk(`acc2:${who}`, 0.44, 0.4, 0.22, 0.16, 1200, (g) => {
+  return mk(`acc3:${who}`, 0.44, 0.4, 0.22, 0.16, 1200, (g) => {
     g.fillStyle = 'rgba(232,110,100,.14)'; for (const s of [-1, 1]) { g.beginPath(); ell(g, s * 0.128, 0.058, 0.03, 0.018); g.fill(); }
     if (L.mustache) { const P = () => { g.moveTo(0, 0.045); g.bezierCurveTo(-0.02, 0.03, -0.065, 0.03, -0.07, 0.065); g.quadraticCurveTo(-0.035, 0.062, 0, 0.07); g.quadraticCurveTo(0.035, 0.062, 0.07, 0.065); g.bezierCurveTo(0.065, 0.03, 0.02, 0.03, 0, 0.045); g.closePath(); };
       g.beginPath(); P(); fillInk(g, L.hair === '#dedbe4' ? '#bfbac6' : L.hair, 0.007); }
     if (L.goatee) { g.beginPath(); g.moveTo(-0.024, 0.146); g.quadraticCurveTo(0.002, 0.138, 0.028, 0.144); g.quadraticCurveTo(0.024, 0.176, 0.01, 0.198); g.lineTo(0.004, 0.21); g.lineTo(-0.004, 0.196); g.quadraticCurveTo(-0.022, 0.174, -0.024, 0.146); g.closePath(); fillInk(g, '#1e1612', 0.007);
       g.beginPath(); g.moveTo(-0.012, 0.15); g.quadraticCurveTo(-0.008, 0.18, 0.0, 0.2); g.lineWidth = 0.004; g.strokeStyle = 'rgba(255,255,255,.18)'; g.stroke(); }
-    if (L.glasses) { rawInk++; for (const s of [-1, 1]) {   /* v12: rawInk = plain solid ink rims (no ribbon/offset -> no grey double ring) */ g.beginPath(); g.arc(s * EX, 0.006, 0.043, 0, 7); g.lineWidth = 0.0105; g.strokeStyle = INK;   /* LINE-AGENT: RC rims ~12 % of rim diameter (was 0.0075) */ g.stroke(); g.fillStyle = 'rgba(255,255,255,.12)'; g.fill(); }
-      g.beginPath(); g.moveTo(-EX + 0.043, 0.001); g.quadraticCurveTo(0, -0.011, EX - 0.043, 0.001); g.lineWidth = 0.009; g.stroke(); rawInk--; }   // LINE-AGENT: bridge (was 0.0065)
+    if (L.glasses) { rawInk++; for (const s of [-1, 1]) {   /* v12: rawInk = plain solid ink rims (no ribbon/offset -> no grey double ring) */ g.beginPath(); g.arc(s * EX, 0.004, 0.06, 0, 7); g.lineWidth = 0.0105; g.strokeStyle = INK;   /* LINE-AGENT: RC rims ~12 % of rim diameter (was 0.0075) */ g.stroke(); g.fillStyle = 'rgba(255,255,255,.12)'; g.fill(); }
+      g.beginPath(); g.moveTo(-EX + 0.06, -0.002); g.quadraticCurveTo(0, -0.012, EX - 0.06, -0.002); g.lineWidth = 0.009; g.stroke(); rawInk--; }   // LINE-AGENT: bridge (was 0.0065)
   });
 }
 // ---------- props ----------
