@@ -14,10 +14,10 @@ export const TAKES: Take[] = [
     K(T('report', 'But'), ['grandma', 'shopper2'], 'FS', 165, 6, 36, {move: 'whip', lead: 0.15, push: 1.06})]},
   {name: 'ship', why: 'establish the steamer at sea, then travel onto the deck', keys: [
     K(R.ship, 'pos:0,1,0,9', 'WS', 35, 16, 40, {dof: 2}),
-    K(T('ship', 'Sunda'), ['youngman', 'man'], 'FS', 28, 8, 38, {move: 'dolly', lead: 0.6, dur: 1.4})]},
+    K(T('ship', 'Sunda'), ['youngman', 'man'], 'FS', -32, 8, 38, {move: 'dolly', lead: 0.6, dur: 1.4})]},
   {name: 'booms', why: 'three booms: kicks, then push in on the scream', keys: [
-    K(R.booms, ['youngman', 'man'], 'FS', 28, 8, 38, {push: 1.04}),
-    K(T('booms', 'loudest'), 'youngman', 'MCU', 18, 4, 36, {move: 'pullpush', lead: 0.15, dur: 0.6})]},
+    K(R.booms, ['youngman', 'man'], 'FS', -32, 8, 38, {push: 1.04}),   // v2: from the port side, clear of the funnel
+    K(T('booms', 'loudest'), 'youngman', 'MCU', -28, 4, 36, {move: 'pullpush', lead: 0.15, dur: 0.6})]},
   {name: 'crew', why: 'crew holding their ears, then the captain writing the log', keys: [
     K(R.crew, ['man', 'youngman'], 'MS', 30, 6, 36, {push: 1.05}),
     K(T('crew', 'captain'), 'magee', 'MS', 12, 10, 36, {move: 'whip', lead: 0.2}),

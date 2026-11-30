@@ -8,7 +8,7 @@ import {CART_K, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, PartTex, Ink
 
 type V3 = [number, number, number];
 export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'flex' | 'shrug' | 'slump' | 'bounce' | 'cheer' | 'tired' | 'tiredWalk'
-  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave';
+  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'ears' | 'listen' | 'run';
 export type PersonP = {
   who: Who; p: V3; act?: ActName; expr?: Expr;
   from?: {act: ActName; expr?: Expr}; k?: number;     // cross-fade from a previous action (k: 0 = from, 1 = act)
@@ -24,12 +24,19 @@ export type PersonP = {
   /** FACES: gaze target - a world point (scene partner's position / prop) or 'cam' (addressing the viewer). Drives pupils, a 3/4 face
    *  turn (features slide 10-20 % HW toward it) and a head roll. Explicit `look` / `turn` still win. */
   gaze?: V3 | 'cam';
+  /** v2 MOTION: previous gaze target and blend 0..1 (gazeSeq) - the head turns over ~0.4 s instead of snapping */
+  gazeFrom?: V3 | 'cam'; gk?: number;
 };
 /** pick the action for a local frame from a list of [startFrame, act, expr]; cross-fades over `fade` frames */
-export function seq(lf: number, list: [number, ActName, Expr?][], fade = 6): Pick<PersonP, 'act' | 'expr' | 'from' | 'k' | 'lf'> {
+export function seq(lf: number, list: [number, ActName, Expr?][], fade = 11): Pick<PersonP, 'act' | 'expr' | 'from' | 'k' | 'lf'> {
   let i = 0; while (i + 1 < list.length && list[i + 1][0] <= lf) i++;
   const [a, act, expr] = list[i], prev = i > 0 ? list[i - 1] : null;
   return {act, expr, lf: lf - a, from: prev ? {act: prev[1], expr: prev[2]} : undefined, k: prev ? cl((lf - a) / fade) : 1};
+}
+/** v2 MOTION: gaze targets over time, [startFrame, target][] -> smooth head/eye turn over `fade` frames */
+export function gazeSeq(lf: number, list: [number, V3 | 'cam'][], fade = 12): Pick<PersonP, 'gaze' | 'gazeFrom' | 'gk'> {
+  let i = 0; while (i + 1 < list.length && list[i + 1][0] <= lf) i++;
+  return {gaze: list[i][1], gazeFrom: i > 0 ? list[i - 1][1] : undefined, gk: i > 0 ? cl((lf - list[i][0]) / fade) : 1};
 }
 
 // ---------- math ----------
@@ -89,13 +96,17 @@ const legFront = (ph: number, lift = 0.3): Leg => [0.035, 0, 0, lift * Math.pow(
 function idle(c: Ctx): Pose {
   const p = base(), t = c.t, s = c.s;
   const br = Math.sin((TAU * t) / 3.3 + s), ws = Math.sin((TAU * t) / 6.4 + s * 2.3);
-  p.tsy = 1 + 0.014 * br; p.sh = 0.005 * br; p.hy = 0.004 * br;
-  p.x = 0.01 * ws; p.tilt = -0.02 * ws; p.hd = 0.03 * Math.sin((TAU * t) / 4.7 + s * 1.7) + 0.02 * ws;
+  // v2 MOTION: ~2.5x the v1 amplitudes (v1 read as a statue on a phone screen): breath, weight shift, head drift
+  const nod = Math.sin((TAU * t) / 4.7 + s * 1.7), bob = Math.sin((TAU * t) / 2.1 + s * 0.6);
+  p.tsy = 1 + 0.032 * br; p.sh = 0.013 * br; p.hy = 0.01 * br + 0.004 * bob;
+  p.x = 0.026 * ws; p.tilt = -0.045 * ws; p.hd = 0.075 * nod + 0.045 * ws; p.y = 0.004 * pos(br);
   const la = Math.sin((TAU * t) / 3.3 + s - 0.7);           // arms follow the breath with a lag
-  p.aL = [0.09 + 0.02 * la, 0.08 + 0.02 * la, 0]; p.aR = [0.09 + 0.02 * la, 0.08 + 0.02 * la, 0];
-  p.lL = [0.035, 0, 0, 0.035 * pos(ws)]; p.lR = [0.035, 0, 0, 0.035 * pos(-ws)];
+  p.aL = [0.1 + 0.05 * la, 0.1 + 0.06 * la, 0.05 * la]; p.aR = [0.1 + 0.05 * Math.sin((TAU * t) / 3.3 + s - 1.1), 0.1 + 0.06 * la, 0.05 * la];
+  p.lL = [0.035, 0, 0, 0.06 * pos(ws)]; p.lR = [0.035, 0, 0, 0.06 * pos(-ws)];
   if (c.view === 'side') { p.lL = [0.06, -0.06, 0, 0]; p.lR = [-0.05 + 0.02 * ws, -0.04, 0, 0]; p.aL = [-0.08, 0.15, 0]; p.aR = [0.06 + 0.02 * la, 0.18, 0]; }
-  const g = Math.floor((c.f + s * 40) / 70); p.look = (hash(g + s) - 0.5) * 0.8 * (hash(g * 3 + s) > 0.5 ? 1 : 0);   // occasional glances
+  // occasional glances, eased over 12 frames (v1 snapped in one frame); the head follows the eyes a little
+  const q = (c.f + s * 40) / 70, g = Math.floor(q), gl = (i: number) => (hash(i + s) - 0.5) * 0.8 * (hash(i * 3 + s) > 0.5 ? 1 : 0);
+  p.look = lerp(gl(g - 1), gl(g), sm((q - g) * 70 / 12)); p.turn = 0.3 * p.look;
   p.blink = blinkAt(c.f, s);
   return p;
 }
@@ -234,6 +245,20 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     p.lookY = 0.015; p.look = 0.4; p.brow = 0.015; p.hat = 0.03 * Math.sin(Math.PI * cl((c.lf - 4) / 8));
     return p;
   },
+  ears: (c) => {   // v2: both hands clamped over the ears, wincing, head shaking (the booms)
+    const p = idle(c), e = backOut(c.lf / 6), hy = SK.NECK + SK.HC - 0.02, sh = Math.sin(c.f * 0.9 + c.s);
+    p.aL = blendArm(p.aL, armIK(SK.RX * 0.86, hy, 1), e); p.aR = blendArm(p.aR, armIK(SK.RX * 0.86, hy, 1), e); p.hL = p.hR = 'open';
+    p.sq = 1 - 0.05 * e; p.tsy = 1 - 0.035 * e; p.hd = 0.07 * sh * e; p.x = 0.012 * sh * e; p.brow = 0.02 * e;
+    p.lL = [0.07, 0, 0, 0.08 * e]; p.lR = [0.07, 0, 0, 0.08 * e]; p.y = -0.01 * e;
+    return p;
+  },
+  listen: (c) => {   // v2: one hand cupped to the ear, head tilted toward the sound
+    const p = idle(c), e = backOut(c.lf / 8);
+    p.aR = blendArm(p.aR, armIK(SK.RX * 0.95, SK.NECK + SK.HC, 1), e); p.hR = 'open';
+    p.hd = (-0.16 + 0.02 * Math.sin(c.t * 2.3)) * e + p.hd * (1 - e); p.tilt -= 0.03 * e; p.lean = 0.03 * e; p.brow = 0.015 * e;
+    return p;
+  },
+  run: (c) => { const p = walk(c, 1.35, c.pace * 1.25); p.lean += 0.08; p.y *= 1.6; p.aL = [p.aL[0] * 1.4, p.aL[1] + 0.5, 0]; p.aR = [p.aR[0] * 1.4, p.aR[1] + 0.5, 0]; p.hL = p.hR = 'fist'; return p; },
   wave: (c) => { const p = idle(c), e = backOut(c.lf / 8); p.aR = blendArm(p.aR, [2.3, 0.35 + 0.4 * Math.sin(c.f * 0.55), 0], e); p.hR = 'open'; p.hd = 0.05; return p; },
 };
 function blendArm(a: Arm, b: Arm, k: number): Arm { return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)]; }
@@ -300,6 +325,7 @@ export function computePose(c: PersonP, f: number, view: View, dir: number, cam?
   if (c.from && (c.k ?? 1) < 1) {
     const q = ACTS[c.from.act]({...ctx, lf: 999}); q.expr = c.from.expr ?? p.expr;
     p = blend(q, p, sm(c.k ?? 1));
+    if (q.expr !== p.expr && (c.k ?? 1) > 0.3 && (c.k ?? 1) < 0.7) p.blink = true;   // v2: blink hides the face swap
   }
   if (c.talk) { p.vis = viseme(f, s); p.hd += 0.03 * Math.sin(f * 0.37 + s); p.hy += 0.005 * Math.abs(Math.sin(f * 0.5 + s)); p.brow += 0.012 * Math.pow(pos(Math.sin(f * 0.21 + s)), 3); }
   if (c.hold && cam) applyGrip(p, c, view, dir, cam, L.scale ?? 1);
@@ -309,10 +335,13 @@ export function computePose(c: PersonP, f: number, view: View, dir: number, cam?
     const dr = (l: Leg) => SK.T * (1 - l[3]) * Math.cos(l[0]) + SK.S * Math.cos(l[0] + l[1]) + SK.FH; p.y += SEAT_HIP - Math.max(dr(p.lL), dr(p.lR)); }
   // FACES: gaze -> pupils + 3/4 turn + head roll (RC: 7/10 faces look off-lens toward the partner/object, heads tilt 5-15 deg)
   if (view !== 'side') {
-    let g: number | null = null;
-    if (c.gaze === 'cam') g = 0;
-    else if (c.gaze && cam) { const yaw = Math.atan2(cam.x - c.p[0], cam.z - c.p[2]), dx = (c.gaze[0] - c.p[0]) * Math.cos(yaw) - (c.gaze[2] - c.p[2]) * Math.sin(yaw);
-      g = cl(dx / 0.9, -1, 1) * dir * (view === 'back' ? -1 : 1); }
+    const gOf = (gz: V3 | 'cam' | undefined): number | null => {
+      if (gz === 'cam') return 0;
+      if (gz && cam) { const yaw = Math.atan2(cam.x - c.p[0], cam.z - c.p[2]), dx = (gz[0] - c.p[0]) * Math.cos(yaw) - (gz[2] - c.p[2]) * Math.sin(yaw);
+        return cl(dx / 0.9, -1, 1) * dir * (view === 'back' ? -1 : 1); }
+      return null; };
+    let g = gOf(c.gaze);
+    if (g !== null && c.gazeFrom !== undefined && (c.gk ?? 1) < 1) { const g0 = gOf(c.gazeFrom); if (g0 !== null) g = lerp(g0, g, sm(c.gk ?? 1)); }   // v2: eased turn
     const a = c.from && (c.k ?? 1) < 1 ? sm(c.k ?? 1) : 1;
     if (g !== null) { p.look = lerp(p.look, g, a); p.turn = lerp(p.turn, 0.55 * g, a); p.hd += -0.13 * g + (c.gaze === 'cam' ? 0.05 * (hash(s) - 0.5) : 0); }
     else { const d0 = hash(s * 1.9) > 0.5 ? 1 : -1; p.turn += 0.22 * d0; p.look += 0.35 * d0; p.hd += -0.05 * d0; }   // never dead-front symmetric

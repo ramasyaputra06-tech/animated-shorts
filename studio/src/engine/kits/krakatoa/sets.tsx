@@ -230,7 +230,7 @@ export const Coast: React.FC<M & {wave?: number}> = ({m, wave = 0}) => (<group>
 
 // ---------------------------------------------------------------- 6 · Anak Krakatau rising from the sea
 export const NewIsland: React.FC<M & {t?: number}> = ({m, t = 1}) => (<group>
-  <Sea m={m} y={0} size={800} />
+  <Sea m={m} y={-0.3} size={800} />   {/* v2: below the dock top (y 0): at y 0 they z-fought and the dock flickered */}
   <group position={[0, -2.2 + 2.6 * t, -26]}>
     <Ball mat={m.rock} p={[0, 0, 0]} r={7} s={[1, 0.42, 1]} />
     <Ball mat={m.rockL} p={[2.5, 1.2, 1]} r={2.4} s={[1, 0.6, 1]} />

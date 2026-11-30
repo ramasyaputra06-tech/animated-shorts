@@ -1,19 +1,23 @@
 // Krakatoa: who is where, doing what, per shot (local frame lf; W(shot, word) = local frame of a word).
 import {TOTAL, shotAt, W, cl, type V3} from '../../engine/core/clock';
 import {pathAt} from '../../engine/core/staging';
-import {PersonP, seq} from '../../engine/chars/rig';
+import {PersonP, seq, gazeSeq} from '../../engine/chars/rig';
 import type {CarP, MeterP, Things} from '../../engine/kits/downtown/street';
 import type {CartP} from '../../engine/kits/grocery/store';
 export {TOTAL, shotAt};
 export type Stage = {people: PersonP[]; carts: CartP[]; extra: string[]; cars: CarP[]; meters: MeterP[]; things: Things; clock: number; nStoryCars: number};
 const SEA: V3 = [-20, 1, -160];
 /** firemen + hose cart run in from screen right on the America street, then stop (shared with set.tsx) */
-export const FIRE_PATH: [number, number, number][] = [[0, 7.5, 8.2], [70, 1.4, 8.1]];
+export const FIRE_PATH: [number, number, number][] = [[0, 9.5, 6.6], [88, 1.4, 8.1]];   // v2: a longer run-in
 export function stage(f: number): Stage {
   const s = shotAt(f), lf = s.lf, P: PersonP[] = [], extra: string[] = [];
   switch (s.name) {
     case 'hook':
-      P.push({who: 'cop', p: [0.2, 0, -1.6], ...seq(lf, [[0, 'idle', 'neutral'], [W('hook', 'heard'), 'lookSide', 'worried'], [W('hook', 'cannons'), 'think', 'surprised']]), gaze: lf < W('hook', 'cannons') ? 'cam' : SEA});
+    { // v2: walks onto the pier, cups a hand to his ear at "heard", turns to the sea, then back to us on "cannons"
+      const hd = W('hook', 'heard'), [x, z] = pathAt([[0, 1.25, -1.6], [Math.max(8, hd - 2), 0.2, -1.6]], lf);
+      P.push({who: 'cop', p: [x, 0, z], ...seq(lf, [[0, 'walk', 'neutral'], [Math.max(8, hd - 2), 'idle', 'neutral'], [hd, 'listen', 'worried'], [W('hook', 'cannons'), 'think', 'surprised']]),
+        ...gazeSeq(lf, [[0, 'cam'], [hd + 4, SEA], [W('hook', 'cannons'), 'cam'], [W('hook', 'away'), SEA]])});
+    }
       break;
     case 'report':
       P.push({who: 'cop', p: [5.2, 0, 2.8], ...seq(lf, [[0, 'think', 'worried'], [W('report', 'like'), 'idle', 'neutral']]), gaze: [5.43, 0.8, 2.19]});
@@ -28,9 +32,11 @@ export function stage(f: number): Stage {
       break;
     case 'booms': {
       const b1 = W('booms', 'boom'), b2 = W('booms', 'another'), b3 = W('booms', 'loudest');
-      P.push({who: 'magee', p: [0.8, 0, 7.25], ...seq(lf, [[0, 'idle', 'surprised'], [b3, 'cheer', 'shock']]), gaze: [-40, 6, -60]});
-      P.push({who: 'man', p: [1.4, 0, -2.2], ...seq(lf, [[0, 'pull', 'neutral'], [b1, 'idle', 'surprised'], [b2, 'shrug', 'worried'], [b3, 'cheer', 'shock']]), gaze: [-40, 6, -60]});
-      P.push({who: 'youngman', p: [-1.2, 0, -1.4], ...seq(lf, [[0, 'idle', 'happy'], [b1, 'idle', 'surprised'], [b2, 'lookSide', 'worried'], [b3, 'cheer', 'rage']]), gaze: [-40, 6, -60]});
+      // v2: flinch on boom 1, look for it on boom 2, hands over the ears on "loudest"
+      const V: V3 = [-40, 6, -60];
+      P.push({who: 'magee', p: [0.8, 0, 7.25], ...seq(lf, [[0, 'idle', 'surprised'], [b2, 'lookSide', 'worried'], [b3, 'ears', 'shock']]), ...gazeSeq(lf, [[0, 'cam'], [b1 + 3, V]])});
+      P.push({who: 'man', p: [1.4, 0, -2.2], ...seq(lf, [[0, 'pull', 'neutral'], [b1, 'idle', 'surprised'], [b2, 'shrug', 'worried'], [b3, 'ears', 'shock']]), ...gazeSeq(lf, [[0, [2.9, 1.0, -1]], [b1 + 2, V], [b3 + 6, 'cam']])});
+      P.push({who: 'youngman', p: [-1.2, 0, -1.4], ...seq(lf, [[0, 'idle', 'happy'], [b1, 'idle', 'surprised'], [b2, 'lookSide', 'worried'], [b3, 'ears', 'rage']]), ...gazeSeq(lf, [[0, 'cam'], [b1 + 2, V], [b3 + 4, 'cam']])});
       break; }
     case 'crew':
       P.push({who: 'man', p: [1.4, 0, -2.2], ...seq(lf, [[0, 'slump', 'tired'], [W('crew', 'burst'), 'tired', 'sad']]), gaze: 'cam'});
@@ -42,11 +48,13 @@ export function stage(f: number): Stage {
       break;
     case 'america': {
       const red = W('america', 'red'), [fx, fz] = pathAt(FIRE_PATH, lf), run = lf < FIRE_PATH[1][0];
-      P.push({who: 'grandma', p: [-1.0, 0, 7.4], ...seq(lf, [[0, 'idle', 'neutral'], [red - 8, 'point', 'shock']]), pointUp: true, gaze: lf < red ? 'cam' : [-1, 40, -20]});
-      P.push({who: 'shopper2', p: [-0.2, 0, 7.7], ...seq(lf, [[0, 'idle', 'neutral'], [red, 'shrug', 'worried'], [W('america', 'People'), 'wave', 'shock']]), gaze: 'cam'});
-      P.push({who: 'kid', p: [0.35, 0, 7.3], ...seq(lf, [[0, 'idle', 'happy'], [red, 'cheer', 'grin'], [W('america', 'To'), 'idle', 'surprised']]), gaze: 'cam'});
-      P.push({who: 'man', p: [fx, 0, fz], ...seq(lf, [[0, 'walk', 'angry'], [FIRE_PATH[1][0], 'push', 'angry'], [W('america', 'To'), 'push', 'proud']]), pace: run ? 1.6 : undefined, gaze: 'cam'});
-      P.push({who: 'rancher', p: [fx + 0.6, 0, fz - 0.5], ...seq(lf, [[0, 'walk', 'surprised'], [FIRE_PATH[1][0], 'idle', 'surprised'], [W('america', 'sky'), 'shrug', 'worried']]), pace: run ? 1.6 : undefined, gaze: 'cam'});
+      // v2: grandma points up, the others react in turn, the firemen RUN in and spray at the sky
+      const UP: V3 = [-1, 40, -20], ppl = W('america', 'People'), to = W('america', 'To');
+      P.push({who: 'grandma', p: [-1.0, 0, 7.4], ...seq(lf, [[0, 'idle', 'neutral'], [red - 8, 'point', 'shock']]), pointUp: true, ...gazeSeq(lf, [[0, 'cam'], [red - 6, UP]])});
+      P.push({who: 'shopper2', p: [-0.2, 0, 7.7], ...seq(lf, [[0, 'idle', 'neutral'], [red + 4, 'shrug', 'worried'], [ppl, 'wave', 'shock']]), ...gazeSeq(lf, [[0, 'cam'], [red + 2, UP], [ppl, [6, 1, 8]]])});
+      P.push({who: 'kid', p: [0.35, 0, 7.3], ...seq(lf, [[0, 'idle', 'happy'], [red + 8, 'bounce', 'grin'], [to, 'idle', 'surprised']]), ...gazeSeq(lf, [[0, 'cam'], [red + 6, UP], [to, [fx, 1, fz]]])});
+      P.push({who: 'man', p: [fx, 0, fz], ...seq(lf, [[0, 'run', 'angry'], [FIRE_PATH[1][0], 'push', 'angry'], [to, 'push', 'proud']]), pace: run ? 1.7 : undefined, ...gazeSeq(lf, [[0, 'cam'], [to - 4, UP]])});
+      P.push({who: 'rancher', p: [fx + 0.6, 0, fz - 0.5], ...seq(lf, [[0, 'run', 'surprised'], [FIRE_PATH[1][0], 'idle', 'surprised'], [to, 'eureka', 'proud'], [W('america', 'sky'), 'shrug', 'worried']]), pace: run ? 1.7 : undefined, ...gazeSeq(lf, [[0, 'cam'], [to, UP], [W('america', 'sky'), 'cam']])});
       break; }
     case 'paper':
     case 'island':
