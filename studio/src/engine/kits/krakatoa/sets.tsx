@@ -68,7 +68,7 @@ export const RodriguesPier: React.FC<M & {night?: boolean; flash?: number}> = ({
     {/* table, chair, report book, oil lamp */}
     <Box mat={m.wood} p={[0.4, 0.78, -2.5]} s={[1.1, 0.06, 0.7]} />
     {[[-0.1, -2.2], [0.9, -2.2], [-0.1, -2.8], [0.9, -2.8]].map(([x, z], i) => <Box key={i} mat={m.woodD} p={[x, 0.42, z]} s={[0.06, 0.72, 0.06]} />)}
-    <Book cover={m.cover} page={m.reportPage} p={[0.3, 0.81, -2.5]} ry={0.2} />
+    <Book cover={m.cover} page={m.reportPage} p={[0.3, 0.81, -2.5]} ry={Math.PI + 0.2} />
     <OilLamp m={m} p={[0.8, 0.81, -2.65]} on={night} />
   </group>
   <Palm m={m} p={[-5, 0, 6]} h={5.5} lean={0.1} /><Palm m={m} p={[-7.5, 0, 9]} h={6.5} lean={-0.08} /><Palm m={m} p={[8.5, 0, 7]} h={5.8} lean={-0.12} />
@@ -116,7 +116,7 @@ export const ShipDeck: React.FC<M> = ({m}) => {
     <group position={[-1.6, 0, 6.6]}>
       <Box mat={m.woodD} p={[0, 0.8, 0]} s={[1.0, 0.06, 0.7]} />
       <Box mat={m.woodD} p={[0, 0.4, 0]} s={[0.2, 0.8, 0.2]} />
-      <Book cover={m.cover} page={m.logPage} p={[0, 0.83, 0]} ry={-0.15} />
+      <Book cover={m.cover} page={m.logPage} p={[0, 0.83, 0]} ry={Math.PI - 0.15} />
     </group>
     {/* lifeboat on davits, rope coils, crates, barrels */}
     <group position={[2.35, 1.6, -1.5]}>
@@ -201,7 +201,7 @@ const waveGeo = (() => { const s = new THREE.Shape();
   s.quadraticCurveTo(0.5, 10.6, -0.8, 7.5); s.quadraticCurveTo(1.5, 2.5, 7, 0); s.lineTo(-16, 0);
   const g = new THREE.ExtrudeGeometry(s, {depth: 90, bevelEnabled: false}); g.translate(0, 0, -45); return g; })();
 const foamGeo = (() => { const s = new THREE.Shape();
-  s.moveTo(-6, 13.4); s.quadraticCurveTo(-3, 15.8, 2, 13.8); s.quadraticCurveTo(4.8, 12.2, 3.2, 9.4); s.quadraticCurveTo(3.4, 11.8, 1.2, 12.6); s.quadraticCurveTo(-2.6, 14.0, -6, 13.4);
+  s.moveTo(-8, 12.4); s.quadraticCurveTo(-3, 16.2, 2.2, 14.0); s.quadraticCurveTo(5.2, 12.2, 3.4, 9.0); s.lineTo(1.8, 9.4); s.quadraticCurveTo(2.6, 11.4, 0.4, 12.2); s.quadraticCurveTo(-3.4, 13.2, -8, 12.4);   // white lip, seen from the front too
   const g = new THREE.ExtrudeGeometry(s, {depth: 90.4, bevelEnabled: false}); g.translate(0, 0, -45.2); return g; })();
 const Hut: React.FC<M & {p: V3; ry?: number}> = ({m, p, ry = 0}) => (<group position={p} rotation={[0, ry, 0]}>
   {[[-1, -0.9], [1, -0.9], [-1, 0.9], [1, 0.9]].map(([x, z], i) => <Cyl key={i} mat={m.woodD} p={[x, 0.5, z]} rt={0.07} rb={0.08} h={1.0} seg={6} />)}
@@ -220,6 +220,7 @@ export const Coast: React.FC<M & {wave?: number}> = ({m, wave = 0}) => (<group>
   {wave > 0 && <group position={[0, -0.4, -70 + wave * 58]} rotation={[0, -Math.PI / 2, 0]}>
     <mesh geometry={waveGeo} material={m.seaDeep} castShadow receiveShadow />
     <mesh geometry={foamGeo} material={m.foam} castShadow />
+    {[[7.4, 2.2, 0.0], [5.3, 1.2, 0.5], [3.6, 0.9, -0.4], [1.8, 0.2, 0.3]].map(([y, x, r], i) => <mesh key={i} material={m.foam} position={[x + (y < 4 ? 3 : 0), y, 0]} rotation={[0, 0, 0.35 + r * 0.2]}><boxGeometry args={[0.35, 1.4, 90.6]} /></mesh>)}   {/* foam streaks on the face */}
   </group>}
 </group>);
 
