@@ -22,7 +22,7 @@ function tiled(d) {
     for (let i = 0; i < H - s; i += 2) for (let j = 0; j < W; j += 3) { sum += Math.abs(d[i * W + j] - d[(i + s) * W + j]); n++; }
     best = Math.min(best, sum / n);
   }
-  return best < 3;
+  return best < 12;   // tiled frames score 0-6 (detailed textures blur the seams), real frames 25+
 }
 function grayFrames(file) {
   const buf = execFileSync('ffmpeg', ['-v', 'error', '-i', file, '-vf', `scale=${W}:${H}`, '-f', 'rawvideo', '-pix_fmt', 'gray', '-'], {maxBuffer: 1 << 30});
