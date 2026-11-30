@@ -327,6 +327,20 @@ const SEAT_HIP = 0.5;   // chair seat (street.tsx: top at 0.47) + cushion of the
 
 // ---------- rendering ----------
 const NOINK = 3;
+/** TIME OF DAY: characters cast a real sun shadow. Every character renders a second, invisible copy of its parts turned to face the sun
+ *  (a cardboard stand-in): it only writes the shadow map, so the shadow has the character's silhouette, follows every step and gesture,
+ *  and stretches with a low sun / shrinks at noon. setCharSun() gets the world direction toward the sun each frame (render/Video.tsx). */
+const ShadowCtx = React.createContext(false);
+/** render layer seen ONLY by the sun's shadow camera (render/Video.tsx enables it there): the shadow cards never show in the picture */
+export const SHADOW_ONLY = 4;
+const SUN_W = new THREE.Vector3(0.57, 0.59, 0.56);
+export function setCharSun(v: THREE.Vector3) { SUN_W.copy(v).normalize(); }
+const shadowMats = new Map<string, THREE.MeshBasicMaterial>();
+function shadowMat(p: PartTex) {
+  let m = shadowMats.get(p.key);
+  if (!m) { m = new THREE.MeshBasicMaterial({map: p.tex, alphaTest: 0.5, side: THREE.DoubleSide, colorWrite: false, depthWrite: false}); shadowMats.set(p.key, m); }
+  return m;
+}
 const unit = new THREE.PlaneGeometry(1, 1);
 const blobGeo = new THREE.CircleGeometry(1, 28);
 const blobMat = new THREE.MeshBasicMaterial({color: '#000', transparent: true, opacity: 0.26, depthWrite: false});
@@ -344,8 +358,12 @@ function mat(p: PartTex, far = false) {
   if (!m) { m = new THREE.MeshBasicMaterial({map: p.tex, alphaTest: 0.5, alphaToCoverage: true, side: THREE.DoubleSide, toneMapped: !isFace(k)}); tintOf(m, k); mats.set(k, m); }   // FACES: toneMapped off -> no tone-map grey on white faces
   return m;
 }
-const Part: React.FC<{p: PartTex; x?: number; y?: number; z?: number; sx?: number; sy?: number; far?: boolean}> = ({p, x = 0, y = 0, z = 0, sx = 1, sy = 1, far}) =>
-  <mesh geometry={unit} material={mat(p, far)} position={[(p.w / 2 - p.ax) * sx + x, (p.ay - p.h / 2) * sy + y, z]} scale={[p.w * sx, p.h * sy, 1]} layers={NOINK} />;
+const Part: React.FC<{p: PartTex; x?: number; y?: number; z?: number; sx?: number; sy?: number; far?: boolean}> = ({p, x = 0, y = 0, z = 0, sx = 1, sy = 1, far}) => {
+  const shadow = React.useContext(ShadowCtx);
+  return shadow
+    ? <mesh geometry={unit} material={shadowMat(p)} position={[(p.w / 2 - p.ax) * sx + x, (p.ay - p.h / 2) * sy + y, z]} scale={[p.w * sx, p.h * sy, 1]} layers={SHADOW_ONLY} castShadow />
+    : <mesh geometry={unit} material={mat(p, far)} position={[(p.w / 2 - p.ax) * sx + x, (p.ay - p.h / 2) * sy + y, z]} scale={[p.w * sx, p.h * sy, 1]} layers={NOINK} />;
+};
 const IF: React.FC<{t: InkFill; sy?: number; far?: boolean; z?: number}> = ({t, sy = 1, far, z = 0}) => <><Part p={t.ink} sy={sy} far={far} z={z} /><Part p={t.fill} sy={sy} far={far} z={z + 0.0015} /></>;
 
 const ZT: Record<View, {lL: number; lR: number; body: number; aL: number; aR: number; head: number}> = {
@@ -402,9 +420,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
   const turn = side ? 1.15 : p.turn, rx = SK.RX * hk, ry = SK.RY * hk;
   const hat = hatTex(c.who, view);
   const drip = (f * 0.004) % 0.09;
-  return (
-    <group position={c.p} rotation={[0, yaw, 0]}>
-      <mesh geometry={blobGeo} material={blobMat} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.006, 0]} scale={[0.27 * S, 0.15 * S, 1]} />
+  const skel = (<>
       <group scale={[dir * S / Math.sqrt(p.sq), S * p.sq, S]}>
         <group position={[0, hipY, 0]}>
           {leg(p.lL, sg, hipx[0], Z.lL, side)}
@@ -430,6 +446,15 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
           </group>
         </group>
       </group>
+  </>);
+  const sunYaw = Math.atan2(SUN_W.x, SUN_W.z);   // the shadow card faces the sun (horizontal direction)
+  return (
+    <group position={c.p}>
+      <group rotation={[0, yaw, 0]}>
+      <mesh geometry={blobGeo} material={blobMat} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.006, 0]} scale={[0.27 * S, 0.15 * S, 1]} />
+        {skel}
+      </group>
+      {!c.inCar && <ShadowCtx.Provider value={true}><group rotation={[0, sunYaw, 0]}>{skel}</group></ShadowCtx.Provider>}
     </group>
   );
 };

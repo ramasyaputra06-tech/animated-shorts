@@ -5,7 +5,11 @@ import * as THREE from 'three';
 import {getInputProps} from 'remotion';
 import type {GradeParams} from './ink';
 import {patchToon, type ColourOpts} from './premium';
-import {TOD} from '@story/look';
+import * as STORY_LOOK from '@story/look';
+import {TIME_PRESETS, TIMES, sunFrom, type TimeOfDay} from './timeofday';
+const TOD = STORY_LOOK.TOD as [number, Tod][];
+/** optional story override of the sun direction: export const SUN = {az, el} (deg) in '@story/look' - applies to every time of day */
+const STORY_SUN = (STORY_LOOK as any).SUN as {az?: number; el?: number} | undefined;
 
 /** A/B switch for look experiments: render with --props='{"exp":"noink+nobloom"}'. X('noink') is true for that render only. */
 const _exp = (() => { try { return String((getInputProps() as any)?.exp ?? ''); } catch { return ''; } })().split('+');
@@ -19,7 +23,7 @@ export const V5 = V4 || X('v5');
 
 /** time of day / light setup per story beat (todAt): day street, golden-hour street (later beats), practical-lit workshop interior */
 /** indoor (ENGINE v1.1): daylight interior (the grocery) - day rig, calmer colour so teal/blue tiles and shelves do not clip */
-export type Tod = 'day' | 'golden' | 'workshop' | 'indoor';
+export type Tod = 'day' | 'golden' | 'workshop' | 'indoor' | TimeOfDay;   // TIME OF DAY: night dawn morning noon afternoon sunset dusk (timeofday.ts)
 
 /** soft 5-step toon ramp (linear filtered): deep, slightly cool core shadow -> clean white. Replaces v3 `ramp` (0.47/0.75/1.0 nearest). */
 export const LOOK_RAMP = (() => {
@@ -80,7 +84,7 @@ const GOLDEN_C2 = {
   bounce: '#ffb880', bounceI: 0.34,
   shadowRadius: XV('shr', 12),
 };
-export const LOOK_LIGHT = {
+export const LOOK_LIGHT: Record<Tod, typeof DAY_C2> = <any>{
   day: V4 ? DAY_V4 : V5 ? DAY_PREM : DAY_C2,
   golden: V5 ? GOLDEN_V4 : GOLDEN_C2,
   indoor: V4 ? DAY_V4 : V5 ? DAY_PREM : DAY_C2,
@@ -89,15 +93,15 @@ export const LOOK_LIGHT = {
 
 /** atmospheric perspective: pale blue haze (day) / peach-lavender haze (golden). fog is linear near..far (m).
  *  Colour v2: haze starts closer and is bluer so the far end of the street, towers and skyline recede (scale instead of a miniature) */
-export const LOOK_FOG = V5 ? {
+export const LOOK_FOG: Record<Tod, {color: string; near: number; far: number}> = <any>(V5 ? {
   day: {color: '#c3d6ec', near: 26, far: 175}, golden: {color: '#f2c6a8', near: 22, far: 150}, workshop: {color: '#c3d6ec', near: 26, far: 175},
 } : {
   day: {color: '#bcd2ee', near: 16, far: 120}, golden: {color: '#e8b49c', near: 30, far: 170}, workshop: {color: '#bcd2ee', near: 26, far: 175},   // v20: golden haze pushed back (was near 16 far 115 -> milky pastel street)
-};
+});
 
 /** painted sky gradient stops (top -> bottom of the sky cylinder; the horizon sits at ~0.86) + distant skyline haze colours.
  *  Colour v2: deeper, cleaner blue zenith, brighter haze band at the horizon, skyline layers in blue haze; golden = lavender -> peach glow */
-type Sky = {stops: [number, string][]; cap: string; skyline: [string, string]; cloud: string; cloudShade: string; glow?: [number, string]};
+type Sky = {stops: [number, string][]; cap: string; skyline: [string, string]; cloud: string; cloudShade: string; glow?: [number, string]; stars?: number; disc?: {col: string; size: number; glow: string}};
 const SKY_V5: Sky = {
   stops: [[0, '#3c7fd6'], [0.42, '#7fb2e8'], [0.74, '#c9dff2'], [0.9, '#e9eef2'], [1, '#f6ead8']],
   cap: '#3c7fd6',
@@ -203,6 +207,16 @@ LOOK_HALO.indoor = LOOK_HALO.day;
 LOOK_BG.indoor = LOOK_BG.day;
 LOOK_GRADE.indoor = {...LOOK_GRADE.day, sat: [XV('isat0', 1.0), XV('isat1', 1.12), XV('isat2', 0.88)]};
 if (LOOK_COLOUR) LOOK_COLOUR.indoor = {vib: [XV('ivib', 0.0), 0.08, 0.3, 0.5], hue: [XV('icool', 0.0), 0.0, 0.0, -0.45], hue2: [0.0, 0.85]};
+
+// ---- TIME OF DAY presets (timeofday.ts): night, dawn, morning, noon, afternoon, sunset, dusk ----
+for (const t of TIMES) {
+  const P = TIME_PRESETS[t], az = STORY_SUN?.az ?? P.az, el = STORY_SUN?.el ?? P.el;
+  (LOOK_LIGHT as any)[t] = {...P.rig, sunOff: sunFrom(az, el), shadowRadius: XV('shr', P.rig.shadowRadius ?? 2.5)};   // crisp sun shadows so thin character legs / arms still read
+  (LOOK_FOG as any)[t] = P.fog; LOOK_SKY[t] = P.sky as Sky; LOOK_CHAR_TINT[t] = P.charTint; LOOK_HALO[t] = P.halo; LOOK_BG[t] = P.fog.color;
+  LOOK_GRADE[t] = P.grade; if (LOOK_COLOUR) LOOK_COLOUR[t] = P.colour;
+}
+/** world direction toward the sun (moon at night) for a time of day, after the story override */
+export const sunDirOf = (t: Tod) => (LOOK_LIGHT as any)[t].sunOff as [number, number, number];
 
 /**
  * PREMIUM layer (premium.ts + Cart.tsx Lights/Post). Measured against Ricks Clips (review_premium/PREMIUM_REPORT.md).

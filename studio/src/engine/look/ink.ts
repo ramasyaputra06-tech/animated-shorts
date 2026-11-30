@@ -10,6 +10,8 @@ import { Uniform, Vector2, Vector3 } from "three";
 
 /** Layer for things that must never be outlined (camera-facing sprites, sky, clouds, smoke). */
 export const NOINK = 3;
+/** layer seen only by the sun's shadow camera (character shadow cards, chars/rig.tsx) */
+export const SHADOW_ONLY = 4;
 
 export type InkOptions = {
   color?: THREE.ColorRepresentation; // sRGB hex of the ink
@@ -368,6 +370,7 @@ export function noInkFallback(root: THREE.Object3D) {
     const m = o as THREE.Mesh;
     if (!(m.isMesh || (o as THREE.Sprite).isSprite || (o as THREE.Points).isPoints || (o as THREE.Line).isLine)) return;
     if (o.layers.mask === 1 << NOINK) return;
+    if (o.layers.mask === 1 << SHADOW_ONLY) return;   // TIME OF DAY: character shadow cards stay on the shadow-only layer
     const mats = (Array.isArray(m.material) ? m.material : [m.material]) as THREE.Material[];
     const sprite = (o as THREE.Sprite).isSprite || (o as THREE.Points).isPoints || (o as THREE.Line).isLine;
     const noDepth = mats.some((x) => x && x.depthWrite === false);

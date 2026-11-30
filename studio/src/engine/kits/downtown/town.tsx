@@ -213,8 +213,11 @@ export const Town: React.FC<{tod?: Tod}> = ({tod = 'day'}) => {
     const cap = new THREE.Mesh(new THREE.CircleGeometry(190, 32), new THREE.MeshBasicMaterial({color: X('skydbg') ? '#ff00ff' : LOOK_SKY.day.cap, side: THREE.DoubleSide, fog: false})); cap.rotation.x = Math.PI / 2; cap.position.set(0, 130, 10); out.push(cap);
     return {out, sky, cap, skyT};
   }, []);
-  if (!X('skydbg')) { const gold = tod === 'golden' && meshes.skyT.golden; const sm = meshes.sky.material as THREE.MeshBasicMaterial, cm = meshes.cap.material as THREE.MeshBasicMaterial;
-    const want = gold ? meshes.skyT.golden! : meshes.skyT.day; if (sm.map !== want) { sm.map = want; sm.needsUpdate = true; } cm.color.set(gold ? LOOK_SKY.golden.cap : LOOK_SKY.day.cap); }
+  if (!X('skydbg')) { const sm = meshes.sky.material as THREE.MeshBasicMaterial, cm = meshes.cap.material as THREE.MeshBasicMaterial;
+    // TIME OF DAY: one painted sky per time of day (night, dawn, morning, noon, afternoon, sunset, dusk + the original day / golden)
+    const key: Tod = tod === 'golden' && !meshes.skyT.golden ? 'day' : LOOK_SKY[tod]?.stops ? tod : 'day';
+    let want = (meshes.skyT as any)[key] as THREE.Texture | null; if (!want) { want = paintSky(LOOK_SKY[key]); want.repeat.set(2, 1); (meshes.skyT as any)[key] = want; }
+    if (sm.map !== want) { sm.map = want; sm.needsUpdate = true; } cm.color.set(LOOK_SKY[key].cap); }
   return <group>{meshes.out.map((o, i) => <primitive key={i} object={o} />)}</group>;
 };
 

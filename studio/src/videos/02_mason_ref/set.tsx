@@ -6,6 +6,7 @@ import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import type {Tod} from '../../engine/look/look';
 import {lookToon as toon} from '../../engine/look/look';
+import {SkyDome} from '../../engine/look/sky';   // TIME OF DAY sky
 import type {Stage} from './stage';
 export const AUDIO: {voice: string | null; bed: string | null} = {voice: null, bed: null};
 
@@ -57,7 +58,6 @@ const roughTex = (base: string) => canvasTex(256, 256, (g) => { stoneNoise(g, 25
   g.strokeStyle = 'rgba(90,55,25,.3)'; g.lineWidth = 2; for (let i = 0; i < 26; i++) { const y = rnd() * 256; g.beginPath(); g.moveTo(0, y); g.lineTo(256, y + rnd() * 20 - 10); g.stroke(); } });
 const woodTex = () => canvasTex(256, 64, (g) => { g.fillStyle = '#9a6a3a'; g.fillRect(0, 0, 256, 64);
   for (let i = 0; i < 30; i++) { g.strokeStyle = `rgba(${rnd() < 0.5 ? '60,35,18' : '200,150,90'},.35)`; g.lineWidth = 1 + rnd() * 2; const y = rnd() * 64; g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(80, y + 4, 170, y - 4, 256, y + rnd() * 6 - 3); g.stroke(); } });
-const skyTex = () => canvasTex(16, 256, (g) => { const v = g.createLinearGradient(0, 0, 0, 256); v.addColorStop(0, '#5f9fd8'); v.addColorStop(0.7, '#a9d0ee'); v.addColorStop(1, '#f2e2c2'); g.fillStyle = v; g.fillRect(0, 0, 16, 256); });
 
 export const useSetData = () => useMemo(() => {
   seed = 7;
@@ -68,7 +68,6 @@ export const useSetData = () => useMemo(() => {
     wood: toon({map: woodTex()}), rope: toon({color: '#c9a46a'}), bronze: toon({color: '#c8893a'}, 0.4), clay: toon({color: '#b5603a'}), clayD: toon({color: '#8e4528'}),
     linen: toon({color: '#efe6d2', side: THREE.DoubleSide}), palm: toon({color: '#3d7a3e', side: THREE.DoubleSide}), palmD: toon({color: '#2c5e30', side: THREE.DoubleSide}), trunk: toon({color: '#8a6040'}),
     pyramid: toon({color: '#e8c48a'}), dune: toon({color: '#e9c992'}),
-    sky: new THREE.MeshBasicMaterial({map: skyTex(), side: THREE.BackSide, fog: false, depthWrite: false}),
   };
 }, []);
 type Mats = ReturnType<typeof useSetData>;
@@ -112,8 +111,8 @@ const Jar: React.FC<{d: Mats; p: V3; s?: number}> = ({d, p, s = 1}) => (<group p
   <Cyl m={d.clayD} p={[0, 0.66, 0]} rt={0.12} rb={0.1} h={0.16} />
 </group>);
 
-const Workshop: React.FC<{d: Mats}> = ({d}) => (<group>
-  <mesh material={d.sky} scale={[120, 120, 120]}><sphereGeometry args={[1, 24, 12]} /></mesh>
+const Workshop: React.FC<{d: Mats; tod: Tod}> = ({d, tod}) => (<group>
+  <SkyDome tod={tod} />
   <mesh material={d.floor} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[60, 60]} /></mesh>
   {/* back wall with frieze + a doorway to the desert */}
   <Box m={d.wall} p={[-4.2, 2.2, -5.0]} s={[6.4, 4.4, 0.8]} /><Box m={d.wall} p={[4.2, 2.2, -5.0]} s={[6.4, 4.4, 0.8]} />
@@ -149,5 +148,5 @@ const Workshop: React.FC<{d: Mats}> = ({d}) => (<group>
 </group>);
 
 type P = {d: Mats; f: number; st: Stage; cam: THREE.Vector3; vel: (THREE.Vector3 | null)[]; tod: Tod};
-export const SetBefore: React.FC<P> = ({d}) => <Workshop d={d} />;
+export const SetBefore: React.FC<P> = ({d, tod}) => <Workshop d={d} tod={tod} />;
 export const SetAfter: React.FC<P> = () => null;

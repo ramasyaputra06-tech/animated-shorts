@@ -16,7 +16,7 @@ import {XV, type Tod} from '../look/look';
 type M3 = [number, number, number];
 /** linear multipliers on the painted face colour (computed from RC Lab targets, see REPORT.md). lit = sunlit core,
  *  rim = sunlit side's soft falloff, cast = face inside a cast shadow, castRim = its far rim. shape = [T0, T1, zMin, brimK] */
-export const FACE_LIGHT: Record<Tod | 'night', {lit: M3; rim: M3; cast: M3; castRim: M3; shape: [number, number, number, number]}> = {
+export const FACE_LIGHT: Record<Tod | 'night', {lit: M3; rim: M3; cast: M3; castRim: M3; shape: [number, number, number, number]}> = <any>{
   // RC day: core L 98-100 neutral; rim L ~89 a +7 b -9; (no RC face in a day cast shadow in the sample: L 85 lilac keeps it readable)
   // self-shadow (rim) = cast shadow = Lab (83, 6.5, -9) at full shade (no sun either way); rim inside a cast shadow (74, 8.5, -12) -> measured outer bin ~89-90 after ink anti-aliasing and the grade (RC 89-92)
   // lit: RC day cores are neutral-warm white (a* ~0, b* +1.6..1.9); ours came out a* +1.5 b* -1.6 (lilac cast) -> warm it slightly
@@ -29,6 +29,10 @@ export const FACE_LIGHT: Record<Tod | 'night', {lit: M3; rim: M3; cast: M3; cast
   indoor: {lit: [1.02, 1.02, 0.92], rim: [0.68, 0.62, 0.6], cast: [0.78, 0.73, 0.71], castRim: [0.66, 0.6, 0.58], shape: [-0.7, 0.5, 0.5, 0.5]},   // engine v2: daylight interior = day face light
   night: {lit: [0.93, 0.92, 0.98], rim: [0.74, 0.72, 0.84], cast: [0.7, 0.68, 0.8], castRim: [0.6, 0.58, 0.72], shape: [-0.7, 0.5, 0.5, 0.5]},   // engine v2: cool moonlight, NOT purple (old night preset turned faces violet)
 };
+// TIME OF DAY: day-like times share the day face light, low sun the golden one; dusk = cool lilac without a direct sun
+FACE_LIGHT.morning = FACE_LIGHT.day; FACE_LIGHT.noon = FACE_LIGHT.day; FACE_LIGHT.afternoon = FACE_LIGHT.day;
+FACE_LIGHT.dawn = FACE_LIGHT.golden; FACE_LIGHT.sunset = FACE_LIGHT.golden;
+FACE_LIGHT.dusk = {lit: [0.95, 0.9, 0.98], rim: [0.72, 0.66, 0.82], cast: [0.74, 0.68, 0.84], castRim: [0.62, 0.56, 0.74], shape: [-0.7, 0.5, 0.5, 0.5]};
 /** lamp used as the face key light in practical-lit interiors (Cart.tsx Lights: IN spot) */
 const WORKSHOP_LAMP: M3 = [11.7, 2.3, -0.4];
 
@@ -155,10 +159,11 @@ export function faceMaterial(map: THREE.Texture, d: FaceDims, toneMapped: boolea
     Object.assign(sh.uniforms, own, {premSunDir: FACE_U.fSun, fLamp: FACE_U.fLamp, fLitMul: FACE_U.fLitMul, fRimMul: FACE_U.fRimMul,
       fCastMul: FACE_U.fCastMul, fCastRimMul: FACE_U.fCastRimMul, fShape: FACE_U.fShape, fCastK: FACE_U.fCastK, fChinK: FACE_U.fChinK, fFormK: FACE_U.fFormK, fDirK: FACE_U.fDirK, fDbg: FACE_U.fDbg});
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + VERT_PARS)
+      .replace('#include <shadowmap_vertex>', '#ifdef USE_SHADOWMAP\n  worldPosition.xyz += normalize(premSunDir) * 0.4;   // TIME OF DAY: skip the own shadow card\n#endif\n#include <shadowmap_vertex>')
       .replace('#include <project_vertex>', '#include <project_vertex>\n' + VERT_MAIN);
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + FRAG_PARS)
       .replace('#include <opaque_fragment>', FRAG_MAIN + '\n#include <opaque_fragment>');
   };
-  m.customProgramCacheKey = () => 'faceLight1';
+  m.customProgramCacheKey = () => 'faceLight2';
   return m;
 }
