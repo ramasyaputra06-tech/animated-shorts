@@ -113,10 +113,10 @@ export const ShipDeck: React.FC<M> = ({m}) => {
       <mesh material={m.wood} position={[0, 1.2, -0.16]} castShadow><torusGeometry args={[0.42, 0.04, 8, 24]} /></mesh>
       {Array.from({length: 8}, (_, i) => <Box key={i} mat={m.wood} p={[0, 1.2, -0.16]} s={[0.98, 0.04, 0.04]} r={[0, 0, (i / 8) * Math.PI]} />)}
     </group>
-    <group position={[-1.6, 0, 6.6]}>
+    <group position={[-1.6, 0, 7.7]}>   {/* chart table aft of the captain: shot from the stern, nothing in between */}
       <Box mat={m.woodD} p={[0, 0.8, 0]} s={[1.0, 0.06, 0.7]} />
       <Box mat={m.woodD} p={[0, 0.4, 0]} s={[0.2, 0.8, 0.2]} />
-      <Book cover={m.cover} page={m.logPage} p={[0, 0.83, 0]} ry={Math.PI - 0.15} />
+      <Book cover={m.cover} page={m.logPage} p={[0, 0.83, 0]} ry={-0.15} />
     </group>
     {/* lifeboat on davits, rope coils, crates, barrels */}
     <group position={[2.35, 1.6, -1.5]}>

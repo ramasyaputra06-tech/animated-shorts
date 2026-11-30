@@ -35,7 +35,7 @@ export function stage(f: number): Stage {
     case 'crew':
       P.push({who: 'man', p: [1.4, 0, -2.2], ...seq(lf, [[0, 'slump', 'tired'], [W('crew', 'burst'), 'tired', 'sad']]), gaze: 'cam'});
       P.push({who: 'youngman', p: [-1.2, 0, -1.4], ...seq(lf, [[0, 'tired', 'worried'], [W('crew', 'burst'), 'slump', 'sad']]), gaze: 'cam'});
-      P.push({who: 'magee', p: [-1.6, 0, 7.15], ...seq(lf, [[0, 'idle', 'worried'], [W('crew', 'captain'), 'think', 'worried']]), gaze: [-1.6, 0.83, 6.6]});
+      P.push({who: 'magee', p: [-1.6, 0, 7.05], ...seq(lf, [[0, 'idle', 'worried'], [W('crew', 'captain'), 'think', 'worried']]), gaze: [-1.6, 0.83, 7.7]});
       break;
     case 'globe':
       P.push({who: 'goldman', p: [-0.6, 0, -1.4], ...seq(lf, [[0, 'think', 'neutral'], [W('globe', 'barometers'), 'point', 'surprised'], [W('globe', 'again'), 'eureka', 'shock']]), gaze: [-1.3, 1.9, -3]});
