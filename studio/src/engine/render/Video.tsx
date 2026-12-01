@@ -70,7 +70,7 @@ const Lights: React.FC<{f: number; extra: string[]; at: THREE.Vector3}> = ({f, e
     {/* sky = warm, floor bounce = teal tile / blue at night */}
     <hemisphereLight args={[mix(L.skyFill, '#4a62c0', k), mix(L.groundFill, '#141c40', k), L.hemiI + 0.1 * k]} />
     {/* key: high warm sun (open roof, so the facade only shades the front strip) */}
-    <directionalLight ref={(l: THREE.DirectionalLight | null) => { if (l) l.shadow.camera.layers.enable(SHADOW_ONLY); }} position={sunP} target={keyT} intensity={L.sunI - 1.8 * k} color={sun} castShadow shadow-mapSize={[SM, SM]}
+    <directionalLight ref={(l: THREE.DirectionalLight | null) => { if (l) l.shadow.camera.layers.enable(SHADOW_ONLY); }} position={sunP} target={keyT} intensity={L.sunI - 1.8 * k} color={sun} castShadow={!X('noshadow')} shadow-mapSize={[SM, SM]}
       shadow-camera-left={-SH} shadow-camera-right={SH} shadow-camera-top={SH} shadow-camera-bottom={-SH} shadow-camera-near={1} shadow-camera-far={P.shadow.far} shadow-bias={-0.0004} shadow-normalBias={0.03} shadow-radius={L.shadowRadius} />
     {/* rim / back light: cool in the day, ice-blue at night */}
     <directionalLight position={[ox - 4, 4, oz - 9]} intensity={L.rimI + 0.35 * k} color={mix(L.rim, '#7fa0ff', k)} />
@@ -100,7 +100,7 @@ const FX: React.FC<{f: number; people: {p: V3}[]; carts: {p: V3}[]; cam: THREE.V
     contact: new THREE.MeshBasicMaterial({color: '#0a0818', map: glowTex, transparent: true, opacity: 0.6, depthWrite: false, fog: false}),
     halo: addMat('#ffffff', 0.2, glowTex), lamp: addMat('#ffffff', 0.8, glowTex), shaft: addMat('#ffffff', 0.1, shaftTex),
   }), []);
-  const H = LOOK_HALO[todAt(f)]; mats.halo.color.set(mix(H.color, '#7f9cff', k)); mats.halo.opacity = H.opacity + 0.1 * k;   // LOOK
+  const H = LOOK_HALO[todAt(f)]; mats.halo.color.set(mix(H.color, '#7f9cff', k)); mats.halo.opacity = X('nohalo') ? 0 : H.opacity + 0.1 * k;   // LOOK
   mats.lamp.color.set(mix('#ffd490', '#ffb060', k)); mats.lamp.opacity = 0.5 + 0.2 * k;
   mats.shaft.color.set(mix('#ffe0a8', '#6f8cff', k)); mats.shaft.opacity = 0.11 * (1 - k) * (SHAFT[todAt(f)] ?? 1) * (legacy ? 1 : 0);   // TIME OF DAY: no sun shafts at night / dusk
   mats.contact.opacity = 0.55 + 0.1 * k;
@@ -138,10 +138,10 @@ const Post: React.FC<{k: number; focus: number; cInf: number; tod: ReturnType<ty
   { const G = LOOK_GRADE[tod]; fx.grade.set({...G, sat: [G.sat[0], G.sat[1], XV('hsat', G.sat[2])]}, GRADE_NIGHT, k); } fx.bloom.intensity = LOOK_BLOOM.intensity + 0.25 * k;   // LOOK
   // PREMIUM experiments (values move to look.ts once chosen)
   const P = LOOK_PREM;
-  PREM.premCookie.value.x = XV('cookie', P.cookie.strength); PREM.premCookie.value.y = XV('ck', P.cookie.tile); PREM.premMacro.value.x = XV('macro', P.macro); PREM.premMacro.value.w = XV('macroh', P.macroGround); PREM.premGround.value.x = XV('ground', P.ground);
+  PREM.premCookie.value.x = X('noshadow') ? 0 : XV('cookie', P.cookie.strength); PREM.premCookie.value.y = XV('ck', P.cookie.tile); PREM.premMacro.value.x = XV('macro', P.macro); PREM.premMacro.value.w = XV('macroh', P.macroGround); PREM.premGround.value.x = XV('ground', P.ground);
   fx.ao.enabledAO = XV('ao', P.ao.strength) > 0; fx.ao.debug = XV('aodbg', 0);
   { camera.updateMatrixWorld(); _sv.copy(anchor).project(camera); }   // subject light pool follows the camera subject on screen
-  fx.ao.set({strength: XV('ao', P.ao.strength) * (AO_SHOT[shot] ?? 1), subj: new THREE.Vector2(_sv.x * 0.5 + 0.5, _sv.y * 0.5 + 0.5), pool: [XV('pool', P.pool.gain), XV('edge', P.pool.edge), XV('poolr', P.pool.radius)], fg: [XV('fg', 0), 0.35, 0.85], focus});
+  fx.ao.set({strength: XV('ao', P.ao.strength) * (AO_SHOT[shot] ?? 1), subj: new THREE.Vector2(_sv.x * 0.5 + 0.5, _sv.y * 0.5 + 0.5), pool: [XV('pool', P.pool.gain), XV('edge', P.pool.edge), XV('poolr', P.pool.radius)], fg: [X('noshadow') ? 0 : XV('fg', 0), XV('fgn', 0.35), XV('fgf', 0.85)], focus});
   fx.bloom.luminanceMaterial.threshold = XV('bt', LOOK_BLOOM.threshold); fx.bloom.intensity *= XV('bi', 1);
   fx.ink.set(P.ink);
   if (fx.cv && LOOK_COLOUR) fx.cv.set(LOOK_COLOUR[tod]);
@@ -202,7 +202,7 @@ const Inner: React.FC<{f: number; rt: number; width: number; height: number}> = 
       <div style={{position: 'absolute', inset: 0, filter: cc.blur > 0.5 ? `blur(${cc.blur}px)` : undefined, transform: cc.blur > 0.5 ? `scale(${1 + cc.blur * 0.004})` : undefined}}>
       <ThreeCanvas width={width} height={height} shadows="percentage" gl={{antialias: false}} camera={{fov: 38, near: 0.05, far: 450}}>
         <color attach="background" args={[bg]} />
-        {!X('nofog') && <fog attach="fog" args={[fogC, FG.near, FG.far]} />}
+        {!X('nofog') && <fog attach="fog" args={[fogC, FG.near * XV('fogk', 1), FG.far * XV('fogk', 1)]} />}
         <Rig c={cc} />
         <Lights f={f} extra={st.extra} at={cc.anchor} />
         <SetBefore d={d} f={f} st={st} cam={cam} vel={vel} tod={tod} />
