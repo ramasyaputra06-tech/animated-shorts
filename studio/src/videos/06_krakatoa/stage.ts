@@ -23,7 +23,7 @@ export function stage(f: number): Stage {
     }
       break;
     case 'report':
-      P.push({who: 'cop', p: [5.2, 0, 2.8], ...seq(lf, [[0, 'think', 'worried'], [W('report', 'like'), 'idle', 'neutral']]), gaze: [5.43, 0.8, 2.19]});
+      P.push({who: 'cop', p: [5.2, 0, 2.8], noShadow: true, ...seq(lf, [[0, 'think', 'worried'], [W('report', 'like'), 'idle', 'neutral']]), gaze: [5.43, 0.8, 2.19]});
       P.push({who: 'grandma', p: [1.2, 0, 1.6], ...seq(lf, [[0, 'idle', 'neutral'], [W('report', 'No'), 'shrug', 'worried']]), gaze: SEA});
       P.push({who: 'shopper2', p: [2.2, 0, 1.2], ...seq(lf, [[0, 'idle', 'neutral'], [W('report', 'warships') + 6, 'shrug', 'smirk']]), gaze: SEA});
       extra.push('lamps');

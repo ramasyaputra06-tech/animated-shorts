@@ -65,7 +65,7 @@ export const RodriguesPier: React.FC<M & {night?: boolean; flash?: number}> = ({
     {/* porch: deck, posts, roof */}
     <Box mat={m.plank} p={[0, 0.06, -2.4]} s={[3.6, 0.12, 1.8]} />
     {[-1.7, 1.7].map((x) => <Cyl key={x} mat={m.wood} p={[x, 1.2, -3.2]} rt={0.07} rb={0.07} h={2.3} seg={8} />)}
-    <Box mat={m.roofRed} p={[0, 2.4, -2.5]} s={[3.9, 0.1, 2.0]} r={[0.12, 0, 0]} />
+    <Box mat={m.roofRed} p={[0, 2.4, -2.5]} s={[3.9, 0.1, 2.0]} r={[0.12, 0, 0]} cast={false} />   {/* v3: no shadow - it put the chief's face in the dark */}
     {/* table, chair, report book, oil lamp */}
     <Box mat={m.wood} p={[0.4, 0.78, -2.5]} s={[1.1, 0.06, 0.7]} />
     {[[-0.1, -2.2], [0.9, -2.2], [-0.1, -2.8], [0.9, -2.8]].map(([x, z], i) => <Box key={i} mat={m.woodD} p={[x, 0.42, z]} s={[0.06, 0.72, 0.06]} />)}

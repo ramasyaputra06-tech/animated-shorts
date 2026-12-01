@@ -21,6 +21,8 @@ export type PersonP = {
   sit?: boolean;
   /** background extra (culled far from camera) / sitting inside a car (checker: exempt from person-car overlap) */
   bg?: boolean; inCar?: boolean;
+  /** v3: no sun shadow from this character (e.g. standing right in front of a wall at night: the shadow read as a dark halo) */
+  noShadow?: boolean;
   /** cart held with both hands: world cart centre p, yaw ry (handle at local x=-0.3), scale sc, id = index in carts[], k = grip weight 0..1 */
   hold?: {p: V3; ry: number; sc?: number; id?: number; k?: number};
   /** FACES: gaze target - a world point (scene partner's position / prop) or 'cam' (addressing the viewer). Drives pupils, a 3/4 face
@@ -565,7 +567,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
       <mesh geometry={blobGeo} material={blobMat} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.006, 0]} scale={[0.27 * S, 0.15 * S, 1]} />
         {skel}
       </group>
-      {!c.inCar && <ShadowCtx.Provider value={true}><group rotation={[0, sunYaw, 0]}>{skel}</group></ShadowCtx.Provider>}
+      {!c.inCar && !c.noShadow && <ShadowCtx.Provider value={true}><group rotation={[0, sunYaw, 0]}>{skel}</group></ShadowCtx.Provider>}
     </group>
   );
   setInkFlip(1);   // LINE-AGENT

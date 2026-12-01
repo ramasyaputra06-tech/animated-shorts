@@ -17,6 +17,9 @@ import {Character, setCharTint, setCharSun, SHADOW_ONLY} from '../chars/rig';   
 import {setFaceLight, sunOffset} from '../chars/faceLight';   // engine v2: face light (no-op in the lite tier)
 import {WORDS, CAPS} from '@story/timeline';
 import {INTERIOR} from '@story/look';
+import * as STORY_LOOK_V from '@story/look';
+/** v3: per-shot AO strength from the story (AO_SHOT = {shot: k}); characters are flat cards, so close to a wall AO draws a dark halo */
+const AO_SHOT = ((STORY_LOOK_V as any).AO_SHOT ?? {}) as Record<string, number>;
 import {AUDIO, SetBefore, SetAfter, useSetData} from '@story/set';
 import {moodAt} from '../kits/grocery/store';
 export {TOTAL};
@@ -120,7 +123,7 @@ const GRADE = GRADE_DAY;
 // DOF (v3): LensBlur from src/v3 after the ink pass; focus = view distance to the current camera subject, blur at
 // infinity by shot size (CU 28 px .. WS 7 px @1080), so subjects are sharp and background signs go soft.
 const _sv = new THREE.Vector3();
-const Post: React.FC<{k: number; focus: number; cInf: number; tod: ReturnType<typeof todAt>; anchor: THREE.Vector3}> = ({k, focus, cInf, tod, anchor}) => {
+const Post: React.FC<{k: number; focus: number; cInf: number; tod: ReturnType<typeof todAt>; anchor: THREE.Vector3; shot: string}> = ({k, focus, cInf, tod, anchor, shot}) => {
   const {camera, scene} = useThree();
   const fx = useMemo(() => {
     const b = new BloomEffect({blendFunction: BlendFunction.ADD, intensity: LOOK_BLOOM.intensity, luminanceThreshold: LOOK_BLOOM.threshold, luminanceSmoothing: LOOK_BLOOM.smoothing, mipmapBlur: true, levels: 6, radius: LOOK_BLOOM.radius});   // LOOK
@@ -138,7 +141,7 @@ const Post: React.FC<{k: number; focus: number; cInf: number; tod: ReturnType<ty
   PREM.premCookie.value.x = XV('cookie', P.cookie.strength); PREM.premCookie.value.y = XV('ck', P.cookie.tile); PREM.premMacro.value.x = XV('macro', P.macro); PREM.premMacro.value.w = XV('macroh', P.macroGround); PREM.premGround.value.x = XV('ground', P.ground);
   fx.ao.enabledAO = XV('ao', P.ao.strength) > 0; fx.ao.debug = XV('aodbg', 0);
   { camera.updateMatrixWorld(); _sv.copy(anchor).project(camera); }   // subject light pool follows the camera subject on screen
-  fx.ao.set({subj: new THREE.Vector2(_sv.x * 0.5 + 0.5, _sv.y * 0.5 + 0.5), pool: [XV('pool', P.pool.gain), XV('edge', P.pool.edge), XV('poolr', P.pool.radius)], fg: [XV('fg', 0), 0.35, 0.85], focus});
+  fx.ao.set({strength: XV('ao', P.ao.strength) * (AO_SHOT[shot] ?? 1), subj: new THREE.Vector2(_sv.x * 0.5 + 0.5, _sv.y * 0.5 + 0.5), pool: [XV('pool', P.pool.gain), XV('edge', P.pool.edge), XV('poolr', P.pool.radius)], fg: [XV('fg', 0), 0.35, 0.85], focus});
   fx.bloom.luminanceMaterial.threshold = XV('bt', LOOK_BLOOM.threshold); fx.bloom.intensity *= XV('bi', 1);
   fx.ink.set(P.ink);
   if (fx.cv && LOOK_COLOUR) fx.cv.set(LOOK_COLOUR[tod]);
@@ -186,8 +189,10 @@ const Inner: React.FC<{f: number; rt: number; width: number; height: number}> = 
   const gcam = (() => { const g = cam.clone().multiplyScalar(4); let w = 4; for (let q = 1; q <= 9; q++) { const wq = (10 - q) / 2; g.addScaledVector(camAt(Math.max(0, rt - q / 30)).p, wq); w += wq; } return g.multiplyScalar(1 / w); })();
   const gc: [number, number, number] = [gcam.x, gcam.y, gcam.z];
   const tod = todAt(f), FG = LOOK_FOG[tod];   // LOOK
-  setCharTint(new THREE.Color(LOOK_CHAR_TINT[tod]).lerp(new THREE.Color('#a3aedb'), k));
-  { const sh = shotAt(f), sw = st.extra.includes('sunsweep') ? (sh.t - 0.5) * 2 : 0; const sunV = sunOffset(LOOK_LIGHT[tod].sunOff, sw); setFaceLight(tod, k, sunV); setCharSun(sunV); }   // engine v2
+  // v3: a story can light the characters of one shot differently (CHAR_LIGHT_SHOT = {shot: {tint, face}}), e.g. a warm lamp at night
+  const CL = (((STORY_LOOK_V as any).CHAR_LIGHT_SHOT ?? {}) as Record<string, {tint: string; face: typeof tod}>)[shotAt(f).name];
+  setCharTint(new THREE.Color(CL ? CL.tint : LOOK_CHAR_TINT[tod]).lerp(new THREE.Color('#a3aedb'), k));
+  { const sh = shotAt(f), sw = st.extra.includes('sunsweep') ? (sh.t - 0.5) * 2 : 0; const sunV = sunOffset(LOOK_LIGHT[tod].sunOff, sw); setFaceLight(CL ? CL.face : tod, k, sunV); setCharSun(sunV); }   // engine v2
   const bg = new THREE.Color(LOOK_BG[tod]).lerp(new THREE.Color('#1a2350'), k), fogC = new THREE.Color(FG.color).lerp(new THREE.Color('#1a2350'), k);
   const voice = (getInputProps() as any).voice !== false;
   return (
@@ -204,7 +209,7 @@ const Inner: React.FC<{f: number; rt: number; width: number; height: number}> = 
         {st.people.map((p, i) => (!p.bg || Math.abs(p.p[0] - cam.x) < 32) && <Character key={i} c={{...p, gazeCam: gc}} f={f} cam={cam} vel={vel[i]} />)}
         <SetAfter d={d} f={f} st={st} cam={cam} vel={vel} tod={tod} />
         <FX f={f} people={st.people} carts={st.carts} cam={cam} extra={st.extra} />
-        <Post k={k} focus={cc.focus} cInf={cc.cInf} tod={tod} anchor={cc.anchor} />
+        <Post k={k} focus={cc.focus} cInf={cc.cInf} tod={tod} anchor={cc.anchor} shot={shotAt(f).name} />
       </ThreeCanvas>
       </div>
       {fl > 0 && <AbsoluteFill style={{backgroundColor: '#fff', opacity: fl}} />}
