@@ -25,7 +25,7 @@ export const TAKES: Take[] = [
   {name: 'ship', why: 'orbit the steamer, then onto the deck', keys: [
     K(R.ship, 'pos:0,1,0,9', 'WS', 35, 16, 40, {dof: 2}),
     K(T('ship', 'ship'), 'pos:0,1,0,9', 'WS', 75, 10, 40, {...A(1.1), dof: 2}),
-    K(T('ship', 'Sunda'), ['youngman', 'man'], 'FS', -32, 8, 38, {move: 'whip', lead: 0.15})]},   // v3: whip onto the deck (a dolly flew through the deckhouse wall for 0.5 s)
+    K(T('ship', 'Sunda'), ['youngman', 'man'], 'FS', -32, 8, 38, {move: 'whip', lead: 0.15, arc: 0})]},   // v3: whip onto the deck (a dolly flew through the deckhouse wall for 0.5 s)
   {name: 'booms', why: 'a new face on every boom, kicks, hands over ears on "loudest"', keys: [
     K(R.booms, ['youngman', 'man'], 'FS', -32, 8, 38, {push: 1.06}),
     K(T('booms', 'boom'), 'youngman', 'MCU', -18, 4, 36, D(0.35)),
