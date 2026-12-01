@@ -29,7 +29,7 @@ export function stage(f: number): Stage {
       extra.push('lamps');
       break;
     case 'ship':
-      P.push({who: 'magee', p: [0.8, 0, 7.25], act: 'idle', expr: 'proud', gaze: [0.8, 1.5, -20]});
+      P.push({who: 'magee', p: [-1.6, 0, 7.05], act: 'idle', expr: 'proud', gaze: [0.8, 1.5, -20]});
       P.push({who: 'man', p: [1.4, 0, -2.2], act: 'pull', expr: 'neutral', gaze: [2.9, 1.0, -1]});
       P.push({who: 'youngman', p: [-1.2, 0, -1.4], act: 'idle', expr: 'happy', gaze: 'cam'});
       break;
@@ -37,7 +37,7 @@ export function stage(f: number): Stage {
       const b1 = W('booms', 'boom'), b2 = W('booms', 'another'), b3 = W('booms', 'loudest');
       // v2: flinch on boom 1, look for it on boom 2, hands over the ears on "loudest"
       const V: V3 = [-40, 6, -60];
-      P.push({who: 'magee', p: [0.8, 0, 7.25], ...seq(lf, [[0, 'idle', 'surprised'], [b2, 'lookSide', 'worried'], [b3, 'ears', 'shock']]), ...gazeSeq(lf, [[0, 'cam'], [b1 + 3, V]])});
+      P.push({who: 'magee', p: [-1.6, 0, 7.05], ...seq(lf, [[0, 'idle', 'surprised'], [b2, 'lookSide', 'worried'], [b3, 'ears', 'shock']]), ...gazeSeq(lf, [[0, 'cam'], [b1 + 3, V]])});
       P.push({who: 'man', p: [1.4, 0, -2.2], ...seq(lf, [[0, 'pull', 'neutral'], [b1, 'idle', 'surprised'], [b2, 'shrug', 'worried'], [b3, 'ears', 'shock']]), ...gazeSeq(lf, [[0, [2.9, 1.0, -1]], [b1 + 2, V], [b3 + 6, 'cam']])});
       P.push({who: 'youngman', p: [-1.2, 0, -1.4], ...seq(lf, [[0, 'idle', 'happy'], [b1, 'idle', 'surprised'], [b2, 'lookSide', 'worried'], [b3, 'ears', 'rage']]), ...gazeSeq(lf, [[0, 'cam'], [b1 + 2, V], [b3 + 4, 'cam']])});
       break; }

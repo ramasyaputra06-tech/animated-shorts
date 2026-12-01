@@ -13,7 +13,7 @@ import {computePose, type Pose} from '../chars/rig';
 
 const FPS = 30;
 const vec = (p: Pose) => [p.x, p.y * 4, p.sq, p.lean, p.tilt, p.tsy, p.sh * 4, p.hd, p.hy * 4, p.turn, p.look * 0.5, p.brow * 10, ...p.aL, ...p.aR, ...p.lL.slice(0, 3), ...p.lR.slice(0, 3)];
-type Track = {who: string; shot: string; f: number[]; v: number[][]; view: string[]};
+type Track = {who: string; shot: string; f: number[]; v: number[][]; view: string[]; vis: boolean[]};
 const tracks = new Map<string, Track>();
 for (let f = 0; f < TOTAL; f++) {
   const st = stage(f), vel = velocities(f, st), cam = camAt(f / FPS).p;
@@ -27,8 +27,11 @@ for (let f = 0; f < TOTAL; f++) {
     const p = computePose({...c, spd: sp * 30, gazeCam: [g.x, g.y, g.z]}, f, view, dir, cam as THREE.Vector3);
     const shot = (st as any).shot ?? '';
     const key = c.who + '@' + Math.floor(f / 1e9);   // one track per character; shots split below by frame gaps
-    let t = tracks.get(key); if (!t) { t = {who: c.who, shot, f: [], v: [], view: []}; tracks.set(key, t); }
-    t.f.push(f); t.v.push(vec(p)); t.view.push(view);
+    let t = tracks.get(key); if (!t) { t = {who: c.who, shot, f: [], v: [], view: [], vis: []}; tracks.set(key, t); }
+    // on screen? (in front of the lens and inside the frame + a margin): only what the viewer sees is scored
+    const cc = camAt(f / FPS), fw = cc.l.clone().sub(cc.p).normalize(), to = new THREE.Vector3(c.p[0], 1, c.p[2]).sub(cc.p), dz = to.dot(fw);
+    const side = to.clone().addScaledVector(fw, -dz), hx = Math.tan((cc.fov * Math.PI) / 360) * (9 / 16) * dz;
+    t.f.push(f); t.v.push(vec(p)); t.view.push(view); t.vis.push(dz > 0.3 && Math.abs(side.x * fw.z - side.z * fw.x) < hx + 0.8);
   });
 }
 const rows: any[] = [];
@@ -40,14 +43,14 @@ for (const t of tracks.values()) {
   let a = 0;
   for (let b = 1; b <= t.f.length; b++) {
     if (b < t.f.length && t.f[b] === t.f[b - 1] + 1) continue;
-    const F = t.f.slice(a, b), V = t.v.slice(a, b), VW = t.view.slice(a, b); a = b;
+    const F = t.f.slice(a, b), V = t.v.slice(a, b), VW = t.view.slice(a, b), VS = t.vis.slice(a, b); a = b;
     const n = F.length; if (n < 20) continue;
     const d1 = V.slice(1).map((x, i) => Math.hypot(...x.map((y, j) => y - V[i][j])));          // speed per frame
     const d2 = d1.slice(1).map((x, i) => Math.abs(x - d1[i]));                                   // acceleration
     const med = [...d1].sort((x, y) => x - y)[Math.floor(d1.length / 2)] + 0.004;
-    let pops = 0; for (let k = 2; k < d1.length - 2; k++) if (!EDIT.has(F[k + 1]) && d1[k] > 4 * Math.max(d1[k - 2], d1[k + 2], med) && d1[k] > 0.05) pops++;
+    let pops = 0; for (let k = 2; k < d1.length - 2; k++) if (VS[k + 1] && !EDIT.has(F[k + 1]) && d1[k] > 4 * Math.max(d1[k - 2], d1[k + 2], med) && d1[k] > 0.05) pops++;
     // jitter: energy of the 3-frame high-pass vs total motion energy
-    let hp = 0, all = 0; for (let k = 1; k < n - 1; k++) if (!EDIT.has(F[k]) && !EDIT.has(F[k + 1]) && !EDIT.has(F[k - 1])) for (let j = 0; j < V[0].length; j++) { const h = V[k][j] - (V[k - 1][j] + V[k + 1][j]) / 2; hp += h * h; all += (V[k][j] - V[k - 1][j]) ** 2; }
+    let hp = 0, all = 0; for (let k = 1; k < n - 1; k++) if (VS[k] && !EDIT.has(F[k]) && !EDIT.has(F[k + 1]) && !EDIT.has(F[k - 1])) for (let j = 0; j < V[0].length; j++) { const h = V[k][j] - (V[k - 1][j] + V[k + 1][j]) / 2; hp += h * h; all += (V[k][j] - V[k - 1][j]) ** 2; }
     const jitter = all > 1e-9 ? (hp / all) * 100 / 2.25 : 0;   // ~0 % for smooth curves, 100 % for frame-to-frame noise
     // repetition = a real loop: high correlation at some lag T (1-5 s) but low at T/2 (smooth noise decays instead; a loop comes back)
     const ch = [7, 9, 12, 13, 15, 16];
@@ -57,7 +60,7 @@ for (const t of tracks.values()) {
       return da > 1e-6 && db > 1e-6 ? num / Math.sqrt(da * db) : 0; };
     let best = 0;
     if (n > 90) for (let lag = 30; lag < Math.min(150, n / 2); lag += 2) best = Math.max(best, r(lag) - Math.max(0, r(Math.round(lag / 2))));
-    let flips = 0; for (let k = 1; k < VW.length; k++) if (VW[k] !== VW[k - 1]) flips++;
+    let flips = 0; for (let k = 1; k < VW.length; k++) if (VS[k] && VW[k] !== VW[k - 1]) flips++;
     const sec = n / FPS; totPops += pops; totSec += sec;
     rows.push({who: t.who, from: (F[0] / FPS).toFixed(1), sec: sec.toFixed(1), popsPerMin: +(pops / sec * 60).toFixed(1), jitter: +jitter.toFixed(1), repeat: +best.toFixed(2), flips});
   }

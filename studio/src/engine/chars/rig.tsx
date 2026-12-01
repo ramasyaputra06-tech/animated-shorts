@@ -409,7 +409,7 @@ function computePoseRaw(c: PersonP, f: number, view: View, dir: number, cam?: TH
       return null; };
     let g = gOf(c.gaze);
     if (g !== null && c.gazeFrom !== undefined && (c.gk ?? 1) < 1) { const g0 = gOf(c.gazeFrom); if (g0 !== null) g = lerp(g0, g, sm(c.gk ?? 1)); }   // v2: eased turn
-    const a = c.from && (c.k ?? 1) < 1 ? sm(c.k ?? 1) : 1;
+    const a = 1;   // v3: gaze always applies (v1 dropped it to 0 on the first frame of every act change -> the head jerked)
     if (g !== null) { p.look = lerp(p.look, g, a); p.turn = lerp(p.turn, 0.55 * g, a); p.hd += -0.13 * g + (c.gaze === 'cam' ? 0.05 * (hash(s) - 0.5) : 0); }
     else { const d0 = hash(s * 1.9) > 0.5 ? 1 : -1; p.turn += 0.22 * d0; p.look += 0.35 * d0; p.hd += -0.05 * d0; }   // never dead-front symmetric
   }
