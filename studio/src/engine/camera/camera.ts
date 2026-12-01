@@ -162,7 +162,7 @@ export function solveFit(pts: THREE.Vector3[], anchor: THREE.Vector3, B: Basis, 
 }
 
 // ---------------- setups ----------------
-export const CREEP = 2.5, ARC_DRIFT = 5;
+export const CREEP = 3.4, ARC_DRIFT = 11;   // v2: the reference camera never rests (37 % still vs our 83 %): stronger push creep + orbit drift on every hold
 const WH = 3 / 30;
 const whipAmt = (rt: number) => { for (const w of WHIPS) { const d = rt - w.t;
   if (d >= -WH && d < 0) { const u = (d + WH + 1 / 30) / WH; return {ang: w.s * 0.6 * u * u, blur: 10 * u * u}; }
