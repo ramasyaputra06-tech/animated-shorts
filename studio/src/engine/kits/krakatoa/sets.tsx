@@ -9,6 +9,7 @@
 // Units: metres. Same style as the other kits: chunky simple solids, flat toon colours, the ink pass draws the outlines.
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
+import {LIFE, seaDrift, sway, flicker} from '../../look/life';
 import type {KrakMats} from './mats';
 
 type V3 = [number, number, number];
@@ -25,9 +26,9 @@ const Bar: React.FC<{mat: THREE.Material; a: V3; b: V3; r?: number}> = ({mat, a,
   const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize());
   return <mesh material={mat} position={mid.toArray()} quaternion={q} castShadow><cylinderGeometry args={[r, r, len, 6]} /></mesh>;
 };
-export const Sea: React.FC<M & {y?: number; size?: number}> = ({m, y = -0.6, size = 400}) =>
-  <mesh material={m.sea} rotation={[-Math.PI / 2, 0, 0]} position={[0, y, 0]} receiveShadow><planeGeometry args={[size, size]} /></mesh>;
-export const Palm: React.FC<M & {p: V3; h: number; lean?: number; ry?: number}> = ({m, p, h, lean = 0, ry = 0}) => (<group position={p} rotation={[0, ry, lean]}>
+export const Sea: React.FC<M & {y?: number; size?: number}> = ({m, y = -0.6, size = 400}) => { seaDrift(m.sea, LIFE.f); return (   // v2: the water moves
+  <mesh material={m.sea} rotation={[-Math.PI / 2, 0, 0]} position={[0, y, 0]} receiveShadow><planeGeometry args={[size, size]} /></mesh>); };
+export const Palm: React.FC<M & {p: V3; h: number; lean?: number; ry?: number}> = ({m, p, h, lean = 0, ry = 0}) => (<group position={p} rotation={[0, ry, lean + sway(p[0] + p[2], 0.035, 80)]}>   {/* v2: palms sway */}
   <Cyl mat={m.trunk} p={[0, h / 2, 0]} rt={0.12} rb={0.2} h={h} seg={7} />
   {Array.from({length: 8}, (_, i) => <group key={i} position={[0, h, 0]} rotation={[0, (i / 8) * Math.PI * 2, 0]}>
     <mesh material={i % 2 ? m.palm : m.palmD} position={[0.85, -0.25, 0]} rotation={[0, 0, -0.5]} castShadow><boxGeometry args={[1.8, 0.04, 0.4]} /></mesh></group>)}
@@ -41,7 +42,7 @@ const OilLamp: React.FC<M & {p: V3; on: boolean}> = ({m, p, on}) => (<group posi
   <Cyl mat={m.brass} p={[0, 0.04, 0]} rt={0.07} rb={0.09} h={0.08} />
   <mesh material={on ? m.lampGlow : m.glass} position={[0, 0.17, 0]}><sphereGeometry args={[0.08, 14, 10]} /></mesh>
   <Cyl mat={m.brass} p={[0, 0.27, 0]} rt={0.03} rb={0.05} h={0.06} />
-  {on && <pointLight position={[0, 0.3, 0.1]} intensity={5} distance={6} decay={1.6} color={'#ffc070'} />}
+  {on && <pointLight position={[0, 0.3, 0.1]} intensity={5 * flicker(p[0])} distance={6} decay={1.6} color={'#ffc070'} />}
 </group>);
 
 // ---------------------------------------------------------------- 1 · Rodrigues: pier + police post

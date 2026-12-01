@@ -1,3 +1,4 @@
+// v2 (reference 'How One Cart...' measured): saturation x0.88, shadows lifted, vignette x0.6 -> less shadow area, calmer colour, clearer edges.
 // TIME OF DAY: one table with everything that changes between night, dawn, morning, noon, afternoon, sunset and dusk.
 // A story picks the time per beat in '@story/look' TOD (e.g. [[0, 'morning'], [12.4, 'sunset']]) and can turn the sun with
 // SUN = {az, el} (degrees). look.ts merges these presets into LOOK_LIGHT / LOOK_FOG / LOOK_SKY / LOOK_GRADE / ... so the renderer,
@@ -35,7 +36,7 @@ export const sunFrom = (az: number, el: number, r = 13): M3 => {
   return [r * Math.cos(e) * Math.sin(a), r * Math.sin(e), r * Math.cos(e) * Math.cos(a)];
 };
 
-const KY_DAY = [0.0, 0.09, 0.24, 0.5, 0.76, 0.905, 0.985];
+const KY_DAY = [0.0, 0.12, 0.265, 0.512, 0.76, 0.905, 0.985];
 export const TIME_PRESETS: Record<TimeOfDay, Preset> = {
   night: {
     label: 'Malam / night (moonlight)', az: -35, el: 42,
@@ -45,7 +46,7 @@ export const TIME_PRESETS: Record<TimeOfDay, Preset> = {
       skyline: ['rgba(40,52,96,.85)', 'rgba(30,40,80,.9)'], cloud: 'rgba(70,84,130,.7)', cloudShade: 'rgba(20,26,60,.6)', stars: 260,
       disc: {col: '#eef2ff', size: 3.2, glow: 'rgba(160,180,255,.35)'}},
     charTint: '#8e9cd0', halo: {color: '#6f86ff', opacity: 0.1},
-    grade: {ky: [0.0, 0.06, 0.17, 0.36, 0.58, 0.78, 0.92], sat: [0.85, 0.85, 0.8], tintS: [0.06, -0.005], tintM: [0.045, -0.01], tintH: [0.02, 0.0], vig: [0.48, 0.38]},
+    grade: {ky: [0.0, 0.09, 0.195, 0.372, 0.58, 0.78, 0.92], sat: [0.748, 0.748, 0.704], tintS: [0.06, -0.005], tintM: [0.045, -0.01], tintH: [0.02, 0.0], vig: [0.288, 0.38]},
     colour: {vib: [0.0, 0.08, 0.3, 0.5], hue: [0.25, -0.25, 0.0, -0.2], hue2: [0.0, 0.85]},
   },
   dawn: {
@@ -56,7 +57,7 @@ export const TIME_PRESETS: Record<TimeOfDay, Preset> = {
       skyline: ['rgba(150,120,160,.6)', 'rgba(120,100,150,.65)'], cloud: 'rgba(255,200,190,.9)', cloudShade: 'rgba(150,110,160,.5)', glow: [0.86, 'rgba(255,214,170,.8)'],
       disc: {col: '#ffe2b0', size: 6, glow: 'rgba(255,180,120,.55)'}},
     charTint: '#ffd9c8', halo: {color: '#ffc8b0', opacity: 0.18},
-    grade: {ky: [0.0, 0.09, 0.24, 0.48, 0.74, 0.9, 0.98], sat: [0.92, 0.98, 0.95], tintS: [0.05, 0.012], tintM: [0.012, 0.01], tintH: [-0.012, 0.018], vig: [0.36, 0.45]},
+    grade: {ky: [0.0, 0.12, 0.265, 0.492, 0.74, 0.9, 0.98], sat: [0.81, 0.862, 0.836], tintS: [0.05, 0.012], tintM: [0.012, 0.01], tintH: [-0.012, 0.018], vig: [0.216, 0.45]},
     colour: {vib: [0.0, 0.08, 0.3, 0.5], hue: [0.35, -0.12, 0.0, -0.1], hue2: [-0.1, 0.84]},
   },
   morning: {
@@ -67,7 +68,7 @@ export const TIME_PRESETS: Record<TimeOfDay, Preset> = {
       skyline: ['rgba(160,186,222,.7)', 'rgba(140,166,208,.75)'], cloud: 'rgba(255,255,255,.96)', cloudShade: 'rgba(170,186,226,.5)',
       disc: {col: '#fff6e0', size: 4, glow: 'rgba(255,240,210,.45)'}},
     charTint: '#fffaf2', halo: {color: '#eef4ff', opacity: 0.14},
-    grade: {ky: KY_DAY, sat: [0.95, 1.1, 1.0], tintS: [0.025, 0.004], tintM: [0.006, 0.0], tintH: [-0.01, 0.008], vig: [0.32, 0.42]},
+    grade: {ky: KY_DAY, sat: [0.836, 0.968, 0.88], tintS: [0.025, 0.004], tintM: [0.006, 0.0], tintH: [-0.01, 0.008], vig: [0.192, 0.42]},
     colour: {vib: [0.1, 0.08, 0.3, 0.5], hue: [0.4, -0.1, 0.0, -0.45], hue2: [0.0, 0.9]},
   },
   noon: {
@@ -78,7 +79,7 @@ export const TIME_PRESETS: Record<TimeOfDay, Preset> = {
       skyline: ['rgba(158,184,222,.75)', 'rgba(138,164,208,.8)'], cloud: 'rgba(255,255,255,.97)', cloudShade: 'rgba(160,178,222,.5)',
       disc: {col: '#ffffff', size: 3.5, glow: 'rgba(255,255,240,.4)'}},
     charTint: '#ffffff', halo: {color: '#ffffff', opacity: 0.12},
-    grade: {ky: KY_DAY, sat: [0.95, 1.12, 1.0], tintS: [0.02, 0.0], tintM: [0.004, 0.0], tintH: [-0.004, 0.002], vig: [0.3, 0.42]},
+    grade: {ky: KY_DAY, sat: [0.836, 0.986, 0.88], tintS: [0.02, 0.0], tintM: [0.004, 0.0], tintH: [-0.004, 0.002], vig: [0.18, 0.42]},
     colour: {vib: [0.1, 0.08, 0.3, 0.5], hue: [0.45, -0.15, 0.0, -0.45], hue2: [0.0, 0.92]},
   },
   afternoon: {
@@ -89,7 +90,7 @@ export const TIME_PRESETS: Record<TimeOfDay, Preset> = {
       skyline: ['rgba(170,176,210,.7)', 'rgba(150,156,196,.75)'], cloud: 'rgba(255,246,234,.96)', cloudShade: 'rgba(186,170,206,.5)',
       disc: {col: '#fff0d0', size: 4.2, glow: 'rgba(255,220,170,.45)'}},
     charTint: '#fff2e2', halo: {color: '#ffe6c8', opacity: 0.16},
-    grade: {ky: KY_DAY, sat: [0.95, 1.12, 1.02], tintS: [0.022, 0.01], tintM: [-0.002, 0.006], tintH: [-0.014, 0.012], vig: [0.32, 0.43]},
+    grade: {ky: KY_DAY, sat: [0.836, 0.986, 0.898], tintS: [0.022, 0.01], tintM: [-0.002, 0.006], tintH: [-0.014, 0.012], vig: [0.192, 0.43]},
     colour: {vib: [0.05, 0.08, 0.3, 0.5], hue: [0.4, -0.12, 0.0, -0.3], hue2: [0.0, 0.88]},
   },
   sunset: {
@@ -100,7 +101,7 @@ export const TIME_PRESETS: Record<TimeOfDay, Preset> = {
       skyline: ['rgba(186,118,140,.6)', 'rgba(150,96,130,.65)'], cloud: 'rgba(255,190,150,.95)', cloudShade: 'rgba(170,96,140,.55)', glow: [0.86, 'rgba(255,210,140,.85)'],
       disc: {col: '#ffd890', size: 6.5, glow: 'rgba(255,150,80,.6)'}},
     charTint: '#ffd2b4', halo: {color: '#ffc090', opacity: 0.22},
-    grade: {ky: [0.0, 0.09, 0.24, 0.48, 0.74, 0.9, 0.98], sat: [0.95, 1.02, 0.98], tintS: [0.045, 0.014], tintM: [0.004, 0.01], tintH: [-0.022, 0.018], vig: [0.36, 0.45]},
+    grade: {ky: [0.0, 0.12, 0.265, 0.492, 0.74, 0.9, 0.98], sat: [0.836, 0.898, 0.862], tintS: [0.045, 0.014], tintM: [0.004, 0.01], tintH: [-0.022, 0.018], vig: [0.216, 0.45]},
     colour: {vib: [0.0, 0.08, 0.3, 0.5], hue: [0.4, -0.12, 0.0, -0.15], hue2: [-0.1, 0.82]},
   },
   dusk: {
@@ -110,7 +111,7 @@ export const TIME_PRESETS: Record<TimeOfDay, Preset> = {
     sky: {stops: [[0, '#141c4a'], [0.45, '#30387a'], [0.7, '#6a5a9a'], [0.84, '#c07a90'], [0.9, '#e0957e'], [1, '#7a5a7a']], cap: '#141c4a',
       skyline: ['rgba(70,64,120,.8)', 'rgba(56,50,104,.85)'], cloud: 'rgba(200,150,180,.85)', cloudShade: 'rgba(70,60,120,.6)', glow: [0.88, 'rgba(255,170,130,.6)'], stars: 60},
     charTint: '#b8b0d8', halo: {color: '#a89cff', opacity: 0.14},
-    grade: {ky: [0.0, 0.07, 0.2, 0.42, 0.66, 0.84, 0.95], sat: [0.95, 1.0, 0.95], tintS: [0.05, 0.012], tintM: [0.03, 0.01], tintH: [0.0, 0.012], vig: [0.42, 0.42]},
+    grade: {ky: [0.0, 0.1, 0.225, 0.432, 0.66, 0.84, 0.95], sat: [0.836, 0.88, 0.836], tintS: [0.05, 0.012], tintM: [0.03, 0.01], tintH: [0.0, 0.012], vig: [0.252, 0.42]},
     colour: {vib: [0.0, 0.08, 0.3, 0.5], hue: [0.3, -0.2, 0.0, -0.2], hue2: [0.0, 0.85]},
   },
 };
