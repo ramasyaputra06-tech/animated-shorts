@@ -12,7 +12,7 @@ export const TAKES: Take[] = [
   {name: 'hook', why: 'chief walks on, cups his ear, the dark sea, his face on "cannons"', keys: [
     K(R.hook, 'cop', 'FS', -28, 6, 36, {push: 1.1}),
     K(T('hook', 'heard'), 'cop', 'MCU', -12, 4, 36, D(0.45)),
-    K(T('hook', 'out'), ['cop', SEA], 'WS', -6, 5, 38, A(0.55)),
+    K(T('hook', 'out'), 'cop', 'MS', -4, 4, 38, A(0.55)),   // the dark sea behind him (a WS went high and showed the pier underside)
     K(T('hook', 'cannons'), 'cop', 'CU', -20, 3, 34, D(0.4)),
     K(T('hook', 'nearly'), 'cop', 'MS', 22, 6, 36, A(0.7))]},
   {name: 'report', why: 'chief at the book, the page, then the locals at an empty sea', keys: [
@@ -57,7 +57,7 @@ export const TAKES: Take[] = [
     K(R.america, 'grandma', 'MS', 15, 8, 36, {push: 1.08}),
     K(T('america', 'America'), 'grandma', 'MCU', 26, 5, 34, D(0.5)),
     K(T('america', 'People'), ['grandma', 'shopper2', 'kid'], 'FS', 12, 5, 36, D(0.6)),
-    K(T('america', 'called'), ['man', 'rancher'], 'WS', 30, 4, 38, {...D(0.6), track: 4}),   // follows the run
+    K(T('america', 'fire'), ['man', 'rancher'], 'WS', 30, 4, 38, {...D(0.5), lead: 0.25, track: 4}),   // catch them mid-run   // follows the run
     K(T('america', 'To'), ['man', 'rancher'], 'FS', 25, 2, 36, {...A(0.6), push: 1.05})]},
   {name: 'paper', why: 'the reader, then the headline', keys: [
     K(R.paper, 'youngwoman', 'MS', 10, 3, 34, {push: 1.08}),

@@ -162,7 +162,7 @@ export function solveFit(pts: THREE.Vector3[], anchor: THREE.Vector3, B: Basis, 
 }
 
 // ---------------- setups ----------------
-export const CREEP = 3.4, ARC_DRIFT = 11;   // v2: the reference camera never rests (37 % still vs our 83 %): stronger push creep + orbit drift on every hold
+export const CREEP = 3.8, ARC_DRIFT = 16;   // v2: the reference camera never rests (37 % still vs our 83 %): stronger push creep + orbit drift on every hold
 const WH = 3 / 30;
 const whipAmt = (rt: number) => { for (const w of WHIPS) { const d = rt - w.t;
   if (d >= -WH && d < 0) { const u = (d + WH + 1 / 30) / WH; return {ang: w.s * 0.6 * u * u, blur: 10 * u * u}; }
@@ -171,7 +171,7 @@ export const inWhip = (rt: number) => WHIPS.some((w) => rt >= w.t - WH - 1e-6 &&
 export const flashAt = (rt: number) => { for (const x of FLASHES) { const d = Math.floor((rt - x.t) * 30 + 1e-6); if (d >= 0 && d < 4) return x.a * [1, 0.55, 0.25, 0.08][d]; } return 0; };
 
 // ---------------- evaluation ----------------
-const DOF: Record<Size, number> = {ECU: 18, CU: 16, MCU: 12, MS: 9, FS: 6.5, WS: 4, EWS: 2};   // v2: ~0.55x (reference backgrounds stay readable: edge/centre sharpness 0.26 vs our 0.05)
+const DOF: Record<Size, number> = {ECU: 13, CU: 11, MCU: 8.5, MS: 6.5, FS: 4.5, WS: 3, EWS: 1.5};   // v2: ~0.55x (reference backgrounds stay readable: edge/centre sharpness 0.26 vs our 0.05)
 const easeF = (k: Setup['ease'] | 'ref', u: number) => { u = cl(u); if (k === 'ref') u = Math.pow(u, 0.8); return k === 'lin' ? u : k === 'out' ? 1 - (1 - u) * (1 - u) : k === 'in' ? u * u : u * u * (3 - 2 * u); };   // 'ref': velocity peak at ~42 % of the move (reference median 40 %)
 export type Cam = {p: THREE.Vector3; l: THREE.Vector3; fov: number; roll: number; yaw: number; pitch: number; blur: number; key: string; focus: number; cInf: number; setup: Setup; shot: string; anchor: THREE.Vector3};
 // ---- take timeline ----

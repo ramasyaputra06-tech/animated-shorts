@@ -10,7 +10,7 @@ const SEA: V3 = [-20, 1, -160];
 /** firemen + hose cart run in from screen right on the America street, then stop (shared with set.tsx) */
 // v2: they run in on "called the fire brigade" (in v1 the run happened during grandma's close-up, unseen) and stop before "To"
 const RUN0 = W('america', 'called') - 4, RUN1 = Math.min(RUN0 + 84, W('america', 'To') - 6);
-export const FIRE_PATH: [number, number, number][] = [[RUN0, 12, 3.5], [RUN1, 1.4, 8.1]];
+export const FIRE_PATH: [number, number, number][] = [[RUN0, 13, 2.0], [RUN1, 1.4, 8.1]];
 export function stage(f: number): Stage {
   const s = shotAt(f), lf = s.lf, P: PersonP[] = [], extra: string[] = [];
   switch (s.name) {
