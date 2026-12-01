@@ -47,7 +47,7 @@ for (const t of tracks.values()) {
     const med = [...d1].sort((x, y) => x - y)[Math.floor(d1.length / 2)] + 0.004;
     let pops = 0; for (let k = 2; k < d1.length - 2; k++) if (!EDIT.has(F[k + 1]) && d1[k] > 4 * Math.max(d1[k - 2], d1[k + 2], med) && d1[k] > 0.05) pops++;
     // jitter: energy of the 3-frame high-pass vs total motion energy
-    let hp = 0, all = 0; for (let k = 1; k < n - 1; k++) for (let j = 0; j < V[0].length; j++) { const h = V[k][j] - (V[k - 1][j] + V[k + 1][j]) / 2; hp += h * h; all += (V[k][j] - V[k - 1][j]) ** 2; }
+    let hp = 0, all = 0; for (let k = 1; k < n - 1; k++) if (!EDIT.has(F[k]) && !EDIT.has(F[k + 1]) && !EDIT.has(F[k - 1])) for (let j = 0; j < V[0].length; j++) { const h = V[k][j] - (V[k - 1][j] + V[k + 1][j]) / 2; hp += h * h; all += (V[k][j] - V[k - 1][j]) ** 2; }
     const jitter = all > 1e-9 ? (hp / all) * 100 / 2.25 : 0;   // ~0 % for smooth curves, 100 % for frame-to-frame noise
     // repetition = a real loop: high correlation at some lag T (1-5 s) but low at T/2 (smooth noise decays instead; a loop comes back)
     const ch = [7, 9, 12, 13, 15, 16];

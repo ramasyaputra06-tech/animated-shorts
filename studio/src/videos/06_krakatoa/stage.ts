@@ -56,8 +56,10 @@ export function stage(f: number): Stage {
       P.push({who: 'grandma', p: [-1.0, 0, 7.4], ...seq(lf, [[0, 'idle', 'neutral'], [red - 8, 'point', 'shock']]), pointUp: true, ...gazeSeq(lf, [[0, 'cam'], [red - 6, UP]])});
       P.push({who: 'shopper2', p: [-0.2, 0, 7.7], ...seq(lf, [[0, 'idle', 'neutral'], [red + 4, 'shrug', 'worried'], [ppl, 'wave', 'shock']]), ...gazeSeq(lf, [[0, 'cam'], [red + 2, UP], [ppl, [6, 1, 8]]])});
       P.push({who: 'kid', p: [0.35, 0, 7.3], ...seq(lf, [[0, 'idle', 'happy'], [red + 8, 'bounce', 'grin'], [to, 'idle', 'surprised']]), ...gazeSeq(lf, [[0, 'cam'], [red + 6, UP], [to, [fx, 1, fz]]])});
+      if (lf >= RUN0 - 1) {   // v3: the firemen enter the scene running in from off-frame (no one waits by the camera)
       P.push({who: 'man', p: [fx, 0, fz], ...seq(lf, [[0, 'idle', 'angry'], [RUN0, 'run', 'angry'], [FIRE_PATH[1][0], 'push', 'angry'], [to, 'push', 'proud']]), pace: run ? 1.7 : undefined, ...gazeSeq(lf, [[0, 'cam'], [to - 4, UP]])});
       P.push({who: 'rancher', p: [fx + 0.6, 0, fz - 0.5], ...seq(lf, [[0, 'idle', 'surprised'], [RUN0, 'run', 'surprised'], [FIRE_PATH[1][0], 'idle', 'surprised'], [to, 'eureka', 'proud'], [W('america', 'sky'), 'shrug', 'worried']]), pace: run ? 1.7 : undefined, ...gazeSeq(lf, [[0, 'cam'], [to, UP], [W('america', 'sky'), 'cam']])});
+      }
       break; }
     case 'paper':
     case 'island':

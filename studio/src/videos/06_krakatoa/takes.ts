@@ -21,7 +21,7 @@ export const TAKES: Take[] = [
     K(T('report', 'James'), 'cop', 'MCU', 218, 6, 36, D(0.5)),
     K(T('report', 'like'), BOOK, 'CU', 200, 48, 32, {...D(0.6), ecu: true}),
     K(T('report', 'But'), ['grandma', 'shopper2'], 'FS', 165, 6, 36, {move: 'whip', lead: 0.15, push: 1.06}),
-    K(T('report', 'warships'), ['grandma', 'shopper2'], 'MS', 148, 5, 36, A(0.6))]},
+    K(T('report', 'warships'), ['grandma', 'shopper2'], 'MS', 158, 5, 36, A(0.6))]},
   {name: 'ship', why: 'orbit the steamer, then onto the deck', keys: [
     K(R.ship, 'pos:0,1,0,9', 'WS', 35, 16, 40, {dof: 2}),
     K(T('ship', 'ship'), 'pos:0,1,0,9', 'WS', 75, 10, 40, {...A(1.1), dof: 2}),
@@ -29,7 +29,7 @@ export const TAKES: Take[] = [
   {name: 'booms', why: 'a new face on every boom, kicks, hands over ears on "loudest"', keys: [
     K(R.booms, ['youngman', 'man'], 'FS', -32, 8, 38, {push: 1.06}),
     K(T('booms', 'boom'), 'youngman', 'MCU', -18, 4, 36, D(0.35)),
-    K(T('booms', 'another'), 'man', 'MCU', 6, 4, 36, {move: 'whip', lead: 0.12}),   // from the stern side: youngman is not in between
+    K(T('booms', 'another'), 'man', 'MS', 6, 4, 36, {move: 'whip', lead: 0.12}),   // from the stern side: youngman is not in between
     K(T('booms', 'loudest'), 'youngman', 'MCU', -28, 4, 36, {move: 'pullpush', lead: 0.15, dur: 0.6}),
     K(T('booms', 'human'), ['youngman', 'man'], 'MS', -42, 6, 36, A(0.7))]},
   {name: 'crew', why: 'crew holding their ears, then the captain writing the log', keys: [
