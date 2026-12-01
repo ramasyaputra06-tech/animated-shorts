@@ -190,9 +190,9 @@ const Inner: React.FC<{f: number; rt: number; width: number; height: number}> = 
   const gc: [number, number, number] = [gcam.x, gcam.y, gcam.z];
   const tod = todAt(f), FG = LOOK_FOG[tod];   // LOOK
   // v3: a story can light the characters of one shot differently (CHAR_LIGHT_SHOT = {shot: {tint, face}}), e.g. a warm lamp at night
-  const CL = (((STORY_LOOK_V as any).CHAR_LIGHT_SHOT ?? {}) as Record<string, {tint: string; face: typeof tod}>)[shotAt(f).name];
+  const CL = (((STORY_LOOK_V as any).CHAR_LIGHT_SHOT ?? {}) as Record<string, {tint: string; face: typeof tod; lamp?: [number, number, number]}>)[shotAt(f).name];
   setCharTint(new THREE.Color(CL ? CL.tint : LOOK_CHAR_TINT[tod]).lerp(new THREE.Color('#a3aedb'), k));
-  { const sh = shotAt(f), sw = st.extra.includes('sunsweep') ? (sh.t - 0.5) * 2 : 0; const sunV = sunOffset(LOOK_LIGHT[tod].sunOff, sw); setFaceLight(CL ? CL.face : tod, k, sunV); setCharSun(sunV); }   // engine v2
+  { const sh = shotAt(f), sw = st.extra.includes('sunsweep') ? (sh.t - 0.5) * 2 : 0; const sunV = sunOffset(LOOK_LIGHT[tod].sunOff, sw); setFaceLight(CL ? CL.face : tod, k, sunV, CL?.lamp); setCharSun(sunV); }   // engine v2
   const bg = new THREE.Color(LOOK_BG[tod]).lerp(new THREE.Color('#1a2350'), k), fogC = new THREE.Color(FG.color).lerp(new THREE.Color('#1a2350'), k);
   const voice = (getInputProps() as any).voice !== false;
   return (

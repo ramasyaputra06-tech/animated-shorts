@@ -785,16 +785,25 @@ export function eyesTex(k: EyeK, q = 0): PartTex {
 }
 /** SHAPE: brows are wedges - thick blunt inner end (24 mm), tapering to a point outside (was a uniform 15 mm stroke) */
 export function browsTex(k: BrowK): PartTex {
-  return mk(`brows3:${k}`, 0.36, 0.15, 0.18, 0.075, 1300, (g) => {
+  return mk(`brows4:${k}`, 0.36, 0.15, 0.18, 0.075, 1300, (g) => {
     for (const s of [-1, 1]) {
-      // FACES: RC brows are blunt dark slabs 4-6 % HW thick, ~23 % HW long, close to the eyes, always tilted
-      const i = s * 0.022, o = s * 0.134, W0 = 0.021, WM = 0.0195, W1 = 0.008;   // LINE-AGENT: RC brows measure ~3 % HW thick (were 0.029/0.026/0.011 = 5-5.7 % rendered)
-      const b = (y0: number, cy: number, y1: number, w0 = W0) => brush(g, [i, y0], [(i + o) / 2, cy], [o, y1], w0, WM, W1);
+      // v3 (L6): RC brows are heavy WEDGES - blunt and thick at the inner end, tapering to a sharp point at the outer end; the angle of
+      // the top edge carries the expression. Filled shape (v2 drew a stroke that read as a thin line).
+      const i = s * 0.02, o = s * 0.136, T0 = 0.036;
+      const b = (y0: number, cy: number, y1: number, t0 = T0) => {
+        const mx = (i + o) / 2;
+        g.beginPath();
+        g.moveTo(i, y0 - t0 * 0.55);                                   // inner top corner
+        g.quadraticCurveTo(mx, cy - t0 * 0.62, o, y1);                // top edge -> sharp outer point
+        g.quadraticCurveTo(mx + s * 0.012, cy + t0 * 0.18, i, y0 + t0 * 0.45);   // bottom edge back, thinner (wedge)
+        g.quadraticCurveTo(i - s * 0.006, y0, i, y0 - t0 * 0.55);    // blunt, slightly rounded inner end
+        g.closePath(); g.fillStyle = '#2a1d18'; g.fill();             // warm brown-black ink
+      };
       if (k === 'flat') b(0.01, -0.004, -0.004);
       else if (k === 'up') b(0.002, -0.026, -0.002);
       else if (k === 'high') b(-0.016, -0.044, -0.018);
       else if (k === 'worried') b(-0.024, -0.008, 0.012);
-      else if (k === 'angry') b(0.022, 0.002, -0.014, 0.028);
+      else if (k === 'angry') b(0.022, 0.002, -0.014, 0.044);
       else if (k === 'smirk') { if (s > 0) b(-0.012, -0.042, -0.014); else b(0.012, 0.008, 0.004); }
     }
   });

@@ -4,4 +4,4 @@ import * as THREE from 'three';
 import {XV, type Tod} from '../look/look';
 type M3 = [number, number, number];
 export const sunOffset = (sunOff: M3, sw = 0) => new THREE.Vector3((sunOff[0] + sw * 9) * XV('fsx', 1), (sunOff[1] - Math.abs(sw) * 3) * XV('fsy', 1), sunOff[2] * XV('fsz', 1));
-export function setFaceLight(_tod: Tod, _k = 0, _sun?: THREE.Vector3) {}
+export function setFaceLight(_tod: Tod, _k = 0, _sun?: THREE.Vector3, _lamp?: [number, number, number]) {}

@@ -10,4 +10,4 @@ export const MOOD = (_f: number) => 0;
 /** v3: the chief stands right in front of the police-post wall in the report shot: screen-space AO drew a dark halo around him */
 export const AO_SHOT: Record<string, number> = {report: 0.2};
 /** v3: in the report shot the chief sits by the oil lamp: warm lamp light on the characters instead of the blue moonlight (face read grey) */
-export const CHAR_LIGHT_SHOT: Record<string, {tint: string; face: Tod}> = {report: {tint: '#ffd6b0', face: 'workshop' as Tod}};
+export const CHAR_LIGHT_SHOT: Record<string, {tint: string; face: Tod; lamp?: [number, number, number]}> = {report: {tint: '#ffd6b0', face: 'workshop' as Tod, lamp: [5.86, 0.98, 2.19] as [number, number, number]}};   // lamp = the police post's oil lamp (world);

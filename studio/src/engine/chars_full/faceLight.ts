@@ -16,17 +16,19 @@ import {XV, type Tod} from '../look/look';
 type M3 = [number, number, number];
 /** linear multipliers on the painted face colour (computed from RC Lab targets, see REPORT.md). lit = sunlit core,
  *  rim = sunlit side's soft falloff, cast = face inside a cast shadow, castRim = its far rim. shape = [T0, T1, zMin, brimK] */
+// v3 (L5): day / golden / workshop shade recoloured to a soft WARM GREY (R >= G >= B, same luminance, same ramp shape): the old
+// multipliers had blue > green relative to the lit core = a purple shade on a warm street.
 export const FACE_LIGHT: Record<Tod | 'night', {lit: M3; rim: M3; cast: M3; castRim: M3; shape: [number, number, number, number]}> = <any>{
   // RC day: core L 98-100 neutral; rim L ~89 a +7 b -9; (no RC face in a day cast shadow in the sample: L 85 lilac keeps it readable)
   // self-shadow (rim) = cast shadow = Lab (83, 6.5, -9) at full shade (no sun either way); rim inside a cast shadow (74, 8.5, -12) -> measured outer bin ~89-90 after ink anti-aliasing and the grade (RC 89-92)
   // lit: RC day cores are neutral-warm white (a* ~0, b* +1.6..1.9); ours came out a* +1.5 b* -1.6 (lilac cast) -> warm it slightly
-  day: {lit: [1.02, 1.02, 0.92], rim: [0.68, 0.62, 0.6], cast: [0.78, 0.73, 0.71], castRim: [0.66, 0.6, 0.58], shape: [-0.7, 0.5, 0.5, 0.5]},   // v16: warm-neutral shade (no purple), form 0.6. v15: wide soft ramp (v13 [-0.4, 0.2] read as a white half + purple half)
+  day: {lit: [1.02, 1.02, 0.92], rim: [0.658, 0.636, 0.516], cast: [0.771, 0.745, 0.604], castRim: [0.637, 0.616, 0.5], shape: [-0.7, 0.5, 0.5, 0.5]},   // v16: warm-neutral shade (no purple), form 0.6. v15: wide soft ramp (v13 [-0.4, 0.2] read as a white half + purple half)
   // golden (estimated): warm-peach core, violet rim (RC golden shadows a* +19 b* -6)
-  golden: {lit: [1.018, 0.944, 0.864], rim: [0.74, 0.6, 0.56], cast: [0.76, 0.64, 0.6], castRim: [0.62, 0.5, 0.48], shape: [-0.45, 0.05, 0.5, 0.5]},
+  golden: {lit: [1.018, 0.944, 0.864], rim: [0.691, 0.619, 0.51], cast: [0.731, 0.655, 0.539], castRim: [0.578, 0.518, 0.426], shape: [-0.45, 0.05, 0.5, 0.5]},
   // RC practical-lamp interiors (rc6 / rc4_055 / rc7_021): whole face warm cream L ~90 b* +14, broader falloff (dL 11-19)
-  workshop: {lit: [1.0, 0.96, 0.88], rim: [0.84, 0.74, 0.72], cast: [0.74, 0.66, 0.66], castRim: [0.6, 0.52, 0.55], shape: [-0.6, 0.35, 0.45, 0.5]},   // v14: lighter cream (v13 values read pink-grey / dirty)
+  workshop: {lit: [1.0, 0.96, 0.88], rim: [0.816, 0.757, 0.625], cast: [0.728, 0.675, 0.557], castRim: [0.58, 0.538, 0.443], shape: [-0.6, 0.35, 0.45, 0.5]},   // v14: lighter cream (v13 values read pink-grey / dirty)
   // RC night (rc2_035 / rc2_045): lilac-pink face L ~84-90 a* +17..22
-  indoor: {lit: [1.02, 1.02, 0.92], rim: [0.68, 0.62, 0.6], cast: [0.78, 0.73, 0.71], castRim: [0.66, 0.6, 0.58], shape: [-0.7, 0.5, 0.5, 0.5]},   // engine v2: daylight interior = day face light
+  indoor: {lit: [1.02, 1.02, 0.92], rim: [0.658, 0.636, 0.516], cast: [0.771, 0.745, 0.604], castRim: [0.637, 0.616, 0.5], shape: [-0.7, 0.5, 0.5, 0.5]},   // = day (v3 warm grey)   // engine v2: daylight interior = day face light
   night: {lit: [0.93, 0.92, 0.98], rim: [0.74, 0.72, 0.84], cast: [0.7, 0.68, 0.8], castRim: [0.6, 0.58, 0.72], shape: [-0.7, 0.5, 0.5, 0.5]},   // engine v2: cool moonlight, NOT purple (old night preset turned faces violet)
 };
 // TIME OF DAY: day-like times share the day face light, low sun the golden one; dusk = cool lilac without a direct sun
@@ -55,14 +57,14 @@ export const sunOffset = (sunOff: M3, sw = 0) => new THREE.Vector3((sunOff[0] + 
 /** per frame (call before the scene renders): time-of-day preset, blended toward night by the mood k (same k as setCharTint),
  *  and the world sun offset of this frame (sunOffset). The face light keeps its own copy of the sun (set here, before the scene
  *  renders) instead of reading PREM.premSunDir, which Lights only sets while the R3F tree renders. */
-export function setFaceLight(tod: Tod, k = 0, sun?: THREE.Vector3) {
+export function setFaceLight(tod: Tod, k = 0, sun?: THREE.Vector3, lamp?: M3) {   // v3: lamp = world position of the practical lamp lighting the faces (story)
   if (sun) FACE_U.fSun.value.copy(sun).normalize();
   const a = FACE_LIGHT[tod], b = FACE_LIGHT.night, L = (x: M3, y: M3) => new THREE.Vector3(...x).lerp(new THREE.Vector3(...y), k);
   FACE_U.fLitMul.value.copy(L(a.lit, b.lit)); FACE_U.fRimMul.value.copy(L(a.rim, b.rim));
   FACE_U.fCastMul.value.copy(L(a.cast, b.cast)); FACE_U.fCastRimMul.value.copy(L(a.castRim, b.castRim));
   const s = a.shape; FACE_U.fShape.value.set(XV('fT0', s[0]), XV('fT1', s[1]), XV('fz', s[2]), XV('fbrim', s[3]));
   FACE_U.fCastK.value = XV('fcast', tod === 'workshop' ? 0.5 : 1); FACE_U.fChinK.value = XV('fchin', 0.75); FACE_U.fFormK.value = XV('fform', 0.7); FACE_U.fDirK.value = XV('fdir', 0.75); FACE_U.fDbg.value = XV('fdbg', 0);
-  if (tod === 'workshop') FACE_U.fLamp.value.set(...WORKSHOP_LAMP, 1); else FACE_U.fLamp.value.set(0, 0, 0, 0);
+  if (lamp) FACE_U.fLamp.value.set(...lamp, 1); else if (tod === 'workshop') FACE_U.fLamp.value.set(...WORKSHOP_LAMP, 1); else FACE_U.fLamp.value.set(0, 0, 0, 0);
 }
 
 /** card-space light for the LINES agent / anything else that needs it: x = card right (screen right for an unflipped
