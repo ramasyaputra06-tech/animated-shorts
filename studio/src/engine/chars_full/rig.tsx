@@ -28,6 +28,10 @@ export type PersonP = {
   gaze?: V3 | 'cam';
   /** v2 MOTION: previous gaze target and blend 0..1 (gazeSeq) - the head turns over ~0.4 s instead of snapping */
   gazeFrom?: V3 | 'cam'; gk?: number;
+  /** v3 MOTION: ground speed (m/s) from the staging, set by Character: walk/run strides ease in and out with it */
+  spd?: number;
+  /** v3: camera position used for the gaze only (Video.tsx: averaged over ~0.3 s) */
+  gazeCam?: V3;
 };
 /** pick the action for a local frame from a list of [startFrame, act, expr]; cross-fades over `fade` frames */
 export function seq(lf: number, list: [number, ActName, Expr?][], fade = 11): Pick<PersonP, 'act' | 'expr' | 'from' | 'k' | 'lf'> {
@@ -42,15 +46,23 @@ export function gazeSeq(lf: number, list: [number, V3 | 'cam'][], fade = 12): Pi
 }
 
 // ---------- v2 BEATS: stressed words of the voice-over -> head nods / brow lifts / small hand beats (reference: faces react 2-3x per second)
-const BEATS: {f: number; k: number; stop: boolean}[] = (WORDS_REAL as [string, number, number][]).map(([w, a, b]) => {
-  const letters = w.replace(/[^A-Za-z0-9]/g, '').length, stop = /[.,:!?"]$/.test(w);
-  return {f: a * 30, k: letters >= 6 ? 1 : letters >= 4 || stop ? 0.7 : 0, stop, e: b * 30} as any; }).filter((x) => x.k > 0);
-function beatAt(f: number): {pulse: number; blink: boolean} {
-  let pulse = 0, blink = false;
-  for (const b of BEATS) { const d = f - b.f + 2; if (d < -6 || d > 14) continue;
-    pulse += b.k * (d < 0 ? Math.exp(-(d * d) / 6) : Math.exp(-d / 4.5));          // fast attack on the syllable, soft release
-    if (b.stop && Math.abs(f - (b as any).e - 2) < 1.5) blink = true; }
-  return {pulse: Math.min(1.3, pulse), blink};
+type Beat = {f: number; e: number; k: number; stop: boolean; sd: number};
+let BEATS_: Beat[] | null = null;   // lazy: built on first use (hash() is defined further down)
+const getBeats = (): Beat[] => BEATS_ ?? (BEATS_ = (() => {   // v3: at most one beat per ~0.45 s (the strongest word wins), amplitude and side vary per beat
+  const all = (WORDS_REAL as [string, number, number][]).map(([w, a, b], i) => {
+    const letters = w.replace(/[^A-Za-z0-9]/g, '').length, stop = /[.,:!?"]$/.test(w);
+    return {f: a * 30, e: b * 30, k: (letters >= 6 ? 1 : letters >= 4 || stop ? 0.65 : 0) * (0.7 + 0.3 * hash(i * 2.1)), stop, sd: hash(i * 5.7) > 0.5 ? 1 : -1}; }).filter((x) => x.k > 0);
+  const out: Beat[] = [];
+  for (const b of [...all].sort((x, y) => y.k - x.k)) if (out.every((o) => Math.abs(o.f - b.f) >= 14)) out.push(b);
+  for (const b of all) if (b.stop && !out.includes(b)) out.push({...b, k: 0});   // keep the pause blinks
+  return out.sort((x, y) => x.f - y.f); })());
+function beatAt(f: number): {pulse: number; side: number; blink: boolean} {
+  let pulse = 0, side = 0, blink = false;
+  for (const b of getBeats()) { const d = f - b.f; if (d < -8 || d > 26) continue;
+    const sh = d < 0 ? sm((d + 8) / 8) : Math.exp(-d / 7);                   // rises over ~0.25 s into the word, eases out
+    pulse += b.k * sh; side += b.k * sh * b.sd;
+    if (b.stop && Math.abs(f - b.e - 2) < 1.5) blink = true; }
+  return {pulse: Math.min(1.2, pulse), side: Math.max(-1.2, Math.min(1.2, side)), blink};
 }
 
 // ---------- math ----------
@@ -60,6 +72,11 @@ const sm = (t: number) => { t = cl(t); return t * t * (3 - 2 * t); };
 const backOut = (t: number) => { t = cl(t); const c = 1.9; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
 const hash = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+/** v3 MOTION: smooth value noise (Catmull-Rom through random knots, 1 knot per unit): -1..1, never repeats, no stops at the knots */
+const nz = (t: number, s: number) => { const i = Math.floor(t), u = t - i, k = (j: number) => hash((i + j) * 1.37 + s * 17.13) * 2 - 1;
+  const p0 = k(-1), p1 = k(0), p2 = k(1), p3 = k(2);
+  return 0.5 * (2 * p1 + (-p0 + p2) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u + (-p0 + 3 * p1 - 3 * p2 + p3) * u * u * u); };
+const nz2 = (t: number, s: number) => 0.72 * nz(t, s) + 0.28 * nz(t * 2.17 + 5.3, s + 3.7);
 const pos = (x: number) => Math.max(0, x);
 /** 2-bone IK in the limb's "+x side" frame. Returns [upper rotation, elbow rotation]; bend +1 = elbow on the CCW side */
 function ik(tx: number, ty: number, sx: number, sy: number, L1: number, L2: number, bend: 1 | -1): [number, number] {
@@ -90,7 +107,7 @@ function blend(a: Pose, b: Pose, k: number): Pose {
   return o;
 }
 
-type Ctx = {f: number; t: number; lf: number; s: number; view: View; pace: number; dir: number; pointUp: boolean; scale: number};
+type Ctx = {f: number; t: number; lf: number; s: number; view: View; pace: number; dir: number; pointUp: boolean; scale: number; amp?: number};
 const blinkAt = (f: number, s: number) => {
   const per = 78 + Math.floor(hash(s * 3.1) * 64), ph = (f + Math.floor(hash(s + 9) * per)) % per, cyc = Math.floor((f + Math.floor(hash(s + 9) * per)) / per);
   return ph < 3 || (hash(cyc * 1.7 + s) > 0.65 && ph >= 6 && ph < 8);
@@ -108,19 +125,19 @@ function legSide(ph: number, amp: number, knee = 0.9): Leg {
 const legFront = (ph: number, lift = 0.3): Leg => [0.035, 0, 0, lift * Math.pow(pos(Math.cos(ph)), 2)];
 
 function idle(c: Ctx): Pose {
+  // v3 MOTION: nothing loops - breath has an irregular period, weight shift / head drift / arms follow smooth noise (each character its own)
   const p = base(), t = c.t, s = c.s;
-  const br = Math.sin((TAU * t) / 3.3 + s), ws = Math.sin((TAU * t) / 6.4 + s * 2.3);
-  // v2 MOTION: ~2.5x the v1 amplitudes (v1 read as a statue on a phone screen): breath, weight shift, head drift
-  const nod = Math.sin((TAU * t) / 4.7 + s * 1.7), bob = Math.sin((TAU * t) / 2.1 + s * 0.6);
-  p.tsy = 1 + 0.032 * br; p.sh = 0.013 * br; p.hy = 0.01 * br + 0.004 * bob;
-  p.x = 0.026 * ws; p.tilt = -0.045 * ws; p.hd = 0.075 * nod + 0.045 * ws; p.y = 0.004 * pos(br);
-  const la = Math.sin((TAU * t) / 3.3 + s - 0.7);           // arms follow the breath with a lag
-  p.aL = [0.1 + 0.05 * la, 0.1 + 0.06 * la, 0.05 * la]; p.aR = [0.1 + 0.05 * Math.sin((TAU * t) / 3.3 + s - 1.1), 0.1 + 0.06 * la, 0.05 * la];
+  const bph = (TAU * t) / 3.4 + s + 1.3 * nz(t * 0.16, s + 1), br = Math.sin(bph);
+  const ws = nz2(t * 0.21, s + 2), nod = nz2(t * 0.33, s + 3), bob = nz(t * 0.55, s + 4), sw = nz(t * 0.27, s + 5);
+  p.tsy = 1 + 0.03 * br; p.sh = 0.012 * br; p.hy = 0.009 * br + 0.004 * bob;
+  p.x = 0.028 * ws; p.tilt = -0.045 * ws + 0.012 * sw; p.hd = 0.08 * nod + 0.04 * ws; p.y = 0.004 * pos(br);
+  const la = Math.sin(bph - 0.7), nl = nz(t * 0.38, s + 6), nr = nz(t * 0.35, s + 7);
+  p.aL = [0.1 + 0.035 * la + 0.05 * nl, 0.1 + 0.05 * la + 0.06 * nl, 0.04 * nl]; p.aR = [0.1 + 0.035 * la + 0.05 * nr, 0.1 + 0.05 * la + 0.06 * nr, 0.04 * nr];
   p.lL = [0.035, 0, 0, 0.06 * pos(ws)]; p.lR = [0.035, 0, 0, 0.06 * pos(-ws)];
   if (c.view === 'side') { p.lL = [0.06, -0.06, 0, 0]; p.lR = [-0.05 + 0.02 * ws, -0.04, 0, 0]; p.aL = [-0.08, 0.15, 0]; p.aR = [0.06 + 0.02 * la, 0.18, 0]; }
-  // occasional glances, eased over 12 frames (v1 snapped in one frame); the head follows the eyes a little
-  const q = (c.f + s * 40) / 70, g = Math.floor(q), gl = (i: number) => (hash(i + s) - 0.5) * 0.8 * (hash(i * 3 + s) > 0.5 ? 1 : 0);
-  p.look = lerp(gl(g - 1), gl(g), sm((q - g) * 70 / 12)); p.turn = 0.3 * p.look;
+  // glances at irregular moments (the 70-frame grid is warped by noise), eased over 14 frames; the head follows the eyes a little
+  const q0 = (c.f + s * 40) / 70, q = q0 + 0.33 * nz(q0 * 0.5, s + 8), g = Math.floor(q), gl = (i: number) => (hash(i + s) - 0.5) * 0.8 * (hash(i * 3 + s) > 0.5 ? 1 : 0);
+  p.look = lerp(gl(g - 1), gl(g), sm(((q - g) * 70) / 14)); p.turn = 0.3 * p.look;
   p.blink = blinkAt(c.f, s);
   return p;
 }
@@ -146,12 +163,12 @@ function walk(c: Ctx, amp = 1, pace = c.pace): Pose {
 }
 const ACTS: Record<ActName, (c: Ctx) => Pose> = {
   idle,
-  walk: (c) => walk(c),
+  walk: (c) => walk(c, c.amp ?? 1),
   pull: (c) => { const p = walk(c); if (c.view !== 'side') { p.aR = [0.42, -0.08, 0]; p.hR = 'fist'; } else p.aL = [-0.7, 0.1, 0]; return p; },
   talk: (c) => {
-    const p = idle(c), B = 16, q = c.f + c.s * 7, bi = Math.floor(q / B), bt = (q % B) / B;
+    const p = idle(c), B = 24, q = c.f + c.s * 7, bi = Math.floor(q / B), bt = (q % B) / B;
     const G: [number, number][] = [[0.35, 1.3], [0.65, 1.75], [0.25, 0.8], [0.5, 1.05], [0.8, 2.0], [0.4, 1.55]];
-    const g0 = G[Math.floor(hash(bi - 1 + c.s) * G.length)], g1 = G[Math.floor(hash(bi + c.s) * G.length)], e = backOut(bt * 2.4);
+    const g0 = G[Math.floor(hash(bi - 1 + c.s) * G.length)], g1 = G[Math.floor(hash(bi + c.s) * G.length)], e = sm(bt * 1.7);   // v3: gestures glide (backOut snapped)
     p.aR = [lerp(g0[0], g1[0], e), lerp(g0[1], g1[1], e), 0.25]; p.hR = 'open';
     const h2 = Math.sin(q * 0.11); p.aL = h2 > 0.3 ? HIP_HAND : [0.2 + 0.15 * pos(Math.sin(q * 0.17)), 0.6 + 0.6 * pos(Math.sin(q * 0.17)), 0]; p.hL = h2 > 0.3 ? 'fist' : 'open';
     p.lean = 0; p.tilt += 0.02 * Math.sin(q * 0.09);
@@ -165,7 +182,7 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     p.hd *= 0.6; p.hR = p.hL = 'fist'; return p;
   },
   point: (c) => {
-    const p = idle(c), e = backOut(c.lf / 9), jab = 0.07 * Math.pow(pos(Math.sin(c.f * 0.26 + c.s)), 6);
+    const p = idle(c), e = backOut(c.lf / 9), jab = 0.035 * nz(c.t * 0.9, c.s + 11);   // v3: no metronome jabs
     p.aR = c.pointUp ? [2.75 * e + jab, 0.05, 0] : [1.52 * e + jab, 0.04 + 0.1 * (1 - e), 0]; p.hR = 'point';
     p.aL = HIP_HAND; p.turn = 0.25 * e; p.look = 0.8 * e; p.tilt -= 0.03 * e; p.brow = 0.008;
     return p;
@@ -185,7 +202,7 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     return p;
   },
   shrug: (c) => {
-    const p = idle(c), u = (c.lf % 40) / 40, k = sm(u / 0.2) * (1 - sm((u - 0.7) / 0.25));
+    const p = idle(c), k = sm(c.lf / 8) * (1 - 0.55 * sm((c.lf - 24) / 16)) * (1 + 0.15 * nz(c.t * 0.7, c.s + 12));   // v3: one shrug that settles, not a 40-frame loop
     p.sh = 0.045 * k; p.hy = -0.03 * k; p.hd = 0.13 * k; p.brow = 0.02 * k;
     p.aL = [0.35 + 0.3 * k, 0.4 + 1.0 * k, 0.3]; p.aR = [0.35 + 0.3 * k, 0.4 + 1.0 * k, 0.3]; p.hL = p.hR = 'open';
     return p;
@@ -199,14 +216,14 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
   },
   bounce: (c) => {
     const p = idle(c), P = 17, u = ((c.f + c.s * 5) % P) / P, air = u < 0.72 ? Math.sin((Math.PI * u) / 0.72) : 0, land = u >= 0.72 ? Math.sin((Math.PI * (u - 0.72)) / 0.28) : 0;
-    p.y = 0.13 * air; p.sq = 1 + 0.07 * air - 0.12 * land;
+    p.y = 0.13 * air * (0.7 + 0.6 * hash(Math.floor((c.f + c.s * 5) / P) + c.s));   // v3: every hop a different height p.sq = 1 + 0.07 * air - 0.12 * land;
     const arm = 2.35 + 0.25 * Math.sin(TAU * u - 0.8);           // arms lag the body (overlap)
     p.aL = [arm, 0.25 + 0.2 * land, 0]; p.aR = [arm, 0.25 + 0.2 * land, 0]; p.hL = p.hR = 'open';
     p.lL = [0.06, 0, 0, 0.18 * air]; p.lR = [0.06, 0, 0, 0.18 * air]; p.hat = 0.025 * land; p.brow = 0.012;
     return p;
   },
   cheer: (c) => {
-    const p = idle(c), w = Math.sin(c.f * 0.4 + c.s), e = backOut(c.lf / 8);
+    const p = idle(c), w = nz(c.t * 1.3, c.s + 13), e = backOut(c.lf / 8);   // v3: arms wave irregularly
     p.aL = blendArm(p.aL, [2.5 + 0.12 * w, 0.3, 0], e); p.aR = blendArm(p.aR, [2.5 - 0.12 * w, 0.3, 0], e); p.hL = p.hR = 'open';
     p.y = 0.02 * pos(Math.sin(c.f * 0.4)); p.hd = 0.05 * w; return p;
   },
@@ -260,7 +277,7 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     return p;
   },
   ears: (c) => {   // v2: both hands clamped over the ears, wincing, head shaking (the booms)
-    const p = idle(c), e = backOut(c.lf / 6), hy = SK.NECK + SK.HC - 0.02, sh = Math.sin(c.f * 0.9 + c.s);
+    const p = idle(c), e = backOut(c.lf / 9), hy = SK.NECK + SK.HC - 0.02, sh = nz(c.t * 1.4, c.s + 14);   // v3: a slow wince, not a 4 Hz shake
     p.aL = blendArm(p.aL, armIK(SK.RX * 1.1, hy, -1), e); p.aR = blendArm(p.aR, armIK(SK.RX * 1.1, hy, -1), e);   // hands just outside the head outline, elbows out p.hL = p.hR = 'open';
     p.sq = 1 - 0.05 * e; p.tsy = 1 - 0.035 * e; p.hd = 0.07 * sh * e; p.x = 0.012 * sh * e; p.brow = 0.02 * e;
     p.lL = [0.07, 0, 0, 0.08 * e]; p.lR = [0.07, 0, 0, 0.08 * e]; p.y = -0.01 * e;
@@ -272,8 +289,8 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     p.hd = (-0.16 + 0.02 * Math.sin(c.t * 2.3)) * e + p.hd * (1 - e); p.tilt -= 0.03 * e; p.lean = 0.03 * e; p.brow = 0.015 * e;
     return p;
   },
-  run: (c) => { const p = walk(c, 1.35, c.pace * 1.25); p.lean += 0.08; p.y *= 1.6; p.aL = [p.aL[0] * 1.4, p.aL[1] + 0.5, 0]; p.aR = [p.aR[0] * 1.4, p.aR[1] + 0.5, 0]; p.hL = p.hR = 'fist'; return p; },
-  wave: (c) => { const p = idle(c), e = backOut(c.lf / 8); p.aR = blendArm(p.aR, [2.3, 0.35 + 0.4 * Math.sin(c.f * 0.55), 0], e); p.hR = 'open'; p.hd = 0.05; return p; },
+  run: (c) => { const p = walk(c, 1.35 * (c.amp ?? 1), c.pace * 1.25); p.lean += 0.08; p.y *= 1.6; p.aL = [p.aL[0] * 1.4, p.aL[1] + 0.5, 0]; p.aR = [p.aR[0] * 1.4, p.aR[1] + 0.5, 0]; p.hL = p.hR = 'fist'; return p; },
+  wave: (c) => { const p = idle(c), e = backOut(c.lf / 8); p.aR = blendArm(p.aR, [2.3, 0.35 + 0.4 * Math.sin(c.f * 0.4 + 0.8 * nz(c.t * 0.5, c.s)), 0], e); p.hR = 'open'; p.hd = 0.05; return p; },
 };
 function blendArm(a: Arm, b: Arm, k: number): Arm { return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)]; }
 
@@ -332,20 +349,47 @@ function viseme(f: number, s: number): Vis {
   if (Math.floor((f + s * 11) / 3) % 6 === 5) return 'M';
   return h < 0.12 ? 'M' : h < 0.55 ? 'A' : h < 0.8 ? 'E' : 'O';
 }
+/** v3 MOTION: the pose actually drawn = the raw pose averaged over a few frames, with overlapping action:
+ *  body centred on the frame, head ~1.5 frames behind, arms ~2.5 frames behind, hat / hair a further drag. No channel can snap in one frame. */
+const NUMB: (keyof Pose)[] = ['x', 'y', 'sq', 'lean', 'tilt', 'tsy', 'sh', 'stL', 'stR', 'sweat', 'swing'];
+const NUMH: (keyof Pose)[] = ['hd', 'hy', 'turn', 'look', 'lookY', 'brow'];
+const KB: [number, number][] = [[-2, 1], [-1, 2], [0, 3], [1, 2], [2, 1]];
+const KH: [number, number][] = [[-4, 1], [-3, 2], [-2, 3], [-1, 3], [0, 2], [1, 1]];
+const KA: [number, number][] = [[-5, 1], [-4, 2], [-3, 3], [-2, 3], [-1, 2], [0, 1]];
 export function computePose(c: PersonP, f: number, view: View, dir: number, cam?: THREE.Vector3): Pose {
+  const raw = new Map<number, Pose>();
+  const at = (q: number) => { let r = raw.get(q); if (!r) {
+    const lf = c.lf === undefined ? undefined : c.lf + q;
+    r = computePoseRaw({...c, lf, k: c.from && lf !== undefined ? cl(lf / 11) : c.k, gk: c.gazeFrom !== undefined && (c.gk ?? 1) < 1 ? cl((c.gk ?? 1) + q / 12) : c.gk}, f + q, view, dir, cam);
+    raw.set(q, r); } return r; };
+  const o = {...at(0)} as Pose;
+  const avg = (K: [number, number][], keys: (keyof Pose)[]) => { let ws = 0; const acc: Record<string, number> = {};
+    for (const [q, w] of K) { const r = at(q); ws += w; for (const k of keys) acc[k as string] = (acc[k as string] ?? 0) + (r[k] as number) * w; }
+    for (const k of keys) (o as any)[k] = acc[k as string] / ws; };
+  avg(KB, NUMB); avg(KH, NUMH);
+  const arm = (K: [number, number][], g: (p: Pose) => number[]) => { let ws = 0; const acc = [0, 0, 0, 0];
+    for (const [q, w] of K) { const v = g(at(q)); ws += w; v.forEach((x, i) => (acc[i] += x * w)); } return acc.slice(0, g(o).length).map((x) => x / ws); };
+  o.aL = arm(KA, (p) => p.aL) as Arm; o.aR = arm(KA, (p) => p.aR) as Arm; o.lL = arm(KB, (p) => p.lL) as Leg; o.lR = arm(KB, (p) => p.lR) as Leg;
+  o.hat = at(0).hat + 0.35 * (at(-3).hd - at(0).hd);   // hat drags behind head turns
+  return o;
+}
+function computePoseRaw(c: PersonP, f: number, view: View, dir: number, cam?: THREE.Vector3): Pose {
   const L = LOOKS[c.who], s = c.seed ?? (c.who.length * 1.37 + c.p[0] * 3.1 + c.p[2] * 1.7);
-  const ctx: Ctx = {f, t: f / 30, lf: c.lf ?? f, s, view, pace: c.pace ?? 1.45, dir, pointUp: !!c.pointUp, scale: L.scale ?? 1};
+  const ctx: Ctx = {f, t: f / 30, lf: c.lf ?? f, s, view, pace: c.pace ?? 1.45, dir, pointUp: !!c.pointUp, scale: L.scale ?? 1, amp: c.spd === undefined ? 1 : 0.25 + 0.75 * sm(c.spd / 0.9)};   // v3: strides grow / shrink with the real speed
   let p = ACTS[c.act ?? 'idle'](ctx); p.expr = c.expr ?? 'neutral';
-  if (c.from && (c.k ?? 1) < 1) {
+  // v3 MOTION: act changes anticipate (a small dip back), travel eased, overshoot a little and settle (11-frame fade + ~0.4 s settle)
+  const tA = c.from ? (c.lf ?? 999) / 11 : 99;
+  if (c.from && tA < 2.2) {
     const q = ACTS[c.from.act]({...ctx, lf: 999}); q.expr = c.from.expr ?? p.expr;
-    p = blend(q, p, sm(c.k ?? 1));
-    if (q.expr !== p.expr && (c.k ?? 1) > 0.3 && (c.k ?? 1) < 0.7) p.blink = true;   // v2: blink hides the face swap
+    const kk = tA <= 0 ? 0 : tA < 0.22 ? -0.08 * Math.sin((Math.PI * tA) / 0.22) : tA < 1 ? sm((tA - 0.22) / 0.78) : 1 + 0.06 * Math.sin((Math.PI * (tA - 1)) / 0.6) * Math.exp(-(tA - 1) * 2.2);
+    p = blend(q, p, kk);
+    if (q.expr !== p.expr && tA > 0.35 && tA < 0.75) p.blink = true;   // v2: blink hides the face swap
   }
   // v2 BEATS: every character in frame reacts to the stressed words (nod or lift, brows, a small hand beat); calmer while walking
-  { const {pulse, blink} = beatAt(f + Math.round(hash(s * 2.7) * 3)), sd = hash(s * 5.3) > 0.5 ? 1 : -1, act = c.act ?? 'idle';
+  { const {pulse, side, blink} = beatAt(f + Math.round(hash(s * 2.7) * 4)), sd = hash(s * 5.3) > 0.5 ? 1 : -1, act = c.act ?? 'idle';
     const kk = act === 'walk' || act === 'run' || act === 'push' ? 0.35 : 1;
-    p.hd += 0.075 * pulse * sd * kk; p.hy += 0.01 * pulse * kk; p.brow += 0.016 * pulse * kk; p.y += 0.006 * pulse * kk; p.tsy += 0.012 * pulse * kk;
-    if (act === 'idle' || act === 'lookSide' || act === 'talk') { p.aR = [p.aR[0] + 0.22 * pulse, p.aR[1] + 0.35 * pulse, p.aR[2]]; }
+    p.hd += 0.07 * side * sd * kk; p.hy += 0.01 * pulse * kk; p.brow += 0.016 * pulse * kk; p.y += 0.006 * pulse * kk; p.tsy += 0.012 * pulse * kk;
+    if (act === 'idle' || act === 'lookSide' || act === 'talk') { p.aR = [p.aR[0] + 0.16 * pulse, p.aR[1] + 0.26 * pulse, p.aR[2]]; }
     if (blink) p.blink = true; }
   if (c.talk) { p.vis = viseme(f, s); p.hd += 0.03 * Math.sin(f * 0.37 + s); p.hy += 0.005 * Math.abs(Math.sin(f * 0.5 + s)); p.brow += 0.012 * Math.pow(pos(Math.sin(f * 0.21 + s)), 3); }
   if (c.hold && cam) applyGrip(p, c, view, dir, cam, L.scale ?? 1);
@@ -357,8 +401,12 @@ export function computePose(c: PersonP, f: number, view: View, dir: number, cam?
   if (view !== 'side') {
     const gOf = (gz: V3 | 'cam' | undefined): number | null => {
       if (gz === 'cam') return 0;
-      if (gz && cam) { const yaw = Math.atan2(cam.x - c.p[0], cam.z - c.p[2]), dx = (gz[0] - c.p[0]) * Math.cos(yaw) - (gz[2] - c.p[2]) * Math.sin(yaw);
-        return cl(dx / 0.9, -1, 1) * dir * (view === 'back' ? -1 : 1); }
+      const gcm = c.gazeCam ? new THREE.Vector3(...c.gazeCam) : cam;
+      if (gz && gcm) { const yaw = Math.atan2(gcm.x - c.p[0], gcm.z - c.p[2]), ex = gz[0] - c.p[0], ez = gz[2] - c.p[2];
+        // v3: lateral part of the UNIT direction to the target (v1 used metres and saturated: a far target flipped -1 -> +1 in one frame
+        // when the camera crossed the line of sight); near targets still read fully off-lens
+        const dx = ex * Math.cos(yaw) - ez * Math.sin(yaw), dn = dx / Math.max(0.6, Math.hypot(ex, ez));
+        return cl(dn * 1.5, -1, 1) * dir * (view === 'back' ? -1 : 1); }
       return null; };
     let g = gOf(c.gaze);
     if (g !== null && c.gazeFrom !== undefined && (c.gk ?? 1) < 1) { const g0 = gOf(c.gazeFrom); if (g0 !== null) g = lerp(g0, g, sm(c.gk ?? 1)); }   // v2: eased turn
@@ -446,7 +494,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
     if (c.dir === undefined) dir = vx >= 0 ? 1 : -1;
   }
   if (view !== 'side' && c.dir === undefined) dir = 1;
-  const p = computePose(c, f, view, dir, cam);
+  const p = computePose({...c, spd: sp * 30}, f, view, dir, cam);   // v3: real ground speed drives the stride
   const side = view === 'side', back = view === 'back', sg = side ? 1 : -1, Z = ZT[view];
   setInkFlip(dir);   // LINE-AGENT: mirrored rigs (dir < 0) get textures whose heavy ink side stays at the screen lower-right
   // ---- textures (cached)

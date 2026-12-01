@@ -6,8 +6,9 @@ import {SHOT_REAL as R} from './timeline';
 const BOOK: string = 'pos:5.43,0.82,2.19,0.32', LOG = 'pos:-1.6,0.83,7.7,0.3', BARO = 'pos:-1.3,1.9,-2.98,0.45', GLOBE = 'pos:-2.6,1.15,-0.9,0.6';
 const SEA = 'pos:-2,1.2,-9,3';
 export const PROPS: Props = {};
-const D = (d = 0.5) => ({move: 'dolly' as const, lead: 0.2, dur: d});
-const A = (d = 0.6) => ({move: 'arc' as const, lead: 0.2, dur: d});
+// v3: travel moves ~45 % longer with longer ease-in/out (smooth, never a jolt); they start a little earlier so they still land on the word
+const D = (d = 0.5) => ({move: 'dolly' as const, lead: 0.3, dur: d * 1.45});
+const A = (d = 0.6) => ({move: 'arc' as const, lead: 0.3, dur: d * 1.45});
 export const TAKES: Take[] = [
   {name: 'hook', why: 'chief walks on, cups his ear, the dark sea, his face on "cannons"', keys: [
     K(R.hook, 'cop', 'FS', -28, 6, 36, {push: 1.1}),

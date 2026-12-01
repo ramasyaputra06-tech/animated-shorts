@@ -270,7 +270,7 @@ function solvedAt(rt: number): Solved & {u: number; moving: boolean; move?: Move
 }
 export function camAt(rt: number): Cam {
   const {tk, j, moving, u} = takeState(rt), s = tk.ks[j].s;
-  const n = moving ? (s.smooth ?? 5) : Math.min(s.smooth ?? 5, (j + 1 < tk.ks.length && tk.ks[j + 1].s.move === 'whip') ? 2 : 5);
+  const n = moving ? (s.smooth ?? 7) : Math.min(s.smooth ?? 7, (j + 1 < tk.ks.length && tk.ks[j + 1].s.move === 'whip') ? 2 : 7);   // v3: 5 -> 7 frames operator smoothing
   let p = V(0, 0, 0), fwd = V(0, 0, 0), fovS = 0, anchor = V(0, 0, 0), ws = 0;
   for (let q = -n; q <= n; q++) { const t = cl(rt + q / 30, tk.t0, tk.t1 - 1 / 30), w = n + 1 - Math.abs(q), z = solvedAt(t);
     p.addScaledVector(z.p, w); fwd.addScaledVector(z.fwd, w); fovS += z.fov * w; anchor.addScaledVector(z.anchor, w); ws += w; }

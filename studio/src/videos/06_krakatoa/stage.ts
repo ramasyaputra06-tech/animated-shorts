@@ -9,8 +9,9 @@ export type Stage = {people: PersonP[]; carts: CartP[]; extra: string[]; cars: C
 const SEA: V3 = [-20, 1, -160];
 /** firemen + hose cart run in from screen right on the America street, then stop (shared with set.tsx) */
 // v2: they run in on "called the fire brigade" (in v1 the run happened during grandma's close-up, unseen) and stop before "To"
-const RUN0 = W('america', 'called') - 4, RUN1 = Math.min(RUN0 + 84, W('america', 'To') - 6);
-export const FIRE_PATH: [number, number, number][] = [[RUN0, 13, 2.0], [RUN1, 1.4, 8.1]];
+// v3: a believable jog (~3 m/s, v2 peaked at 15 m/s) on a lateral line (no front/side view flicker); start on "People", stop before "To"
+const RUN0 = W('america', 'People'), RUN1 = W('america', 'To') - 6;
+export const FIRE_PATH: [number, number, number][] = [[RUN0, 8.2, 7.6], [RUN1, 1.4, 8.1]];
 export function stage(f: number): Stage {
   const s = shotAt(f), lf = s.lf, P: PersonP[] = [], extra: string[] = [];
   switch (s.name) {

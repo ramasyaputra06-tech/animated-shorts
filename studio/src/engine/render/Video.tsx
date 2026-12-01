@@ -181,6 +181,10 @@ export const Video: React.FC = () => {
 };
 const Inner: React.FC<{f: number; rt: number; width: number; height: number}> = ({f, rt, width, height}) => {
   const d = useSetData(), st = stage(f), cc = camAt(rt), cam = cc.p, k = moodAt(f), fl = flashAt(rt), vel = velocities(f, st);
+  // v3 MOTION: faces look at their gaze target relative to a camera position averaged over the last ~0.3 s, so fast camera moves
+  // (whips, kicks, dollies) do not make the eyes twitch; they settle a moment after the move like a real glance
+  const gcam = (() => { const g = cam.clone().multiplyScalar(4); let w = 4; for (let q = 1; q <= 9; q++) { const wq = (10 - q) / 2; g.addScaledVector(camAt(Math.max(0, rt - q / 30)).p, wq); w += wq; } return g.multiplyScalar(1 / w); })();
+  const gc: [number, number, number] = [gcam.x, gcam.y, gcam.z];
   const tod = todAt(f), FG = LOOK_FOG[tod];   // LOOK
   setCharTint(new THREE.Color(LOOK_CHAR_TINT[tod]).lerp(new THREE.Color('#a3aedb'), k));
   { const sh = shotAt(f), sw = st.extra.includes('sunsweep') ? (sh.t - 0.5) * 2 : 0; const sunV = sunOffset(LOOK_LIGHT[tod].sunOff, sw); setFaceLight(tod, k, sunV); setCharSun(sunV); }   // engine v2
@@ -197,7 +201,7 @@ const Inner: React.FC<{f: number; rt: number; width: number; height: number}> = 
         <Rig c={cc} />
         <Lights f={f} extra={st.extra} at={cc.anchor} />
         <SetBefore d={d} f={f} st={st} cam={cam} vel={vel} tod={tod} />
-        {st.people.map((p, i) => (!p.bg || Math.abs(p.p[0] - cam.x) < 32) && <Character key={i} c={p} f={f} cam={cam} vel={vel[i]} />)}
+        {st.people.map((p, i) => (!p.bg || Math.abs(p.p[0] - cam.x) < 32) && <Character key={i} c={{...p, gazeCam: gc}} f={f} cam={cam} vel={vel[i]} />)}
         <SetAfter d={d} f={f} st={st} cam={cam} vel={vel} tod={tod} />
         <FX f={f} people={st.people} carts={st.carts} cam={cam} extra={st.extra} />
         <Post k={k} focus={cc.focus} cInf={cc.cInf} tod={tod} anchor={cc.anchor} />
