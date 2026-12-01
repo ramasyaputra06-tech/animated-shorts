@@ -11,3 +11,7 @@ export const MOOD = (_f: number) => 0;
 export const AO_SHOT: Record<string, number> = {report: 0.2};
 /** v3: in the report shot the chief sits by the oil lamp: warm lamp light on the characters instead of the blue moonlight (face read grey) */
 export const CHAR_LIGHT_SHOT: Record<string, {tint: string; face: Tod; lamp?: [number, number, number]}> = {report: {tint: '#ffd6b0', face: 'workshop' as Tod, lamp: [5.86, 0.98, 2.19] as [number, number, number]}};   // lamp = the police post's oil lamp (world);
+/** v3 premium-light loop (08_PREMIUM_LIGHT, measured on 20 day frames, tools/look_round.sh): sun shade over the frame - cloud shadows 0.5 +
+ *  ground shade 0.45 (cast-shadow area 5.5 % -> 22 %, bottom third 50 %, middle 15 %), no glow cards behind characters, haze pushed back 1.6x,
+ *  exposure +15 % (veil 22.7 -> 20.0) */
+export const EXP = 'cookie=0.5+fg=0.45+nohalo+fogk=1.6+ev=1.15';

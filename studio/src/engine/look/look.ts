@@ -12,7 +12,9 @@ const TOD = STORY_LOOK.TOD as [number, Tod][];
 const STORY_SUN = (STORY_LOOK as any).SUN as {az?: number; el?: number} | undefined;
 
 /** A/B switch for look experiments: render with --props='{"exp":"noink+nobloom"}'. X('noink') is true for that render only. */
-const _exp = (() => { try { return String((getInputProps() as any)?.exp ?? ''); } catch { return ''; } })().split('+');
+// v3: a story can set its own default look switches (STORY_LOOK.EXP, e.g. 'cookie=0.5+fg=0.45'); render-time exp flags come first and win
+const _exp = (() => { try { return String((getInputProps() as any)?.exp ?? ''); } catch { return ''; } })().split('+')
+  .concat(String((STORY_LOOK as any).EXP ?? '').split('+')).filter(Boolean);
 export const X = (k: string) => _exp.includes(k);
 export const XV = (k: string, def: number) => { const e = _exp.find((s) => s.startsWith(k + '=')); return e ? +e.slice(k.length + 1) : def; };
 
