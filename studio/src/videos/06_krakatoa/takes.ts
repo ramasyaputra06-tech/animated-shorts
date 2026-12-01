@@ -34,7 +34,7 @@ export const TAKES: Take[] = [
     K(T('coast', 'More'), 'pos:0,1.5,-6,7', 'WS', 4, 3, 46, {dof: 0, move: 'dolly', lead: 0.4, dur: 1.4})]},
   {name: 'america', why: 'red sunset street: grandma points, firemen run in, hose at the sky', keys: [
     K(R.america, 'grandma', 'MS', 15, 8, 36, {push: 1.06}),
-    K(T('america', 'People'), ['grandma', 'rancher'], 'FS', 12, 5, 36, {move: 'dolly', lead: 0.3, dur: 1.0}),
+    K(T('america', 'People'), ['grandma', 'shopper2', 'kid'], 'FS', 12, 5, 36, {move: 'dolly', lead: 0.3, dur: 1.0}),
     K(T('america', 'To'), ['man', 'rancher'], 'FS', 25, 2, 36, {move: 'arc', lead: 0.2, dur: 0.8, push: 1.05})]},
   {name: 'paper', why: 'the reader, then the headline', keys: [
     K(R.paper, 'youngwoman', 'MS', 10, 3, 34, {push: 1.05}),
