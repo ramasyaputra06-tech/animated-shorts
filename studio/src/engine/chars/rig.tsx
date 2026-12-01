@@ -4,6 +4,7 @@
 // Limbs use an ink layer + fill layer per segment (all inks below all fills) so joints read as one continuous stroke.
 import React from 'react';
 import * as THREE from 'three';
+import {WORDS_REAL} from '@story/timeline';   // v2 BEATS: characters react to the narration
 import {CART_K, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, PartTex, InkFill, limbTex, handTex, footTex, bodyTex, headTex, hatTex, eyesTex, eyeFor, browsTex, mouthTex, accTex, basketTex, sweatTex} from './charparts';
 
 type V3 = [number, number, number];
@@ -37,6 +38,18 @@ export function seq(lf: number, list: [number, ActName, Expr?][], fade = 11): Pi
 export function gazeSeq(lf: number, list: [number, V3 | 'cam'][], fade = 12): Pick<PersonP, 'gaze' | 'gazeFrom' | 'gk'> {
   let i = 0; while (i + 1 < list.length && list[i + 1][0] <= lf) i++;
   return {gaze: list[i][1], gazeFrom: i > 0 ? list[i - 1][1] : undefined, gk: i > 0 ? cl((lf - list[i][0]) / fade) : 1};
+}
+
+// ---------- v2 BEATS: stressed words of the voice-over -> head nods / brow lifts / small hand beats (reference: faces react 2-3x per second)
+const BEATS: {f: number; k: number; stop: boolean}[] = (WORDS_REAL as [string, number, number][]).map(([w, a, b]) => {
+  const letters = w.replace(/[^A-Za-z0-9]/g, '').length, stop = /[.,:!?"]$/.test(w);
+  return {f: a * 30, k: letters >= 6 ? 1 : letters >= 4 || stop ? 0.7 : 0, stop, e: b * 30} as any; }).filter((x) => x.k > 0);
+function beatAt(f: number): {pulse: number; blink: boolean} {
+  let pulse = 0, blink = false;
+  for (const b of BEATS) { const d = f - b.f + 2; if (d < -6 || d > 14) continue;
+    pulse += b.k * (d < 0 ? Math.exp(-(d * d) / 6) : Math.exp(-d / 4.5));          // fast attack on the syllable, soft release
+    if (b.stop && Math.abs(f - (b as any).e - 2) < 1.5) blink = true; }
+  return {pulse: Math.min(1.3, pulse), blink};
 }
 
 // ---------- math ----------
@@ -327,6 +340,12 @@ export function computePose(c: PersonP, f: number, view: View, dir: number, cam?
     p = blend(q, p, sm(c.k ?? 1));
     if (q.expr !== p.expr && (c.k ?? 1) > 0.3 && (c.k ?? 1) < 0.7) p.blink = true;   // v2: blink hides the face swap
   }
+  // v2 BEATS: every character in frame reacts to the stressed words (nod or lift, brows, a small hand beat); calmer while walking
+  { const {pulse, blink} = beatAt(f + Math.round(hash(s * 2.7) * 3)), sd = hash(s * 5.3) > 0.5 ? 1 : -1, act = c.act ?? 'idle';
+    const kk = act === 'walk' || act === 'run' || act === 'push' ? 0.35 : 1;
+    p.hd += 0.075 * pulse * sd * kk; p.hy += 0.01 * pulse * kk; p.brow += 0.016 * pulse * kk; p.y += 0.006 * pulse * kk; p.tsy += 0.012 * pulse * kk;
+    if (act === 'idle' || act === 'lookSide' || act === 'talk') { p.aR = [p.aR[0] + 0.22 * pulse, p.aR[1] + 0.35 * pulse, p.aR[2]]; }
+    if (blink) p.blink = true; }
   if (c.talk) { p.vis = viseme(f, s); p.hd += 0.03 * Math.sin(f * 0.37 + s); p.hy += 0.005 * Math.abs(Math.sin(f * 0.5 + s)); p.brow += 0.012 * Math.pow(pos(Math.sin(f * 0.21 + s)), 3); }
   if (c.hold && cam) applyGrip(p, c, view, dir, cam, L.scale ?? 1);
   if (c.basket && !c.hold) applyCarry(p, c, view, L.scale ?? 1);
