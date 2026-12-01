@@ -248,14 +248,14 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
   },
   ears: (c) => {   // v2: both hands clamped over the ears, wincing, head shaking (the booms)
     const p = idle(c), e = backOut(c.lf / 6), hy = SK.NECK + SK.HC - 0.02, sh = Math.sin(c.f * 0.9 + c.s);
-    p.aL = blendArm(p.aL, armIK(SK.RX * 0.86, hy, 1), e); p.aR = blendArm(p.aR, armIK(SK.RX * 0.86, hy, 1), e); p.hL = p.hR = 'open';
+    p.aL = blendArm(p.aL, armIK(SK.RX * 1.1, hy, -1), e); p.aR = blendArm(p.aR, armIK(SK.RX * 1.1, hy, -1), e);   // hands just outside the head outline, elbows out p.hL = p.hR = 'open';
     p.sq = 1 - 0.05 * e; p.tsy = 1 - 0.035 * e; p.hd = 0.07 * sh * e; p.x = 0.012 * sh * e; p.brow = 0.02 * e;
     p.lL = [0.07, 0, 0, 0.08 * e]; p.lR = [0.07, 0, 0, 0.08 * e]; p.y = -0.01 * e;
     return p;
   },
   listen: (c) => {   // v2: one hand cupped to the ear, head tilted toward the sound
     const p = idle(c), e = backOut(c.lf / 8);
-    p.aR = blendArm(p.aR, armIK(SK.RX * 0.95, SK.NECK + SK.HC, 1), e); p.hR = 'open';
+    p.aR = blendArm(p.aR, armIK(SK.RX * 1.2, SK.NECK + SK.HC, -1), e); p.hR = 'open';
     p.hd = (-0.16 + 0.02 * Math.sin(c.t * 2.3)) * e + p.hd * (1 - e); p.tilt -= 0.03 * e; p.lean = 0.03 * e; p.brow = 0.015 * e;
     return p;
   },

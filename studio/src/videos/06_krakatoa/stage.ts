@@ -8,7 +8,9 @@ export {TOTAL, shotAt};
 export type Stage = {people: PersonP[]; carts: CartP[]; extra: string[]; cars: CarP[]; meters: MeterP[]; things: Things; clock: number; nStoryCars: number};
 const SEA: V3 = [-20, 1, -160];
 /** firemen + hose cart run in from screen right on the America street, then stop (shared with set.tsx) */
-export const FIRE_PATH: [number, number, number][] = [[0, 9.5, 6.6], [88, 1.4, 8.1]];   // v2: a longer run-in
+// v2: they run in on "called the fire brigade" (in v1 the run happened during grandma's close-up, unseen) and stop before "To"
+const RUN0 = W('america', 'called') - 4, RUN1 = Math.min(RUN0 + 84, W('america', 'To') - 6);
+export const FIRE_PATH: [number, number, number][] = [[RUN0, 9.5, 6.6], [RUN1, 1.4, 8.1]];
 export function stage(f: number): Stage {
   const s = shotAt(f), lf = s.lf, P: PersonP[] = [], extra: string[] = [];
   switch (s.name) {
@@ -47,14 +49,14 @@ export function stage(f: number): Stage {
       P.push({who: 'goldman', p: [-0.6, 0, -1.4], ...seq(lf, [[0, 'think', 'neutral'], [W('globe', 'barometers'), 'point', 'surprised'], [W('globe', 'again'), 'eureka', 'shock']]), gaze: [-1.3, 1.9, -3]});
       break;
     case 'america': {
-      const red = W('america', 'red'), [fx, fz] = pathAt(FIRE_PATH, lf), run = lf < FIRE_PATH[1][0];
+      const red = W('america', 'red'), [fx, fz] = pathAt(FIRE_PATH, lf), run = lf >= RUN0 && lf < FIRE_PATH[1][0];
       // v2: grandma points up, the others react in turn, the firemen RUN in and spray at the sky
       const UP: V3 = [-1, 40, -20], ppl = W('america', 'People'), to = W('america', 'To');
       P.push({who: 'grandma', p: [-1.0, 0, 7.4], ...seq(lf, [[0, 'idle', 'neutral'], [red - 8, 'point', 'shock']]), pointUp: true, ...gazeSeq(lf, [[0, 'cam'], [red - 6, UP]])});
       P.push({who: 'shopper2', p: [-0.2, 0, 7.7], ...seq(lf, [[0, 'idle', 'neutral'], [red + 4, 'shrug', 'worried'], [ppl, 'wave', 'shock']]), ...gazeSeq(lf, [[0, 'cam'], [red + 2, UP], [ppl, [6, 1, 8]]])});
       P.push({who: 'kid', p: [0.35, 0, 7.3], ...seq(lf, [[0, 'idle', 'happy'], [red + 8, 'bounce', 'grin'], [to, 'idle', 'surprised']]), ...gazeSeq(lf, [[0, 'cam'], [red + 6, UP], [to, [fx, 1, fz]]])});
-      P.push({who: 'man', p: [fx, 0, fz], ...seq(lf, [[0, 'run', 'angry'], [FIRE_PATH[1][0], 'push', 'angry'], [to, 'push', 'proud']]), pace: run ? 1.7 : undefined, ...gazeSeq(lf, [[0, 'cam'], [to - 4, UP]])});
-      P.push({who: 'rancher', p: [fx + 0.6, 0, fz - 0.5], ...seq(lf, [[0, 'run', 'surprised'], [FIRE_PATH[1][0], 'idle', 'surprised'], [to, 'eureka', 'proud'], [W('america', 'sky'), 'shrug', 'worried']]), pace: run ? 1.7 : undefined, ...gazeSeq(lf, [[0, 'cam'], [to, UP], [W('america', 'sky'), 'cam']])});
+      P.push({who: 'man', p: [fx, 0, fz], ...seq(lf, [[0, 'idle', 'angry'], [RUN0, 'run', 'angry'], [FIRE_PATH[1][0], 'push', 'angry'], [to, 'push', 'proud']]), pace: run ? 1.7 : undefined, ...gazeSeq(lf, [[0, 'cam'], [to - 4, UP]])});
+      P.push({who: 'rancher', p: [fx + 0.6, 0, fz - 0.5], ...seq(lf, [[0, 'idle', 'surprised'], [RUN0, 'run', 'surprised'], [FIRE_PATH[1][0], 'idle', 'surprised'], [to, 'eureka', 'proud'], [W('america', 'sky'), 'shrug', 'worried']]), pace: run ? 1.7 : undefined, ...gazeSeq(lf, [[0, 'cam'], [to, UP], [W('america', 'sky'), 'cam']])});
       break; }
     case 'paper':
     case 'island':
