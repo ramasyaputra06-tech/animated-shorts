@@ -1,0 +1,757 @@
+[
+ {
+  "word": "Tsutomu",
+  "start": 0.0,
+  "end": 0.42
+ },
+ {
+  "word": "Yamaguchi",
+  "start": 0.42,
+  "end": 1.11
+ },
+ {
+  "word": "is",
+  "start": 1.11,
+  "end": 1.28
+ },
+ {
+  "word": "halfway",
+  "start": 1.28,
+  "end": 1.8
+ },
+ {
+  "word": "to",
+  "start": 1.8,
+  "end": 1.9
+ },
+ {
+  "word": "the",
+  "start": 1.9,
+  "end": 2.01
+ },
+ {
+  "word": "train",
+  "start": 2.01,
+  "end": 2.32
+ },
+ {
+  "word": "station",
+  "start": 2.32,
+  "end": 2.87
+ },
+ {
+  "word": "when",
+  "start": 2.87,
+  "end": 3.05
+ },
+ {
+  "word": "he",
+  "start": 3.05,
+  "end": 3.14
+ },
+ {
+  "word": "realizes",
+  "start": 3.14,
+  "end": 3.83
+ },
+ {
+  "word": "he",
+  "start": 3.83,
+  "end": 3.92
+ },
+ {
+  "word": "forgot",
+  "start": 3.92,
+  "end": 4.31
+ },
+ {
+  "word": "his",
+  "start": 4.31,
+  "end": 4.45
+ },
+ {
+  "word": "hanko",
+  "start": 4.45,
+  "end": 4.81
+ },
+ {
+  "word": "stamp",
+  "start": 4.81,
+  "end": 5.4
+ },
+ {
+  "word": "He",
+  "start": 5.4,
+  "end": 5.49
+ },
+ {
+  "word": "turns",
+  "start": 5.49,
+  "end": 5.81
+ },
+ {
+  "word": "back",
+  "start": 5.81,
+  "end": 6.26
+ },
+ {
+  "word": "At",
+  "start": 6.41,
+  "end": 6.58
+ },
+ {
+  "word": "8:15",
+  "start": 6.58,
+  "end": 7.22
+ },
+ {
+  "word": "a.m",
+  "start": 7.22,
+  "end": 7.74
+ },
+ {
+  "word": "high",
+  "start": 7.85,
+  "end": 8.13
+ },
+ {
+  "word": "above",
+  "start": 8.13,
+  "end": 8.42
+ },
+ {
+  "word": "Hiroshima",
+  "start": 8.42,
+  "end": 9.01
+ },
+ {
+  "word": "a",
+  "start": 9.13,
+  "end": 9.22
+ },
+ {
+  "word": "B-29",
+  "start": 9.22,
+  "end": 10.12
+ },
+ {
+  "word": "drops",
+  "start": 10.12,
+  "end": 10.49
+ },
+ {
+  "word": "two",
+  "start": 10.49,
+  "end": 10.8
+ },
+ {
+  "word": "small",
+  "start": 10.8,
+  "end": 11.17
+ },
+ {
+  "word": "parachutes",
+  "start": 11.17,
+  "end": 11.94
+ },
+ {
+  "word": "Then",
+  "start": 12.07,
+  "end": 12.6
+ },
+ {
+  "word": "the",
+  "start": 12.6,
+  "end": 12.68
+ },
+ {
+  "word": "sky",
+  "start": 12.68,
+  "end": 13.15
+ },
+ {
+  "word": "explodes",
+  "start": 13.15,
+  "end": 13.91
+ },
+ {
+  "word": "white",
+  "start": 13.91,
+  "end": 14.4
+ },
+ {
+  "word": "Three",
+  "start": 14.55,
+  "end": 14.82
+ },
+ {
+  "word": "kilometers",
+  "start": 14.82,
+  "end": 15.43
+ },
+ {
+  "word": "from",
+  "start": 15.43,
+  "end": 15.6
+ },
+ {
+  "word": "ground",
+  "start": 15.6,
+  "end": 15.91
+ },
+ {
+  "word": "zero",
+  "start": 15.91,
+  "end": 16.35
+ },
+ {
+  "word": "his",
+  "start": 16.48,
+  "end": 16.62
+ },
+ {
+  "word": "eardrums",
+  "start": 16.62,
+  "end": 17.22
+ },
+ {
+  "word": "burst",
+  "start": 17.22,
+  "end": 17.76
+ },
+ {
+  "word": "he",
+  "start": 17.76,
+  "end": 17.85
+ },
+ {
+  "word": "goes",
+  "start": 17.85,
+  "end": 18.07
+ },
+ {
+  "word": "temporarily",
+  "start": 18.07,
+  "end": 18.71
+ },
+ {
+  "word": "blind",
+  "start": 18.71,
+  "end": 19.24
+ },
+ {
+  "word": "and",
+  "start": 19.36,
+  "end": 19.47
+ },
+ {
+  "word": "his",
+  "start": 19.47,
+  "end": 19.64
+ },
+ {
+  "word": "upper",
+  "start": 19.64,
+  "end": 19.9
+ },
+ {
+  "word": "body",
+  "start": 19.9,
+  "end": 20.31
+ },
+ {
+  "word": "is",
+  "start": 20.31,
+  "end": 20.47
+ },
+ {
+  "word": "burned",
+  "start": 20.47,
+  "end": 20.98
+ },
+ {
+  "word": "He",
+  "start": 21.12,
+  "end": 21.21
+ },
+ {
+  "word": "survives",
+  "start": 21.21,
+  "end": 21.95
+ },
+ {
+  "word": "and",
+  "start": 22.05,
+  "end": 22.17
+ },
+ {
+  "word": "takes",
+  "start": 22.17,
+  "end": 22.39
+ },
+ {
+  "word": "a",
+  "start": 22.39,
+  "end": 22.44
+ },
+ {
+  "word": "train",
+  "start": 22.44,
+  "end": 22.79
+ },
+ {
+  "word": "home",
+  "start": 22.79,
+  "end": 23.1
+ },
+ {
+  "word": "to",
+  "start": 23.1,
+  "end": 23.23
+ },
+ {
+  "word": "his",
+  "start": 23.23,
+  "end": 23.38
+ },
+ {
+  "word": "hometown",
+  "start": 23.38,
+  "end": 23.96
+ },
+ {
+  "word": "Three",
+  "start": 24.13,
+  "end": 24.37
+ },
+ {
+  "word": "days",
+  "start": 24.37,
+  "end": 24.6
+ },
+ {
+  "word": "later",
+  "start": 24.6,
+  "end": 25.19
+ },
+ {
+  "word": "face",
+  "start": 25.19,
+  "end": 25.57
+ },
+ {
+  "word": "still",
+  "start": 25.57,
+  "end": 25.86
+ },
+ {
+  "word": "bandaged",
+  "start": 25.86,
+  "end": 26.5
+ },
+ {
+  "word": "he",
+  "start": 26.5,
+  "end": 26.57
+ },
+ {
+  "word": "walks",
+  "start": 26.57,
+  "end": 26.93
+ },
+ {
+  "word": "into",
+  "start": 26.93,
+  "end": 27.09
+ },
+ {
+  "word": "the",
+  "start": 27.09,
+  "end": 27.25
+ },
+ {
+  "word": "office",
+  "start": 27.25,
+  "end": 27.67
+ },
+ {
+  "word": "and",
+  "start": 27.67,
+  "end": 27.83
+ },
+ {
+  "word": "tells",
+  "start": 27.83,
+  "end": 28.11
+ },
+ {
+  "word": "his",
+  "start": 28.11,
+  "end": 28.25
+ },
+ {
+  "word": "boss",
+  "start": 28.25,
+  "end": 28.62
+ },
+ {
+  "word": "what",
+  "start": 28.62,
+  "end": 28.79
+ },
+ {
+  "word": "he",
+  "start": 28.79,
+  "end": 28.87
+ },
+ {
+  "word": "saw",
+  "start": 28.87,
+  "end": 29.32
+ },
+ {
+  "word": "one",
+  "start": 29.42,
+  "end": 29.77
+ },
+ {
+  "word": "bomb",
+  "start": 29.77,
+  "end": 30.2
+ },
+ {
+  "word": "wiped",
+  "start": 30.2,
+  "end": 30.68
+ },
+ {
+  "word": "out",
+  "start": 30.68,
+  "end": 30.91
+ },
+ {
+  "word": "an",
+  "start": 30.91,
+  "end": 31.0
+ },
+ {
+  "word": "entire",
+  "start": 31.0,
+  "end": 31.62
+ },
+ {
+  "word": "city",
+  "start": 31.62,
+  "end": 32.11
+ },
+ {
+  "word": "His",
+  "start": 32.23,
+  "end": 32.38
+ },
+ {
+  "word": "boss",
+  "start": 32.38,
+  "end": 32.7
+ },
+ {
+  "word": "doesn't",
+  "start": 32.7,
+  "end": 32.94
+ },
+ {
+  "word": "believe",
+  "start": 32.94,
+  "end": 33.25
+ },
+ {
+  "word": "it",
+  "start": 33.25,
+  "end": 33.4
+ },
+ {
+  "word": "You're",
+  "start": 33.57,
+  "end": 33.75
+ },
+ {
+  "word": "an",
+  "start": 33.75,
+  "end": 33.83
+ },
+ {
+  "word": "engineer",
+  "start": 33.83,
+  "end": 34.56
+ },
+ {
+  "word": "he",
+  "start": 34.56,
+  "end": 34.65
+ },
+ {
+  "word": "says",
+  "start": 34.65,
+  "end": 35.07
+ },
+ {
+  "word": "do",
+  "start": 35.18,
+  "end": 35.33
+ },
+ {
+  "word": "the",
+  "start": 35.33,
+  "end": 35.41
+ },
+ {
+  "word": "math",
+  "start": 35.41,
+  "end": 36.0
+ },
+ {
+  "word": "how",
+  "start": 36.0,
+  "end": 36.16
+ },
+ {
+  "word": "could",
+  "start": 36.16,
+  "end": 36.37
+ },
+ {
+  "word": "one",
+  "start": 36.37,
+  "end": 36.7
+ },
+ {
+  "word": "bomb",
+  "start": 36.7,
+  "end": 37.06
+ },
+ {
+  "word": "do",
+  "start": 37.06,
+  "end": 37.27
+ },
+ {
+  "word": "that",
+  "start": 37.27,
+  "end": 37.69
+ },
+ {
+  "word": "At",
+  "start": 37.69,
+  "end": 37.84
+ },
+ {
+  "word": "that",
+  "start": 37.84,
+  "end": 37.99
+ },
+ {
+  "word": "exact",
+  "start": 37.99,
+  "end": 38.52
+ },
+ {
+  "word": "moment",
+  "start": 38.52,
+  "end": 38.98
+ },
+ {
+  "word": "the",
+  "start": 38.98,
+  "end": 39.11
+ },
+ {
+  "word": "window",
+  "start": 39.11,
+  "end": 39.59
+ },
+ {
+  "word": "flashes",
+  "start": 39.59,
+  "end": 40.09
+ },
+ {
+  "word": "blinding",
+  "start": 40.09,
+  "end": 40.68
+ },
+ {
+  "word": "white",
+  "start": 40.68,
+  "end": 41.05
+ },
+ {
+  "word": "His",
+  "start": 41.21,
+  "end": 41.37
+ },
+ {
+  "word": "hometown",
+  "start": 41.37,
+  "end": 42.03
+ },
+ {
+  "word": "is",
+  "start": 42.03,
+  "end": 42.19
+ },
+ {
+  "word": "Nagasaki",
+  "start": 42.19,
+  "end": 42.93
+ },
+ {
+  "word": "Once",
+  "start": 43.04,
+  "end": 43.26
+ },
+ {
+  "word": "again",
+  "start": 43.26,
+  "end": 43.65
+ },
+ {
+  "word": "he's",
+  "start": 43.65,
+  "end": 43.88
+ },
+ {
+  "word": "three",
+  "start": 43.88,
+  "end": 44.15
+ },
+ {
+  "word": "kilometers",
+  "start": 44.15,
+  "end": 44.78
+ },
+ {
+  "word": "from",
+  "start": 44.78,
+  "end": 44.95
+ },
+ {
+  "word": "ground",
+  "start": 44.95,
+  "end": 45.24
+ },
+ {
+  "word": "zero",
+  "start": 45.24,
+  "end": 45.63
+ },
+ {
+  "word": "Once",
+  "start": 45.84,
+  "end": 46.02
+ },
+ {
+  "word": "again",
+  "start": 46.02,
+  "end": 46.62
+ },
+ {
+  "word": "he",
+  "start": 46.62,
+  "end": 46.71
+ },
+ {
+  "word": "survives",
+  "start": 46.71,
+  "end": 47.43
+ },
+ {
+  "word": "He",
+  "start": 47.57,
+  "end": 47.66
+ },
+ {
+  "word": "lives",
+  "start": 47.66,
+  "end": 47.96
+ },
+ {
+  "word": "to",
+  "start": 47.96,
+  "end": 48.06
+ },
+ {
+  "word": "93",
+  "start": 48.06,
+  "end": 49.02
+ },
+ {
+  "word": "the",
+  "start": 49.02,
+  "end": 49.19
+ },
+ {
+  "word": "only",
+  "start": 49.19,
+  "end": 49.54
+ },
+ {
+  "word": "person",
+  "start": 49.54,
+  "end": 49.98
+ },
+ {
+  "word": "Japan",
+  "start": 49.98,
+  "end": 50.47
+ },
+ {
+  "word": "ever",
+  "start": 50.47,
+  "end": 50.81
+ },
+ {
+  "word": "officially",
+  "start": 50.81,
+  "end": 51.36
+ },
+ {
+  "word": "recognized",
+  "start": 51.36,
+  "end": 52.01
+ },
+ {
+  "word": "as",
+  "start": 52.01,
+  "end": 52.2
+ },
+ {
+  "word": "a",
+  "start": 52.2,
+  "end": 52.23
+ },
+ {
+  "word": "survivor",
+  "start": 52.23,
+  "end": 52.85
+ },
+ {
+  "word": "of",
+  "start": 52.85,
+  "end": 52.99
+ },
+ {
+  "word": "both",
+  "start": 52.99,
+  "end": 53.41
+ },
+ {
+  "word": "atomic",
+  "start": 53.41,
+  "end": 53.84
+ },
+ {
+  "word": "bombs",
+  "start": 53.84,
+  "end": 54.37
+ }
+]

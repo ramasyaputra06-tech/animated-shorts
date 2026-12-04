@@ -1,0 +1,18 @@
+{"duration": 54.15, "level_db": -15,
+ "cuts": [0, 3.8, 9.27, 10.15, 15.4, 18.65, 24.3, 26.35, 31.95, 36.35, 38.1, 42.15, 47.7, 49.75],
+ "scenes": [
+  {"waves": 1.0, "wind": 0.8},
+  {"waves": 0.8, "wind": 0.6, "creak": 0.8},
+  {"waves": 0.45, "wind": 1.0, "creak": 0.4},
+  {"waves_in": 0.6, "creak": 1.0, "room": 0.5},
+  {"waves_in": 0.4, "creak": 0.7, "drips": 0.8, "room": 0.5},
+  {"rumble": 0.9, "drips": 0.8, "creak": 0.6, "waves_in": 0.3},
+  {"waves": 1.0, "wind": 0.5, "gulls": 0.5},
+  {"crowd": 1.0, "gulls": 0.9, "waves": 0.5},
+  {"wind": 0.9, "eerie": 0.8, "creak": 0.5, "waves": 0.4},
+  {"waves": 1.0, "wind": 0.6, "creak": 0.6},
+  {"room": 0.8, "creak": 0.4, "waves_in": 0.3},
+  {"rumble": 0.8, "drips": 0.6, "creak": 0.5, "eerie": 0.5},
+  {"gust": 1.2, "waves": 1.0, "creak": 0.7},
+  {"waves": 0.8, "wind": 0.6, "eerie": 0.9}
+ ]}

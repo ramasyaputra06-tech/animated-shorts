@@ -1,0 +1,12 @@
+[
+{"t":0.45,"sfx":"impact","db":2},{"t":2.95,"sfx":"rope_creak","db":8},{"t":4.6,"sfx":"rope_creak","db":6},
+{"t":6.3,"sfx":"whoosh_fast","db":4},{"t":7.2,"sfx":"knock_hollow","db":6},{"t":8.3,"sfx":"knock_hollow","db":5},{"t":8.84,"sfx":"pop","db":2},
+{"t":11.4,"sfx":"whoosh_soft","db":4},{"t":12.85,"sfx":"whoosh_deep","db":8},
+{"t":14.4,"sfx":"whoosh_soft","db":4},{"t":15.65,"sfx":"knock_hollow","db":8},{"t":16.25,"sfx":"knock_hollow","db":5},{"t":17.0,"sfx":"draw","db":6},{"t":17.6,"sfx":"draw","db":6},
+{"t":18.25,"sfx":"whoosh_soft","db":4},{"t":18.8,"sfx":"rope_creak","db":9},{"t":19.6,"sfx":"wheel_creak","db":7},{"t":20.4,"sfx":"rope_creak","db":9},{"t":21.5,"sfx":"rope_creak","db":8},
+{"t":22.4,"sfx":"whoosh_deep","db":6},{"t":23.6,"sfx":"rope_creak","db":8},{"t":24.9,"sfx":"wheel_creak","db":7},{"t":25.7,"sfx":"roll","db":7},{"t":26.3,"sfx":"whoosh_deep","db":6},
+{"t":27.1,"sfx":"whoosh_fast","db":4},{"t":28.23,"sfx":"stamp","db":3},{"t":31.68,"sfx":"heart","db":10},{"t":32.15,"sfx":"heart","db":8},
+{"t":32.4,"sfx":"whoosh_deep","db":5},{"t":32.82,"sfx":"pop","db":2},{"t":36.95,"sfx":"ping","db":4},
+{"t":39.1,"sfx":"whoosh_fast","db":4},{"t":39.5,"sfx":"draw","db":7},{"t":40.3,"sfx":"draw","db":7},{"t":41.1,"sfx":"blast","db":1},{"t":41.5,"sfx":"blast","db":-1},{"t":41.9,"sfx":"blast","db":1},{"t":42.2,"sfx":"blast","db":-1},
+{"t":42.65,"sfx":"whoosh_fast","db":4},{"t":42.9,"sfx":"blast","db":4},{"t":43.6,"sfx":"blast","db":3},{"t":44.05,"sfx":"impact","db":6},{"t":44.3,"sfx":"sand","db":8},{"t":44.68,"sfx":"blast","db":5},{"t":45.35,"sfx":"whoosh_soft","db":4}
+]

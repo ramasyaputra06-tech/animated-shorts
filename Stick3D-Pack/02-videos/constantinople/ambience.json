@@ -1,0 +1,4 @@
+{"duration": 49.6, "cuts": [0, 6.35, 11.45, 14.45, 18.3, 22.45, 27.15, 32.45, 39.15, 42.7, 49.6], "level_db": -15,
+ "scenes": [{"waves": 0.8, "wind": 0.5, "gulls": 0.4}, {"waves": 0.6, "crowd": 0.5, "gulls": 0.3}, {"wind": 0.4}, {"wind": 0.5, "crowd": 0.45},
+  {"crickets": 0.6, "fire": 0.5, "crowd": 0.45, "waves": 0.3}, {"wind": 0.6, "crickets": 0.5, "fire": 0.3}, {"wind": 0.5, "gulls": 0.4, "waves": 0.5},
+  {"waves": 0.6, "wind": 0.5, "gulls": 0.4}, {"room": 0.5, "fire": 0.3}, {"rumble": 1.0, "fire": 0.6, "wind": 0.5}]}

@@ -1,0 +1,787 @@
+[
+ {
+  "word": "A",
+  "start": 0.08,
+  "end": 0.14
+ },
+ {
+  "word": "blade",
+  "start": 0.14,
+  "end": 0.56
+ },
+ {
+  "word": "touches",
+  "start": 0.56,
+  "end": 0.96
+ },
+ {
+  "word": "Pharaoh",
+  "start": 0.96,
+  "end": 1.31
+ },
+ {
+  "word": "Ramesses",
+  "start": 1.31,
+  "end": 1.9
+ },
+ {
+  "word": "III's",
+  "start": 1.9,
+  "end": 2.44
+ },
+ {
+  "word": "throat",
+  "start": 2.44,
+  "end": 2.93
+ },
+ {
+  "word": "It",
+  "start": 3.04,
+  "end": 3.15
+ },
+ {
+  "word": "happens",
+  "start": 3.15,
+  "end": 3.57
+ },
+ {
+  "word": "inside",
+  "start": 3.57,
+  "end": 4.02
+ },
+ {
+  "word": "the",
+  "start": 4.02,
+  "end": 4.09
+ },
+ {
+  "word": "royal",
+  "start": 4.09,
+  "end": 4.45
+ },
+ {
+  "word": "harem",
+  "start": 4.45,
+  "end": 4.9
+ },
+ {
+  "word": "at",
+  "start": 4.9,
+  "end": 5.02
+ },
+ {
+  "word": "Medinet",
+  "start": 5.02,
+  "end": 5.44
+ },
+ {
+  "word": "Habu",
+  "start": 5.44,
+  "end": 5.89
+ },
+ {
+  "word": "One",
+  "start": 6.03,
+  "end": 6.35
+ },
+ {
+  "word": "cut",
+  "start": 6.35,
+  "end": 6.81
+ },
+ {
+  "word": "straight",
+  "start": 6.81,
+  "end": 7.26
+ },
+ {
+  "word": "down",
+  "start": 7.26,
+  "end": 7.56
+ },
+ {
+  "word": "to",
+  "start": 7.56,
+  "end": 7.64
+ },
+ {
+  "word": "the",
+  "start": 7.64,
+  "end": 7.74
+ },
+ {
+  "word": "bone",
+  "start": 7.74,
+  "end": 8.15
+ },
+ {
+  "word": "At",
+  "start": 8.34,
+  "end": 8.46
+ },
+ {
+  "word": "the",
+  "start": 8.46,
+  "end": 8.53
+ },
+ {
+  "word": "same",
+  "start": 8.53,
+  "end": 8.88
+ },
+ {
+  "word": "moment",
+  "start": 8.88,
+  "end": 9.33
+ },
+ {
+  "word": "another",
+  "start": 9.47,
+  "end": 9.85
+ },
+ {
+  "word": "blade",
+  "start": 9.85,
+  "end": 10.18
+ },
+ {
+  "word": "takes",
+  "start": 10.18,
+  "end": 10.47
+ },
+ {
+  "word": "off",
+  "start": 10.47,
+  "end": 10.64
+ },
+ {
+  "word": "his",
+  "start": 10.64,
+  "end": 10.8
+ },
+ {
+  "word": "big",
+  "start": 10.8,
+  "end": 11.06
+ },
+ {
+  "word": "toe",
+  "start": 11.06,
+  "end": 11.54
+ },
+ {
+  "word": "The",
+  "start": 11.66,
+  "end": 11.72
+ },
+ {
+  "word": "mastermind",
+  "start": 11.72,
+  "end": 12.42
+ },
+ {
+  "word": "is",
+  "start": 12.42,
+  "end": 12.7
+ },
+ {
+  "word": "Tiye",
+  "start": 12.7,
+  "end": 13.3
+ },
+ {
+  "word": "one",
+  "start": 13.3,
+  "end": 13.4
+ },
+ {
+  "word": "of",
+  "start": 13.4,
+  "end": 13.48
+ },
+ {
+  "word": "the",
+  "start": 13.48,
+  "end": 13.56
+ },
+ {
+  "word": "king's",
+  "start": 13.56,
+  "end": 13.93
+ },
+ {
+  "word": "wives",
+  "start": 13.93,
+  "end": 14.61
+ },
+ {
+  "word": "She",
+  "start": 14.61,
+  "end": 14.8
+ },
+ {
+  "word": "wants",
+  "start": 14.8,
+  "end": 15.06
+ },
+ {
+  "word": "her",
+  "start": 15.06,
+  "end": 15.18
+ },
+ {
+  "word": "son",
+  "start": 15.18,
+  "end": 15.79
+ },
+ {
+  "word": "Prince",
+  "start": 15.79,
+  "end": 16.06
+ },
+ {
+  "word": "Pentawer",
+  "start": 16.06,
+  "end": 16.71
+ },
+ {
+  "word": "on",
+  "start": 16.71,
+  "end": 16.85
+ },
+ {
+  "word": "the",
+  "start": 16.85,
+  "end": 16.92
+ },
+ {
+  "word": "throne",
+  "start": 16.92,
+  "end": 17.39
+ },
+ {
+  "word": "The",
+  "start": 17.59,
+  "end": 17.67
+ },
+ {
+  "word": "king",
+  "start": 17.67,
+  "end": 17.99
+ },
+ {
+  "word": "dies",
+  "start": 17.99,
+  "end": 18.58
+ },
+ {
+  "word": "but",
+  "start": 18.58,
+  "end": 18.72
+ },
+ {
+  "word": "the",
+  "start": 18.72,
+  "end": 18.8
+ },
+ {
+  "word": "coup",
+  "start": 18.8,
+  "end": 19.12
+ },
+ {
+  "word": "fails",
+  "start": 19.12,
+  "end": 19.74
+ },
+ {
+  "word": "The",
+  "start": 19.74,
+  "end": 19.94
+ },
+ {
+  "word": "crown",
+  "start": 19.94,
+  "end": 20.3
+ },
+ {
+  "word": "passes",
+  "start": 20.3,
+  "end": 20.72
+ },
+ {
+  "word": "to",
+  "start": 20.72,
+  "end": 20.8
+ },
+ {
+  "word": "Ramesses",
+  "start": 20.8,
+  "end": 21.38
+ },
+ {
+  "word": "IV",
+  "start": 21.38,
+  "end": 22.09
+ },
+ {
+  "word": "and",
+  "start": 22.09,
+  "end": 22.2
+ },
+ {
+  "word": "the",
+  "start": 22.2,
+  "end": 22.26
+ },
+ {
+  "word": "plotters",
+  "start": 22.26,
+  "end": 22.8
+ },
+ {
+  "word": "are",
+  "start": 22.8,
+  "end": 22.9
+ },
+ {
+  "word": "dragged",
+  "start": 22.9,
+  "end": 23.33
+ },
+ {
+  "word": "to",
+  "start": 23.33,
+  "end": 23.41
+ },
+ {
+  "word": "trial",
+  "start": 23.41,
+  "end": 23.92
+ },
+ {
+  "word": "Pentawer",
+  "start": 24.04,
+  "end": 24.59
+ },
+ {
+  "word": "is",
+  "start": 24.59,
+  "end": 24.73
+ },
+ {
+  "word": "left",
+  "start": 24.73,
+  "end": 24.99
+ },
+ {
+  "word": "to",
+  "start": 24.99,
+  "end": 25.07
+ },
+ {
+  "word": "take",
+  "start": 25.07,
+  "end": 25.3
+ },
+ {
+  "word": "his",
+  "start": 25.3,
+  "end": 25.48
+ },
+ {
+  "word": "own",
+  "start": 25.48,
+  "end": 25.7
+ },
+ {
+  "word": "life",
+  "start": 25.7,
+  "end": 26.2
+ },
+ {
+  "word": "Then",
+  "start": 26.37,
+  "end": 26.84
+ },
+ {
+  "word": "the",
+  "start": 26.84,
+  "end": 26.97
+ },
+ {
+  "word": "embalmers",
+  "start": 26.97,
+  "end": 27.52
+ },
+ {
+  "word": "do",
+  "start": 27.52,
+  "end": 27.68
+ },
+ {
+  "word": "something",
+  "start": 27.68,
+  "end": 28.06
+ },
+ {
+  "word": "strange",
+  "start": 28.06,
+  "end": 28.76
+ },
+ {
+  "word": "They",
+  "start": 28.89,
+  "end": 28.99
+ },
+ {
+  "word": "slip",
+  "start": 28.99,
+  "end": 29.34
+ },
+ {
+  "word": "an",
+  "start": 29.34,
+  "end": 29.53
+ },
+ {
+  "word": "Eye",
+  "start": 29.53,
+  "end": 29.76
+ },
+ {
+  "word": "of",
+  "start": 29.76,
+  "end": 29.88
+ },
+ {
+  "word": "Horus",
+  "start": 29.88,
+  "end": 30.35
+ },
+ {
+  "word": "amulet",
+  "start": 30.35,
+  "end": 30.79
+ },
+ {
+  "word": "into",
+  "start": 30.79,
+  "end": 31.04
+ },
+ {
+  "word": "the",
+  "start": 31.04,
+  "end": 31.14
+ },
+ {
+  "word": "wound",
+  "start": 31.14,
+  "end": 31.66
+ },
+ {
+  "word": "and",
+  "start": 31.66,
+  "end": 31.81
+ },
+ {
+  "word": "wrap",
+  "start": 31.81,
+  "end": 32.12
+ },
+ {
+  "word": "the",
+  "start": 32.12,
+  "end": 32.2
+ },
+ {
+  "word": "king's",
+  "start": 32.2,
+  "end": 32.57
+ },
+ {
+  "word": "neck",
+  "start": 32.57,
+  "end": 32.88
+ },
+ {
+  "word": "in",
+  "start": 32.88,
+  "end": 33.03
+ },
+ {
+  "word": "thick",
+  "start": 33.03,
+  "end": 33.38
+ },
+ {
+  "word": "layers",
+  "start": 33.38,
+  "end": 33.77
+ },
+ {
+  "word": "of",
+  "start": 33.77,
+  "end": 33.91
+ },
+ {
+  "word": "linen",
+  "start": 33.91,
+  "end": 34.3
+ },
+ {
+  "word": "For",
+  "start": 34.43,
+  "end": 34.63
+ },
+ {
+  "word": "over",
+  "start": 34.63,
+  "end": 34.81
+ },
+ {
+  "word": "3000",
+  "start": 34.81,
+  "end": 35.74
+ },
+ {
+  "word": "years",
+  "start": 35.74,
+  "end": 36.26
+ },
+ {
+  "word": "the",
+  "start": 36.26,
+  "end": 36.41
+ },
+ {
+  "word": "world",
+  "start": 36.41,
+  "end": 36.71
+ },
+ {
+  "word": "believes",
+  "start": 36.71,
+  "end": 37.13
+ },
+ {
+  "word": "Ramesses",
+  "start": 37.13,
+  "end": 37.66
+ },
+ {
+  "word": "III",
+  "start": 37.66,
+  "end": 38.23
+ },
+ {
+  "word": "died",
+  "start": 38.23,
+  "end": 38.48
+ },
+ {
+  "word": "peacefully",
+  "start": 38.48,
+  "end": 39.15
+ },
+ {
+  "word": "Then",
+  "start": 39.29,
+  "end": 39.75
+ },
+ {
+  "word": "in",
+  "start": 39.75,
+  "end": 39.92
+ },
+ {
+  "word": "2012",
+  "start": 39.92,
+  "end": 40.7
+ },
+ {
+  "word": "a",
+  "start": 40.82,
+  "end": 40.89
+ },
+ {
+  "word": "CT",
+  "start": 40.89,
+  "end": 41.41
+ },
+ {
+  "word": "scan",
+  "start": 41.41,
+  "end": 41.79
+ },
+ {
+  "word": "sees",
+  "start": 41.79,
+  "end": 42.18
+ },
+ {
+  "word": "through",
+  "start": 42.18,
+  "end": 42.46
+ },
+ {
+  "word": "the",
+  "start": 42.46,
+  "end": 42.54
+ },
+ {
+  "word": "bandages",
+  "start": 42.54,
+  "end": 43.23
+ },
+ {
+  "word": "and",
+  "start": 43.23,
+  "end": 43.37
+ },
+ {
+  "word": "finds",
+  "start": 43.37,
+  "end": 43.69
+ },
+ {
+  "word": "a",
+  "start": 43.69,
+  "end": 43.73
+ },
+ {
+  "word": "gash",
+  "start": 43.73,
+  "end": 44.2
+ },
+ {
+  "word": "seven",
+  "start": 44.2,
+  "end": 44.65
+ },
+ {
+  "word": "centimeters",
+  "start": 44.65,
+  "end": 45.25
+ },
+ {
+  "word": "wide",
+  "start": 45.25,
+  "end": 45.7
+ },
+ {
+  "word": "Nearby",
+  "start": 45.84,
+  "end": 46.42
+ },
+ {
+  "word": "lies",
+  "start": 46.42,
+  "end": 46.73
+ },
+ {
+  "word": "a",
+  "start": 46.73,
+  "end": 46.77
+ },
+ {
+  "word": "nameless",
+  "start": 46.77,
+  "end": 47.34
+ },
+ {
+  "word": "young",
+  "start": 47.34,
+  "end": 47.55
+ },
+ {
+  "word": "man",
+  "start": 47.55,
+  "end": 47.95
+ },
+ {
+  "word": "wrapped",
+  "start": 48.08,
+  "end": 48.34
+ },
+ {
+  "word": "in",
+  "start": 48.34,
+  "end": 48.49
+ },
+ {
+  "word": "goatskin",
+  "start": 48.49,
+  "end": 49.23
+ },
+ {
+  "word": "a",
+  "start": 49.23,
+  "end": 49.28
+ },
+ {
+  "word": "material",
+  "start": 49.28,
+  "end": 49.79
+ },
+ {
+  "word": "considered",
+  "start": 49.79,
+  "end": 50.34
+ },
+ {
+  "word": "impure",
+  "start": 50.34,
+  "end": 50.97
+ },
+ {
+  "word": "His",
+  "start": 51.08,
+  "end": 51.25
+ },
+ {
+  "word": "mouth",
+  "start": 51.25,
+  "end": 51.63
+ },
+ {
+  "word": "is",
+  "start": 51.63,
+  "end": 51.75
+ },
+ {
+  "word": "still",
+  "start": 51.75,
+  "end": 52.16
+ },
+ {
+  "word": "wide",
+  "start": 52.16,
+  "end": 52.48
+ },
+ {
+  "word": "open",
+  "start": 52.48,
+  "end": 52.88
+ },
+ {
+  "word": "as",
+  "start": 52.99,
+  "end": 53.13
+ },
+ {
+  "word": "if",
+  "start": 53.13,
+  "end": 53.25
+ },
+ {
+  "word": "he's",
+  "start": 53.25,
+  "end": 53.37
+ },
+ {
+  "word": "screaming",
+  "start": 53.37,
+  "end": 54.02
+ }
+]

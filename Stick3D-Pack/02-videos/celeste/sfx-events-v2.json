@@ -1,0 +1,367 @@
+[
+{
+"t": 4.4,
+"sfx": "rope_creak",
+"db": 10
+},
+{
+"t": 4.75,
+"sfx": "rope_creak",
+"db": 10
+},
+{
+"t": 5.1,
+"sfx": "rope_creak",
+"db": 10
+},
+{
+"t": 5.95,
+"sfx": "impact",
+"db": -9
+},
+{
+"t": 5.95,
+"sfx": "hop",
+"db": 11
+},
+{
+"t": 6.201,
+"sfx": "step_wood",
+"db": 9
+},
+{
+"t": 6.452,
+"sfx": "step_wood",
+"db": 9
+},
+{
+"t": 6.9,
+"sfx": "wheel_creak",
+"db": 10
+},
+{
+"t": 10.4,
+"sfx": "ladder_step",
+"db": 9
+},
+{
+"t": 10.62,
+"sfx": "ladder_step",
+"db": 9
+},
+{
+"t": 10.84,
+"sfx": "ladder_step",
+"db": 9
+},
+{
+"t": 11.06,
+"sfx": "ladder_step",
+"db": 9
+},
+{
+"t": 11.35,
+"sfx": "lantern_creak",
+"db": 7
+},
+{
+"t": 11.543,
+"sfx": "step_wood",
+"db": 9
+},
+{
+"t": 11.835,
+"sfx": "step_wood",
+"db": 9
+},
+{
+"t": 12.128,
+"sfx": "step_wood",
+"db": 9
+},
+{
+"t": 15.35,
+"sfx": "whoosh",
+"db": -5
+},
+{
+"t": 15.65,
+"sfx": "tick",
+"db": -6
+},
+{
+"t": 17.42,
+"sfx": "knock_hollow",
+"db": 12
+},
+{
+"t": 18.85,
+"sfx": "lantern_creak",
+"db": 8
+},
+{
+"t": 19.9,
+"sfx": "roll",
+"db": -7
+},
+{
+"t": 24.25,
+"sfx": "whoosh",
+"db": -5
+},
+{
+"t": 25.19,
+"sfx": "chime",
+"db": -6
+},
+{
+"t": 30.92,
+"sfx": "hop",
+"db": 5
+},
+{
+"t": 31.35,
+"sfx": "hop",
+"db": 9
+},
+{
+"t": 32.05,
+"sfx": "vanish",
+"db": 10
+},
+{
+"t": 36.3,
+"sfx": "whoosh",
+"db": -5
+},
+{
+"t": 36.5,
+"sfx": "rope_creak",
+"db": 9
+},
+{
+"t": 37.45,
+"sfx": "rope_creak",
+"db": 8
+},
+{
+"t": 38.3,
+"sfx": "draw",
+"db": -6
+},
+{
+"t": 39.75,
+"sfx": "page_flip",
+"db": 8
+},
+{
+"t": 40.05,
+"sfx": "page_flip",
+"db": 8
+},
+{
+"t": 40.35,
+"sfx": "page_flip",
+"db": 8
+},
+{
+"t": 40.65,
+"sfx": "page_flip",
+"db": 8
+},
+{
+"t": 41.05,
+"sfx": "pop",
+"db": -5
+},
+{
+"t": 42.4,
+"sfx": "knock_hollow",
+"db": 5
+},
+{
+"t": 42.56,
+"sfx": "knock_hollow",
+"db": 5
+},
+{
+"t": 42.72,
+"sfx": "knock_hollow",
+"db": 5
+},
+{
+"t": 42.88,
+"sfx": "knock_hollow",
+"db": 5
+},
+{
+"t": 43.04,
+"sfx": "knock_hollow",
+"db": 5
+},
+{
+"t": 43.2,
+"sfx": "knock_hollow",
+"db": 5
+},
+{
+"t": 43.36,
+"sfx": "knock_hollow",
+"db": 5
+},
+{
+"t": 43.52,
+"sfx": "knock_hollow",
+"db": 5
+},
+{
+"t": 43.68,
+"sfx": "knock_hollow",
+"db": 5
+},
+{
+"t": 44.8,
+"sfx": "hiss",
+"db": 7
+},
+{
+"t": 44.845,
+"sfx": "step_wood",
+"db": 10
+},
+{
+"t": 45.089,
+"sfx": "step_wood",
+"db": 10
+},
+{
+"t": 45.334,
+"sfx": "step_wood",
+"db": 10
+},
+{
+"t": 45.6,
+"sfx": "sniff",
+"db": 13
+},
+{
+"t": 46.9,
+"sfx": "impact",
+"db": -4
+},
+{
+"t": 47.65,
+"sfx": "whoosh",
+"db": -5
+},
+{
+"t": 48.137,
+"sfx": "step_wood",
+"db": 4
+},
+{
+"t": 48.153,
+"sfx": "step_wood",
+"db": 4
+},
+{
+"t": 48.173,
+"sfx": "step_wood",
+"db": 4
+},
+{
+"t": 48.223,
+"sfx": "step_wood",
+"db": 4
+},
+{
+"t": 48.37,
+"sfx": "hop",
+"db": 2
+},
+{
+"t": 48.484,
+"sfx": "step_wood",
+"db": 4
+},
+{
+"t": 48.547,
+"sfx": "step_wood",
+"db": 4
+},
+{
+"t": 48.616,
+"sfx": "step_wood",
+"db": 4
+},
+{
+"t": 48.746,
+"sfx": "step_wood",
+"db": 4
+},
+{
+"t": 48.831,
+"sfx": "step_wood",
+"db": 4
+},
+{
+"t": 48.94,
+"sfx": "step_wood",
+"db": 4
+},
+{
+"t": 49.039,
+"sfx": "hop",
+"db": 2
+},
+{
+"t": 49.059,
+"sfx": "step_wood",
+"db": 4
+},
+{
+"t": 49.178,
+"sfx": "step_wood",
+"db": 4
+},
+{
+"t": 49.269,
+"sfx": "step_wood",
+"db": 4
+},
+{
+"t": 49.333,
+"sfx": "step_wood",
+"db": 4
+},
+{
+"t": 49.502,
+"sfx": "step_wood",
+"db": 4
+},
+{
+"t": 49.525,
+"sfx": "step_wood",
+"db": 4
+},
+{
+"t": 49.709,
+"sfx": "hop",
+"db": 2
+},
+{
+"t": 49.726,
+"sfx": "step_wood",
+"db": 4
+},
+{
+"t": 51.313,
+"sfx": "splash",
+"db": 9
+},
+{
+"t": 53.407,
+"sfx": "splash",
+"db": 9
+}
+]

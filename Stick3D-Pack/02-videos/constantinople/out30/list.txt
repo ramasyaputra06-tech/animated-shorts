@@ -1,0 +1,8 @@
+file '/home/user/pack/Stick3D-Pack/02-videos/constantinople/out30/part_00_0-185.mp4'
+file '/home/user/pack/Stick3D-Pack/02-videos/constantinople/out30/part_01_186-371.mp4'
+file '/home/user/pack/Stick3D-Pack/02-videos/constantinople/out30/part_02_372-557.mp4'
+file '/home/user/pack/Stick3D-Pack/02-videos/constantinople/out30/part_03_558-743.mp4'
+file '/home/user/pack/Stick3D-Pack/02-videos/constantinople/out30/part_04_744-929.mp4'
+file '/home/user/pack/Stick3D-Pack/02-videos/constantinople/out30/part_05_930-1115.mp4'
+file '/home/user/pack/Stick3D-Pack/02-videos/constantinople/out30/part_06_1116-1301.mp4'
+file '/home/user/pack/Stick3D-Pack/02-videos/constantinople/out30/part_07_1302-1488.mp4'

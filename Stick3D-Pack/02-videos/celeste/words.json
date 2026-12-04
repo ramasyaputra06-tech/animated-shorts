@@ -1,0 +1,782 @@
+[
+ {
+  "word": "December",
+  "start": 0.0,
+  "end": 0.72
+ },
+ {
+  "word": "1872",
+  "start": 0.72,
+  "end": 1.96
+ },
+ {
+  "word": "The",
+  "start": 2.2,
+  "end": 2.4
+ },
+ {
+  "word": "Atlantic",
+  "start": 2.4,
+  "end": 3.01
+ },
+ {
+  "word": "Ocean",
+  "start": 3.01,
+  "end": 3.58
+ },
+ {
+  "word": "A",
+  "start": 3.86,
+  "end": 3.91
+ },
+ {
+  "word": "sailor",
+  "start": 3.91,
+  "end": 4.42
+ },
+ {
+  "word": "climbs",
+  "start": 4.42,
+  "end": 4.87
+ },
+ {
+  "word": "aboard",
+  "start": 4.87,
+  "end": 5.14
+ },
+ {
+  "word": "a",
+  "start": 5.14,
+  "end": 5.18
+ },
+ {
+  "word": "ship",
+  "start": 5.18,
+  "end": 5.6
+ },
+ {
+  "word": "that",
+  "start": 5.6,
+  "end": 5.74
+ },
+ {
+  "word": "has",
+  "start": 5.74,
+  "end": 5.88
+ },
+ {
+  "word": "been",
+  "start": 5.88,
+  "end": 6.06
+ },
+ {
+  "word": "drifting",
+  "start": 6.06,
+  "end": 6.69
+ },
+ {
+  "word": "with",
+  "start": 6.69,
+  "end": 6.87
+ },
+ {
+  "word": "nobody",
+  "start": 6.87,
+  "end": 7.44
+ },
+ {
+  "word": "at",
+  "start": 7.44,
+  "end": 7.54
+ },
+ {
+  "word": "the",
+  "start": 7.54,
+  "end": 7.61
+ },
+ {
+  "word": "wheel",
+  "start": 7.61,
+  "end": 8.05
+ },
+ {
+  "word": "He",
+  "start": 8.28,
+  "end": 8.38
+ },
+ {
+  "word": "calls",
+  "start": 8.38,
+  "end": 8.75
+ },
+ {
+  "word": "out",
+  "start": 8.75,
+  "end": 9.06
+ },
+ {
+  "word": "Silence",
+  "start": 9.27,
+  "end": 9.94
+ },
+ {
+  "word": "He",
+  "start": 10.22,
+  "end": 10.33
+ },
+ {
+  "word": "searches",
+  "start": 10.33,
+  "end": 10.79
+ },
+ {
+  "word": "below",
+  "start": 10.79,
+  "end": 11.08
+ },
+ {
+  "word": "deck",
+  "start": 11.08,
+  "end": 11.5
+ },
+ {
+  "word": "The",
+  "start": 11.71,
+  "end": 11.79
+ },
+ {
+  "word": "cabins",
+  "start": 11.79,
+  "end": 12.29
+ },
+ {
+  "word": "are",
+  "start": 12.29,
+  "end": 12.37
+ },
+ {
+  "word": "tidy",
+  "start": 12.37,
+  "end": 12.9
+ },
+ {
+  "word": "The",
+  "start": 13.07,
+  "end": 13.14
+ },
+ {
+  "word": "crew's",
+  "start": 13.14,
+  "end": 13.51
+ },
+ {
+  "word": "belongings",
+  "start": 13.51,
+  "end": 14.15
+ },
+ {
+  "word": "are",
+  "start": 14.15,
+  "end": 14.22
+ },
+ {
+  "word": "still",
+  "start": 14.22,
+  "end": 14.59
+ },
+ {
+  "word": "in",
+  "start": 14.59,
+  "end": 14.71
+ },
+ {
+  "word": "place",
+  "start": 14.71,
+  "end": 15.23
+ },
+ {
+  "word": "There",
+  "start": 15.43,
+  "end": 15.56
+ },
+ {
+  "word": "are",
+  "start": 15.56,
+  "end": 15.65
+ },
+ {
+  "word": "six",
+  "start": 15.65,
+  "end": 16.11
+ },
+ {
+  "word": "months",
+  "start": 16.11,
+  "end": 16.49
+ },
+ {
+  "word": "of",
+  "start": 16.49,
+  "end": 16.59
+ },
+ {
+  "word": "food",
+  "start": 16.59,
+  "end": 17.03
+ },
+ {
+  "word": "and",
+  "start": 17.03,
+  "end": 17.17
+ },
+ {
+  "word": "fresh",
+  "start": 17.17,
+  "end": 17.51
+ },
+ {
+  "word": "water",
+  "start": 17.51,
+  "end": 17.91
+ },
+ {
+  "word": "on",
+  "start": 17.91,
+  "end": 18.07
+ },
+ {
+  "word": "board",
+  "start": 18.07,
+  "end": 18.48
+ },
+ {
+  "word": "In",
+  "start": 18.7,
+  "end": 18.82
+ },
+ {
+  "word": "the",
+  "start": 18.82,
+  "end": 18.89
+ },
+ {
+  "word": "hold",
+  "start": 18.89,
+  "end": 19.51
+ },
+ {
+  "word": "more",
+  "start": 19.51,
+  "end": 19.66
+ },
+ {
+  "word": "than",
+  "start": 19.66,
+  "end": 19.85
+ },
+ {
+  "word": "seventeen",
+  "start": 19.85,
+  "end": 20.53
+ },
+ {
+  "word": "hundred",
+  "start": 20.53,
+  "end": 21.11
+ },
+ {
+  "word": "barrels",
+  "start": 21.11,
+  "end": 21.51
+ },
+ {
+  "word": "of",
+  "start": 21.51,
+  "end": 21.6
+ },
+ {
+  "word": "alcohol",
+  "start": 21.6,
+  "end": 22.22
+ },
+ {
+  "word": "almost",
+  "start": 22.34,
+  "end": 22.69
+ },
+ {
+  "word": "all",
+  "start": 22.69,
+  "end": 22.98
+ },
+ {
+  "word": "of",
+  "start": 22.98,
+  "end": 23.09
+ },
+ {
+  "word": "them",
+  "start": 23.09,
+  "end": 23.35
+ },
+ {
+  "word": "untouched",
+  "start": 23.35,
+  "end": 24.09
+ },
+ {
+  "word": "The",
+  "start": 24.33,
+  "end": 24.41
+ },
+ {
+  "word": "ship",
+  "start": 24.41,
+  "end": 24.96
+ },
+ {
+  "word": "is",
+  "start": 24.96,
+  "end": 25.09
+ },
+ {
+  "word": "the",
+  "start": 25.09,
+  "end": 25.19
+ },
+ {
+  "word": "Mary",
+  "start": 25.19,
+  "end": 25.56
+ },
+ {
+  "word": "Celeste",
+  "start": 25.56,
+  "end": 26.2
+ },
+ {
+  "word": "Ten",
+  "start": 26.39,
+  "end": 26.68
+ },
+ {
+  "word": "people",
+  "start": 26.68,
+  "end": 27.05
+ },
+ {
+  "word": "sailed",
+  "start": 27.05,
+  "end": 27.43
+ },
+ {
+  "word": "on",
+  "start": 27.43,
+  "end": 27.59
+ },
+ {
+  "word": "her",
+  "start": 27.59,
+  "end": 27.73
+ },
+ {
+  "word": "from",
+  "start": 27.73,
+  "end": 27.92
+ },
+ {
+  "word": "New",
+  "start": 27.92,
+  "end": 28.09
+ },
+ {
+  "word": "York",
+  "start": 28.09,
+  "end": 28.5
+ },
+ {
+  "word": "including",
+  "start": 28.61,
+  "end": 29.05
+ },
+ {
+  "word": "the",
+  "start": 29.05,
+  "end": 29.13
+ },
+ {
+  "word": "captain",
+  "start": 29.13,
+  "end": 29.7
+ },
+ {
+  "word": "his",
+  "start": 29.79,
+  "end": 29.98
+ },
+ {
+  "word": "wife",
+  "start": 29.98,
+  "end": 30.42
+ },
+ {
+  "word": "and",
+  "start": 30.42,
+  "end": 30.63
+ },
+ {
+  "word": "their",
+  "start": 30.63,
+  "end": 30.74
+ },
+ {
+  "word": "two-year-old",
+  "start": 30.74,
+  "end": 31.34
+ },
+ {
+  "word": "daughter",
+  "start": 31.34,
+  "end": 31.82
+ },
+ {
+  "word": "Every",
+  "start": 32.02,
+  "end": 32.39
+ },
+ {
+  "word": "single",
+  "start": 32.39,
+  "end": 32.79
+ },
+ {
+  "word": "one",
+  "start": 32.79,
+  "end": 33.02
+ },
+ {
+  "word": "of",
+  "start": 33.02,
+  "end": 33.14
+ },
+ {
+  "word": "them",
+  "start": 33.14,
+  "end": 33.41
+ },
+ {
+  "word": "is",
+  "start": 33.55,
+  "end": 33.72
+ },
+ {
+  "word": "gone",
+  "start": 33.72,
+  "end": 34.2
+ },
+ {
+  "word": "No",
+  "start": 34.44,
+  "end": 34.61
+ },
+ {
+  "word": "blood",
+  "start": 34.61,
+  "end": 35.03
+ },
+ {
+  "word": "No",
+  "start": 35.16,
+  "end": 35.37
+ },
+ {
+  "word": "sign",
+  "start": 35.37,
+  "end": 35.68
+ },
+ {
+  "word": "of",
+  "start": 35.68,
+  "end": 35.78
+ },
+ {
+  "word": "a",
+  "start": 35.78,
+  "end": 35.83
+ },
+ {
+  "word": "fight",
+  "start": 35.83,
+  "end": 36.26
+ },
+ {
+  "word": "Just",
+  "start": 36.43,
+  "end": 36.68
+ },
+ {
+  "word": "one",
+  "start": 36.68,
+  "end": 36.98
+ },
+ {
+  "word": "missing",
+  "start": 36.98,
+  "end": 37.38
+ },
+ {
+  "word": "lifeboat",
+  "start": 37.38,
+  "end": 38.12
+ },
+ {
+  "word": "and",
+  "start": 38.12,
+  "end": 38.26
+ },
+ {
+  "word": "a",
+  "start": 38.26,
+  "end": 38.3
+ },
+ {
+  "word": "final",
+  "start": 38.3,
+  "end": 38.78
+ },
+ {
+  "word": "log",
+  "start": 38.78,
+  "end": 39.08
+ },
+ {
+  "word": "entry",
+  "start": 39.08,
+  "end": 39.4
+ },
+ {
+  "word": "made",
+  "start": 39.4,
+  "end": 39.7
+ },
+ {
+  "word": "more",
+  "start": 39.7,
+  "end": 39.87
+ },
+ {
+  "word": "than",
+  "start": 39.87,
+  "end": 40.01
+ },
+ {
+  "word": "a",
+  "start": 40.01,
+  "end": 40.04
+ },
+ {
+  "word": "week",
+  "start": 40.04,
+  "end": 40.41
+ },
+ {
+  "word": "earlier",
+  "start": 40.41,
+  "end": 40.99
+ },
+ {
+  "word": "near",
+  "start": 40.99,
+  "end": 41.21
+ },
+ {
+  "word": "the",
+  "start": 41.21,
+  "end": 41.36
+ },
+ {
+  "word": "Azores",
+  "start": 41.36,
+  "end": 42.0
+ },
+ {
+  "word": "Nine",
+  "start": 42.22,
+  "end": 42.54
+ },
+ {
+  "word": "of",
+  "start": 42.54,
+  "end": 42.64
+ },
+ {
+  "word": "those",
+  "start": 42.64,
+  "end": 42.87
+ },
+ {
+  "word": "barrels",
+  "start": 42.87,
+  "end": 43.29
+ },
+ {
+  "word": "were",
+  "start": 43.29,
+  "end": 43.41
+ },
+ {
+  "word": "later",
+  "start": 43.41,
+  "end": 43.75
+ },
+ {
+  "word": "found",
+  "start": 43.75,
+  "end": 44.09
+ },
+ {
+  "word": "empty",
+  "start": 44.09,
+  "end": 44.58
+ },
+ {
+  "word": "Maybe",
+  "start": 44.78,
+  "end": 45.05
+ },
+ {
+  "word": "the",
+  "start": 45.05,
+  "end": 45.15
+ },
+ {
+  "word": "captain",
+  "start": 45.15,
+  "end": 45.59
+ },
+ {
+  "word": "smelled",
+  "start": 45.59,
+  "end": 45.96
+ },
+ {
+  "word": "fumes",
+  "start": 45.96,
+  "end": 46.68
+ },
+ {
+  "word": "feared",
+  "start": 46.68,
+  "end": 46.99
+ },
+ {
+  "word": "an",
+  "start": 46.99,
+  "end": 47.08
+ },
+ {
+  "word": "explosion",
+  "start": 47.08,
+  "end": 47.77
+ },
+ {
+  "word": "and",
+  "start": 47.77,
+  "end": 48.02
+ },
+ {
+  "word": "ordered",
+  "start": 48.02,
+  "end": 48.39
+ },
+ {
+  "word": "everyone",
+  "start": 48.39,
+  "end": 48.88
+ },
+ {
+  "word": "into",
+  "start": 48.88,
+  "end": 49.07
+ },
+ {
+  "word": "the",
+  "start": 49.07,
+  "end": 49.15
+ },
+ {
+  "word": "lifeboat",
+  "start": 49.15,
+  "end": 49.78
+ },
+ {
+  "word": "But",
+  "start": 49.78,
+  "end": 50.08
+ },
+ {
+  "word": "the",
+  "start": 50.08,
+  "end": 50.15
+ },
+ {
+  "word": "ship",
+  "start": 50.15,
+  "end": 50.55
+ },
+ {
+  "word": "never",
+  "start": 50.55,
+  "end": 50.94
+ },
+ {
+  "word": "sank",
+  "start": 50.94,
+  "end": 51.47
+ },
+ {
+  "word": "And",
+  "start": 51.61,
+  "end": 51.76
+ },
+ {
+  "word": "not",
+  "start": 51.76,
+  "end": 52.12
+ },
+ {
+  "word": "one",
+  "start": 52.12,
+  "end": 52.27
+ },
+ {
+  "word": "of",
+  "start": 52.27,
+  "end": 52.4
+ },
+ {
+  "word": "them",
+  "start": 52.4,
+  "end": 52.65
+ },
+ {
+  "word": "was",
+  "start": 52.65,
+  "end": 52.94
+ },
+ {
+  "word": "ever",
+  "start": 53.04,
+  "end": 53.32
+ },
+ {
+  "word": "seen",
+  "start": 53.32,
+  "end": 53.67
+ },
+ {
+  "word": "again",
+  "start": 53.67,
+  "end": 54.15
+ }
+]

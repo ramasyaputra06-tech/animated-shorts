@@ -1,0 +1,797 @@
+[
+ {
+  "word": "Pittsburgh",
+  "start": 0.0,
+  "end": 0.62
+ },
+ {
+  "word": "1995",
+  "start": 0.75,
+  "end": 1.88
+ },
+ {
+  "word": "A",
+  "start": 1.97,
+  "end": 2.02
+ },
+ {
+  "word": "man",
+  "start": 2.02,
+  "end": 2.3
+ },
+ {
+  "word": "walks",
+  "start": 2.3,
+  "end": 2.64
+ },
+ {
+  "word": "into",
+  "start": 2.64,
+  "end": 2.91
+ },
+ {
+  "word": "a",
+  "start": 2.91,
+  "end": 2.94
+ },
+ {
+  "word": "bank",
+  "start": 2.94,
+  "end": 3.31
+ },
+ {
+  "word": "in",
+  "start": 3.31,
+  "end": 3.49
+ },
+ {
+  "word": "broad",
+  "start": 3.49,
+  "end": 3.88
+ },
+ {
+  "word": "daylight",
+  "start": 3.88,
+  "end": 4.41
+ },
+ {
+  "word": "No",
+  "start": 4.55,
+  "end": 4.74
+ },
+ {
+  "word": "mask",
+  "start": 4.74,
+  "end": 5.26
+ },
+ {
+  "word": "No",
+  "start": 5.37,
+  "end": 5.56
+ },
+ {
+  "word": "disguise",
+  "start": 5.56,
+  "end": 6.3
+ },
+ {
+  "word": "He",
+  "start": 6.3,
+  "end": 6.39
+ },
+ {
+  "word": "looks",
+  "start": 6.39,
+  "end": 6.65
+ },
+ {
+  "word": "straight",
+  "start": 6.65,
+  "end": 7.02
+ },
+ {
+  "word": "up",
+  "start": 7.02,
+  "end": 7.16
+ },
+ {
+  "word": "at",
+  "start": 7.16,
+  "end": 7.23
+ },
+ {
+  "word": "the",
+  "start": 7.23,
+  "end": 7.31
+ },
+ {
+  "word": "security",
+  "start": 7.31,
+  "end": 7.8
+ },
+ {
+  "word": "camera",
+  "start": 7.8,
+  "end": 8.34
+ },
+ {
+  "word": "and",
+  "start": 8.45,
+  "end": 8.58
+ },
+ {
+  "word": "smiles",
+  "start": 8.58,
+  "end": 9.25
+ },
+ {
+  "word": "McArthur",
+  "start": 9.37,
+  "end": 9.79
+ },
+ {
+  "word": "Wheeler",
+  "start": 9.79,
+  "end": 10.23
+ },
+ {
+  "word": "has",
+  "start": 10.23,
+  "end": 10.43
+ },
+ {
+  "word": "a",
+  "start": 10.43,
+  "end": 10.47
+ },
+ {
+  "word": "secret",
+  "start": 10.47,
+  "end": 11.09
+ },
+ {
+  "word": "his",
+  "start": 11.09,
+  "end": 11.33
+ },
+ {
+  "word": "face",
+  "start": 11.33,
+  "end": 11.74
+ },
+ {
+  "word": "is",
+  "start": 11.74,
+  "end": 11.9
+ },
+ {
+  "word": "soaked",
+  "start": 11.9,
+  "end": 12.37
+ },
+ {
+  "word": "in",
+  "start": 12.37,
+  "end": 12.48
+ },
+ {
+  "word": "lemon",
+  "start": 12.48,
+  "end": 12.8
+ },
+ {
+  "word": "juice",
+  "start": 12.8,
+  "end": 13.23
+ },
+ {
+  "word": "Lemon",
+  "start": 13.4,
+  "end": 13.67
+ },
+ {
+  "word": "juice",
+  "start": 13.67,
+  "end": 13.9
+ },
+ {
+  "word": "works",
+  "start": 13.9,
+  "end": 14.22
+ },
+ {
+  "word": "as",
+  "start": 14.22,
+  "end": 14.37
+ },
+ {
+  "word": "invisible",
+  "start": 14.37,
+  "end": 14.88
+ },
+ {
+  "word": "ink",
+  "start": 14.88,
+  "end": 15.26
+ },
+ {
+  "word": "so",
+  "start": 15.41,
+  "end": 15.69
+ },
+ {
+  "word": "he",
+  "start": 15.69,
+  "end": 15.82
+ },
+ {
+  "word": "figures",
+  "start": 15.82,
+  "end": 16.22
+ },
+ {
+  "word": "it",
+  "start": 16.22,
+  "end": 16.29
+ },
+ {
+  "word": "must",
+  "start": 16.29,
+  "end": 16.58
+ },
+ {
+  "word": "make",
+  "start": 16.58,
+  "end": 16.79
+ },
+ {
+  "word": "him",
+  "start": 16.79,
+  "end": 17.05
+ },
+ {
+  "word": "invisible",
+  "start": 17.05,
+  "end": 17.54
+ },
+ {
+  "word": "too",
+  "start": 17.54,
+  "end": 17.96
+ },
+ {
+  "word": "He",
+  "start": 18.06,
+  "end": 18.28
+ },
+ {
+  "word": "even",
+  "start": 18.28,
+  "end": 18.48
+ },
+ {
+  "word": "tested",
+  "start": 18.48,
+  "end": 18.89
+ },
+ {
+  "word": "it",
+  "start": 18.89,
+  "end": 19.05
+ },
+ {
+  "word": "He",
+  "start": 19.21,
+  "end": 19.31
+ },
+ {
+  "word": "snapped",
+  "start": 19.31,
+  "end": 19.68
+ },
+ {
+  "word": "a",
+  "start": 19.68,
+  "end": 19.73
+ },
+ {
+  "word": "Polaroid",
+  "start": 19.73,
+  "end": 20.22
+ },
+ {
+  "word": "of",
+  "start": 20.22,
+  "end": 20.28
+ },
+ {
+  "word": "himself",
+  "start": 20.28,
+  "end": 20.85
+ },
+ {
+  "word": "and",
+  "start": 20.97,
+  "end": 21.07
+ },
+ {
+  "word": "his",
+  "start": 21.07,
+  "end": 21.27
+ },
+ {
+  "word": "face",
+  "start": 21.27,
+  "end": 21.6
+ },
+ {
+  "word": "wasn't",
+  "start": 21.6,
+  "end": 22.04
+ },
+ {
+  "word": "in",
+  "start": 22.04,
+  "end": 22.16
+ },
+ {
+  "word": "the",
+  "start": 22.16,
+  "end": 22.24
+ },
+ {
+  "word": "picture",
+  "start": 22.24,
+  "end": 22.8
+ },
+ {
+  "word": "Proof",
+  "start": 22.8,
+  "end": 23.36
+ },
+ {
+  "word": "He",
+  "start": 23.47,
+  "end": 23.55
+ },
+ {
+  "word": "robs",
+  "start": 23.55,
+  "end": 23.87
+ },
+ {
+  "word": "one",
+  "start": 23.87,
+  "end": 24.13
+ },
+ {
+  "word": "bank",
+  "start": 24.13,
+  "end": 24.63
+ },
+ {
+  "word": "then",
+  "start": 24.63,
+  "end": 24.77
+ },
+ {
+  "word": "a",
+  "start": 24.77,
+  "end": 24.81
+ },
+ {
+  "word": "second",
+  "start": 24.81,
+  "end": 25.42
+ },
+ {
+  "word": "That",
+  "start": 25.42,
+  "end": 25.63
+ },
+ {
+  "word": "night",
+  "start": 25.63,
+  "end": 26.07
+ },
+ {
+  "word": "his",
+  "start": 26.07,
+  "end": 26.24
+ },
+ {
+  "word": "grinning",
+  "start": 26.24,
+  "end": 26.61
+ },
+ {
+  "word": "face",
+  "start": 26.61,
+  "end": 26.98
+ },
+ {
+  "word": "plays",
+  "start": 26.98,
+  "end": 27.4
+ },
+ {
+  "word": "on",
+  "start": 27.4,
+  "end": 27.48
+ },
+ {
+  "word": "the",
+  "start": 27.48,
+  "end": 27.59
+ },
+ {
+  "word": "evening",
+  "start": 27.59,
+  "end": 27.92
+ },
+ {
+  "word": "news",
+  "start": 27.92,
+  "end": 28.36
+ },
+ {
+  "word": "Within",
+  "start": 28.51,
+  "end": 28.76
+ },
+ {
+  "word": "an",
+  "start": 28.76,
+  "end": 28.89
+ },
+ {
+  "word": "hour",
+  "start": 28.89,
+  "end": 29.48
+ },
+ {
+  "word": "police",
+  "start": 29.48,
+  "end": 29.93
+ },
+ {
+  "word": "are",
+  "start": 29.93,
+  "end": 30.09
+ },
+ {
+  "word": "at",
+  "start": 30.09,
+  "end": 30.2
+ },
+ {
+  "word": "his",
+  "start": 30.2,
+  "end": 30.37
+ },
+ {
+  "word": "door",
+  "start": 30.37,
+  "end": 30.75
+ },
+ {
+  "word": "Wheeler",
+  "start": 30.87,
+  "end": 31.16
+ },
+ {
+  "word": "stares",
+  "start": 31.16,
+  "end": 31.63
+ },
+ {
+  "word": "at",
+  "start": 31.63,
+  "end": 31.71
+ },
+ {
+  "word": "the",
+  "start": 31.71,
+  "end": 31.78
+ },
+ {
+  "word": "footage",
+  "start": 31.78,
+  "end": 32.2
+ },
+ {
+  "word": "in",
+  "start": 32.2,
+  "end": 32.37
+ },
+ {
+  "word": "total",
+  "start": 32.37,
+  "end": 32.83
+ },
+ {
+  "word": "disbelief",
+  "start": 32.83,
+  "end": 33.53
+ },
+ {
+  "word": "But",
+  "start": 33.7,
+  "end": 33.93
+ },
+ {
+  "word": "I",
+  "start": 33.93,
+  "end": 34.0
+ },
+ {
+  "word": "wore",
+  "start": 34.0,
+  "end": 34.34
+ },
+ {
+  "word": "the",
+  "start": 34.34,
+  "end": 34.45
+ },
+ {
+  "word": "juice",
+  "start": 34.45,
+  "end": 35.25
+ },
+ {
+  "word": "he",
+  "start": 35.25,
+  "end": 35.34
+ },
+ {
+  "word": "says",
+  "start": 35.34,
+  "end": 35.8
+ },
+ {
+  "word": "A",
+  "start": 35.91,
+  "end": 35.98
+ },
+ {
+  "word": "Cornell",
+  "start": 35.98,
+  "end": 36.38
+ },
+ {
+  "word": "psychologist",
+  "start": 36.38,
+  "end": 37.14
+ },
+ {
+  "word": "named",
+  "start": 37.14,
+  "end": 37.4
+ },
+ {
+  "word": "David",
+  "start": 37.4,
+  "end": 37.72
+ },
+ {
+  "word": "Dunning",
+  "start": 37.72,
+  "end": 38.15
+ },
+ {
+  "word": "reads",
+  "start": 38.15,
+  "end": 38.42
+ },
+ {
+  "word": "the",
+  "start": 38.42,
+  "end": 38.51
+ },
+ {
+  "word": "story",
+  "start": 38.51,
+  "end": 39.0
+ },
+ {
+  "word": "and",
+  "start": 39.0,
+  "end": 39.2
+ },
+ {
+  "word": "can't",
+  "start": 39.2,
+  "end": 39.56
+ },
+ {
+  "word": "let",
+  "start": 39.56,
+  "end": 39.71
+ },
+ {
+  "word": "it",
+  "start": 39.71,
+  "end": 39.84
+ },
+ {
+  "word": "go",
+  "start": 39.84,
+  "end": 40.17
+ },
+ {
+  "word": "How",
+  "start": 40.26,
+  "end": 40.4
+ },
+ {
+  "word": "can",
+  "start": 40.4,
+  "end": 40.58
+ },
+ {
+  "word": "a",
+  "start": 40.58,
+  "end": 40.61
+ },
+ {
+  "word": "man",
+  "start": 40.61,
+  "end": 40.9
+ },
+ {
+  "word": "be",
+  "start": 40.9,
+  "end": 41.05
+ },
+ {
+  "word": "so",
+  "start": 41.05,
+  "end": 41.52
+ },
+ {
+  "word": "wrong",
+  "start": 41.52,
+  "end": 41.92
+ },
+ {
+  "word": "and",
+  "start": 41.92,
+  "end": 42.12
+ },
+ {
+  "word": "so",
+  "start": 42.12,
+  "end": 42.42
+ },
+ {
+  "word": "certain",
+  "start": 42.42,
+  "end": 42.97
+ },
+ {
+  "word": "at",
+  "start": 42.97,
+  "end": 43.06
+ },
+ {
+  "word": "the",
+  "start": 43.06,
+  "end": 43.12
+ },
+ {
+  "word": "same",
+  "start": 43.12,
+  "end": 43.47
+ },
+ {
+  "word": "time",
+  "start": 43.47,
+  "end": 43.94
+ },
+ {
+  "word": "His",
+  "start": 44.02,
+  "end": 44.23
+ },
+ {
+  "word": "answer",
+  "start": 44.23,
+  "end": 44.57
+ },
+ {
+  "word": "became",
+  "start": 44.57,
+  "end": 44.94
+ },
+ {
+  "word": "the",
+  "start": 44.94,
+  "end": 45.02
+ },
+ {
+  "word": "Dunning-Kruger",
+  "start": 45.02,
+  "end": 45.84
+ },
+ {
+  "word": "effect",
+  "start": 45.84,
+  "end": 46.31
+ },
+ {
+  "word": "the",
+  "start": 46.44,
+  "end": 46.5
+ },
+ {
+  "word": "less",
+  "start": 46.5,
+  "end": 46.82
+ },
+ {
+  "word": "skill",
+  "start": 46.82,
+  "end": 47.08
+ },
+ {
+  "word": "you",
+  "start": 47.08,
+  "end": 47.25
+ },
+ {
+  "word": "have",
+  "start": 47.25,
+  "end": 47.66
+ },
+ {
+  "word": "the",
+  "start": 47.66,
+  "end": 47.82
+ },
+ {
+  "word": "less",
+  "start": 47.82,
+  "end": 48.19
+ },
+ {
+  "word": "able",
+  "start": 48.19,
+  "end": 48.48
+ },
+ {
+  "word": "you",
+  "start": 48.48,
+  "end": 48.68
+ },
+ {
+  "word": "are",
+  "start": 48.68,
+  "end": 48.83
+ },
+ {
+  "word": "to",
+  "start": 48.83,
+  "end": 48.96
+ },
+ {
+  "word": "see",
+  "start": 48.96,
+  "end": 49.32
+ },
+ {
+  "word": "that",
+  "start": 49.32,
+  "end": 49.46
+ },
+ {
+  "word": "it's",
+  "start": 49.46,
+  "end": 49.61
+ },
+ {
+  "word": "missing",
+  "start": 49.61,
+  "end": 50.1
+ }
+]
