@@ -745,3 +745,39 @@ export const PiramidaThumb: React.FC = () => {
     </AbsoluteFill>
   </AbsoluteFill>);
 };
+
+/* ===== Thumbnail v2 (PiramidaThumb2, 1920x1080): pro layout — low dramatic angle, half-built Great Pyramid backlit by the sun, worker crew hauling a block,
+   big shocked face foreground right, 2-line hook top-left + red arrow to the crew ===== */
+export const PiramidaThumb2: React.FC = () => {
+  const f = useCurrentFrame(), t = 6, SUN: V3 = [-10, 30, -140];
+  const tt: React.CSSProperties = { fontFamily: "Inter, Arial", fontWeight: 900, lineHeight: 0.9, letterSpacing: -2, WebkitTextStroke: "14px #0b0d1a", paintOrder: "stroke fill", textShadow: "0 14px 0 rgba(0,0,0,.5), 0 0 60px rgba(0,0,0,.45)" };
+  return (<AbsoluteFill>
+    <Scene first start={0} end={1} bg="#ff9a50">{() => <>
+      <Env t={t} sun={SUN} warm="#ffb060" top="#1d2350" bottom="#ff8a3c" fog={["#e8905a", 90, 520]} power={1.35} spread={60} fill={0.55} clouds={5} sunDisc={{ x: 0.36, y: 0.64, r: 0.09, color: "#fff0b0" }} />
+      <Cam t={0} keys={[{ t: 0, pos: [2, 1.6, 15], look: [-1, 13, -100], fov: 60 }]} />
+      <SandGround /><DesertRocks n={120} area={[-60, 60, -50, 12]} seed={6} />
+      <Pyramid p={[12, 0, -150]} base={96} h={64} n={30} built={0.84} />
+      <GizaTrio p={[60, 0, -230]} s={1.3} />
+      <Glow p={[12, 56, -170]} r={46} color="rgba(255,220,140,1)" o={0.75} />
+      <Tent p={[-30, 0, -40]} rotY={0.5} /><Tent p={[24, 0, -55]} rotY={-0.4} /><Palm p={[20, 0, -30]} h={8} seed={2} /><Palm p={[26, 0, -36]} h={7} seed={5} />
+      {/* hauling crew */}
+      <group position={[-5.2, 0, 1.5]} rotation={[0, 0.3, 0]}>
+        <Sledge p={[0, 0, 0]} block={[2.4, 1.6, 1.6]} ropeL={5.5} />
+        {[0, 1, 2, 3, 4].map((i) => <Person key={i} p={[2.4 + i * 1.05, 0, (i % 2) * 0.7 - 0.35]} h={2.6} look={worker(i)} f={f + i * 7} pose={{ mood: i % 2 ? "strain" : "proud", lean: 0.35, armR: [0.42, 0.42], armL: [0.32, 0.42], armRK: 1, armLK: 1, walk: i * 1.3, speed: 0.6, sweat: 0.4 }} />)}
+        <Person p={[-0.4, 0, 1.6]} h={2.6} look={worker(5)} f={f} pose={{ mood: "grin", holdR: { kind: "bucket" }, arms: "point", armK: 0.6 }} />
+      </group>
+      <Block p={[-4.2, 0.3, 11]} s={[1.0, 0.6, 0.7]} rot={[0, -0.3, 0]} />
+      <Person p={[3.3, 0, 9.6]} h={3.4} look={tourist} f={f} pose={{ mood: "terrified", nerv: 0.7, sweat: 0.8, arms: "head", armK: 1, lookX: -0.8, lookY: 0.3, squash: -0.06 }} />
+      <Dust t={t} n={60} area={[40, 10, 30]} color="rgba(255,215,150,.95)" />
+    </>}</Scene>
+    <AbsoluteFill style={{ pointerEvents: "none", background: "radial-gradient(ellipse at 40% 55%, rgba(0,0,0,0) 45%, rgba(10,5,20,.55) 100%)" }}>
+      <div style={{ ...tt, position: "absolute", left: 56, top: 34, fontSize: 132, color: "#fff" }}>THEY WEREN'T</div>
+      <div style={{ ...tt, position: "absolute", left: 50, top: 160, fontSize: 250, color: "#ffd21f" }}>SLAVES</div>
+      <svg width="1920" height="1080" style={{ position: "absolute", left: 0, top: 0 }}>
+        <path d="M 640 385 Q 700 440 668 480" fill="none" stroke="#0b0d1a" strokeWidth="44" strokeLinecap="round" />
+        <path d="M 640 385 Q 700 440 668 480" fill="none" stroke="#ff2a2a" strokeWidth="26" strokeLinecap="round" />
+        <polygon points="612,462 730,478 655,548" fill="#ff2a2a" stroke="#0b0d1a" strokeWidth="10" strokeLinejoin="round" />
+      </svg>
+    </AbsoluteFill>
+  </AbsoluteFill>);
+};

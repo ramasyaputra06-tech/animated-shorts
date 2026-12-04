@@ -7,3 +7,4 @@
 - Export: 99-exports/Piramida-16x9.mp4.
 - glow.py GLOW_FF now starts with format=gbrp (without it blend=screen ran on YUV chroma -> whole video pink). Fixed before export.
 - Thumbnail: composition PiramidaThumb (1920x1080) + tools/glow.py glow() -> 99-exports/thumbnail-Piramida-16x9.jpg, 02-videos/piramida/thumbnail-16x9.jpg.
+- Thumbnail v2 (pro): PiramidaThumb2 -> 99-exports/thumbnail-Piramida-16x9-v2.jpg

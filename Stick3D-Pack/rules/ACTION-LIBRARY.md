@@ -94,3 +94,6 @@ Add every new pose/prop here with its pose-param names and the scene where first
 - RENDER LONGEVITY: harness background tasks die at 2 h and take child processes with them (setsid/nohup does NOT survive). Use tools/render_chunks.sh
   (230-frame resumable chunks written via .tmp) inside a background task with timeout 7200000; on the "stopped" notification relaunch the same command, and schedule an
   hourly send_later check as backup. ~24 frames/min for 1280x720 at concurrency 4 with no other CPU load.
+- PRO THUMBNAIL recipe (PiramidaThumb2, 1920x1080): 2-line hook max 3 words (white small line + huge yellow word, 14 px dark stroke), ONE big emotional face
+  in the right third (mood "terrified" = open mouth; "shock" reads as a smile), story action mid-ground (crew hauling) pointed at by a short red arrow that ends
+  ABOVE the heads, dramatic backlit sunset sky with the hero landmark peak visible, edge vignette, then tools/glow.py glow(). No big plain props in the foreground.
