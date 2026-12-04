@@ -749,15 +749,18 @@ export const PiramidaThumb: React.FC = () => {
 /* ===== Thumbnail v2 (PiramidaThumb2, 1920x1080): pro layout — low dramatic angle, half-built Great Pyramid backlit by the sun, worker crew hauling a block,
    big shocked face foreground right, 2-line hook top-left + red arrow to the crew ===== */
 export const PiramidaThumb2: React.FC = () => {
-  const f = useCurrentFrame(), t = 6, SUN: V3 = [-34, 20, 10];
+  const f = useCurrentFrame(), t = 6, SUN: V3 = [34, 20, 12];
   const tt: React.CSSProperties = { fontFamily: "Inter, Arial", fontWeight: 900, lineHeight: 0.9, letterSpacing: -2, WebkitTextStroke: "14px #0b0d1a", paintOrder: "stroke fill", textShadow: "0 14px 0 rgba(0,0,0,.5), 0 0 60px rgba(0,0,0,.45)" };
   return (<AbsoluteFill>
     <Scene first start={0} end={1} bg="#ff9a50">{() => <>
-      <Env t={t} sun={SUN} at={[0, 0, 0]} warm="#ffb468" top="#1a2a5e" bottom="#ff9448" fog={["#f0a070", 160, 900]} power={1.5} spread={26} fill={0.3} clouds={6} sunDisc={{ x: 0.06, y: 0.7, r: 0.08, color: "#fff2c0" }} />
-      <directionalLight position={[-120, 50, -20]} intensity={3.2} color="#ffa050" />
+      <Env t={t} sun={SUN} at={[0, 0, 0]} warm="#ffb468" top="#1a2a5e" bottom="#ff9448" fog={["#f0a070", 400, 3000]} power={1.5} spread={26} fill={0.3} clouds={6} sunDisc={{ x: 0.97, y: 0.68, r: 0.07, color: "#fff2c0" }} />
+      <directionalLight position={[120, 50, -20]} intensity={3.2} color="#ffa050" />
       <Cam t={0} keys={[{ t: 0, pos: [2, 1.6, 15], look: [-1, 13, -100], fov: 60 }]} />
       <SandGround /><DesertRocks n={120} area={[-60, 60, -50, 12]} seed={6} />
-      <Pyramid p={[8, 0, -150]} base={96} h={64} n={30} built={0.86} rotY={Math.PI / 4} />
+      <group position={[8, 0, -150]} rotation={[0, Math.PI / 4, 0]}>
+        {Array.from({ length: 30 }, (_, i) => { const n = 34, w = 96 * (1 - i / n), hh = 64 / n; return <Box key={i} p={[0, hh * (i + 0.5), 0]} s={[w, hh, w]} color={i % 2 ? "#e2b26c" : "#c8964f"} line={3} />; })}
+        {[[-6, 4], [5, -5], [-2, -7], [7, 6], [0, 8]].map(([x, z], i) => <Box key={"t" + i} p={[x, 64 * 30 / 34 + 0.9, z]} s={[3.2, 1.8, 2.2]} color="#d9b27a" line={2} />)}
+      </group>
       <Pyramid p={[-70, 0, -230]} base={70} h={46} n={24} rotY={Math.PI / 4} />
       
       

@@ -11,3 +11,4 @@
 - Thumbnail v3: hook THEY LIED TO YOU + struck SLAVES? tag, 45° side-lit pyramid -> 99-exports/thumbnail-Piramida-16x9-v3.jpg
 - Thumbnail v4: + bottom question box SO WHO BUILT IT? -> 99-exports/thumbnail-Piramida-16x9-v4.jpg
 - Thumbnail v5 (FINAL): question box SO WHO BUILT THE PYRAMIDS? -> 99-exports/thumbnail-Piramida-16x9-v5.jpg
+- Thumbnail v6 (FINAL): inked step pyramid (30 Box steps, alternating gold tones, line 3, unfinished top blocks), sun from right, fog far 3000 -> 99-exports/thumbnail-Piramida-16x9-v6.jpg
