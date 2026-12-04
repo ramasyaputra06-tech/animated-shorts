@@ -50,10 +50,10 @@ export const Stonehenge: React.FC<{ p?: V3; s?: number; built?: number; ruin?: b
   const kS = clamp(built * 1.6 - 0.1), kL = clamp(built * 2.2 - 1.2);
   return (<group position={p} scale={s}>
     {ditch ? <>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.03, 0]} receiveShadow><ringGeometry args={[52, 56, 96]} /><meshLambertMaterial color="#5f6a3a" /></mesh>
-      <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0, 0]}><torusGeometry args={[50, 1.4, 6, 96]} /><meshLambertMaterial color="#9aa86a" /></mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.03, 0]} receiveShadow><ringGeometry args={[52, 56, 96]} /><meshLambertMaterial color="#4f7a30" /></mesh>
+      <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0, 0]}><torusGeometry args={[50, 1.4, 6, 96]} /><meshLambertMaterial color="#6fa840" /></mesh>
     </> : null}
-    {avenue ? <>{[-6, 6].map((x) => <mesh key={x} position={[x, 0.15, 56 + 30]} rotation={[0, 0, 0]}><boxGeometry args={[1.4, 0.5, 60]} /><meshLambertMaterial color="#8ea05e" /></mesh>)}
+    {avenue ? <>{[-6, 6].map((x) => <mesh key={x} position={[x, 0.15, 56 + 30]} rotation={[0, 0, 0]}><boxGeometry args={[1.4, 0.5, 60]} /><meshLambertMaterial color="#6fa040" /></mesh>)}
       <Stone p={[0, 2.4, 70]} s={[2.6, 4.8, 2.2]} rot={[0.12, 0.3, 0.05]} seed={77} taper={0.7} /></> : null}
     {/* sarsen circle + continuous lintel ring */}
     {Array.from({ length: N }, (_, i) => { const a = (i / N) * Math.PI * 2, k = clamp(kS * N - i * 0.8); if (k <= 0 || missing(i)) return null;

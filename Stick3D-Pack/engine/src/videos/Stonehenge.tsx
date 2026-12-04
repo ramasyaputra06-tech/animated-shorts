@@ -58,7 +58,7 @@ const haul = (t: number, i: number, d: number, mood = "strain"): any => ({ mood:
 // smooth camera from fractions of the scene span
 // ZM: global pull-back (16:9 Cam narrows fov x0.62, so shots need more distance); per-scene override via z
 const ZM = 1.45;
-const kf = (n: number, keys: [number, V3, V3, number?][], z = ZM): Key[] => { const [a, b] = span(n); return keys.map(([u, pos, look, fov]) => ({ t: lerp(a, b, u), pos: [look[0] + (pos[0] - look[0]) * z, look[1] + (pos[1] - look[1]) * z, look[2] + (pos[2] - look[2]) * z] as V3, look, fov: fov ?? 46 })); };
+const kf = (n: number, keys: [number, V3, V3, number?][], z = ZM): Key[] => { const [a, b] = span(n); return keys.map(([u, pos, look, fov]) => ({ t: lerp(a, b, u), pos: [look[0] + (pos[0] - look[0]) * z, Math.max(Math.min(pos[1], 1.3), look[1] + (pos[1] - look[1]) * z), look[2] + (pos[2] - look[2]) * z] as V3, look, fov: fov ?? 46 })); };
 const orbit = (n: number, c: V3, r: number, y: number, a0: number, a1: number, ly = 2, fov = 46, steps = 4): Key[] => { const [a, b] = span(n); return Array.from({ length: steps + 1 }, (_, i) => { const u = i / steps, ang = lerp(a0, a1, u); return { t: lerp(a, b + 0.3, u), pos: [c[0] + Math.sin(ang) * r, y, c[2] + Math.cos(ang) * r] as V3, look: [c[0], ly, c[2]] as V3, fov }; }); };
 
 /* ---------------- environment presets ---------------- */
@@ -81,7 +81,7 @@ const Env: React.FC<{ t: number; pre?: Pre; clouds?: number; at?: V3; spread?: n
   </>);
 };
 // lush plain: ground + dense grass + flowers + trees/bushes/rocks around the edges + far rolling hills. avoid(x,z) keeps a clearing.
-const Plain: React.FC<{ t: number; pre?: Pre; area?: [number, number, number, number]; clear?: number; cx?: number; cz?: number; n?: number; trees?: number; hills?: boolean; seed?: number; avoid?: (x: number, z: number) => boolean; aerial?: number }> = ({ t, pre = "day", area = [-70, 70, -90, 40], clear = 0, cx = 0, cz = 0, n = 15000, trees = 140, hills = true, seed = 3, avoid, aerial = 0 }) => {
+const Plain: React.FC<{ t: number; pre?: Pre; area?: [number, number, number, number]; clear?: number; cx?: number; cz?: number; n?: number; trees?: number; hills?: boolean; seed?: number; avoid?: (x: number, z: number) => boolean; aerial?: number }> = ({ t, pre = "day", area = [-70, 70, -90, 120], clear = 0, cx = 0, cz = 0, n = 26000, trees = 140, hills = true, seed = 3, avoid, aerial = 0 }) => {
   const P = PRE[pre]; const av = (x: number, z: number) => (clear > 0 && Math.hypot(x - cx, z - cz) < clear) || (avoid ? avoid(x, z) : false);
   return (<>
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -200]} receiveShadow><planeGeometry args={[1600, 1200]} /><meshLambertMaterial color={P.ground} /></mesh>
@@ -96,7 +96,7 @@ const Plain: React.FC<{ t: number; pre?: Pre; area?: [number, number, number, nu
 };
 
 /* ---------------- overlays (big top text = OK per user; kept steady after the pop-in) ---------------- */
-const txt: React.CSSProperties = { position: "absolute", width: "100%", textAlign: "center", fontFamily: "Inter, Arial", fontWeight: 900, color: "#fff", WebkitTextStroke: "3px #0b0d1a", textShadow: "0 6px 0 rgba(0,0,0,.35)" };
+const txt: React.CSSProperties = { position: "absolute", width: "100%", textAlign: "center", fontFamily: "Inter, Arial", fontWeight: 900, color: "#fff", WebkitTextStroke: "9px #0b0d1a", paintOrder: "stroke fill", textShadow: "0 6px 0 rgba(0,0,0,.35)", letterSpacing: 1 };
 const Ov: React.FC<{ t: number; a: number; b: number; top?: number; children: React.ReactNode }> = ({ t, a, b, top = 150, children }) => {
   const k = seg(t, a, a + 0.3) * (1 - seg(t, b - 0.3, b)); if (k <= 0) return null;
   return <div style={{ ...txt, top: top * 0.42, opacity: k, transformOrigin: "50% 0", transform: `scale(${0.6 * (0.85 + 0.15 * seg(t, a, a + 0.3))})` }}>{children}</div>;
@@ -113,7 +113,7 @@ const avoidHenge = (x: number, z: number) => Math.hypot(x, z) < 24 * HS;
 // S1 hook — dawn, fly in low over the grass toward the stones, tourist turns to us
 const S1 = ({ t, f }: Ctx) => (<>
   <Env t={t} pre="dawn" /><Plain t={t} pre="dawn" clear={22 * HS} />
-  <Cam t={t} keys={kf(0, [[0, [10, 1.2, 70], [0, 4, 0]], [0.55, [6, 2.6, 42], [0, 4.5, 0]], [1, [4, 3.2, 32], [0, 4.5, 0], 44]])} />
+  <Cam t={t} keys={kf(0, [[0, [10, 3.4, 70], [0, 3, 0]], [0.55, [6, 3.2, 42], [0, 3.6, 0]], [1, [4, 3.2, 32], [0, 4.5, 0], 44]])} />
   <Stonehenge p={HG} s={HS} />
   <Person p={[5, 0, 30]} h={2.6} look={tourist} f={f} pose={{ ...moodAt(t, [[0, "doubt"], [1.2, "shock"]]), arms: "point", armK: seg(t, 0.6, 1.1), lookX: -0.4, flip: true }} />
   <Dust t={t} n={20} area={[30, 6, 40]} color="rgba(255,230,180,.9)" />
@@ -643,13 +643,13 @@ export const Stonehenge169: React.FC<{ noCaptions?: boolean; only?: number }> = 
       <Ov t={t} a={T(55) + 0.2} b={T(61) - 0.1} top={150}><div style={{ fontSize: 130, color: "#ffd24a" }}>~{cnt(t, T(55), T(58), 0, 25)} TONS</div></Ov>
       <Ov t={t} a={T(61) + 0.4} b={C[8]} top={150}><div style={{ fontSize: 100, color: "#ffd24a" }}>= 4 ELEPHANTS</div></Ov>
       <Ov t={t} a={T(92) + 0.2} b={T(100)} top={140}><div style={{ fontSize: 60 }}>THE MIDDLE AGES</div><div style={{ fontSize: 90, color: "#ffd24a" }}>~1136 AD</div></Ov>
-      <Ov t={t} a={T(120)} b={C[13]} top={130}><div style={{ fontSize: 56 }}>STONEHENGE ▸▸▸▸▸ DRUIDS</div><div style={{ fontSize: 92, color: "#ffd24a" }}>~2,000 YEARS LATER</div></Ov>
+      <Ov t={t} a={T(120)} b={C[13]} top={130}><div style={{ fontSize: 60 }}>THE DRUIDS CAME</div><div style={{ fontSize: 92, color: "#ffd24a" }}>~2,000 YEARS LATER</div></Ov>
       <Ov t={t} a={T(144)} b={C[14]} top={140}><div style={{ fontSize: 120, color: "#9cff9c" }}>ALIENS?!</div></Ov>
-      <Ov t={t} a={T(168)} b={C[16]} top={140}><div style={{ fontSize: 70 }}>GROUND · STONES · <span style={{ color: "#ffd24a" }}>BONES</span></div></Ov>
+      <Ov t={t} a={T(168)} b={C[16]} top={140}><div style={{ fontSize: 60 }}>CLUES IN THE</div><div style={{ fontSize: 80, color: "#ffd24a" }}>GROUND, STONES & BONES</div></Ov>
       <Ov t={t} a={T(186)} b={C[17]} top={150}><div style={{ fontSize: 110, color: "#ffd24a" }}>1,000+ YEARS</div></Ov>
       <Ov t={t} a={T(195) + 0.2} b={C[18]} top={140}><div style={{ fontSize: 110, color: "#ffd24a" }}>~3000 BC</div><div style={{ fontSize: 56 }}>ANTLER PICKS</div></Ov>
       <Ov t={t} a={T(213) + 0.2} b={C[19]} top={150}><div style={{ fontSize: 110, color: "#ffd24a" }}>~2500 BC</div></Ov>
-      <Ov t={t} a={T(226) + 0.3} b={C[20]} top={140}><div style={{ fontSize: 64 }}>STONEHENGE = GREAT PYRAMID</div><div style={{ fontSize: 86, color: "#ffd24a" }}>SAME ERA</div></Ov>
+      <Ov t={t} a={T(226) + 0.3} b={C[20]} top={140}><div style={{ fontSize: 60 }}>SAME TIME AS</div><div style={{ fontSize: 90, color: "#ffd24a" }}>THE GREAT PYRAMID</div></Ov>
       <Ov t={t} a={T(249)} b={T(262) - 0.1} top={150}><div style={{ fontSize: 150, color: "#ffd24a" }}>2020</div></Ov>
       <Ov t={t} a={T(262) + 0.3} b={C[22]} top={140}><div style={{ fontSize: 70 }}>WEST WOODS</div><div style={{ fontSize: 100, color: "#ffd24a" }}>~25 km</div></Ov>
       <Ov t={t} a={T(280)} b={C[23]} top={150}><div style={{ fontSize: 110, color: "#7fd0ff" }}>2–5 TONS</div><div style={{ fontSize: 56 }}>EACH BLUESTONE</div></Ov>
@@ -658,19 +658,19 @@ export const Stonehenge169: React.FC<{ noCaptions?: boolean; only?: number }> = 
       <Ov t={t} a={T(364) + 0.2} b={T(380) - 0.1} top={140}><div style={{ fontSize: 76 }}>THE ALTAR STONE</div><div style={{ fontSize: 80, color: "#ff8a5a" }}>6 TONS</div></Ov>
       <Ov t={t} a={T(380)} b={C[27]} top={150}><div style={{ fontSize: 120, color: "#ff8a5a" }}>~700 km</div></Ov>
       <Ov t={t} a={T(390)} b={C[28]} top={130}><div style={{ display: "flex", justifyContent: "space-around", fontSize: 64 }}><div>NO WHEELS</div><div style={{ opacity: seg(t, T(392), T(392) + 0.2) }}>NO METAL</div><div style={{ opacity: seg(t, T(395), T(395) + 0.2) }}>NO HORSES</div></div></Ov>
-      <Ov t={t} a={T(414)} b={C[29]} top={140}><div style={{ fontSize: 100, color: "#ffd24a" }}>10 PEOPLE</div><div style={{ fontSize: 64 }}>= 1 TON</div></Ov>
+      <Ov t={t} a={T(414)} b={C[29]} top={140}><div style={{ fontSize: 100, color: "#ffd24a" }}>10 PEOPLE</div><div style={{ fontSize: 64 }}>PULL 1 TON</div></Ov>
       <Ov t={t} a={T(445)} b={C[30]} top={140}><div style={{ fontSize: 110, color: "#ffd24a" }}>~200 PEOPLE</div><div style={{ fontSize: 56 }}>FOR ONE GIANT</div></Ov>
       <Ov t={t} a={T(480)} b={C[32]} top={150}><div style={{ fontSize: 120, color: "#ffd24a" }}>MONTHS</div></Ov>
       <Ov t={t} a={T(493) + 1.2} b={C[34]} top={130}><div style={{ fontSize: 66 }}>DURRINGTON WALLS</div><div style={{ fontSize: 64, color: "#ffd24a" }}>THE BUILDERS' VILLAGE</div></Ov>
       <Ov t={t} a={T(531) + 0.5} b={C[37]} top={150}><div style={{ fontSize: 100, color: "#ffd24a" }}>MOSTLY PIGS</div></Ov>
       <Ov t={t} a={T(541) + 0.3} b={T(553) - 0.1} top={150}><div style={{ fontSize: 100, color: "#cfe8ff" }}>MID-WINTER</div></Ov>
       <Ov t={t} a={T(603)} b={C[40]} top={140}><div style={{ fontSize: 64 }}>THE BIGGEST PARTY IN</div><div style={{ fontSize: 96, color: "#ffd24a" }}>ANCIENT BRITAIN</div></Ov>
-      <Ov t={t} a={T(634) + 0.3} b={C[42]} top={150}><div style={{ fontSize: 76, color: "#ffd24a" }}>PEG + HOLE</div></Ov>
+      <Ov t={t} a={T(634) + 0.3} b={C[42]} top={150}><div style={{ fontSize: 76, color: "#ffd24a" }}>PEG INTO HOLE</div></Ov>
       <Ov t={t} a={T(649) + 0.3} b={C[43]} top={150}><div style={{ fontSize: 76, color: "#ffd24a" }}>LOCKED LIKE A PUZZLE</div></Ov>
       <Ov t={t} a={T(686)} b={C[45]} top={140}><div style={{ fontSize: 96, color: "#ffd24a" }}>SUMMER SOLSTICE</div><div style={{ fontSize: 56 }}>SUNRISE</div></Ov>
       <Ov t={t} a={T(700)} b={C[46]} top={140}><div style={{ fontSize: 96, color: "#cfe8ff" }}>WINTER SOLSTICE</div><div style={{ fontSize: 56 }}>SUNSET</div></Ov>
       <Ov t={t} a={T(729) + 0.4} b={C[47]} top={150}><div style={{ fontSize: 96, color: "#ffd24a" }}>~200 PEOPLE</div><div style={{ fontSize: 56 }}>BURIED HERE</div></Ov>
-      <Ov t={t} a={T(754)} b={T(772) - 0.2} top={140}><div style={{ fontSize: 66 }}>WOOD = <span style={{ color: "#ffd24a" }}>LIVING</span> · STONE = <span style={{ color: "#cfe8ff" }}>DEAD</span></div></Ov>
+      <Ov t={t} a={T(754)} b={T(772) - 0.2} top={140}><div style={{ fontSize: 70 }}>WOOD: <span style={{ color: "#ffd24a" }}>THE LIVING</span></div><div style={{ fontSize: 70 }}>STONE: <span style={{ color: "#cfe8ff" }}>THE DEAD</span></div></Ov>
       <Ov t={t} a={T(798)} b={C[49]} top={150}><div style={{ fontSize: 110, color: "#9cff9c" }}>FARMERS</div></Ov>
       <Ov t={t} a={T(815)} b={C[50]} top={150}><div style={{ fontSize: 90, color: "#ffd24a" }}>~6,000 YEARS AGO</div></Ov>
       <Ov t={t} a={T(826)} b={C[51]} top={130}><div style={{ display: "flex", justifyContent: "space-around", fontSize: 68 }}><div style={{ position: "relative" }}>MERLIN<Strike t={t} a={T(826) + 0.3} w={260} /></div><div style={{ position: "relative", opacity: seg(t, T(828), T(828) + 0.2) }}>DRUIDS<Strike t={t} a={T(828) + 0.3} w={260} /></div><div style={{ position: "relative", opacity: seg(t, T(831), T(831) + 0.2) }}>ALIENS<Strike t={t} a={T(831) + 0.3} w={260} /></div></div></Ov>

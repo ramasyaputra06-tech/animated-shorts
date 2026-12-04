@@ -8,6 +8,7 @@ import { Rig, Person, Lights, seg, lerp, clamp } from "./style/kit";
 import { Floor, WallDoor, Plant } from "./style/props";
 import words from "../public/words.json";
 import SCRIPT from "../public/script.json";
+import CAPCOUNTS from "../public/captions.json";
 
 export const FPS = 30, LEAD = 6, TAIL = 8;
 export const WALK = 3.4; // walk-cycle phase per world unit => feet never slide
@@ -35,7 +36,11 @@ const Inner: React.FC<{ from: number; first?: boolean; trans: string; bg: string
 type G = { text: string; a: number };
 // phrase captions: 1-4 words, split at punctuation, never end a group on a weak word ("the", "of", "a"...) so no odd fragments like "than two"
 const WEAK = new Set(["a", "an", "the", "of", "to", "in", "on", "at", "by", "for", "from", "with", "and", "or", "but", "as", "that", "than", "is", "was", "were", "are", "be", "his", "her", "its", "their", "our", "your", "my", "this", "these", "those", "into", "onto", "over", "under", "about", "around", "nearly", "more", "most", "so", "if", "who", "what", "which", "where", "when", "how", "very", "just", "even", "not", "no", "all", "every", "each", "some", "many", "much", "two", "one", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "twenty", "thirty", "forty", "fifty", "hundred", "thousand", "million", "they", "we", "you", "he", "she", "it", "i", "can", "could", "would", "will", "may", "might", "had", "has", "have", "did", "do", "does"]);
-const groups: G[] = (() => {
+// hand-written phrase breaks win: public/captions.json = word count per caption line (from 02-videos/<video>/captions.txt)
+const CAPS = CAPCOUNTS as number[];
+const manual: G[] | null = CAPS.length && CAPS.reduce((x, y) => x + y, 0) === words.length ? (() => { const g: G[] = []; let i = 0;
+  for (const n of CAPS) { const text = Array.from({ length: n }, (_, k) => String(SCRIPT[i + k]).replace(/[.,!?;:"]+$/, "").replace(/^["]+/, "")).join(" "); g.push({ text, a: words[i].start }); i += n; } return g; })() : null;
+const groups: G[] = manual ?? (() => {
   const g: G[] = []; let cur: number[] = [];
   const raw = (i: number) => String(SCRIPT[i]); const clean = (i: number) => raw(i).replace(/[.,!?;:"]+$/, "").replace(/^["]+/, "");
   const len = (ix: number[]) => ix.map(clean).join(" ").length;
