@@ -1,0 +1,7 @@
+# Who really built the pyramids? — STATUS: SELESAI (16:9 YouTube)
+- Composition `Piramida` (engine/src/videos/Piramida.tsx + style/giza.tsx), 1280x720, 30 fps, 7352 frames (245.07 s), 36 scenes, English CapCut TTS voiceover.
+- Format switched 9:16 -> 16:9 at user request; Cam wide adaptation (fov x0.62 + pitch dip) + per-scene ck() keys re-framed and checked in stills.
+- Audio: sfx-events.json (40, sparse), ambience.json (36 scenes), music.json (ritual/oud/tension/eerie/rise/dark/modern, hits 5.6/48/149.4/182.9/190.3);
+  finish.sh = concat parts -> mix (amb -2 dB, music -9 dB, sidechain-ducked under voice) -> loudnorm -14 LUFS -> GLOW_FF + unsharp -> out/Piramida-16x9.mp4.
+- Render: parts 0-2 via render_segments.sh, rest via render_chunks.sh (230-frame chunks) after the 2 h task limit killed a detached render.
+- Export: 99-exports/Piramida-16x9.mp4.

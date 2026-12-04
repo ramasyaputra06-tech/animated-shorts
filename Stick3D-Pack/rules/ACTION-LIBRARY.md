@@ -80,3 +80,17 @@ Add every new pose/prop here with its pose-param names and the scene where first
 - Silhouette shot recipe: camera side-on low, Moon r≈46 at ~350 units directly behind the crest, fog far 3000 so the moon is not fogged.
 - Map shot: portrait CanvasPlane 4.2×7.4 at 630×1110 px, camera straight down y≈9–10, fov 52 → fits 9:16 fully.
 - Big year titles: use an HTML overlay (gradient text), not a 3D plane (avoids water reflection streaks).
+
+## v17: Giza kit (style/giza.tsx) + true 16:9 framing — "Who really built the pyramids?" (Piramida, 1280x720)
+- giza.tsx: gizaH height fn + SandGround/DesertRocks (pass the same H so props sit on dunes), Pyramid(built 0..1 layers, casing 0..1 white limestone), Ramp, GizaTrio,
+  Block, Sledge(ropes, wet-sand pour), MudBox/MudHouse/Barracks (workers' town), MiniPyramidTomb/DomeTomb/Cemetery(reveal), Oven(smoke), BreadMold, BeerJar, BreadLoaf,
+  Cow/Goat, UFO(beam), FilmCamera/Clapper (Hollywood myth set), Skeleton(heal, bend), NileBoat(load, sail), PapyrusSheet(glow, title), GangMark (red painted gang name),
+  ForceGauge (pulling force bar), Tent.
+- 16:9 in Cam (extra.tsx): when the canvas is wide, vertical fov x0.62 and a small pitch dip atan(0.1*tan(fov/2)) so 9:16-authored keys still frame the subject; Ov overlays
+  scale 0.6 and sit at top*0.42; captions at 80% height, 44 px (Main.tsx). Still: author new 16:9 shots with the `ck(t,x,z,D,yaw,camY,fov,groundY)` helper (Piramida.tsx).
+- Cam Catmull-Rom: never put a far "look" key right after close keys — the look overshoots into empty sky (blank beige frames). Add an intermediate key.
+- Camera next to pits/terrain: keep camY above the local ground (pass gy), else the frame is blank.
+- tools/music.py is vectorised (FFT low-pass, cached Karplus-Strong notes, cumsum envelopes): a 4-min score takes ~3 s instead of 30+ min.
+- RENDER LONGEVITY: harness background tasks die at 2 h and take child processes with them (setsid/nohup does NOT survive). Use tools/render_chunks.sh
+  (230-frame resumable chunks written via .tmp) inside a background task with timeout 7200000; on the "stopped" notification relaunch the same command, and schedule an
+  hourly send_later check as backup. ~24 frames/min for 1280x720 at concurrency 4 with no other CPU load.
