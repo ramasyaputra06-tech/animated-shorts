@@ -13,15 +13,17 @@ hz = lambda m: 440 * 2 ** ((m - 69) / 12)
 def add(y, x, t0, g=1.0):
     i = int(t0 * SR); n = min(len(x), N - i)
     if n > 0 and i >= 0: y[i:i + n] += x[:n] * g
-def lp(x, fc):  # one-pole lowpass (fast, mono)
-    a = np.exp(-2 * np.pi * fc / SR); y = np.empty_like(x); s = 0.0
-    for i in range(len(x)): s = (1 - a) * x[i] + a * s; y[i] = s
-    return y
-def ks(f, dur, bright=0.5):  # Karplus-Strong pluck (oud-ish)
-    n = int(dur * SR); p = max(2, int(SR / f)); buf = rng.uniform(-1, 1, p) * 0.8; y = np.empty(n)
-    c = 0.5 - bright * 0.3
-    for i in range(n): j = i % p; y[i] = buf[j]; buf[j] = 0.996 * ((1 - c) * buf[j] + c * buf[(j + 1) % p])
-    return y * np.exp(-np.arange(n) / SR * 1.2)
+def lp(x, fc):  # one-pole lowpass, FFT-domain (vectorised; the per-sample loop took >30 min for a 4-min score)
+    a = np.exp(-2 * np.pi * fc / SR); n = len(x); m = 1 << (n + 64).bit_length()
+    w = 2 * np.pi * np.fft.rfftfreq(m); H = (1 - a) / (1 - a * np.exp(-1j * w))
+    return np.fft.irfft(np.fft.rfft(x, m) * H, m)[:n]
+_KS = {}
+def ks(f, dur, bright=0.5):  # Karplus-Strong pluck (oud-ish), vectorised per period + cached (3 variants per note)
+    key = (round(f, 2), dur, bright, int(rng.integers(3)))
+    if key in _KS: return _KS[key]
+    n = int(dur * SR); p = max(2, int(SR / f)); buf = rng.uniform(-1, 1, p) * 0.8; c = 0.5 - bright * 0.3; out = []
+    for _ in range(n // p + 1): out.append(buf.copy()); buf = 0.996 * ((1 - c) * buf + c * np.roll(buf, -1))
+    y = np.concatenate(out)[:n] * np.exp(-np.arange(n) / SR * 1.2); _KS[key] = y; return y
 def drum(low=True):
     x = np.arange(int(0.45 * SR)) / SR; f = (55 if low else 110) + 60 * np.exp(-x * 30)
     return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-x * (9 if low else 16)) + 0.25 * rng.standard_normal(len(x)) * np.exp(-x * 60)
@@ -56,7 +58,7 @@ for (t0, t1, mood) in spec["sections"]:
     if mood == "eerie":
         x = np.arange(int((t1 - t0) * SR)) / SR; cl = sum(np.sin(2 * np.pi * hz(root - 12 + d) * x) for d in (0, 1, 6, 13)); add(L["pad"], cl * (x / (t1 - t0)) ** 2, t0, 0.5)
 for h in spec.get("hits", []): add(L["perc"], drum(), h, 1.2); add(L["pad"], pad(hz(root - 24), 1.5) * 0.8, h, 0.6)
-L["drone"] *= np.convolve(dg, np.ones(int(0.5 * SR)) / int(0.5 * SR), mode="same")
+K = int(0.5 * SR); cs = np.cumsum(np.concatenate([np.zeros(K // 2 + 1), dg, np.full(K, dg[-1])])); L["drone"] *= (cs[K:K + N] - cs[:N]) / K  # moving average via cumsum (np.convolve was O(N*K): minutes per minute of audio)
 mix = L["drone"] * 0.35 + L["perc"] * 0.5 + L["mel"] * 0.6 + L["pad"] * 0.45
 if spec.get("stop"): s = int(spec["stop"] * SR); mix[s:] *= np.exp(-np.arange(N - s) / SR * 30)
 mix[: int(0.4 * SR)] *= np.linspace(0, 1, int(0.4 * SR)); mix /= np.max(np.abs(mix)) + 1e-9; mix *= 0.7
