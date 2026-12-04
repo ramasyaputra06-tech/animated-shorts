@@ -96,7 +96,7 @@ const Env: React.FC<{ t: number; pre?: Pre; to?: Pre; k?: number; clouds?: numbe
   </>);
 };
 // lush plain: ground + dense grass + flowers + trees/bushes/rocks around the edges + far rolling hills. avoid(x,z) keeps a clearing.
-const Plain: React.FC<{ t: number; pre?: Pre; area?: [number, number, number, number]; clear?: number; cx?: number; cz?: number; n?: number; trees?: number; hills?: boolean; seed?: number; avoid?: (x: number, z: number) => boolean; aerial?: number; path?: [number, number][]; fields?: boolean; blooms?: number }> = ({ t, pre = "day", area = [-70, 70, -90, 120], clear = 0, cx = 0, cz = 0, n = 26000, trees = 140, hills = true, seed = 3, avoid, aerial = 0, path, fields = true, blooms = 120 }) => {
+const Plain: React.FC<{ t: number; pre?: Pre; area?: [number, number, number, number]; clear?: number; cx?: number; cz?: number; n?: number; trees?: number; hills?: boolean; seed?: number; avoid?: (x: number, z: number) => boolean; aerial?: number; path?: [number, number][]; fields?: boolean; blooms?: number }> = ({ t, pre = "day", area = [-70, 70, -90, 120], clear = 0, cx = 0, cz = 0, n = 13000, trees = 140, hills = true, seed = 3, avoid, aerial = 0, path, fields = true, blooms = 120 }) => {
   const P = PRE[pre]; const onPath = (x: number, z: number) => !!path && nearPath(path, x, z) < 1.9;
   const av = (x: number, z: number) => (clear > 0 && Math.hypot(x - cx, z - cz) < clear) || (avoid ? avoid(x, z) : false) || onPath(x, z);
   return (<>
@@ -126,9 +126,10 @@ const Patchwork: React.FC<{ pre: Pre; seed: number; inner: [number, number, numb
   React.useLayoutEffect(() => { const m = new THREE.Matrix4(), q = new THREE.Quaternion(), c = new THREE.Color();
     cells.forEach(([x, z, w, d], i) => { m.compose(new THREE.Vector3(x, 0.04, z), q, new THREE.Vector3(w, 0.06, d)); plot.current!.setMatrixAt(i, m); c.set(pal[Math.floor(hsh(i, seed + 3) * pal.length)]); if (pre === "dusk" || pre === "sunset") c.multiplyScalar(0.78); plot.current!.setColorAt(i, c);
       m.compose(new THREE.Vector3(x, 0.7, z + d / 2 + 1.6), q, new THREE.Vector3(w + 2, 1.4, 1.2)); hedge.current!.setMatrixAt(i * 2, m); m.compose(new THREE.Vector3(x + w / 2 + 1.6, 0.7, z), q, new THREE.Vector3(1.2, 1.4, d + 2)); hedge.current!.setMatrixAt(i * 2 + 1, m); });
-    plot.current!.instanceMatrix.needsUpdate = true; if (plot.current!.instanceColor) plot.current!.instanceColor.needsUpdate = true; hedge.current!.instanceMatrix.needsUpdate = true; });
-  return <><instancedMesh ref={plot} args={[new THREE.BoxGeometry(1, 1, 1), new THREE.MeshLambertMaterial(), cells.length]} receiveShadow />
-    <instancedMesh ref={hedge} args={[new THREE.BoxGeometry(1, 1, 1), new THREE.MeshLambertMaterial({ color: pre === "winter" ? "#9aaa9e" : pre === "night" ? "#14241a" : "#3f6a2a" }), cells.length * 2]} castShadow /></>;
+    plot.current!.instanceMatrix.needsUpdate = true; if (plot.current!.instanceColor) plot.current!.instanceColor.needsUpdate = true; hedge.current!.instanceMatrix.needsUpdate = true; }, [cells, pre, seed]);
+  const res = React.useMemo(() => [new THREE.BoxGeometry(1, 1, 1), new THREE.MeshLambertMaterial(), new THREE.MeshLambertMaterial({ color: pre === "winter" ? "#9aaa9e" : pre === "night" ? "#14241a" : "#3f6a2a" })] as const, [pre]);
+  return <><instancedMesh ref={plot} args={[res[0], res[1], cells.length]} receiveShadow />
+    <instancedMesh ref={hedge} args={[res[0], res[2], cells.length * 2]} /></>;
 };
 // clustered wildflowers (red poppies, blue cornflowers, yellow, white) like the reference foregrounds
 const Blooms: React.FC<{ area: [number, number, number, number]; n: number; seed: number; avoid?: (x: number, z: number) => boolean; dim?: boolean }> = ({ area, n, seed, avoid, dim }) => {
@@ -137,8 +138,9 @@ const Blooms: React.FC<{ area: [number, number, number, number]; n: number; seed
       for (let j = 0; j < 9; j++) { const x = cx + (hsh(c * 9 + j, seed + 3) - 0.5) * 2.6, z = cz + (hsh(c * 9 + j, seed + 4) - 0.5) * 2.6; if (avoid && avoid(x, z)) continue; o.push([x, z, col, 0.45 + hsh(c * 9 + j, seed + 5) * 0.4]); } } return o; }, [n, seed, area.join()]);
   React.useLayoutEffect(() => { const m = new THREE.Matrix4(), q = new THREE.Quaternion(), cols = ["#e8302a", "#3a6fe0", "#ffd23a", "#fff6e8"].map((h) => new THREE.Color(h).multiplyScalar(dim ? 0.7 : 1));
     pts.forEach(([x, z, c, h], i) => { m.compose(new THREE.Vector3(x, h, z), q, new THREE.Vector3(0.16, 0.12, 0.16)); head.current!.setMatrixAt(i, m); head.current!.setColorAt(i, cols[c]); m.compose(new THREE.Vector3(x, h / 2, z), q, new THREE.Vector3(0.025, h, 0.025)); stem.current!.setMatrixAt(i, m); });
-    head.current!.instanceMatrix.needsUpdate = true; if (head.current!.instanceColor) head.current!.instanceColor.needsUpdate = true; stem.current!.instanceMatrix.needsUpdate = true; });
-  return <><instancedMesh ref={head} args={[new THREE.IcosahedronGeometry(1, 1), new THREE.MeshLambertMaterial(), pts.length]} /><instancedMesh ref={stem} args={[new THREE.BoxGeometry(1, 1, 1), new THREE.MeshLambertMaterial({ color: "#3f7a2a" }), pts.length]} /></>;
+    head.current!.instanceMatrix.needsUpdate = true; if (head.current!.instanceColor) head.current!.instanceColor.needsUpdate = true; stem.current!.instanceMatrix.needsUpdate = true; }, [pts, dim]);
+  const res = React.useMemo(() => [new THREE.IcosahedronGeometry(1, 1), new THREE.MeshLambertMaterial(), new THREE.BoxGeometry(1, 1, 1), new THREE.MeshLambertMaterial({ color: "#3f7a2a" })] as const, []);
+  return <><instancedMesh ref={head} args={[res[0], res[1], pts.length]} /><instancedMesh ref={stem} args={[res[2], res[3], pts.length]} /></>;
 };
 // dirt path with two wheel-less foot ruts and a grassy centre line
 const DirtPath: React.FC<{ pts: [number, number][]; pre?: Pre; w?: number }> = ({ pts, pre = "day", w = 3.2 }) => (<group>{pts.slice(0, -1).map(([ax, az], i) => { const [bx, bz] = pts[i + 1], L = Math.hypot(bx - ax, bz - az) + 0.4, a = Math.atan2(bx - ax, bz - az), mx = (ax + bx) / 2, mz = (az + bz) / 2;
@@ -228,7 +230,7 @@ const S5 = ({ t, f }: Ctx) => { const [a] = span(4); return (<>
 </>); };
 // S6 aerial: the whole monument on the green plain
 const S6 = ({ t }: Ctx) => (<>
-  <Env t={t} pre="day" /><Plain t={t} clear={0} n={34000} area={[-130, 130, -150, 90]} avoid={(x, z) => Math.hypot(x, z) < 34} trees={260} aerial={520} />
+  <Env t={t} pre="day" /><Plain t={t} clear={0} n={20000} area={[-130, 130, -150, 90]} avoid={(x, z) => Math.hypot(x, z) < 34} trees={260} aerial={520} />
   <Cam t={t} keys={orbit(5, HG, 70, 34, 0.9, 0.25, 0, 48, 5)} />
   <Stonehenge p={HG} s={HS} />
   {Array.from({ length: 10 }, (_, i) => <Pig key={i} p={[40 + (i % 4) * 3, 0, -10 + Math.floor(i / 4) * 3]} rotY={i} t={t} s={0.0001} />)}
@@ -513,7 +515,7 @@ const S33 = ({ t, f }: Ctx) => (<>
 </>);
 // S34 Durrington Walls aerial: hundreds of houses, smoke, river, the monument in the distance
 const S34 = ({ t, f }: Ctx) => (<>
-  <Env t={t} pre="day" /><Plain t={t} area={[-90, 90, -110, 50]} trees={180} avoid={(x, z) => Math.hypot(x, z) < 60} n={18000} />
+  <Env t={t} pre="day" /><Plain t={t} area={[-90, 90, -110, 50]} trees={180} avoid={(x, z) => Math.hypot(x, z) < 60} n={11000} />
   <River x0={-160} x1={160} z={46} w={10} t={t} />
   <Cam t={t} keys={kf(33, [[0, [0, 60, 110], [0, 0, 0], 48], [0.6, [20, 34, 70], [0, 0, -4]], [1, [24, 22, 52], [0, 0, -6], 48]])} />
   <Village area={[-55, 55, -50, 40]} n={46} t={t} />
@@ -699,7 +701,7 @@ const S51 = ({ t, f }: Ctx) => { const [a] = span(50), w1 = T(826), w2 = T(828),
 </>); };
 // S52 built by farmers with antler picks, hammers, sledges, rope — everyone celebrates under the winter sun
 const S52 = ({ t, f }: Ctx) => { const [a, b] = span(51), m = T(847) - 0.05; return (<>
-  <Env t={t} pre={t < m ? "day" : "sunset"} /><Plain t={t} pre={t < m ? "day" : "sunset"} clear={22 * HS} n={18000} />
+  <Env t={t} pre={t < m ? "day" : "sunset"} /><Plain t={t} pre={t < m ? "day" : "sunset"} clear={22 * HS} n={11000} />
   <Cam t={t} keys={t < m ? kf(51, [[0, [8, 2.4, 22], [0, 1.4, 14]], [(m - a) / (b - a), [-6, 2.4, 22], [0, 1.4, 14], 46]]) : kf(51, [[(m - a) / (b - a), [0, 6, 46], [0, 4, 0]], [1, [0, 26, 74], [0, 3, 0], 52]])} />
   <Stonehenge p={HG} s={HS} />
   {t < m ? <>

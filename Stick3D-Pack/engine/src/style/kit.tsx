@@ -1,6 +1,6 @@
 import { HD_LOOK } from "./hd";
 // Sun shadow map size. 4096 costs ~4x 2048 on the CPU renderer (swangle) whatever the output size (Piramida 2026-12: dominant per-frame cost).
-export const SHADOW_RES = HD_LOOK ? 4096 : 2048;
+export const SHADOW_RES = HD_LOOK ? 2048 : 2048;
 import React from "react";
 import { interpolate, Easing } from "remotion";
 import { useThree } from "@react-three/fiber";

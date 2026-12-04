@@ -25,8 +25,9 @@ export const GrassField: React.FC<{ area: [number, number, number, number]; n?: 
     ref.current!.instanceMatrix.needsUpdate = true; if (ref.current!.instanceColor) ref.current!.instanceColor.needsUpdate = true;
     if (fl.current) { for (let i = 0; i < flowers; i++) { const x = area[0] + hash(i, seed + 9) * (area[1] - area[0]), z = area[2] + hash(i, seed + 10) * (area[3] - area[2]); m.compose(new THREE.Vector3(x, h * 0.75, z), q.identity(), new THREE.Vector3(0.07, 0.05, 0.07)); fl.current.setMatrixAt(i, m); fl.current.setColorAt(i, new THREE.Color(["#fff6d8", "#ffd23a", "#f6a6c8", "#c8b4ff"][i % 4])); }
       fl.current.instanceMatrix.needsUpdate = true; if (fl.current.instanceColor) fl.current.instanceColor.needsUpdate = true; } });
-  return <><instancedMesh ref={ref} args={[bladeGeo(), mat, data.length]} receiveShadow castShadow />
-    {flowers > 0 ? <instancedMesh ref={fl} args={[new THREE.IcosahedronGeometry(1, 0), new THREE.MeshLambertMaterial(), flowers]} /> : null}</>;
+  const flRes = useMemo(() => [new THREE.IcosahedronGeometry(1, 0), new THREE.MeshLambertMaterial()] as const, []);
+  return <><instancedMesh ref={ref} args={[bladeGeo(), mat, data.length]} receiveShadow />
+    {flowers > 0 ? <instancedMesh ref={fl} args={[flRes[0], flRes[1], flowers]} /> : null}</>;
 };
 
 // thatch texture (layered straw with dark bands)
