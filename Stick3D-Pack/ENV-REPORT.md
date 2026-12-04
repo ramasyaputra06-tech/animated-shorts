@@ -1,7 +1,7 @@
 cat: ENV-REPORT.md: input file is output file
 cores: 4
-Mem:           16087         576       14765          13         973       15511
-/dev/vda        252G  9.4G   60G  14% /
+Mem:           16087         551       15532          13         216       15535
+/dev/vda        252G   11G   59G  15% /
 Linux 6.18.44-fc-v1252
 ## GPU
 no NVIDIA GPU detected -> assume CPU-only rendering
