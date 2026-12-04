@@ -28,15 +28,18 @@ export function camAt(t: number, keys: Key[]) {
 }
 // Camera: path + micro handheld (<=0.004) + optional in-story impact shake [time, amplitude] decaying < 0.5 s
 export const Cam: React.FC<{ t: number; keys: Key[]; impacts?: [number, number][]; quake?: number; fovKick?: number[] }> = ({ t, keys, impacts = [], quake = 0, fovKick = [] }) => {
-  const { camera } = useThree();
+  const { camera, size } = useThree();
   const k = camAt(t, keys);
+  // 16:9: keys are authored for 9:16 -> narrow the vertical fov and pitch slightly down so subjects stay big and clear of captions
+  const wide = size.width > size.height, f0 = (k.fov ?? 62) - 0, fW = wide ? f0 * 0.62 : f0, dip = wide ? Math.atan(0.1 * Math.tan((f0 * Math.PI) / 360)) : 0;
   let sh = quake; for (const [ti, a] of impacts) if (t >= ti && t < ti + 0.5) sh += a * Math.exp(-(t - ti) * 9);
   let fk = 0; for (const ti of fovKick) if (t >= ti) fk += Math.exp(-(t - ti) * 5) * clamp((t - ti) / 0.06);
   const h = 0.004;
   camera.position.set(k.pos[0] + Math.sin(t * 1.7) * h + Math.sin(t * 57) * sh, k.pos[1] + Math.sin(t * 2.3 + 1) * h + Math.cos(t * 49) * sh, k.pos[2] + Math.sin(t * 1.3) * h);
-  const cam = camera as THREE.PerspectiveCamera; cam.fov = (k.fov ?? 62) - fk * 5; cam.near = 0.1; cam.far = 2500; cam.updateProjectionMatrix();
+  const cam = camera as THREE.PerspectiveCamera; cam.fov = fW - fk * (wide ? 3 : 5); cam.near = 0.1; cam.far = 2500; cam.updateProjectionMatrix();
   camera.up.set(Math.sin(k.roll ?? 0), Math.cos(k.roll ?? 0), 0);
   camera.lookAt(k.look[0], k.look[1], k.look[2]);
+  if (dip) camera.rotateX(-dip);
   return null;
 };
 

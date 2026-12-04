@@ -40,10 +40,10 @@ const groups: G[] = (() => {
   flush(); return g;
 })();
 export const Captions: React.FC<{ compact?: boolean }> = ({ compact }) => {
-  const f = useCurrentFrame(), t = f / useVideoConfig().fps;
+  const f = useCurrentFrame(), { fps, width: VW, height: VH } = useVideoConfig(), t = f / fps, wide = VW > VH;
   const idx = groups.findIndex((g, i) => t >= g.a - 0.02 && t < (groups[i + 1]?.a ?? 99) - 0.02); const g = groups[Math.max(0, idx)];
   const sc = interpolate(t - g.a, [0, 0.12], [0.75, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.back(2.6)) });
-  if (compact) return <div style={{ position: "absolute", left: 40, right: 40, top: 905, textAlign: "center", fontFamily: "Inter, Arial", fontWeight: 900, fontSize: 50, lineHeight: 1.05, color: "#fff", WebkitTextStroke: "7px #000", paintOrder: "stroke fill", transform: `scale(${sc})`, textShadow: "0 3px 6px rgba(0,0,0,.45)" }}>{g.text}</div>;
+  if (compact) return <div style={{ position: "absolute", left: 40, right: 40, top: wide ? Math.round(VH * 0.8) : 905, fontSize: wide ? 44 : 50, textAlign: "center", fontFamily: "Inter, Arial", fontWeight: 900, lineHeight: 1.05, color: "#fff", WebkitTextStroke: "7px #000", paintOrder: "stroke fill", transform: `scale(${sc})`, textShadow: "0 3px 6px rgba(0,0,0,.45)" }}>{g.text}</div>;
   return <div style={{ position: "absolute", left: 30, right: 30, top: 880, textAlign: "center", fontFamily: "Inter, Arial", fontWeight: 900, fontSize: 88, lineHeight: 1.05, color: "#fff", WebkitTextStroke: "12px #000", paintOrder: "stroke fill", transform: `scale(${sc})`, textShadow: "0 8px 0 rgba(0,0,0,.35)" }}>{g.text}</div>;
 };
 

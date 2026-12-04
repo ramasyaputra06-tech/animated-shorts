@@ -1,4 +1,4 @@
-// "Who really built the pyramids?" — 9:16 720x1280 30fps, 36 scenes, voice-synced (245.07 s, EN voiceover, CapCut TTS).
+// "Who really built the pyramids?" — 16:9 1280x720 (YouTube; keys authored 9:16, Cam adapts) 30fps, 36 scenes, voice-synced (245.07 s, EN voiceover, CapCut TTS).
 // Patterns from NvidiaV4 / PigWar (Cam spline, Scene transitions, moodAt acting, IK hands) + new style/giza.tsx kit.
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
@@ -54,8 +54,9 @@ const Plateau: React.FC<{ t: number; built?: number; casing?: number; z?: number
 </>);
 const txt: React.CSSProperties = { position: "absolute", width: "100%", textAlign: "center", fontFamily: "Inter, Arial", fontWeight: 900, color: "#fff", WebkitTextStroke: "3px #0b0d1a", textShadow: "0 6px 0 rgba(0,0,0,.35)" };
 const Ov: React.FC<{ t: number; a: number; b: number; top?: number; children: React.ReactNode; zoom?: boolean }> = ({ t, a, b, top = 150, children, zoom = true }) => {
+  const { width: VW, height: VH } = useVideoConfig(), w = VW > VH, sc = w ? 0.6 : 1;
   const k = seg(t, a, a + 0.3) * (1 - seg(t, b - 0.3, b)); if (k <= 0) return null;
-  return <div style={{ ...txt, top, opacity: k, transform: zoom ? `scale(${0.8 + 0.2 * seg(t, a, a + 0.35)})` : undefined }}>{children}</div>;
+  return <div style={{ ...txt, top: w ? top * 0.42 : top, opacity: k, transformOrigin: "50% 0", transform: `scale(${sc * (zoom ? 0.8 + 0.2 * seg(t, a, a + 0.35) : 1)})` }}>{children}</div>;
 };
 const Strike: React.FC<{ t: number; a: number }> = ({ t, a }) => { const k = seg(t, a, a + 0.25); if (k <= 0) return null; return <div style={{ position: "absolute", left: "50%", top: "50%", width: 260 * k, height: 18, background: "#e8302a", border: "4px solid #0b0d1a", borderRadius: 9, transform: "translate(-50%,-50%) rotate(-14deg)" }} />; };
 // camera key that frames a standing subject at (x, gy, z) from distance D (feet ~65% down the frame, captions below stay clear)
@@ -112,7 +113,7 @@ const S3 = ({ t, f }: Ctx) => (<>
 </>);
 
 /* ===== S4 13.91–20.88 "More than two million stone blocks. ...more than two tons. ...almost 150 m." ===== */
-const K4: Key[] = [ck(13.91, 0.2, 0.3, 9.5, -0.2, 2.6), ck(15.6, 0.2, 0.3, 7.5, -0.1, 1.8), ck(18.3, 0.2, 0.3, 8.5, 0.1, 1.6), { t: 20.9, pos: [1.5, 1.4, 10], look: [0, 34, -60], fov: 56 }];
+const K4: Key[] = [ck(13.91, 0.2, 0.3, 9.5, -0.2, 2.6), ck(15.6, 0.2, 0.3, 8, -0.1, 2.8), ck(18.3, 0.2, 0.3, 9, 0.1, 2.6), { t: 19.3, pos: [1.2, 1.9, 9.6], look: [0.1, 5, -14], fov: 50 }, { t: 20.9, pos: [1.5, 1.5, 10.2], look: [0, 18, -60], fov: 54 }];
 const S4 = ({ t, f }: Ctx) => (<>
   <Env t={t} spread={30} /><Cam t={t} keys={K4} />
   <SandGround /><DesertRocks n={120} area={[-40, 40, -30, 20]} seed={6} avoid={(x, z) => Math.abs(x) < 5 && Math.abs(z) < 5} />
@@ -165,7 +166,7 @@ const S6 = ({ t, f }: Ctx) => {
 };
 
 /* ===== S7 33.59–41.78 Herodotus: "100,000 men forced to work in shifts. But he wrote 2,000 years after." ===== */
-const K7: Key[] = [ck(33.59, -0.3, -0.2, 8, 0.3, 2.4), ck(38.4, -0.4, -0.2, 6.6, 0.05, 2.2), ck(41.8, -0.3, -0.2, 7.6, -0.3, 2.4)];
+const K7: Key[] = [ck(33.59, -0.3, -0.2, 10.5, 0.3, 2.6, 46, 0.5), ck(38.4, -0.4, -0.2, 9, 0.05, 2.4, 46, 0.5), ck(41.8, -0.3, -0.2, 10, -0.3, 2.6, 46, 0.5)];
 const S7 = ({ t, f }: Ctx) => (<>
   <Lights warm="#ffcf90" sun={[-6, 9, 6]} at={[0, 0, 0]} spread={10} fill={0.7} power={0.6} sky="#5a6a9a" ground="#5a3a22" /><Cam t={t} keys={K7} />
   <color attach="background" args={["#1a1420"]} />
@@ -206,7 +207,7 @@ const S9 = ({ t, f }: Ctx) => {
   const trip = 53.2, x = t < trip ? lerp(-26, -2.2, (t - 47.82) / (trip - 47.82)) : -2.2 + 0.6 * seg(t, trip, trip + 0.5), phase = (x + 26) * 1.6;
   const pitch = seg(t, trip, trip + 0.25) * 0.35 * (1 - seg(t, trip + 0.8, trip + 1.6)), puff = seg(t, trip, trip + 1.2, (u) => u);
   const hx = (tt: number) => lerp(-26, -2.2, clamp((tt - 47.82) / (trip - 47.82)));
-  const K: Key[] = [ck(47.82, hx(47.82) + 1, 0, 13, -0.3, 2.6), ck(50.5, hx(50.5) + 1, 0, 12, -0.15, 2.4), ck(53.2, -1.6, 0, 10, 0.1, 2.2), { t: 55.71, pos: [2.2, 2.2, 6.2], look: [0.6, 0.4, 0], fov: 42 }];
+  const K: Key[] = [ck(47.82, hx(47.82) + 1, 0, 15, -0.3, 2.8, 46, 1.2), ck(50.5, hx(50.5) + 1, 0, 14, -0.15, 2.6, 46, 1.2), ck(53.2, -1.6, 0, 12, 0.1, 2.4, 46, 1.0), { t: 55.71, pos: [2.2, 2.2, 6.2], look: [0.6, 0.4, 0], fov: 42 }];
   return (<>
     <Env t={t} sun={[60, 14, -20]} warm="#ffb070" top="#4a5aa0" bottom="#ffc090" fog={["#f0b890", 120, 800]} power={1.0} spread={30} />
     <Cam t={t} keys={K} /><Plateau t={t} z={-130} rocks={[-50, 40, -40, 20]} avoid={(a, b) => Math.abs(b) < 3 && a > -30 && a < 6} />
@@ -259,9 +260,9 @@ const S12 = ({ t, f }: Ctx) => {
     <Box p={[0, -0.05, -1]} s={[14, 0.1, 12]} color="#b88a58" line={1} />
     <HieroWall p={[0, 3.5, -3.2]} s={[12, 7]} a="#d9b98a" /><HieroWall p={[-4.5, 3.5, 0]} s={[8, 7]} rot={[0, Math.PI / 2, 0]} a="#cfae7e" /><HieroWall p={[4.5, 3.5, 0]} s={[8, 7]} rot={[0, -Math.PI / 2, 0]} a="#cfae7e" />
     {/* false door */}<Box p={[-2.2, 2.2, -3.1]} s={[2.0, 4.4, 0.2]} color="#c49a66" line={2} /><Box p={[-2.2, 1.7, -2.98]} s={[0.8, 3.0, 0.05]} color="#2a1a10" line={1} />
-    {tl(68.62) > 0 ? <Sign p={[1.3, 5.6, -3.05]} s={[2.9 * tl(68.62), 1.0]} text={"OVERSEER OF THE\nSIDE OF THE PYRAMID"} bg="#f6ecd0" fg="#7a1a10" size={34} /> : null}
-    {tl(70.6) > 0 ? <Sign p={[1.3, 4.4, -3.05]} s={[2.9 * tl(70.6), 1.0]} text={"DIRECTOR OF\nTHE WORKERS"} bg="#f6ecd0" fg="#7a1a10" size={38} /> : null}
-    {tl(72.1) > 0 ? <Sign p={[1.3, 3.3, -3.05]} s={[2.9 * tl(72.1), 0.8]} text="STONEMASON" bg="#f6ecd0" fg="#7a1a10" size={44} /> : null}
+    {tl(68.62) > 0 ? <Sign p={[1.6, 4.3, -3.05]} s={[2.9 * tl(68.62), 1.0]} text={"OVERSEER OF THE\nSIDE OF THE PYRAMID"} bg="#f6ecd0" fg="#7a1a10" size={34} /> : null}
+    {tl(70.6) > 0 ? <Sign p={[1.6, 3.2, -3.05]} s={[2.9 * tl(70.6), 1.0]} text={"DIRECTOR OF\nTHE WORKERS"} bg="#f6ecd0" fg="#7a1a10" size={38} /> : null}
+    {tl(72.1) > 0 ? <Sign p={[1.6, 2.2, -3.05]} s={[2.9 * tl(72.1), 0.8]} text="STONEMASON" bg="#f6ecd0" fg="#7a1a10" size={44} /> : null}
     <Person p={[-0.9, 0, -1.2]} h={3.1} look={arch2} f={f} pose={{ ...moodAt(t, [[65.73, "worry"], [68.7, "shock"], [70.7, "grin"]]), holdR: { kind: "lantern" }, arms: "point", armK: 0.8, lookY: 0.6, flip: false }} />
     <Glow p={[-0.2, 2.4, -0.9]} r={1.4} color="rgba(255,200,120,1)" o={0.6} /><pointLight position={[-0.2, 2.4, -0.6]} intensity={6} distance={9} decay={1.2} color="#ffc070" />
     {[-3.6, 3.6].map((x, i) => <BeerJar key={i} p={[x, 0, -2.4]} s={0.9} />)}
@@ -402,7 +403,7 @@ const S20 = ({ t }: Ctx) => {
 
 /* ===== S21 128.64–133.21 "a permanent core of skilled stonemasons, carvers, and carpenters." ===== */
 const S21 = ({ t, f }: Ctx) => {
-  const K: Key[] = [ck(128.64, -4.6, 0.3, 7.5, -0.1), ck(130.2, -1.0, 0.0, 7.5, 0), ck(131.7, 4.6, 0.3, 7.5, 0.1), ck(133.25, 4.8, 0.3, 8, 0.2)];
+  const K: Key[] = [ck(128.64, -1.2, 0.2, 12, -0.15, 2.6), ck(133.25, 1.2, 0.2, 11, 0.15, 2.4)];
   const hit = (k: number) => (t * 2.2 + k) % 1;
   return (<>
     <Env t={t} spread={16} /><Cam t={t} keys={K} /><SandGround /><Pyramid p={[0, 0, -60]} base={60} h={40} n={24} built={0.75} />
@@ -437,7 +438,7 @@ const S22 = ({ t, f }: Ctx) => {
 
 /* ===== S23 140.08–149.38 duty to the state (labor tax). hard, not always voluntary. fed, housed, cared for. ===== */
 const S23 = ({ t, f }: Ctx) => {
-  const K: Key[] = [ck(140.08, 0, -0.3, 8.5, 0, 2.6), ck(144.4, 0.6, 0.3, 6.5, -0.35, 2.2), ck(146.8, 1.4, 0.4, 7.5, 0.35, 2.4), ck(149.4, 0.4, 0, 9, 0, 2.8)];
+  const K: Key[] = [ck(140.08, 0, -0.3, 11, 0, 2.8, 46, 0.4), ck(144.4, 0.6, 0.3, 9, -0.35, 2.4, 46, 0.4), ck(146.8, 1.4, 0.4, 10, 0.35, 2.6, 46, 0.4), ck(149.4, 0.4, 0, 12, 0, 3.0, 46, 0.4)];
   const give = seg(t, 147, 147.8);
   return (<>
     <Env t={t} spread={14} /><Cam t={t} keys={K} /><SandGround /><Barracks p={[0, 0, -10]} L={22} /><Pyramid p={[14, 0, -70]} base={60} h={40} n={24} built={0.7} />
@@ -489,7 +490,7 @@ const S25 = ({ t, f }: Ctx) => {
 
 /* ===== S26 167.64–175.35 quarry right next to the pyramid; copper chisels and stone hammers ===== */
 const S26 = ({ t, f }: Ctx) => {
-  const K: Key[] = [{ t: 167.64, pos: [14, 14, 18], look: [0, -1, 0], fov: 50 }, ck(170.0, -0.4, 1.6, 10, 0.4, 3.6, 46, -3), ck(175.4, -0.4, 1.6, 9, -0.3, 2.6, 46, -3)];
+  const K: Key[] = [{ t: 167.64, pos: [14, 14, 18], look: [0, -1, 0], fov: 50 }, ck(170.0, -0.4, 0.2, 9.5, 0.4, 10, 46, -3), ck(175.4, -0.4, 0.2, 9, -0.3, 9, 46, -3)];
   const strike = (k: number) => (t * 1.8 + k) % 1;
   return (<>
     <Env t={t} spread={22} at={[0, -2, 0]} /><Cam t={t} keys={K} />
@@ -619,7 +620,7 @@ const S33 = ({ t, f }: Ctx) => {
 /* ===== S34 222.52–230.43 "Not slaves. Not aliens. farmers, stonemasons, bakers, cooks, doctors, and sailors." ===== */
 const ROLES: [string, Look, number][] = [["FARMER", farmerL(0), 226.14], ["STONEMASON", worker(1), 226.8], ["BAKER", baker, 227.5], ["COOK", worker(3, "#e8d8b8"), 228.0], ["DOCTOR", doctor, 228.6], ["SAILOR", merer, 229.3]];
 const S34 = ({ t, f }: Ctx) => {
-  const K: Key[] = [{ t: 222.52, pos: [0, 2.2, 16], look: [0, 6, -40], fov: 50 }, ck(226.2, 0, -0.4, 10.5, 0, 2.6, 50), ck(230.45, 0, -0.4, 9.5, 0.12, 2.4, 50)];
+  const K: Key[] = [{ t: 222.52, pos: [0, 2.2, 16], look: [0, 6, -40], fov: 50 }, ck(226.2, 0, -0.4, 14, 0, 2.8, 50, 0.9), ck(230.45, 0, -0.4, 13, 0.12, 2.6, 50, 0.9)];
   return (<>
     <Env t={t} sun={[-40, 22, 30]} warm="#ffd090" spread={16} /><Cam t={t} keys={K} />
     <Plateau t={t} z={-110} s={1.8} avoid={(a, b) => Math.abs(a) < 10 && Math.abs(b) < 4} />
