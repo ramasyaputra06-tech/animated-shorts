@@ -2,7 +2,7 @@
 # Stonehenge finish: concat render parts -> mix audio (voice+sfx, ducked ambience+music, -14 LUFS) -> glow + unsharp -> final mp4
 set -e; cd "$(dirname "$0")"; R=render; O=out
 ls $R/part_*.mp4 | sort | sed "s|^|file '$PWD/|;s|$|'|" > $O/parts.txt
-ffmpeg -y -v error -f concat -safe 0 -i $O/parts.txt -c copy $O/video_raw.mp4
+ffmpeg -y -v error -f concat -safe 0 -i $O/parts.txt -c:v libx264 -crf 10 -preset veryfast -pix_fmt yuv420p $O/video_raw.mp4
 ffmpeg -y -v error -i $O/voice_sfx.wav -i $O/amb.wav -i $O/music.wav -filter_complex \
  "[0:a]aformat=sample_rates=48000:channel_layouts=stereo,asplit=2[v][key];[1:a]volume=-2dB[am];[2:a]volume=-9dB[mu];[am][mu]amix=inputs=2:normalize=0[bed];[bed][key]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[duck];[v][duck]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]" \
  -map "[a]" -t 284.14 $O/final_mix.wav

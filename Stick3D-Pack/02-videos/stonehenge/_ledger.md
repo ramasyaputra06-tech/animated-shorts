@@ -1,0 +1,11 @@
+# Who really built Stonehenge? — STATUS: SELESAI (16:9 YouTube)
+- Composition `Stonehenge` (engine/src/videos/Stonehenge.tsx + style/henge.tsx), 1280x720, 30 fps, 8525 frames (HENGE_DUR 284.14 s), 53 scenes, ElevenLabs voiceover (trimmed pauses, out/cuts.json).
+- Look: lush plain (GrassField + Blooms + Patchwork fields + hedgerows + DirtPath/Fence), warm grade, day-night changes inside shots (S17, S32, S45, S46, S53), cozy round-house interior (S35), running gag: bird + nest on a lintel (S9, S17, S44, S53).
+- Cast: every character unique (hair/eyes/iris/beard/accessories via uniq(i)); cast sheets in stills/pemeran-*.jpg.
+- Captions: hand-written phrase lines in captions.txt -> engine/public/captions.json.
+- Speed fix before render: Patchwork/Blooms/GrassField flowers rebuilt their instanced meshes every frame (new geometry in args) -> memoized; shadow map 4096 -> 2048; grass no castShadow; grass counts halved. S1 went 20 -> ~11 s/frame (single worker).
+- Render: split across helper cloud sessions (render_chunks.sh, 230/115-frame chunks pushed to render-parts/); this session's container restarted repeatedly while idle. assemble.sh checks 0..8524 coverage (prefers render-fix/), then finish.sh.
+- S52 fix after first assembly: camera was stuck among the stones; farmers/tools moved outside the ring; frames 7950-8164 re-rendered into render-fix/.
+- Audio: sfx-events.json, ambience.json (53 scenes), music.json (minor; tension/rise/eerie/heartbeat/ritual/oud/dark); mix amb -2 dB, music -9 dB, ducked; loudnorm -14 LUFS (measured -14.5).
+- Thumbnail: composition HengeThumb (1920x1080) + glow() -> 99-exports/thumbnail-Stonehenge-16x9.jpg, 02-videos/stonehenge/thumbnail-16x9.jpg.
+- Export: 99-exports/Stonehenge-16x9.mp4. YouTube text: youtube-judul-deskripsi.md.
