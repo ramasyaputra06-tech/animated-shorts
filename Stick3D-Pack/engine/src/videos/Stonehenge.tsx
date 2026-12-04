@@ -30,19 +30,30 @@ const C = [...CI.map((i, n) => (n === 0 ? 0 : T(i) - 0.08)), HENGE_DUR];
 const span = (n: number) => [C[n], C[n + 1]] as [number, number];
 
 /* ---------------- cast ---------------- */
-const SK = ["#efc9a4", "#e2b48c", "#d6a37a", "#c89068", "#f2d2b2", "#dcae86"];
-const BODY = ["#a07850", "#8a6a4a", "#c9a878", "#7a5a3a", "#b08a5a", "#9a7a54"];
-const folk = (i: number): Look => ({ skin: SK[i % 6], body: BODY[(i * 5 + 1) % 6], outfit: "shirt", hair: (["short", "bob", "swept", "short", "none", "bob"] as const)[i % 6], hairColor: i % 4 === 3 ? "#7a4a22" : "#2a1a10", shoe: "#5a3a22" });
-const tourist: Look = { skin: "#f1d0b0", body: "#e5533a", outfit: "hoodie", hair: "short", hairColor: "#3b2415", shoe: "#222" };
-const merlin: Look = { skin: "#f2d6bc", body: "#2a3a9a", outfit: "shirt", hair: "grey", headdress: "wizard", headColor: "#2a3a9a", shoe: "#2a2a3a" };
-const druid = (i: number): Look => ({ skin: SK[i % 6], body: "#f2efe6", outfit: "shirt", hair: "grey", headdress: "hood", headColor: "#f2efe6", shoe: "#6a5a4a" });
-const writer: Look = { skin: "#f1d0b0", body: "#6a2a3a", outfit: "shirt", hair: "none", headdress: "cap", headColor: "#3a2a4a", shoe: "#3a2a1a" };
-const believer: Look = { skin: "#f1d0b0", body: "#2a3a5a", outfit: "hoodie", hair: "swept", hairColor: "#6a4a2a", glasses: true, shoe: "#222" };
-const arch1: Look = { skin: "#e8b88a", body: "#c9b48a", outfit: "shirt", hair: "short", hairColor: "#3a2a1a", headdress: "straw", shoe: "#5a3a22" };
-const arch2: Look = { skin: "#f1d0b0", body: "#d8c8a0", outfit: "blazer", shirt: "#f2f2f2", hair: "grey", glasses: true, shoe: "#5a3a22" };
-const sci: Look = { skin: "#f1d0b0", body: "#f4f6fa", outfit: "blazer", shirt: "#3a6fd8", hair: "bob", hairColor: "#5a3a22", glasses: true, shoe: "#222" };
-const sci2: Look = { skin: "#c98e62", body: "#f4f6fa", outfit: "blazer", shirt: "#c0392b", hair: "short", hairColor: "#1a1010", shoe: "#222" };
-const modern = (i: number): Look => ({ skin: SK[(i + 2) % 6], body: ["#3a7bd5", "#e5533a", "#2fa37a", "#f2b632", "#8a4fd0"][i % 5], outfit: i % 2 ? "hoodie" : "shirt", hair: (["short", "bob", "swept"] as const)[i % 3], hairColor: "#2a1a10", shoe: "#222" });
+// Every character is unique: hair / hair colour / eye shape / iris / beard / accessories cycle with coprime periods
+// (11, 8, 7, 5, 6, 13, 9) so no two people in the film share the same combination, and neighbours differ in every trait.
+const SK = ["#efc9a4", "#e2b48c", "#d6a37a", "#c89068", "#f2d2b2", "#dcae86", "#b97f58"];
+const BODY = ["#a07850", "#8a6a4a", "#c9a878", "#7a5a3a", "#b08a5a", "#9a7a54", "#6e5a42", "#b89870", "#8e6e3e"];
+const HAIRS = ["short", "long", "bun", "curly", "spiky", "braids", "ponytail", "afro", "swept", "mohawk", "topknot"] as const;
+const HCOL = ["#2a1a10", "#7a4a22", "#c88a3a", "#3b2415", "#a0522d", "#1a1010", "#d8b070", "#5a3a22"];
+const EYES = ["round", "big", "narrow", "lashes", "small", "sleepy", "wide"] as const;
+const IRIS = ["#6a4a2a", "#3a7bd5", "#2fa37a", "#8a6a2a", undefined] as (string | undefined)[];
+const BEARD = ["none", "full", "none", "goatee", "mustache", "chin"] as const;
+const ACCS: Look["acc"][] = [["necklace"], ["earring"], ["headband"], ["feather"], ["beads"], ["freckles"], ["facepaint"], ["flower"], ["bone"], ["scar"], ["nosering"], ["earring", "beads"], ["headband", "necklace"]];
+const ACOL = ["#c0392b", "#e8b830", "#2a5fbf", "#2fa37a", "#f2efe6", "#8a4fd0", "#ff8ab0", "#e5533a", "#5ac8d8"];
+const uniq = (i: number) => ({ hair: HAIRS[i % 11], hairColor: HCOL[(i * 3 + 1) % 8], eyes: EYES[(i * 2) % 7], iris: IRIS[(i * 3) % 5], beard: BEARD[i % 6], acc: ACCS[(i * 5 + 2) % 13], accColor: ACOL[(i * 4) % 9] });
+const folk = (i: number): Look => ({ skin: SK[i % 7], body: BODY[(i * 5 + 1) % 9], outfit: "shirt", shoe: "#5a3a22", ...uniq(i) });
+const tourist: Look = { skin: "#f1d0b0", body: "#e5533a", outfit: "hoodie", hair: "short", hairColor: "#3b2415", eyes: "big", iris: "#3a7bd5", acc: ["earring"], accColor: "#c8ccd4", shoe: "#222" };
+const merlin: Look = { skin: "#f2d6bc", body: "#2a3a9a", outfit: "shirt", hair: "long", hairColor: "#d8d8e0", beard: "full", beardColor: "#e8e8f0", eyes: "narrow", iris: "#5ac8d8", headdress: "wizard", headColor: "#2a3a9a", shoe: "#2a2a3a" };
+const druid = (i: number): Look => ({ skin: SK[(i + 3) % 7], body: "#f2efe6", outfit: "shirt", hair: "grey", headdress: "hood", headColor: ["#f2efe6", "#e8e0c8", "#f6f2e8"][i % 3], shoe: "#6a5a4a",
+  eyes: EYES[(i * 3 + 1) % 7], iris: IRIS[(i + 1) % 5], beard: (["full", "goatee", "mustache", "chin", "stubble", "none", "full", "chin"] as const)[i % 8], beardColor: ["#e8e8f0", "#b4b5be", "#8a8a94", "#d8d0c0"][i % 4], acc: ([["beads"], ["necklace"], ["scar"], ["nosering"], ["facepaint"], ["freckles"], ["earring"], ["beads", "scar"]] as Look["acc"][])[i % 8], accColor: ["#2fa37a", "#e8b830", "#2a5fbf"][i % 3] });
+const writer: Look = { skin: "#f1d0b0", body: "#6a2a3a", outfit: "shirt", hair: "none", beard: "chin", beardColor: "#6a4a2a", eyes: "sleepy", iris: "#8a6a2a", headdress: "cap", headColor: "#3a2a4a", shoe: "#3a2a1a" };
+const believer: Look = { skin: "#f1d0b0", body: "#2a3a5a", outfit: "hoodie", hair: "swept", hairColor: "#6a4a2a", glasses: true, eyes: "small", beard: "stubble", acc: ["earring"], accColor: "#c8ccd4", shoe: "#222" };
+const arch1: Look = { skin: "#e8b88a", body: "#c9b48a", outfit: "shirt", hair: "short", hairColor: "#3a2a1a", headdress: "straw", eyes: "round", iris: "#2fa37a", beard: "mustache", acc: ["necklace"], accColor: "#c0392b", shoe: "#5a3a22" };
+const arch2: Look = { skin: "#f1d0b0", body: "#d8c8a0", outfit: "blazer", shirt: "#f2f2f2", hair: "grey", glasses: true, eyes: "narrow", beard: "goatee", shoe: "#5a3a22" };
+const sci: Look = { skin: "#f1d0b0", body: "#f4f6fa", outfit: "blazer", shirt: "#3a6fd8", hair: "ponytail", hairColor: "#5a3a22", glasses: true, eyes: "lashes", acc: ["earring"], accColor: "#e8b830", shoe: "#222" };
+const sci2: Look = { skin: "#c98e62", body: "#f4f6fa", outfit: "blazer", shirt: "#c0392b", hair: "afro", hairColor: "#1a1010", eyes: "wide", iris: "#6a4a2a", beard: "chin", shoe: "#222" };
+const modern = (i: number): Look => ({ skin: SK[(i + 2) % 7], body: ["#3a7bd5", "#e5533a", "#2fa37a", "#f2b632", "#8a4fd0", "#e85aa0", "#2ab3b3"][i % 7], outfit: i % 2 ? "hoodie" : "shirt", shoe: "#222", ...uniq(i + 40), glasses: i % 4 === 1 });
 
 /* ---------------- motion helpers (never stiff) ---------------- */
 // idle life: slight look-around + breathing arms, different per actor
@@ -681,3 +692,16 @@ export const Stonehenge169: React.FC<{ noCaptions?: boolean; only?: number }> = 
   );
 };
 void Ball; void Cyl; void Trilithon; void Hearth; void Elephant; void lerp;
+
+// cast sheet: every named character + the first 24 villagers, 4 druids, 6 modern people (checks that nobody looks alike)
+export const HengeCast: React.FC<{ row?: number }> = ({ row = 0 }) => {
+  const f = useCurrentFrame(), t = 3 + f / 30;
+  const named: Look[] = [tourist, merlin, writer, believer, arch1, arch2, sci, sci2];
+  const rows: Look[][] = [named, Array.from({ length: 8 }, (_, i) => folk(i)), Array.from({ length: 8 }, (_, i) => folk(i + 8)), Array.from({ length: 8 }, (_, i) => folk(i + 16)), [...Array.from({ length: 4 }, (_, i) => druid(i)), ...Array.from({ length: 4 }, (_, i) => modern(i))]];
+  const L = rows[row];
+  return (<AbsoluteFill style={{ background: "#cfe2f6" }}><Scene first start={0} end={99} bg="#cfe2f6">{() => <>
+    <Env t={t} pre="day" clouds={0} /><Plain t={t} clear={0} n={3000} trees={0} hills={false} />
+    <Cam t={t} keys={[{ t: 0, pos: [0, 2.0, 15], look: [0, 1.9, 0], fov: 50 }, { t: 99, pos: [0, 2.0, 15], look: [0, 1.9, 0], fov: 50 }]} />
+    {L.map((lk, i) => <Person key={i} p={[(i - 3.5) * 1.95, 0, 0]} h={3.0} look={lk} f={f + i * 7} pose={{ mood: (["smile", "grin", "proud", "cunning", "doubt", "laugh", "deadpan", "worry"] as const)[i % 8] }} />)}
+  </>}</Scene></AbsoluteFill>);
+};
