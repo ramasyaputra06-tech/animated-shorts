@@ -749,16 +749,18 @@ export const PiramidaThumb: React.FC = () => {
 /* ===== Thumbnail v2 (PiramidaThumb2, 1920x1080): pro layout — low dramatic angle, half-built Great Pyramid backlit by the sun, worker crew hauling a block,
    big shocked face foreground right, 2-line hook top-left + red arrow to the crew ===== */
 export const PiramidaThumb2: React.FC = () => {
-  const f = useCurrentFrame(), t = 6, SUN: V3 = [-10, 30, -140];
+  const f = useCurrentFrame(), t = 6, SUN: V3 = [-34, 20, 10];
   const tt: React.CSSProperties = { fontFamily: "Inter, Arial", fontWeight: 900, lineHeight: 0.9, letterSpacing: -2, WebkitTextStroke: "14px #0b0d1a", paintOrder: "stroke fill", textShadow: "0 14px 0 rgba(0,0,0,.5), 0 0 60px rgba(0,0,0,.45)" };
   return (<AbsoluteFill>
     <Scene first start={0} end={1} bg="#ff9a50">{() => <>
-      <Env t={t} sun={SUN} warm="#ffb060" top="#1d2350" bottom="#ff8a3c" fog={["#e8905a", 90, 520]} power={1.35} spread={60} fill={0.55} clouds={5} sunDisc={{ x: 0.36, y: 0.64, r: 0.09, color: "#fff0b0" }} />
+      <Env t={t} sun={SUN} at={[0, 0, 0]} warm="#ffb468" top="#1a2a5e" bottom="#ff9448" fog={["#f0a070", 160, 900]} power={1.5} spread={26} fill={0.3} clouds={6} sunDisc={{ x: 0.06, y: 0.7, r: 0.08, color: "#fff2c0" }} />
+      <directionalLight position={[-120, 50, -20]} intensity={3.2} color="#ffa050" />
       <Cam t={0} keys={[{ t: 0, pos: [2, 1.6, 15], look: [-1, 13, -100], fov: 60 }]} />
       <SandGround /><DesertRocks n={120} area={[-60, 60, -50, 12]} seed={6} />
-      <Pyramid p={[12, 0, -150]} base={96} h={64} n={30} built={0.84} />
-      <GizaTrio p={[60, 0, -230]} s={1.3} />
-      <Glow p={[12, 56, -170]} r={46} color="rgba(255,220,140,1)" o={0.75} />
+      <Pyramid p={[8, 0, -150]} base={96} h={64} n={30} built={0.86} rotY={Math.PI / 4} />
+      <Pyramid p={[-70, 0, -230]} base={70} h={46} n={24} rotY={Math.PI / 4} />
+      
+      
       <Tent p={[-30, 0, -40]} rotY={0.5} /><Tent p={[24, 0, -55]} rotY={-0.4} /><Palm p={[20, 0, -30]} h={8} seed={2} /><Palm p={[26, 0, -36]} h={7} seed={5} />
       {/* hauling crew */}
       <group position={[-5.2, 0, 1.5]} rotation={[0, 0.3, 0]}>
@@ -767,16 +769,21 @@ export const PiramidaThumb2: React.FC = () => {
         <Person p={[-0.4, 0, 1.6]} h={2.6} look={worker(5)} f={f} pose={{ mood: "grin", holdR: { kind: "bucket" }, arms: "point", armK: 0.6 }} />
       </group>
       <Block p={[-4.2, 0.3, 11]} s={[1.0, 0.6, 0.7]} rot={[0, -0.3, 0]} />
+      {[[15, -14, 0.2], [17.4, -15, -0.3], [16.2, -14.4, 0.1]].map(([x, z, r], i) => <Block key={i} p={[x, i === 2 ? 1.55 : 0.5, z]} s={[2.2, 1.0, 1.3]} rot={[0, r, 0]} />)}
+      <Sledge p={[-16, 0, -22]} rotY={0.9} block={[2.2, 1.4, 1.4]} /><Tent p={[-24, 0, -30]} rotY={0.3} />
       <Person p={[3.3, 0, 9.6]} h={3.4} look={tourist} f={f} pose={{ mood: "terrified", nerv: 0.7, sweat: 0.8, arms: "head", armK: 1, lookX: -0.8, lookY: 0.3, squash: -0.06 }} />
       <Dust t={t} n={60} area={[40, 10, 30]} color="rgba(255,215,150,.95)" />
     </>}</Scene>
-    <AbsoluteFill style={{ pointerEvents: "none", background: "radial-gradient(ellipse at 40% 55%, rgba(0,0,0,0) 45%, rgba(10,5,20,.55) 100%)" }}>
-      <div style={{ ...tt, position: "absolute", left: 56, top: 34, fontSize: 132, color: "#fff" }}>THEY WEREN'T</div>
-      <div style={{ ...tt, position: "absolute", left: 50, top: 160, fontSize: 250, color: "#ffd21f" }}>SLAVES</div>
+    <AbsoluteFill style={{ pointerEvents: "none", background: "linear-gradient(rgba(0,0,0,0) 68%, rgba(60,25,10,.38) 100%), radial-gradient(ellipse at 45% 50%, rgba(0,0,0,0) 50%, rgba(10,5,20,.6) 100%)" }}>
+      <div style={{ ...tt, position: "absolute", left: 56, top: 30, fontSize: 210, color: "#fff" }}>THEY LIED</div>
+      <div style={{ ...tt, position: "absolute", left: 50, top: 220, fontSize: 210, color: "#ffd21f" }}>TO YOU</div>
+      <div style={{ position: "absolute", left: 830, top: 250, padding: "6px 30px 10px", background: "#e8302a", border: "9px solid #0b0d1a", borderRadius: 16, transform: "rotate(-6deg)", boxShadow: "0 14px 24px rgba(0,0,0,.45)" }}>
+        <div style={{ ...tt, WebkitTextStroke: "0px", fontSize: 92, color: "#fff", textShadow: "0 5px 0 rgba(0,0,0,.35)", position: "relative" }}>SLAVES?
+          <div style={{ position: "absolute", left: -10, right: -10, top: "48%", height: 14, background: "#fff", borderRadius: 7, transform: "rotate(-4deg)", boxShadow: "0 3px 0 #0b0d1a" }} /></div></div>
       <svg width="1920" height="1080" style={{ position: "absolute", left: 0, top: 0 }}>
-        <path d="M 640 385 Q 700 440 668 480" fill="none" stroke="#0b0d1a" strokeWidth="44" strokeLinecap="round" />
-        <path d="M 640 385 Q 700 440 668 480" fill="none" stroke="#ff2a2a" strokeWidth="26" strokeLinecap="round" />
-        <polygon points="612,462 730,478 655,548" fill="#ff2a2a" stroke="#0b0d1a" strokeWidth="10" strokeLinejoin="round" />
+        <path d="M 900 400 Q 880 470 790 500" fill="none" stroke="#0b0d1a" strokeWidth="44" strokeLinecap="round" />
+        <path d="M 900 400 Q 880 470 790 500" fill="none" stroke="#ff2a2a" strokeWidth="26" strokeLinecap="round" />
+        <polygon points="800,455 720,520 820,555" fill="#ff2a2a" stroke="#0b0d1a" strokeWidth="10" strokeLinejoin="round" />
       </svg>
     </AbsoluteFill>
   </AbsoluteFill>);
