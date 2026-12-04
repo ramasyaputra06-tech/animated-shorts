@@ -793,3 +793,30 @@ export const HengeCast: React.FC<{ row?: number }> = ({ row = 0 }) => {
     {L.map((lk, i) => <Person key={i} p={[(i - 3.5) * 1.95, 0, 0]} h={3.0} look={lk} f={f + i * 7} pose={{ mood: (["smile", "grin", "proud", "cunning", "doubt", "laugh", "deadpan", "worry"] as const)[i % 8] }} />)}
   </>}</Scene></AbsoluteFill>);
 };
+
+/* ---------------- YouTube thumbnail 16:9 (1920x1080) ---------------- */
+export const HengeThumb: React.FC = () => {
+  const f = useCurrentFrame(), t = 5;
+  const tt: React.CSSProperties = { fontFamily: "Inter, Arial", fontWeight: 900, lineHeight: 0.9, letterSpacing: -2, WebkitTextStroke: "14px #0b0d1a", paintOrder: "stroke fill", textShadow: "0 14px 0 rgba(0,0,0,.5), 0 0 60px rgba(0,0,0,.45)" };
+  const tag = (txt: string, x: number, y: number, r: number, bg: string) => <div style={{ position: "absolute", left: x, top: y, padding: "4px 26px 10px", background: bg, border: "8px solid #0b0d1a", borderRadius: 16, transform: `rotate(${r}deg)`, boxShadow: "0 12px 22px rgba(0,0,0,.45)" }}>
+    <div style={{ ...tt, WebkitTextStroke: "0px", fontSize: 78, color: "#fff", textShadow: "0 5px 0 rgba(0,0,0,.35)", position: "relative" }}>{txt}
+      <div style={{ position: "absolute", left: -12, right: -12, top: "46%", height: 13, background: "#fff", borderRadius: 7, transform: "rotate(-5deg)", boxShadow: "0 3px 0 #0b0d1a" }} /></div></div>;
+  return (<AbsoluteFill>
+    <Scene first start={0} end={1} bg="#ff9a50">{() => <>
+      <Env t={t} pre="sunset" clouds={6} />
+      <Plain t={t} pre="sunset" clear={22 * HS} n={20000} />
+      <Cam t={0} keys={[{ t: 0, pos: [-8, 2.2, 50], look: [2, 6.5, 0], fov: 52 }, { t: 9, pos: [-8, 2.2, 50], look: [2, 6.5, 0], fov: 52 }]} />
+      <Stonehenge p={HG} s={HS} />
+      <group position={[-13, 0, 32]} rotation={[0, 0.35, 0]}>
+        <StoneSledge p={[0, 0, 0]} />
+        {[0, 1, 2, 3].map((i) => <Person key={i} p={[3.4 + i * 1.3, 0, i % 2 ? 0.45 : -0.45]} h={2.4} look={folk(i + 3)} f={f + i * 7} pose={{ mood: i % 2 ? "strain" : "proud", lean: 0.35, armR: [0.42, 0.42], armL: [0.32, 0.42], armRK: 1, armLK: 1, sweat: 0.4 }} />)}
+      </group>
+      <Person p={[-2.4, 0, 42]} h={2.4} look={tourist} f={f} pose={{ mood: "terrified", nerv: 0.7, sweat: 0.8, arms: "head", armK: 1, lookX: 0.6, lookY: 0.3 }} />
+    </>}</Scene>
+    <AbsoluteFill style={{ pointerEvents: "none", background: "linear-gradient(rgba(0,0,0,0) 70%, rgba(60,25,10,.38) 100%), radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 52%, rgba(10,5,20,.6) 100%)" }}>
+      <div style={{ ...tt, position: "absolute", left: 56, top: 34, fontSize: 190, color: "#fff" }}>WHO REALLY</div>
+      <div style={{ ...tt, position: "absolute", left: 50, top: 210, fontSize: 190, color: "#ffd21f" }}>BUILT THIS?</div>
+      {tag("MERLIN?", 1300, 70, -6, "#6a3ad8")}{tag("DRUIDS?", 1360, 240, 5, "#2a8a4a")}{tag("ALIENS?", 1290, 410, -4, "#e8302a")}
+    </AbsoluteFill>
+  </AbsoluteFill>);
+};
