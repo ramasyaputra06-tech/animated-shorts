@@ -702,12 +702,12 @@ const S51 = ({ t, f }: Ctx) => { const [a] = span(50), w1 = T(826), w2 = T(828),
 // S52 built by farmers with antler picks, hammers, sledges, rope — everyone celebrates under the winter sun
 const S52 = ({ t, f }: Ctx) => { const [a, b] = span(51), m = T(847) - 0.05; return (<>
   <Env t={t} pre={t < m ? "day" : "sunset"} /><Plain t={t} pre={t < m ? "day" : "sunset"} clear={22 * HS} n={11000} />
-  <Cam t={t} keys={t < m ? kf(51, [[0, [8, 2.4, 22], [0, 1.4, 14]], [(m - a) / (b - a), [-6, 2.4, 22], [0, 1.4, 14], 46]]) : kf(51, [[(m - a) / (b - a), [0, 6, 46], [0, 4, 0]], [1, [0, 26, 74], [0, 3, 0], 52]])} />
+  <Cam t={t} keys={t < m ? kf(51, [[0, [8, 2.4, 39], [0, 1.4, 31]], [(m - a) / (b - a), [-6, 2.4, 39], [0, 1.4, 31], 46]]) : kf(51, [[(m - a) / (b - a), [0, 6, 46], [0, 4, 0]], [1, [0, 26, 74], [0, 3, 0], 52]])} />
   <Stonehenge p={HG} s={HS} />
   {t < m ? <>
-    <AntlerPick p={[-4, 0.1, 15]} rot={[Math.PI / 2, 0, 0.6]} s={1.4} /><HammerStone p={[-1.6, 0.25, 16]} s={1.4} /><StoneSledge p={[2.8, 0, 14.4]} L={3} ropeL={2} />
-    <Cyl p={[0, 0.12, 17.2]} rt={0.05} h={5} rot={[0, 0.4, Math.PI / 2]} color="#c9a878" line={1} />
-    {[0, 1, 2].map((i) => <Person key={i} p={[-4 + i * 4, 0, 18.5]} h={2.4} look={folk(i)} f={f + i * 4} pose={{ mood: (["proud", "grin", "smile"] as const)[i], arms: "point", armK: 0.7, lookY: -0.3, ...life(t, i) }} />)}
+    <AntlerPick p={[-4, 0.1, 32]} rot={[Math.PI / 2, 0, 0.6]} s={1.4} /><HammerStone p={[-1.6, 0.25, 33]} s={1.4} /><StoneSledge p={[2.8, 0, 31.4]} L={3} ropeL={2} />
+    <Cyl p={[0, 0.12, 34.2]} rt={0.05} h={5} rot={[0, 0.4, Math.PI / 2]} color="#c9a878" line={1} />
+    {[0, 1, 2].map((i) => <Person key={i} p={[-4 + i * 4, 0, 35.5]} h={2.4} look={folk(i)} f={f + i * 4} pose={{ mood: (["proud", "grin", "smile"] as const)[i], arms: "point", armK: 0.7, lookY: -0.3, ...life(t, i) }} />)}
   </> : Array.from({ length: 40 }, (_, i) => { const ang = (i / 40) * Math.PI * 2, r = 26 + (i % 3) * 2.4; return <Person key={i} p={[Math.sin(ang) * r, Math.abs(Math.sin(t * 5 + i)) * 0.3, Math.cos(ang) * r]} h={2.3} look={folk(i)} f={f + i * 3} pose={{ mood: (["laugh", "grin", "proud", "smile"] as const)[i % 4], arms: "up", armK: 0.6 + 0.4 * Math.sin(t * 5 + i) }} />; })}
   {void b}
 </>); };
