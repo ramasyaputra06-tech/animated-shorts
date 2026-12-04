@@ -10,3 +10,4 @@
 - Thumbnail v2 (pro): PiramidaThumb2 -> 99-exports/thumbnail-Piramida-16x9-v2.jpg
 - Thumbnail v3: hook THEY LIED TO YOU + struck SLAVES? tag, 45° side-lit pyramid -> 99-exports/thumbnail-Piramida-16x9-v3.jpg
 - Thumbnail v4: + bottom question box SO WHO BUILT IT? -> 99-exports/thumbnail-Piramida-16x9-v4.jpg
+- Thumbnail v5 (FINAL): question box SO WHO BUILT THE PYRAMIDS? -> 99-exports/thumbnail-Piramida-16x9-v5.jpg
