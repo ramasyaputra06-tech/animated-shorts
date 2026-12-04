@@ -2,6 +2,7 @@
 // Look: lush 3D plain (grass + flowers + trees, no empty land), soft continuous camera moves, puppets always alive (sway, look, gestures).
 // In-scene text is STATIC (maps/signs never move or billboard); only the big top overlays animate in.
 import React from "react";
+import * as THREE from "three";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { Box, Cyl, Ball } from "../style/toon";
 import { Look } from "../style/puppet";
@@ -82,21 +83,28 @@ const PRE: Record<Pre, { top: string; bottom: string; fog: string; sun: V3; warm
   night: { top: "#070b26", bottom: "#24305e", fog: "#1a2246", sun: [20, 30, -20], warm: "#8aa0ff", power: 0.32, fill: 0.45, ground: "#223a2a", grass: ["#2a4a34", "#33563a", "#264030", "#3a5e40", "#2e4e36"] },
   winter: { top: "#8aa6c8", bottom: "#f0f4f8", fog: "#e6edf4", sun: [-40, 10, -50], warm: "#ffd8b0", power: 0.95, fill: 0.9, disc: { x: 0.28, y: 0.7, r: 0.06, color: "#fff4dc" }, ground: "#d8e2e4", grass: ["#c8d4cc", "#b8c8bc", "#dfe8e4", "#a8bcae", "#ccd8d0"] },
 };
-const Env: React.FC<{ t: number; pre?: Pre; clouds?: number; at?: V3; spread?: number; disc?: boolean; fogFar?: number }> = ({ t, pre = "day", clouds = 8, at = [0, 0, 0], spread = 40, disc = true, fogFar = 520 }) => {
-  const P = PRE[pre];
+const mixC = (a: string, b: string, k: number) => "#" + new THREE.Color(a).lerp(new THREE.Color(b), k).getHexString();
+const mixPre = (a: Pre, b: Pre, k: number) => { const A = PRE[a], B = PRE[b], kk = Math.round(k * 24) / 24; // quantised so the sky texture is rebuilt at most 24x per change
+  return { ...A, top: mixC(A.top, B.top, kk), bottom: mixC(A.bottom, B.bottom, kk), fog: mixC(A.fog, B.fog, kk), warm: mixC(A.warm, B.warm, kk), ground: mixC(A.ground, B.ground, kk), power: lerp(A.power, B.power, k), fill: lerp(A.fill, B.fill, k), sun: [lerp(A.sun[0], B.sun[0], k), lerp(A.sun[1], B.sun[1], k), lerp(A.sun[2], B.sun[2], k)] as V3, disc: k < 0.5 ? A.disc : B.disc }; };
+const Env: React.FC<{ t: number; pre?: Pre; to?: Pre; k?: number; clouds?: number; at?: V3; spread?: number; disc?: boolean; fogFar?: number }> = ({ t, pre: pre0 = "day", to, k = 0, clouds = 8, at = [0, 0, 0], spread = 40, disc = true, fogFar = 520 }) => {
+  const P = to ? mixPre(pre0, to, clamp(k)) : PRE[pre0], nightK = to ? (to === "night" ? k : pre0 === "night" ? 1 - k : 0) : pre0 === "night" ? 1 : 0, pre: Pre = to && k > 0.5 ? to : pre0;
   return (<>
-    <fog attach="fog" args={[P.fog, 90, pre === "night" ? 2400 : fogFar]} /><Sky top={P.top} bottom={P.bottom} z={-950} y={160} k={14} sun={disc ? P.disc : undefined} />
-    {clouds ? <Clouds t={t} n={clouds} seed={7} area={[-460, 460, -800, -420]} y={[70, 180]} scale={4.4} drift={1.2} color={pre === "night" ? "#4a5888" : pre === "sunset" || pre === "dusk" ? "#ffc8a8" : "#ffffff"} /> : null}
-    {pre === "night" ? <><group position={[0, 160, -900]} scale={10}><Stars p={[0, 0, 0]} s={[260, 90]} t={t} top="#070b26" bottom="#24305e" n={320} /></group><Moon p={[-160, 190, -700]} r={30} /></> : null}
+    <fog attach="fog" args={[P.fog, 90, lerp(fogFar, 2400, nightK)]} /><Sky top={P.top} bottom={P.bottom} z={-950} y={160} k={14} sun={disc ? P.disc : undefined} />
+    {clouds ? <Clouds t={t} n={clouds} seed={7} area={[-460, 460, -800, -420]} y={[70, 180]} scale={4.4} drift={1.2} color={nightK > 0.5 ? "#4a5888" : pre === "sunset" || pre === "dusk" ? "#ffc8a8" : "#ffffff"} /> : null}
+    {nightK > 0.45 ? <><group position={[0, 160, -900]} scale={10}><Stars p={[0, 0, 0]} s={[260, 90]} t={t} top="#070b26" bottom="#24305e" n={320} /></group><Moon p={[-160, 190, -700]} r={30} /></> : null}
     <Lights warm={P.warm} sun={P.sun} at={at} spread={spread} fill={P.fill} power={P.power} sky={pre === "night" ? "#3a4a8a" : "#cfe2ff"} ground={P.ground} />
   </>);
 };
 // lush plain: ground + dense grass + flowers + trees/bushes/rocks around the edges + far rolling hills. avoid(x,z) keeps a clearing.
-const Plain: React.FC<{ t: number; pre?: Pre; area?: [number, number, number, number]; clear?: number; cx?: number; cz?: number; n?: number; trees?: number; hills?: boolean; seed?: number; avoid?: (x: number, z: number) => boolean; aerial?: number }> = ({ t, pre = "day", area = [-70, 70, -90, 120], clear = 0, cx = 0, cz = 0, n = 26000, trees = 140, hills = true, seed = 3, avoid, aerial = 0 }) => {
-  const P = PRE[pre]; const av = (x: number, z: number) => (clear > 0 && Math.hypot(x - cx, z - cz) < clear) || (avoid ? avoid(x, z) : false);
+const Plain: React.FC<{ t: number; pre?: Pre; area?: [number, number, number, number]; clear?: number; cx?: number; cz?: number; n?: number; trees?: number; hills?: boolean; seed?: number; avoid?: (x: number, z: number) => boolean; aerial?: number; path?: [number, number][]; fields?: boolean; blooms?: number }> = ({ t, pre = "day", area = [-70, 70, -90, 120], clear = 0, cx = 0, cz = 0, n = 26000, trees = 140, hills = true, seed = 3, avoid, aerial = 0, path, fields = true, blooms = 120 }) => {
+  const P = PRE[pre]; const onPath = (x: number, z: number) => !!path && nearPath(path, x, z) < 1.9;
+  const av = (x: number, z: number) => (clear > 0 && Math.hypot(x - cx, z - cz) < clear) || (avoid ? avoid(x, z) : false) || onPath(x, z);
   return (<>
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -200]} receiveShadow><planeGeometry args={[1600, 1200]} /><meshLambertMaterial color={P.ground} /></mesh>
-    <GrassField area={area} n={n} t={t} seed={seed} h={pre === "winter" ? 0.35 : 0.6} colors={P.grass} flowers={pre === "winter" || pre === "night" ? 0 : 260} avoid={av} />
+    {fields ? <Patchwork pre={pre} seed={seed} inner={area} /> : null}
+    {path ? <DirtPath pts={path} pre={pre} /> : null}
+    <GrassField area={area} n={n} t={t} seed={seed} h={pre === "winter" ? 0.35 : 0.6} colors={P.grass} flowers={pre === "winter" || pre === "night" ? 0 : 900} avoid={av} />
+    {pre !== "winter" && pre !== "night" && blooms ? <Blooms area={area} n={blooms} seed={seed + 2} avoid={av} dim={pre === "dusk"} /> : null}
     <Flora n={trees} area={[area[0] - 30, area[1] + 30, area[2] - 120, area[2] + 10]} seed={seed + 4} mix={{ broad: 4, cypress: 1, pine: 2, bush: 4, rock: 1 }} dark={pre === "night" || pre === "dusk"} />
     <Flora n={Math.round(trees * 0.9)} area={[area[0] - 20, area[1] + 20, area[2] + 10, area[3] + 20]} seed={seed + 9} mix={{ bush: 5, rock: 2, broad: 1 }} avoid={(x, z) => av(x, z) || Math.hypot(x - cx, z - cz) < Math.max(clear, 10) + 6} dark={pre === "night" || pre === "dusk"} />
     {aerial ? <><Flora n={aerial} area={[area[0] - 60, area[1] + 60, area[2] - 80, area[3] + 60]} seed={seed + 21} s={2.4} gap={3} mix={{ broad: 5, pine: 1, bush: 6, rock: 2 }} avoid={(x, z) => av(x, z) || Math.hypot(x - cx, z - cz) < Math.max(clear, 10) + 8} dark={pre === "night" || pre === "dusk"} />
@@ -106,8 +114,63 @@ const Plain: React.FC<{ t: number; pre?: Pre; area?: [number, number, number, nu
   </>);
 };
 
+/* ---------------- world dressing (ref-style richness) ---------------- */
+const hsh = (i: number, s: number) => { const x = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); };
+const nearPath = (pts: [number, number][], x: number, z: number) => { let d = 1e9; for (let i = 0; i < pts.length - 1; i++) { const [ax, az] = pts[i], [bx, bz] = pts[i + 1], vx = bx - ax, vz = bz - az, u = clamp(((x - ax) * vx + (z - az) * vz) / (vx * vx + vz * vz)); d = Math.min(d, Math.hypot(x - ax - vx * u, z - az - vz * u)); } return d; };
+// patchwork farm plots + dark hedgerows on the far plain (ring around the playable area)
+const Patchwork: React.FC<{ pre: Pre; seed: number; inner: [number, number, number, number] }> = ({ pre, seed, inner }) => {
+  const plot = React.useRef<THREE.InstancedMesh>(null), hedge = React.useRef<THREE.InstancedMesh>(null);
+  const cells = React.useMemo(() => { const out: [number, number, number, number][] = []; const C = 30;
+    for (let x = -480; x < 480; x += C) for (let z = -640; z < 260; z += C) { if (x + C > inner[0] - 25 && x < inner[1] + 25 && z + C > inner[2] - 25 && z < inner[3] + 25) continue; const i = out.length; out.push([x + C / 2, z + C / 2, C * (0.86 + hsh(i, seed) * 0.1), C * (0.8 + hsh(i, seed + 1) * 0.14)]); } return out; }, [seed, inner.join()]);
+  const pal = pre === "winter" ? ["#e4ecee", "#d8e2e6", "#eef3f4", "#cfdade"] : pre === "night" ? ["#1e3426", "#243a2a", "#2a3a26", "#1a2e22"] : ["#8fbf4a", "#c4c85a", "#d8bf62", "#76a83a", "#a8904e", "#b6d46a", "#6a9a36", "#e0c870"];
+  React.useLayoutEffect(() => { const m = new THREE.Matrix4(), q = new THREE.Quaternion(), c = new THREE.Color();
+    cells.forEach(([x, z, w, d], i) => { m.compose(new THREE.Vector3(x, 0.04, z), q, new THREE.Vector3(w, 0.06, d)); plot.current!.setMatrixAt(i, m); c.set(pal[Math.floor(hsh(i, seed + 3) * pal.length)]); if (pre === "dusk" || pre === "sunset") c.multiplyScalar(0.78); plot.current!.setColorAt(i, c);
+      m.compose(new THREE.Vector3(x, 0.7, z + d / 2 + 1.6), q, new THREE.Vector3(w + 2, 1.4, 1.2)); hedge.current!.setMatrixAt(i * 2, m); m.compose(new THREE.Vector3(x + w / 2 + 1.6, 0.7, z), q, new THREE.Vector3(1.2, 1.4, d + 2)); hedge.current!.setMatrixAt(i * 2 + 1, m); });
+    plot.current!.instanceMatrix.needsUpdate = true; if (plot.current!.instanceColor) plot.current!.instanceColor.needsUpdate = true; hedge.current!.instanceMatrix.needsUpdate = true; });
+  return <><instancedMesh ref={plot} args={[new THREE.BoxGeometry(1, 1, 1), new THREE.MeshLambertMaterial(), cells.length]} receiveShadow />
+    <instancedMesh ref={hedge} args={[new THREE.BoxGeometry(1, 1, 1), new THREE.MeshLambertMaterial({ color: pre === "winter" ? "#9aaa9e" : pre === "night" ? "#14241a" : "#3f6a2a" }), cells.length * 2]} castShadow /></>;
+};
+// clustered wildflowers (red poppies, blue cornflowers, yellow, white) like the reference foregrounds
+const Blooms: React.FC<{ area: [number, number, number, number]; n: number; seed: number; avoid?: (x: number, z: number) => boolean; dim?: boolean }> = ({ area, n, seed, avoid, dim }) => {
+  const head = React.useRef<THREE.InstancedMesh>(null), stem = React.useRef<THREE.InstancedMesh>(null);
+  const pts = React.useMemo(() => { const o: [number, number, number, number][] = []; for (let c = 0; c < n; c++) { const cx = area[0] + hsh(c, seed) * (area[1] - area[0]), cz = area[2] + hsh(c, seed + 1) * (area[3] - area[2]), col = Math.floor(hsh(c, seed + 2) * 4);
+      for (let j = 0; j < 9; j++) { const x = cx + (hsh(c * 9 + j, seed + 3) - 0.5) * 2.6, z = cz + (hsh(c * 9 + j, seed + 4) - 0.5) * 2.6; if (avoid && avoid(x, z)) continue; o.push([x, z, col, 0.45 + hsh(c * 9 + j, seed + 5) * 0.4]); } } return o; }, [n, seed, area.join()]);
+  React.useLayoutEffect(() => { const m = new THREE.Matrix4(), q = new THREE.Quaternion(), cols = ["#e8302a", "#3a6fe0", "#ffd23a", "#fff6e8"].map((h) => new THREE.Color(h).multiplyScalar(dim ? 0.7 : 1));
+    pts.forEach(([x, z, c, h], i) => { m.compose(new THREE.Vector3(x, h, z), q, new THREE.Vector3(0.16, 0.12, 0.16)); head.current!.setMatrixAt(i, m); head.current!.setColorAt(i, cols[c]); m.compose(new THREE.Vector3(x, h / 2, z), q, new THREE.Vector3(0.025, h, 0.025)); stem.current!.setMatrixAt(i, m); });
+    head.current!.instanceMatrix.needsUpdate = true; if (head.current!.instanceColor) head.current!.instanceColor.needsUpdate = true; stem.current!.instanceMatrix.needsUpdate = true; });
+  return <><instancedMesh ref={head} args={[new THREE.IcosahedronGeometry(1, 1), new THREE.MeshLambertMaterial(), pts.length]} /><instancedMesh ref={stem} args={[new THREE.BoxGeometry(1, 1, 1), new THREE.MeshLambertMaterial({ color: "#3f7a2a" }), pts.length]} /></>;
+};
+// dirt path with two wheel-less foot ruts and a grassy centre line
+const DirtPath: React.FC<{ pts: [number, number][]; pre?: Pre; w?: number }> = ({ pts, pre = "day", w = 3.2 }) => (<group>{pts.slice(0, -1).map(([ax, az], i) => { const [bx, bz] = pts[i + 1], L = Math.hypot(bx - ax, bz - az) + 0.4, a = Math.atan2(bx - ax, bz - az), mx = (ax + bx) / 2, mz = (az + bz) / 2;
+  return <group key={i} position={[mx, 0, mz]} rotation={[0, a, 0]}><Box p={[0, 0.03, 0]} s={[w, 0.05, L]} color={pre === "winter" ? "#cfc6b6" : pre === "night" ? "#3a3428" : "#b8956a"} line={0} />
+    {[-0.55, 0.55].map((x) => <Box key={x} p={[x * w * 0.5, 0.06, 0]} s={[0.35, 0.03, L]} color={pre === "night" ? "#2a2418" : "#9a7a52"} line={0} />)}<Box p={[0, 0.07, 0]} s={[0.4, 0.04, L]} color={pre === "winter" ? "#b8c8bc" : "#7aa040"} line={0} /></group>; })}</group>);
+// woven wattle fence along a polyline
+const Fence: React.FC<{ pts: [number, number][] }> = ({ pts }) => (<group>{pts.slice(0, -1).map(([ax, az], i) => { const [bx, bz] = pts[i + 1], L = Math.hypot(bx - ax, bz - az), a = Math.atan2(bx - ax, bz - az), n = Math.max(2, Math.round(L / 1.4));
+  return <group key={i} position={[ax, 0, az]} rotation={[0, a, 0]}>{Array.from({ length: n + 1 }, (_, j) => <Cyl key={j} p={[0, 0.6, (j / n) * L]} rt={0.07} h={1.2} color="#6a4a2a" line={1} />)}
+    {[0.45, 0.85].map((y) => <Box key={y} p={[0, y, L / 2]} s={[0.1, 0.22, L]} color="#8a6a3a" line={1} />)}</group>; })}</group>);
+// recurring gag: little blue bird, its nest grows over the film
+const Bird: React.FC<{ p: V3; t: number; s?: number; fly?: number; rotY?: number }> = ({ p, t, s = 1, fly = 0, rotY = 0 }) => { const hop = fly ? 0 : Math.max(0, Math.sin(t * 5)) * 0.08, flap = fly ? Math.sin(t * 28) * 0.9 : Math.sin(t * 3) * 0.08;
+  return (<group position={[p[0], p[1] + hop, p[2]]} rotation={[0, rotY + Math.sin(t * 1.3) * 0.4, 0]} scale={s}>
+    <Ball p={[0, 0.3, 0]} r={0.28} s={[1.25, 1, 1]} color="#3a7be0" /><Ball p={[0.05, 0.25, 0.12]} r={0.18} s={[1.2, 1, 1]} color="#fff4e0" /><Ball p={[0.26, 0.5, 0]} r={0.18} color="#3a7be0" />
+    <mesh position={[0.47, 0.5, 0]} rotation={[0, 0, -Math.PI / 2]}><coneGeometry args={[0.06, 0.16, 8]} /><meshLambertMaterial color="#f2a020" /></mesh>
+    {[1, -1].map((sd) => <mesh key={sd} position={[0.34, 0.56, sd * 0.11]}><sphereGeometry args={[0.035, 8, 6]} /><meshBasicMaterial color="#0b0d1a" /></mesh>)}
+    {[1, -1].map((sd) => <group key={"w" + sd} position={[0, 0.38, sd * 0.2]} rotation={[sd * (0.3 + flap), 0, 0]}><Ball p={[-0.05, 0, sd * 0.12]} r={0.16} s={[1.4, 0.35, 1]} color="#2a5fbf" /></group>)}
+    <Ball p={[-0.32, 0.36, 0]} r={0.12} s={[1.4, 0.3, 0.8]} color="#2a5fbf" /></group>); };
+const Nest: React.FC<{ p: V3; t: number; k?: number; chicks?: number }> = ({ p, t, k = 1, chicks = 0 }) => k <= 0 ? null : (<group position={p} scale={k}>
+  <mesh position={[0, 0.12, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.42, 0.16, 6, 14]} /><meshLambertMaterial color="#8a6a3a" /></mesh>
+  {Array.from({ length: 10 }, (_, i) => <Box key={i} p={[Math.sin(i * 1.9) * 0.4, 0.14, Math.cos(i * 1.9) * 0.4]} s={[0.6, 0.04, 0.04]} rot={[0, i * 0.7, 0.2]} color="#a07a44" line={0} />)}
+  {Array.from({ length: chicks }, (_, i) => <group key={"c" + i} position={[(i - 1) * 0.2, 0.22 + Math.max(0, Math.sin(t * 9 + i * 2)) * 0.06, 0]}><Ball p={[0, 0.1, 0]} r={0.11} color="#ffd84a" /><mesh position={[0.1, 0.16, 0]} rotation={[0, 0, -Math.PI / 2 + Math.sin(t * 9 + i) * 0.3]}><coneGeometry args={[0.035, 0.08, 6]} /><meshLambertMaterial color="#f2a020" /></mesh></group>)}
+</group>);
+// spider web that grows (time passing gag)
+const Web: React.FC<{ p: V3; k: number; s?: number; rotY?: number }> = ({ p, k, s = 1, rotY = 0 }) => k <= 0 ? null : (<group position={p} rotation={[0, rotY, 0]} scale={s * k}>
+  {Array.from({ length: 8 }, (_, i) => <Box key={i} p={[Math.cos(i * 0.785) * 0.5, Math.sin(i * 0.785) * 0.5, 0]} s={[1.0, 0.012, 0.012]} rot={[0, 0, i * 0.785]} color="#f4f8ff" line={0} />)}
+  {[0.18, 0.32, 0.46, 0.6, 0.74].map((r) => <mesh key={r}><torusGeometry args={[r * 0.7, 0.006, 4, 8]} /><meshBasicMaterial color="#f4f8ff" /></mesh>)}
+  <Ball p={[0.12, 0.2, 0.02]} r={0.06} color="#1a1a22" /></group>);
+// HengeTop: local frame of the front lintel (bird + nest sit there in several scenes)
+const OnLintel: React.FC<{ p?: V3; s?: number; children: React.ReactNode; x?: number; i?: number }> = ({ p = HG, s = HS, children, x = 0, i = 0 }) => (<group position={p} scale={s}><group rotation={[0, ((i + 0.5) / 30) * Math.PI * 2, 0]}><group position={[x, 5.05, 15]} scale={1 / s * 1.3}>{children}</group></group></group>);
+
 /* ---------------- overlays (big top text = OK per user; kept steady after the pop-in) ---------------- */
-const txt: React.CSSProperties = { position: "absolute", width: "100%", textAlign: "center", fontFamily: "Inter, Arial", fontWeight: 900, color: "#fff", WebkitTextStroke: "9px #0b0d1a", paintOrder: "stroke fill", textShadow: "0 6px 0 rgba(0,0,0,.35)", letterSpacing: 1 };
+const txt: React.CSSProperties = { position: "absolute", width: "100%", textAlign: "center", fontFamily: "Inter, Arial", fontWeight: 900, lineHeight: 1.08, color: "#fff", WebkitTextStroke: "10px #0b0d1a", paintOrder: "stroke fill", textShadow: "0 6px 0 rgba(0,0,0,.35)", letterSpacing: "0.03em", wordSpacing: "0.2em" };
 const Ov: React.FC<{ t: number; a: number; b: number; top?: number; children: React.ReactNode }> = ({ t, a, b, top = 150, children }) => {
   const k = seg(t, a, a + 0.3) * (1 - seg(t, b - 0.3, b)); if (k <= 0) return null;
   return <div style={{ ...txt, top: top * 0.42, opacity: k, transformOrigin: "50% 0", transform: `scale(${0.6 * (0.85 + 0.15 * seg(t, a, a + 0.3))})` }}>{children}</div>;
@@ -197,6 +260,7 @@ const S9 = ({ t, f }: Ctx) => { const [a, b] = span(8), g = seg(t, lerp(a, b, 0.
   <Env t={t} pre="day" /><Plain t={t} clear={22 * HS} />
   <Cam t={t} keys={kf(8, [[0, [3, 1.2, 8], [0, 6, -16]], [1, [-1, 1.4, 6], [1, 7, -16], 56]], 1)} />
   <Stonehenge p={HG} s={HS} />
+  <OnLintel i={15} x={0.6}><Bird p={[0, 0, 0]} t={t} rotY={Math.PI / 2} s={1.4} /></OnLintel>
   <Person p={[-2.2, 0, -1]} h={2.4} look={tourist} f={f} pose={{ mood: g > 0.5 ? "shock" : "smile", arms: g > 0.5 ? "head" : "point", armK: 1, lookY: 0.8, flip: true, ...life(t, 2) }} />
 </>); };
 // S10 nobody could explain it — scholars scratching heads
@@ -234,7 +298,7 @@ const S12 = ({ t, f }: Ctx) => (<>
 </>);
 // S13 "Druids came 2,000 years too late": druid arrives at an already-old mossy ruin, scratches head
 const S13 = ({ t, f }: Ctx) => { const [a, b] = span(12), w = walk(t, a, lerp(a, b, 0.6), [-12, 32], [-4, 26]); return (<>
-  <Env t={t} pre="day" /><Plain t={t} clear={22 * HS} />
+  <Env t={t} pre="day" /><Plain t={t} clear={22 * HS} path={[[-24, 50], [-13, 33], [-5, 25], [-1, 21]]} />
   <Cam t={t} keys={kf(12, [[0, [-16, 3.4, 40], [-3, 3.4, 22]], [1, [-10, 3, 37], [-3, 3.4, 22], 44]])} />
   <Stonehenge p={HG} s={HS} ruin />
   <Person p={w.p} h={2.4} look={druid(2)} f={f} pose={{ ...moodAt(t, [[a, "smile"], [lerp(a, b, 0.62), "gulp"]]), walk: w.walk, speed: w.speed, flip: w.flip, arms: t > lerp(a, b, 0.62) ? "head" : "down", armK: 1 }} />
@@ -268,7 +332,7 @@ const S15 = ({ t, f }: Ctx) => { const [a, b] = span(14), off = seg(t, a + 0.3, 
 // S16 clues in the ground, stones, bones: excavation trench
 const S16 = ({ t, f }: Ctx) => { const [a, b] = span(15); return (<>
   <Env t={t} pre="day" /><Plain t={t} avoid={(x, z) => Math.abs(x) < 7.5 && Math.abs(z - 2) < 3.2} />
-  <Cam t={t} keys={kf(15, [[0, [8, 6, 16], [0, 0.5, 2]], [0.5, [3, 4.5, 12], [0, 0.4, 2]], [1, [-4, 4, 11], [0, 0.4, 2], 44]])} />
+  <Cam t={t} keys={kf(15, [[0, [8, 6, 16], [0, 0.5, 2]], [0.5, [3, 4.5, 12], [0, 0.4, 2]], [1, [-4, 4, 11], [0, 0.4, 2], 44]], 1.1)} />
   <Stonehenge p={[0, 0, -40]} s={HS} />
   <Box p={[0, -0.25, 2]} s={[10, 0.5, 4]} color="#8a6a42" line={2} /><Box p={[0, -0.2, 2]} s={[9.4, 0.42, 3.4]} color="#b89a6a" line={1} />
   {[[-5.6, 2], [5.6, 2]].map(([x, z], i) => <Ball key={i} p={[x, 0.3, z]} r={1.1} s={[1, 0.4, 2.2]} color="#c9a878" />)}
@@ -279,7 +343,8 @@ const S16 = ({ t, f }: Ctx) => { const [a, b] = span(15); return (<>
 </>); };
 // S17 not built in a day: timelapse — sun sweeps, the monument grows
 const S17 = ({ t }: Ctx) => { const [a, b] = span(16), k = seg(t, a, b); return (<>
-  <Env t={t} pre={k < 0.5 ? "dawn" : "day"} /><Plain t={t} pre={k < 0.5 ? "dawn" : "day"} clear={0} avoid={avoidHenge} />
+  <Env t={t} pre="day" to="night" k={0.5 - 0.5 * Math.cos(Math.min(k * 3, 2.98) * Math.PI * 2)} /><Plain t={t} clear={0} avoid={avoidHenge} />
+  {k > 0.86 ? <OnLintel><Nest p={[0, 0, 0]} t={t} k={seg(k, 0.86, 0.96)} /><Bird p={[0.1, 0.2, 0]} t={t} /></OnLintel> : null}
   <Cam t={t} keys={orbit(16, HG, 44, 16, -0.6, 0.4, 3, 48)} />
   <Ditch r={55 * HS} dug={1} />
   <Stonehenge p={HG} s={HS} built={k} ditch={false} />
@@ -309,7 +374,7 @@ const S19 = ({ t, f }: Ctx) => { const [a, b] = span(18), k = seg(t, a + 0.4, b 
 // S20 same time as the Great Pyramid: split world, Stonehenge left / pyramid right
 const S20 = ({ t, f }: Ctx) => (<>
   <Env t={t} pre="day" />
-  <Plain t={t} area={[-70, 0, -90, 40]} clear={22 * HS} cx={-26} />
+  <Plain t={t} area={[-70, 0, -90, 40]} clear={22 * HS} cx={-26} fields={false} />
   <mesh rotation={[-Math.PI / 2, 0, 0]} position={[60, 0.02, -100]}><planeGeometry args={[120, 400]} /><meshLambertMaterial color="#e8c890" /></mesh>
   <Cam t={t} keys={kf(19, [[0, [0, 14, 70], [0, 6, -10]], [1, [0, 12, 60], [0, 7, -10], 52]])} />
   <Stonehenge p={[-26, 0, -10]} s={HS} />
@@ -320,7 +385,7 @@ const S20 = ({ t, f }: Ctx) => (<>
 // S21 two kinds of stone: sarsen giant vs bluestone (static labels)
 const S21 = ({ t, f }: Ctx) => { const [a] = span(20), b2 = T(244); return (<>
   <Env t={t} pre="day" /><Plain t={t} clear={12} />
-  <Cam t={t} keys={kf(20, [[0, [0, 4, 15], [0, 4, 0]], [1, [3, 4, 13], [-0.6, 4, 0], 48]])} />
+  <Cam t={t} keys={kf(20, [[0, [0, 4, 15], [0, 4, 0]], [1, [3, 4.4, 13], [-0.6, 4.6, 0], 48]], 1.3)} />
   <Stone p={[-2.8, 3.2, 0]} s={[2.6, 6.4, 1.4]} seed={41} /><Bluestone p={[2.8, 0, 0]} h={2.6} seed={42} />
   <Sign p={[-2.8, 7.4, 0.4]} s={[3.0, 0.8]} text="SARSEN" bg="#fff4d8" size={110} /><Sign p={[2.8, 3.4, 0.4]} s={[3.2, 0.8]} text="BLUESTONE" bg="#dfeaf6" size={100} />
   <Person p={[0.2, 0, 3]} h={2.4} look={arch1} f={f} pose={{ ...moodAt(t, [[a, "smile"], [b2, "proud"]]), arms: "point", armK: 1, lookX: t > b2 ? -0.7 : 0.7 }} />
@@ -359,7 +424,7 @@ const S24 = ({ t }: Ctx) => { const [a, b] = span(23), k = seg(t, T(296), T(296)
 // S25 the ancient quarries in Wales: rock pillars, wedges, hammerstones, archaeologists
 const S25 = ({ t, f }: Ctx) => (<>
   <Env t={t} pre="day" /><Plain t={t} clear={10} cz={-2} seed={8} />
-  <Cam t={t} keys={kf(24, [[0, [8, 3, 14], [0, 2.5, -2]], [1, [-6, 2.6, 12], [0, 2.4, -2], 46]])} />
+  <Cam t={t} keys={kf(24, [[0, [8, 3, 14], [0, 2.5, -2]], [1, [-6, 2.6, 12], [0, 2.4, -2], 46]], 1.1)} />
   <Outcrop p={[0, 0, -6]} n={18} seed={4} />
   {[[-2, 0.15, 0.5], [1.4, 0.15, 1.2], [3.2, 0.15, 0.2]].map(([x, y, z], i) => <Box key={i} p={[x, y, z]} s={[0.25, 0.25, 0.6]} rot={[0, i, 0.4]} color="#8a5c34" line={2} />)}
   {[[-0.6, 1.4], [2.2, 2.2], [-3, 1.8]].map(([x, z], i) => <HammerStone key={i} p={[x, 0.2, z]} s={1.1} />)}
@@ -394,7 +459,7 @@ const S27 = ({ t }: Ctx) => { const [a, b] = span(26), m = T(364) - 0.05, k = se
 // S28 no wheels / no metal tools / no horses: three objects pop and get crossed (X are 3D bars, static)
 const S28 = ({ t, f }: Ctx) => { const [a] = span(27), w1 = T(390), w2 = T(392), w3 = T(395); const X: React.FC<{ p: V3; k: number }> = ({ p, k }) => k > 0 ? <group position={p} scale={k}>{[0.8, -0.8].map((r) => <Box key={r} p={[0, 0, 0.6]} s={[4.2, 0.5, 0.3]} rot={[0, 0, r]} color="#e8302a" line={3} />)}</group> : null; return (<>
   <Env t={t} pre="day" /><Plain t={t} clear={16} />
-  <Cam t={t} keys={kf(27, [[0, [0, 3.4, 20], [0, 2.4, 0]], [1, [0, 3.0, 17], [0, 2.4, 0], 48]])} />
+  <Cam t={t} keys={kf(27, [[0, [0, 3.4, 20], [0, 2.4, 0]], [1, [0, 3.0, 17], [0, 2.4, 0], 48]], 1.15)} />
   <Wheel p={[-6, 2.2, 0]} r={1.6} spin={t * 2} /><X p={[-6, 2.2, 0.4]} k={seg(t, w1 + 0.3, w1 + 0.55)} />
   {t > w2 - 0.2 ? <><MetalAxe p={[0, 1.6, 0]} rot={[0, 0, -0.4]} s={1.3} /><X p={[0, 2, 0.4]} k={seg(t, w2 + 0.35, w2 + 0.6)} /></> : null}
   {t > w3 - 0.2 ? <><Horse p={[6, 0, -0.5]} rotY={-0.4} t={t} s={0.9} /><X p={[6, 2.2, 1]} k={seg(t, w3 + 0.4, w3 + 0.65)} /></> : null}
@@ -429,14 +494,16 @@ const S31 = ({ t, f }: Ctx) => { const [a] = span(30), d = (t - a) * 1.6; return
   {[0, 1, 2].map((i) => <Person key={i} p={[-7.8 + d + i * 1.8, 0.5, (i - 1) * 1.1]} h={2.0} look={folk(i + 1)} f={f + i * 6} pose={{ mood: (["strain", "proud", "tired"] as const)[i], holdR: { kind: "spear", angle: -0.5 }, arms: "hold", armK: 1, lean: 0.25 + 0.1 * Math.sin(t * 2.5 + i), ...life(t, i) }} />)}
 </>); };
 // S32 slow, heavy work; months: night camp beside a resting stone
-const S32 = ({ t, f }: Ctx) => (<>
-  <Env t={t} pre="night" /><Plain t={t} pre="night" clear={9} />
+const S32 = ({ t, f }: Ctx) => { const [a, b] = span(31), k = seg(t, a, b); return (<>
+  <Env t={t} pre="dusk" to="night" k={seg(t, a, lerp(a, b, 0.55))} /><Plain t={t} pre="dusk" clear={9} />
+  <Web p={[-6.4, 1.5, -2.4]} k={seg(k, 0.15, 0.85)} s={1.7} rotY={0.3} /><Cyl p={[-7.2, 1.2, -2.4]} rt={0.06} h={2.4} rot={[0, 0, 0.15]} color="#6a4a2a" line={1} />
+  {[0, 1, 2, 3, 4].map((i) => <group key={"fl" + i} position={[-5.6 + i * 0.6, 1.25, -2.6 + (i % 2) * 0.4]} scale={seg(k, 0.3 + i * 0.1, 0.5 + i * 0.1)}><Cyl p={[0, 0.2, 0]} rt={0.02} h={0.4} color="#3f7a2a" line={0} /><Ball p={[0, 0.42, 0]} r={0.09} color={["#e8302a", "#ffd23a", "#3a6fe0", "#fff6e8", "#e8302a"][i]} /></group>)}
   <Cam t={t} keys={kf(31, [[0, [10, 2.6, 12], [0, 1.4, 0]], [1, [6, 2.2, 10], [0, 1.6, 0], 44]])} />
   <StoneSledge p={[-4, 0, -3]} L={4.5} ropeL={3} />
   <Campfire p={[0, 0, 0]} t={t} />
-  {[[2.4, 1.4, "tired"], [-2.4, 1.8, "worry"], [0.4, 3.0, "tired"], [-1, -2.4, "frustrated"]].map(([x, z, m], i) => <Person key={i} p={[x as number, 0, z as number]} h={2.2} look={folk(i + 4)} f={f + i * 7} pose={{ mood: m as any, arms: i === 3 ? "head" : "down", hunch: 0.4, ...life(t, i), lookX: -Math.sign(x as number) * 0.5 }} />)}
+  {[[2.4, 1.4, "tired"], [-2.4, 1.8, "worry"], [0.4, 3.0, "tired"], [-1, -2.4, "frustrated"]].map(([x, z, m], i) => <Person key={i} p={[x as number, 0, z as number]} h={2.2} look={folk(i + 4)} f={f + i * 7} pose={{ mood: (k > 0.6 + i * 0.08 ? "tired" : m) as any, blind: i === 2 ? seg(k, 0.7, 0.8) : 0, arms: i === 3 ? "head" : "down", hunch: 0.4, ...life(t, i), lookX: -Math.sign(x as number) * 0.5 }} />)}
   <Ball p={[3, 0.35, -1]} r={0.4} s={[1.6, 0.6, 1]} color="#7a6a54" />
-</>);
+</>); };
 // S33 "But who were these people?" — silhouettes against the dusk, camera rises
 const S33 = ({ t, f }: Ctx) => (<>
   <Env t={t} pre="sunset" /><Plain t={t} pre="sunset" clear={22 * HS} />
@@ -450,26 +517,42 @@ const S34 = ({ t, f }: Ctx) => (<>
   <River x0={-160} x1={160} z={46} w={10} t={t} />
   <Cam t={t} keys={kf(33, [[0, [0, 60, 110], [0, 0, 0], 48], [0.6, [20, 34, 70], [0, 0, -4]], [1, [24, 22, 52], [0, 0, -6], 48]])} />
   <Village area={[-55, 55, -50, 40]} n={46} t={t} />
+  <DirtPath pts={[[0, 46], [2, 24], [0, 8]]} /><DirtPath pts={[[-50, -10], [-26, -4], [-9, -4]]} /><DirtPath pts={[[50, 6], [28, 2], [9, -2]]} />
+  <Fence pts={[[-62, -56], [62, -56], [62, 42], [30, 44]]} /><Fence pts={[[-30, 44], [-62, 42], [-62, -56]]} />
+  {[[-20, 10], [18, -20], [30, 24], [-36, -30]].map(([x, z], i) => <Campfire key={i} p={[x, 0, z]} t={t + i} s={0.8} light={4} />)}
   <TimberCircle p={[0, 0, -6]} rings={[5, 8, 11]} />
   <Stonehenge p={[-120, 0, -230]} s={HS} />
   {Array.from({ length: 16 }, (_, i) => { const r = 14 + (i % 5) * 7, a = i * 0.9 + t * 0.05; return <Person key={i} p={[Math.sin(a) * r, 0, Math.cos(a) * r]} h={2.2} look={folk(i)} f={f + i * 4} pose={{ mood: "smile", walk: t * 4 + i, speed: 0.8, flip: i % 2 === 0, holdR: i % 3 ? undefined : { kind: "bucket" } }} />; })}
 </>);
 // S35 inside a house: clay floor, hearth, wooden beds
-const S35 = ({ t, f }: Ctx) => (<>
-  <Env t={t} pre="dusk" clouds={0} />
-  <Cam t={t} keys={kf(34, [[0, [0, 3.2, 9], [0, 1.2, 0]], [1, [2.5, 2.6, 7], [0, 1.2, -0.5], 50]])} />
-  <Box p={[0, 0, 0]} s={[12, 0.1, 12]} color="#c9a070" line={0} />
-  <Box p={[0, 2.2, -5]} s={[12, 4.4, 0.3]} color="#8a6a44" line={2} /><Box p={[-6, 2.2, 0]} s={[0.3, 4.4, 12]} color="#7a5a3a" line={2} /><Box p={[6, 2.2, 0]} s={[0.3, 4.4, 12]} color="#7a5a3a" line={2} />
-  <Hearth p={[0, 0.05, 0]} t={t} s={1.3} />
+const S35 = ({ t, f }: Ctx) => { const fl = 0.85 + 0.15 * Math.sin(t * 9) * Math.sin(t * 5.3); return (<>
+  <Env t={t} pre="night" clouds={0} />
+  <ambientLight intensity={0.25} color="#8a6a9a" />
+  <pointLight position={[0, 1.6, 0]} intensity={42 * fl} distance={16} decay={1.6} color="#ff9a40" castShadow />
+  <pointLight position={[4.6, 3.2, 5.5]} intensity={10} distance={9} color="#9ab8ff" />
+  <Cam t={t} keys={kf(34, [[0, [0, 3.2, 9], [0, 1.4, 0]], [1, [2.5, 2.7, 7], [0, 1.4, -0.5], 50]], 1.05)} />
+  <Box p={[0, 0, 0]} s={[13, 0.1, 13]} color="#b88a5a" line={0} />
+  {Array.from({ length: 26 }, (_, i) => { const a2 = (i / 26) * Math.PI * 2; if (Math.cos(a2) > 0.55) return null; return <Cyl key={i} p={[Math.sin(a2) * 6.2, 2.3, Math.cos(a2) * 6.2 - 0.5]} rt={0.12} h={4.6} color={i % 2 ? "#6a4a2a" : "#7a5634"} line={1} />; })}
+  {Array.from({ length: 6 }, (_, k) => <mesh key={"w" + k} position={[0, 0.5 + k * 0.7, -0.5]} rotation={[Math.PI / 2, 0, Math.PI * 0.68]}><torusGeometry args={[6.15, 0.18, 4, 40, Math.PI * 1.64]} /><meshLambertMaterial color={k % 2 ? "#8a6a3a" : "#9a7a46"} /></mesh>)}
+  <mesh position={[0, 4.6, -0.5]}><coneGeometry args={[7.2, 3.6, 24, 1, true]} /><meshLambertMaterial color="#c8a050" side={THREE.DoubleSide} /></mesh>
+  {[-1, 1].map((sd) => <Cyl key={sd} p={[sd * 2.6, 4.4, -0.5]} rt={0.1} h={6} rot={[0, 0, sd * 1.1]} color="#4a3220" line={1} />)}
+  <Hearth p={[0, 0.05, 0]} t={t} s={1.3} /><Glow p={[0, 1, 0]} r={4.5} color="rgba(255,150,60,1)" o={0.45 * fl} />
   <BedBox p={[-4.2, 0, -3.6]} /><BedBox p={[4.2, 0, -3.6]} /><BedBox p={[-4.6, 0, 0]} rotY={Math.PI / 2} />
-  {[[-2.6, 1.6, "smile"], [2.4, 1.8, "laugh"], [0.2, 3.2, "grin"]].map(([x, z, m], i) => <Person key={i} p={[x as number, 0, z as number]} h={2.3} look={folk(i + 1)} f={f + i * 5} pose={{ mood: m as any, arms: i === 1 ? "chest" : "down", armK: 1, ...life(t, i), lookX: -Math.sign(x as number) * 0.4 }} />)}
+  {[[-4.2, -3.6], [4.2, -3.6]].map(([x, z], i) => <Ball key={"fur" + i} p={[x, 0.75, z]} r={0.9} s={[1.6, 0.25, 1]} color={i ? "#8a6a4a" : "#c8b8a0"} />)}
+  {[[-2.2, -4.6], [-1.4, -4.9], [2.8, -4.7]].map(([x, z], i) => <Urn key={"u" + i} p={[x, 0, z]} s={1 + i * 0.2} />)}
+  {[-1.2, -0.4, 0.4, 1.2].map((x, i) => <group key={"herb" + i} position={[x, 3.4 - Math.abs(x) * 0.1 + Math.sin(t * 1.2 + i) * 0.03, -3.2]}><Cyl p={[0, 0.3, 0]} rt={0.015} h={0.6} color="#3a2a1a" line={0} /><Ball p={[0, -0.1, 0]} r={0.22} s={[0.8, 1.4, 0.8]} color={["#5a8a3a", "#8aa04a", "#a07a3a", "#6a9a4a"][i]} /></group>)}
+  <Cyl p={[0, 3.6, -0.5]} rt={0.05} h={2.4} color="#3a2a1a" line={0} /><Dust t={t} n={14} area={[2, 3, 2]} color="rgba(255,200,140,.8)" />
+  {[[-2.6, 1.6, "smile"], [2.4, 1.8, "laugh"], [0.2, 3.2, "grin"]].map(([x, z, m], i) => <Person key={i} p={[x as number, 0, z as number]} h={2.3} look={folk(i + 1)} f={f + i * 5} pose={{ mood: m as any, arms: i === 1 ? "chest" : i === 0 ? "hold" : "down", holdR: i === 0 ? { kind: "cup" } : undefined, armK: 1, ...life(t, i), lookX: -Math.sign(x as number) * 0.4 }} />)}
   <Pig p={[3.6, 0, -1.4]} rotY={-2} t={t} s={0.6} />
-</>);
+</>); };
 // S36 village life while the stones go up
 const S36 = ({ t, f }: Ctx) => (<>
   <Env t={t} pre="day" /><Plain t={t} avoid={(x, z) => Math.hypot(x, z) < 26} />
   <Cam t={t} keys={kf(35, [[0, [-16, 5, 26], [0, 1.5, 0]], [1, [10, 5, 26], [0, 1.5, 0], 50]])} />
   <Village area={[-30, 30, -26, 8]} n={12} t={t} seed={5} />
+  <DirtPath pts={[[-40, 14], [-10, 12], [12, 13], [44, 10]]} /><Fence pts={[[-32, -30], [-32, 6]]} /><Fence pts={[[32, 6], [32, -30]]} />
+  {[[-12, 6], [10, 4]].map(([x, z], i) => <group key={"hp" + i}><Campfire p={[x, 0, z]} t={t + i} s={0.7} light={4} /><Urn p={[x + 1.6, 0, z + 0.4]} s={1.2} /><Urn p={[x + 2.3, 0, z - 0.5]} s={0.9} /></group>)}
+  {[[-6, 24, "laugh", { kind: "bucket" }], [-2.5, 26, "grin", undefined], [2, 25, "proud", { kind: "spear", angle: 0.2 }], [5.5, 26.5, "smile", undefined]].map(([x, z, m, hold], i) => <Person key={"fg" + i} p={[x as number + (t - C[35]) * 0.7, 0, z as number]} h={2.4} look={folk(30 + i)} f={f + i * 9} pose={{ mood: m as any, walk: (t - C[35]) * 0.7 * WALK * 3 + i, speed: 0.6, holdR: hold as any, ...life(t, i + 3) }} />)}
   <Stonehenge p={[40, 0, -120]} s={HS} />
   {Array.from({ length: 12 }, (_, i) => { const w = walk(t, C[35] + (i % 4) * 0.2, C[36], [-14 + i * 2.4, 12 - (i % 3) * 3], [-10 + i * 2.2, 10 - (i % 3) * 3 + (i % 2 ? 2 : -2)]); return <Person key={i} p={w.p} h={2.2} look={folk(i)} f={f + i * 5} pose={{ mood: (["smile", "laugh", "grin", "proud"] as const)[i % 4], walk: w.walk, speed: w.speed, flip: w.flip, holdR: i % 3 === 0 ? { kind: "bucket" } : undefined, ...life(t, i) }} />; })}
   {[0, 1, 2, 3].map((i) => <Pig key={"p" + i} p={[-6 + i * 3 + Math.sin(t + i) * 0.6, 0, 16 + (i % 2)]} rotY={Math.sin(t * 0.5 + i)} t={t} walk={t * 0.8 + i} s={0.7} />)}
@@ -549,11 +632,11 @@ const S43 = ({ t, f }: Ctx) => { const [a, b] = span(42), k = seg(t, lerp(a, b, 
 const S44 = ({ t }: Ctx) => (<>
   <Env t={t} pre="day" /><Plain t={t} clear={0} avoid={avoidHenge} />
   <Cam t={t} keys={kf(43, [[0, [0.1, 52, 6], [0, 0, 0], 46], [1, [8, 40, 18], [0, 0, 0], 46]])} />
-  <group rotation={[0, t * 0.08, 0]}><Stonehenge p={HG} s={HS} /></group>
+  <group rotation={[0, t * 0.08, 0]}><Stonehenge p={HG} s={HS} /><OnLintel><Nest p={[0, 0, 0]} t={t} chicks={2} /><Bird p={[0.5, 0.1, 0]} t={t} /></OnLintel></group>
 </>);
 // S45 summer solstice sunrise along the avenue
 const S45 = ({ t, f }: Ctx) => { const [a, b] = span(44), k = seg(t, a, b); return (<>
-  <Env t={t} pre="dawn" /><Plain t={t} pre="dawn" clear={22 * HS} />
+  <Env t={t} pre="night" to="dawn" k={seg(t, a, lerp(a, b, 0.55))} /><Plain t={t} pre="dawn" clear={22 * HS} />
   <Cam t={t} keys={kf(44, [[0, [0, 2.6, -24], [0, 3.6, 40]], [1, [0, 3.0, -18], [0, 4.2, 40], 48]])} />
   <Stonehenge p={HG} s={HS} />
   <Glow p={[0, 2 + k * 10, 260]} r={60} color="rgba(255,220,140,1)" o={0.9} /><Glow p={[0, 2 + k * 10, 250]} r={18} color="rgba(255,250,220,1)" o={1} />
@@ -562,15 +645,15 @@ const S45 = ({ t, f }: Ctx) => { const [a, b] = span(44), k = seg(t, a, b); retu
   {void b}
 </>); };
 // S46 winter solstice sunset, frost; the great winter feast
-const S46 = ({ t, f }: Ctx) => (<>
-  <Env t={t} pre="winter" /><Plain t={t} pre="winter" clear={22 * HS} />
-  <Cam t={t} keys={kf(45, [[0, [0, 3, 34], [0, 3, -60]], [1, [6, 3.4, 30], [0, 3.6, -60], 48]])} />
+const S46 = ({ t, f }: Ctx) => { const [a, b] = span(45); return (<>
+  <Env t={t} pre="winter" to="dusk" k={seg(t, lerp(a, b, 0.3), b)} /><Plain t={t} pre="winter" clear={22 * HS} />
+  <Cam t={t} keys={kf(45, [[0, [0, 3, 34], [0, 3, -60]], [1, [6, 3.4, 30], [0, 3.6, -60], 48]], 1.15)} />
   <Stonehenge p={HG} s={HS} />
   <Glow p={[-60, 10, -260]} r={50} color="rgba(255,190,120,1)" o={0.8} />
   {Array.from({ length: 10 }, (_, i) => <Person key={i} p={[-8 + i * 1.8, 0, 22 + (i % 2) * 1.4]} h={2.2} look={folk(i)} f={f + i * 4} pose={{ mood: (["smile", "laugh", "grin"] as const)[i % 3], arms: i % 3 === 0 ? "up" : "down", armK: 0.5 + 0.5 * Math.sin(t * 4 + i), ...life(t, i) }} />)}
   <Campfire p={[2, 0, 25]} t={t} light={8} /><RoastSpit p={[-6, 0, 26]} t={t} />
   <Dust t={t} n={40} area={[30, 12, 20]} color="rgba(255,255,255,1)" fall />
-</>);
+</>); };
 // S47 place for the dead: urns in the chalk at dusk, respectful mourners
 const S47 = ({ t, f }: Ctx) => (<>
   <Env t={t} pre="dusk" /><Plain t={t} pre="dusk" clear={22 * HS} />
@@ -627,12 +710,15 @@ const S52 = ({ t, f }: Ctx) => { const [a, b] = span(51), m = T(847) - 0.05; ret
   {void b}
 </>); };
 // S53 5,000 years later: modern ruin at golden hour, tourists, slow pull back into the sky
-const S53 = ({ t, f }: Ctx) => (<>
-  <Env t={t} pre="sunset" /><Plain t={t} pre="sunset" clear={22 * HS} />
-  <Cam t={t} keys={kf(52, [[0, [-10, 2.6, 30], [0, 3, 0]], [0.6, [-4, 8, 40], [0, 3, 0]], [1, [0, 22, 60], [0, 3, 0], 50]])} />
+const S53 = ({ t, f }: Ctx) => { const [a, b] = span(52), fl = T(876); return (<>
+  <Env t={t} pre="sunset" to="dusk" k={seg(t, lerp(a, b, 0.6), b + 0.3)} /><Plain t={t} pre="sunset" clear={22 * HS} />
+  <Cam t={t} keys={kf(52, [[0, [4.5, 6.6, 26.5], [1.9, 6.4, 18.6], 46], [0.35, [6, 5, 34], [1.5, 4.5, 18], 46], [0.7, [-4, 8, 44], [0, 3, 0]], [1, [0, 22, 64], [0, 3, 0], 50]], 1)} />
   <Stonehenge p={HG} s={HS} ruin />
-  {Array.from({ length: 6 }, (_, i) => <Person key={i} p={[-10 + i * 4, 0, 24 + (i % 2) * 2]} h={2.3} look={modern(i)} f={f + i * 5} pose={{ mood: (["smile", "proud", "grin"] as const)[i % 3], arms: i % 2 ? "point" : "down", armK: 1, ...life(t, i), lookX: -0.3 }} />)}
-</>);
+  <OnLintel><Nest p={[0, 0, 0]} t={t} chicks={3} /><Bird p={[0.55, 0.1, 0.1]} t={t} /></OnLintel>
+  <Person p={[2.6, 0, 25.5]} h={2.4} look={tourist} f={f} pose={{ ...moodAt(t, [[a, "smile"], [fl - 0.2, "laugh"]]), arms: "hold", armK: 1, item: { kind: "box", color: "#22242c", w: 0.5, h: 0.35 }, lookY: 0.7, lookX: -0.2, flip: true }} />
+  {t > fl && t < fl + 0.25 ? <><Glow p={[2.4, 2.2, 24.8]} r={3} color="rgba(255,255,255,1)" o={1 - seg(t, fl, fl + 0.25)} /><pointLight position={[2.4, 2.4, 24.6]} intensity={40} distance={14} color="#ffffff" /></> : null}
+  {Array.from({ length: 6 }, (_, i) => <Person key={i} p={[-12 + i * 3.2 - (i > 3 ? 4 : 0), 0, 24 + (i % 2) * 2]} h={2.3} look={modern(i)} f={f + i * 5} pose={{ mood: (["smile", "proud", "grin"] as const)[i % 3], arms: i % 2 ? "point" : "down", armK: 1, ...life(t, i), lookX: -0.3 }} />)}
+</>); };
 
 const SC = [S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S18, S19, S20, S21, S22, S23, S24, S25, S26, S27, S28, S29, S30, S31, S32, S33, S34, S35, S36, S37, S38, S39, S40, S41, S42, S43, S44, S45, S46, S47, S48, S49, S50, S51, S52, S53];
 const TR = ["ghost", "whip", "zoom", "whip", "flash", "ghost", "zoom", "whip", "ghost", "zoom", "whip", "ghost", "zoom", "whip", "flash", "ghost", "zoom", "ghost", "whip", "zoom", "ghost", "whip", "ghost", "zoom", "whip", "ghost", "flash", "zoom", "whip", "ghost", "zoom", "ghost", "ghost", "flash", "zoom", "ghost", "whip", "ghost", "zoom", "ghost", "whip", "zoom", "ghost", "whip", "flash", "ghost", "ghost", "zoom", "flash", "ghost", "zoom", "whip", "ghost"] as const;
@@ -644,7 +730,7 @@ export const Stonehenge169: React.FC<{ noCaptions?: boolean; only?: number }> = 
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       {SC.map((S, i) => (only !== undefined && only !== i) ? null : <Scene key={i} first={i === 0} start={C[i]} end={C[i + 1]} bg={BG[i]} trans={TR[i] as any}>{(c) => <S {...c} />}</Scene>)}
-      <Grade t={t} shaft={false} tint="rgba(255,225,180,.03)" />
+      <Grade t={t} shaft={false} tint="rgba(255,196,130,.07)" /><div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 40%, rgba(0,0,0,0) 60%, rgba(30,10,0,.28) 100%)" }} />
       {/* ---- big top overlays ---- */}
       <Ov t={t} a={0.2} b={C[1]} top={110}><div style={{ fontSize: 70 }}>WHO REALLY BUILT</div><div style={{ fontSize: 110, color: "#ffd24a" }}>STONEHENGE?</div></Ov>
       <Ov t={t} a={T(9)} b={C[2]} top={140}><div style={{ fontSize: 110, color: "#b8a8ff" }}>MERLIN?</div></Ov>
