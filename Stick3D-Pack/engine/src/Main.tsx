@@ -33,10 +33,24 @@ const Inner: React.FC<{ from: number; first?: boolean; trans: string; bg: string
 };
 
 type G = { text: string; a: number };
+// phrase captions: 1-4 words, split at punctuation, never end a group on a weak word ("the", "of", "a"...) so no odd fragments like "than two"
+const WEAK = new Set(["a", "an", "the", "of", "to", "in", "on", "at", "by", "for", "from", "with", "and", "or", "but", "as", "that", "than", "is", "was", "were", "are", "be", "his", "her", "its", "their", "our", "your", "my", "this", "these", "those", "into", "onto", "over", "under", "about", "around", "nearly", "more", "most", "so", "if", "who", "what", "which", "where", "when", "how", "very", "just", "even", "not", "no", "all", "every", "each", "some", "many", "much", "two", "one", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "twenty", "thirty", "forty", "fifty", "hundred", "thousand", "million", "they", "we", "you", "he", "she", "it", "i", "can", "could", "would", "will", "may", "might", "had", "has", "have", "did", "do", "does"]);
 const groups: G[] = (() => {
   const g: G[] = []; let cur: number[] = [];
-  const flush = () => { if (cur.length) { g.push({ text: cur.map((i) => String(SCRIPT[i]).replace(/[.,!?;:]$/, "")).join(" "), a: words[cur[0]].start }); cur = []; } };
-  words.forEach((_, i) => { cur.push(i); if (cur.length === 2 || /[.,!?;:]$/.test(String(SCRIPT[i]))) flush(); });
+  const raw = (i: number) => String(SCRIPT[i]); const clean = (i: number) => raw(i).replace(/[.,!?;:"]+$/, "").replace(/^["]+/, "");
+  const len = (ix: number[]) => ix.map(clean).join(" ").length;
+  let lastPunct = true;
+  const flush = (punct = false) => { if (!cur.length) return; const text = cur.map(clean).join(" ");
+    const prev = g[g.length - 1]; // a lone word before a full stop joins the previous phrase ("around twenty-five tons")
+    if (punct && cur.length === 1 && prev && !lastPunct && (prev.text + " " + text).length <= 26) prev.text += " " + text; else g.push({ text, a: words[cur[0]].start });
+    lastPunct = punct; cur = []; };
+  words.forEach((_, i) => {
+    cur.push(i); const punct = /[.,!?;:]["]?$/.test(raw(i)); const weak = WEAK.has(clean(i).toLowerCase());
+    const next = i + 1 < words.length ? [...cur, i + 1] : cur;
+    if (punct) { flush(true); return; }
+    if (!weak && (cur.length >= 3 || len(next) > 20)) flush();
+    else if (cur.length >= 5) flush();
+  });
   flush(); return g;
 })();
 export const Captions: React.FC<{ compact?: boolean }> = ({ compact }) => {

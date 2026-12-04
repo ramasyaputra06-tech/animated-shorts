@@ -14,6 +14,7 @@ import { Yamaguchi } from "./videos/Yamaguchi";
 import { ThumbY } from "./videos/ThumbY";
 import { Constantinople, PuppetMehmed, PuppetGuard } from "./videos/Constantinople";
 import { Piramida, PiramidaThumb, PiramidaThumb2 } from "./videos/Piramida";
+import { Stonehenge169, HENGE_DUR } from "./videos/Stonehenge";
 import { PigWar, PigPoseTest } from "./videos/PigWar";
 import { ThumbA, PuppetBig } from "./videos/ThumbA";
 import { WalkSheet } from "./videos/WalkSheet";
@@ -47,6 +48,7 @@ export const Root: React.FC = () => <>
   <Composition id="Piramida" component={Piramida} width={1280} height={720} fps={30} durationInFrames={7352} />
   <Composition id="PiramidaThumb" component={PiramidaThumb} width={1920} height={1080} fps={30} durationInFrames={1} />
   <Composition id="PiramidaThumb2" component={PiramidaThumb2} width={1920} height={1080} fps={30} durationInFrames={1} />
+  <Composition id="Stonehenge" component={Stonehenge169} width={1280} height={720} fps={30} durationInFrames={Math.ceil(HENGE_DUR * 30)} />
   <Composition id="Constantinople169" component={Constantinople} width={1280} height={720} fps={30} durationInFrames={1489} />
   <Composition id="PuppetMehmed" component={PuppetMehmed} width={1400} height={1536} fps={30} durationInFrames={2} />
   <Composition id="PuppetGuard" component={PuppetGuard} width={1400} height={1536} fps={30} durationInFrames={2} />

@@ -1,0 +1,4417 @@
+[
+ {
+  "word": "Do",
+  "start": 0.0,
+  "end": 0.19
+ },
+ {
+  "word": "you",
+  "start": 0.19,
+  "end": 0.34
+ },
+ {
+  "word": "know",
+  "start": 0.34,
+  "end": 0.56
+ },
+ {
+  "word": "who",
+  "start": 0.56,
+  "end": 0.81
+ },
+ {
+  "word": "really",
+  "start": 0.81,
+  "end": 1.24
+ },
+ {
+  "word": "built",
+  "start": 1.24,
+  "end": 1.51
+ },
+ {
+  "word": "Stonehenge",
+  "start": 1.51,
+  "end": 2.24
+ },
+ {
+  "word": "Some",
+  "start": 2.41,
+  "end": 2.66
+ },
+ {
+  "word": "say",
+  "start": 2.66,
+  "end": 3.09
+ },
+ {
+  "word": "the",
+  "start": 3.21,
+  "end": 3.3
+ },
+ {
+  "word": "wizard",
+  "start": 3.3,
+  "end": 3.72
+ },
+ {
+  "word": "Merlin",
+  "start": 3.72,
+  "end": 4.27
+ },
+ {
+  "word": "Some",
+  "start": 4.46,
+  "end": 4.73
+ },
+ {
+  "word": "say",
+  "start": 4.73,
+  "end": 5.11
+ },
+ {
+  "word": "the",
+  "start": 5.31,
+  "end": 5.39
+ },
+ {
+  "word": "Druids",
+  "start": 5.39,
+  "end": 6.07
+ },
+ {
+  "word": "And",
+  "start": 6.2,
+  "end": 6.35
+ },
+ {
+  "word": "some",
+  "start": 6.35,
+  "end": 6.65
+ },
+ {
+  "word": "say",
+  "start": 6.65,
+  "end": 7.09
+ },
+ {
+  "word": "aliens",
+  "start": 7.23,
+  "end": 7.97
+ },
+ {
+  "word": "But",
+  "start": 8.08,
+  "end": 8.21
+ },
+ {
+  "word": "the",
+  "start": 8.21,
+  "end": 8.29
+ },
+ {
+  "word": "real",
+  "start": 8.29,
+  "end": 8.71
+ },
+ {
+  "word": "answer",
+  "start": 8.71,
+  "end": 9.21
+ },
+ {
+  "word": "is",
+  "start": 9.21,
+  "end": 9.44
+ },
+ {
+  "word": "even",
+  "start": 9.44,
+  "end": 9.79
+ },
+ {
+  "word": "more",
+  "start": 9.79,
+  "end": 10.23
+ },
+ {
+  "word": "amazing",
+  "start": 10.23,
+  "end": 10.75
+ },
+ {
+  "word": "On",
+  "start": 10.96,
+  "end": 11.08
+ },
+ {
+  "word": "a",
+  "start": 11.08,
+  "end": 11.11
+ },
+ {
+  "word": "wide",
+  "start": 11.11,
+  "end": 11.64
+ },
+ {
+  "word": "windy",
+  "start": 11.64,
+  "end": 12.14
+ },
+ {
+  "word": "plain",
+  "start": 12.14,
+  "end": 12.54
+ },
+ {
+  "word": "in",
+  "start": 12.54,
+  "end": 12.66
+ },
+ {
+  "word": "southern",
+  "start": 12.66,
+  "end": 13.05
+ },
+ {
+  "word": "England",
+  "start": 13.05,
+  "end": 13.48
+ },
+ {
+  "word": "stands",
+  "start": 13.48,
+  "end": 13.83
+ },
+ {
+  "word": "a",
+  "start": 13.83,
+  "end": 13.89
+ },
+ {
+  "word": "giant",
+  "start": 13.89,
+  "end": 14.48
+ },
+ {
+  "word": "ring",
+  "start": 14.48,
+  "end": 14.78
+ },
+ {
+  "word": "of",
+  "start": 14.78,
+  "end": 14.87
+ },
+ {
+  "word": "stones",
+  "start": 14.87,
+  "end": 15.53
+ },
+ {
+  "word": "Some",
+  "start": 15.66,
+  "end": 15.9
+ },
+ {
+  "word": "of",
+  "start": 15.9,
+  "end": 15.99
+ },
+ {
+  "word": "them",
+  "start": 15.99,
+  "end": 16.16
+ },
+ {
+  "word": "are",
+  "start": 16.16,
+  "end": 16.25
+ },
+ {
+  "word": "taller",
+  "start": 16.25,
+  "end": 16.61
+ },
+ {
+  "word": "than",
+  "start": 16.61,
+  "end": 16.81
+ },
+ {
+  "word": "two",
+  "start": 16.81,
+  "end": 17.06
+ },
+ {
+  "word": "people",
+  "start": 17.06,
+  "end": 17.47
+ },
+ {
+  "word": "standing",
+  "start": 17.47,
+  "end": 17.9
+ },
+ {
+  "word": "on",
+  "start": 17.9,
+  "end": 18.02
+ },
+ {
+  "word": "each",
+  "start": 18.02,
+  "end": 18.19
+ },
+ {
+  "word": "other's",
+  "start": 18.19,
+  "end": 18.4
+ },
+ {
+  "word": "shoulders",
+  "start": 18.4,
+  "end": 19.06
+ },
+ {
+  "word": "The",
+  "start": 19.2,
+  "end": 19.3
+ },
+ {
+  "word": "biggest",
+  "start": 19.3,
+  "end": 19.87
+ },
+ {
+  "word": "weigh",
+  "start": 19.87,
+  "end": 20.18
+ },
+ {
+  "word": "around",
+  "start": 20.18,
+  "end": 20.48
+ },
+ {
+  "word": "twenty-five",
+  "start": 20.48,
+  "end": 21.26
+ },
+ {
+  "word": "tons",
+  "start": 21.26,
+  "end": 22.01
+ },
+ {
+  "word": "That",
+  "start": 22.01,
+  "end": 22.21
+ },
+ {
+  "word": "is",
+  "start": 22.21,
+  "end": 22.34
+ },
+ {
+  "word": "as",
+  "start": 22.34,
+  "end": 22.49
+ },
+ {
+  "word": "heavy",
+  "start": 22.49,
+  "end": 22.85
+ },
+ {
+  "word": "as",
+  "start": 22.85,
+  "end": 23.04
+ },
+ {
+  "word": "four",
+  "start": 23.04,
+  "end": 23.57
+ },
+ {
+  "word": "elephants",
+  "start": 23.57,
+  "end": 24.29
+ },
+ {
+  "word": "And",
+  "start": 24.43,
+  "end": 24.55
+ },
+ {
+  "word": "on",
+  "start": 24.55,
+  "end": 24.69
+ },
+ {
+  "word": "top",
+  "start": 24.69,
+  "end": 25.21
+ },
+ {
+  "word": "huge",
+  "start": 25.21,
+  "end": 25.69
+ },
+ {
+  "word": "stone",
+  "start": 25.69,
+  "end": 26.12
+ },
+ {
+  "word": "beams",
+  "start": 26.12,
+  "end": 26.52
+ },
+ {
+  "word": "lie",
+  "start": 26.52,
+  "end": 26.76
+ },
+ {
+  "word": "across",
+  "start": 26.76,
+  "end": 27.18
+ },
+ {
+  "word": "them",
+  "start": 27.18,
+  "end": 27.53
+ },
+ {
+  "word": "like",
+  "start": 27.53,
+  "end": 27.67
+ },
+ {
+  "word": "the",
+  "start": 27.67,
+  "end": 27.75
+ },
+ {
+  "word": "roof",
+  "start": 27.75,
+  "end": 28.09
+ },
+ {
+  "word": "of",
+  "start": 28.09,
+  "end": 28.19
+ },
+ {
+  "word": "a",
+  "start": 28.19,
+  "end": 28.25
+ },
+ {
+  "word": "giant's",
+  "start": 28.25,
+  "end": 28.78
+ },
+ {
+  "word": "house",
+  "start": 28.78,
+  "end": 29.2
+ },
+ {
+  "word": "For",
+  "start": 29.37,
+  "end": 29.51
+ },
+ {
+  "word": "hundreds",
+  "start": 29.51,
+  "end": 30.03
+ },
+ {
+  "word": "of",
+  "start": 30.03,
+  "end": 30.12
+ },
+ {
+  "word": "years",
+  "start": 30.12,
+  "end": 30.62
+ },
+ {
+  "word": "nobody",
+  "start": 30.62,
+  "end": 31.12
+ },
+ {
+  "word": "could",
+  "start": 31.12,
+  "end": 31.26
+ },
+ {
+  "word": "explain",
+  "start": 31.26,
+  "end": 31.73
+ },
+ {
+  "word": "it",
+  "start": 31.73,
+  "end": 31.93
+ },
+ {
+  "word": "In",
+  "start": 32.07,
+  "end": 32.17
+ },
+ {
+  "word": "the",
+  "start": 32.17,
+  "end": 32.23
+ },
+ {
+  "word": "Middle",
+  "start": 32.23,
+  "end": 32.54
+ },
+ {
+  "word": "Ages",
+  "start": 32.54,
+  "end": 33.03
+ },
+ {
+  "word": "a",
+  "start": 33.03,
+  "end": 33.08
+ },
+ {
+  "word": "writer",
+  "start": 33.08,
+  "end": 33.47
+ },
+ {
+  "word": "claimed",
+  "start": 33.47,
+  "end": 33.85
+ },
+ {
+  "word": "that",
+  "start": 33.85,
+  "end": 33.97
+ },
+ {
+  "word": "Merlin",
+  "start": 33.97,
+  "end": 34.55
+ },
+ {
+  "word": "used",
+  "start": 34.55,
+  "end": 34.78
+ },
+ {
+  "word": "magic",
+  "start": 34.78,
+  "end": 35.32
+ },
+ {
+  "word": "to",
+  "start": 35.32,
+  "end": 35.4
+ },
+ {
+  "word": "fly",
+  "start": 35.4,
+  "end": 35.8
+ },
+ {
+  "word": "the",
+  "start": 35.8,
+  "end": 35.9
+ },
+ {
+  "word": "stones",
+  "start": 35.9,
+  "end": 36.32
+ },
+ {
+  "word": "from",
+  "start": 36.32,
+  "end": 36.48
+ },
+ {
+  "word": "Ireland",
+  "start": 36.48,
+  "end": 37.04
+ },
+ {
+  "word": "Later",
+  "start": 37.16,
+  "end": 37.65
+ },
+ {
+  "word": "people",
+  "start": 37.65,
+  "end": 37.93
+ },
+ {
+  "word": "were",
+  "start": 37.93,
+  "end": 38.07
+ },
+ {
+  "word": "sure",
+  "start": 38.07,
+  "end": 38.47
+ },
+ {
+  "word": "the",
+  "start": 38.47,
+  "end": 38.59
+ },
+ {
+  "word": "Druids",
+  "start": 38.59,
+  "end": 39.07
+ },
+ {
+  "word": "built",
+  "start": 39.07,
+  "end": 39.34
+ },
+ {
+  "word": "it",
+  "start": 39.34,
+  "end": 39.44
+ },
+ {
+  "word": "as",
+  "start": 39.44,
+  "end": 39.58
+ },
+ {
+  "word": "their",
+  "start": 39.58,
+  "end": 39.71
+ },
+ {
+  "word": "temple",
+  "start": 39.71,
+  "end": 40.22
+ },
+ {
+  "word": "But",
+  "start": 40.3,
+  "end": 40.41
+ },
+ {
+  "word": "the",
+  "start": 40.41,
+  "end": 40.48
+ },
+ {
+  "word": "Druids",
+  "start": 40.48,
+  "end": 40.98
+ },
+ {
+  "word": "came",
+  "start": 40.98,
+  "end": 41.27
+ },
+ {
+  "word": "two",
+  "start": 41.27,
+  "end": 41.56
+ },
+ {
+  "word": "thousand",
+  "start": 41.56,
+  "end": 42.0
+ },
+ {
+  "word": "years",
+  "start": 42.0,
+  "end": 42.38
+ },
+ {
+  "word": "too",
+  "start": 42.38,
+  "end": 42.6
+ },
+ {
+  "word": "late",
+  "start": 42.6,
+  "end": 43.07
+ },
+ {
+  "word": "And",
+  "start": 43.07,
+  "end": 43.22
+ },
+ {
+  "word": "today",
+  "start": 43.22,
+  "end": 43.76
+ },
+ {
+  "word": "some",
+  "start": 43.76,
+  "end": 44.04
+ },
+ {
+  "word": "people",
+  "start": 44.04,
+  "end": 44.33
+ },
+ {
+  "word": "still",
+  "start": 44.33,
+  "end": 44.73
+ },
+ {
+  "word": "believe",
+  "start": 44.73,
+  "end": 45.13
+ },
+ {
+  "word": "that",
+  "start": 45.13,
+  "end": 45.34
+ },
+ {
+  "word": "ancient",
+  "start": 45.34,
+  "end": 45.77
+ },
+ {
+  "word": "humans",
+  "start": 45.77,
+  "end": 46.18
+ },
+ {
+  "word": "simply",
+  "start": 46.18,
+  "end": 46.64
+ },
+ {
+  "word": "could",
+  "start": 46.64,
+  "end": 46.97
+ },
+ {
+  "word": "not",
+  "start": 46.97,
+  "end": 47.19
+ },
+ {
+  "word": "have",
+  "start": 47.19,
+  "end": 47.33
+ },
+ {
+  "word": "done",
+  "start": 47.33,
+  "end": 47.58
+ },
+ {
+  "word": "it",
+  "start": 47.58,
+  "end": 47.74
+ },
+ {
+  "word": "It",
+  "start": 47.85,
+  "end": 47.99
+ },
+ {
+  "word": "must",
+  "start": 47.99,
+  "end": 48.48
+ },
+ {
+  "word": "have",
+  "start": 48.48,
+  "end": 48.61
+ },
+ {
+  "word": "been",
+  "start": 48.61,
+  "end": 48.77
+ },
+ {
+  "word": "aliens",
+  "start": 48.77,
+  "end": 49.4
+ },
+ {
+  "word": "So",
+  "start": 49.58,
+  "end": 50.05
+ },
+ {
+  "word": "let's",
+  "start": 50.05,
+  "end": 50.28
+ },
+ {
+  "word": "forget",
+  "start": 50.28,
+  "end": 50.63
+ },
+ {
+  "word": "the",
+  "start": 50.63,
+  "end": 50.69
+ },
+ {
+  "word": "legends",
+  "start": 50.69,
+  "end": 51.31
+ },
+ {
+  "word": "and",
+  "start": 51.31,
+  "end": 51.45
+ },
+ {
+  "word": "look",
+  "start": 51.45,
+  "end": 51.68
+ },
+ {
+  "word": "at",
+  "start": 51.68,
+  "end": 51.75
+ },
+ {
+  "word": "the",
+  "start": 51.75,
+  "end": 51.89
+ },
+ {
+  "word": "evidence",
+  "start": 51.89,
+  "end": 52.58
+ },
+ {
+  "word": "Because",
+  "start": 52.58,
+  "end": 52.87
+ },
+ {
+  "word": "the",
+  "start": 52.87,
+  "end": 52.97
+ },
+ {
+  "word": "people",
+  "start": 52.97,
+  "end": 53.33
+ },
+ {
+  "word": "who",
+  "start": 53.33,
+  "end": 53.47
+ },
+ {
+  "word": "built",
+  "start": 53.47,
+  "end": 53.73
+ },
+ {
+  "word": "Stonehenge",
+  "start": 53.73,
+  "end": 54.39
+ },
+ {
+  "word": "left",
+  "start": 54.39,
+  "end": 54.75
+ },
+ {
+  "word": "clues",
+  "start": 54.75,
+  "end": 55.24
+ },
+ {
+  "word": "everywhere",
+  "start": 55.38,
+  "end": 56.04
+ },
+ {
+  "word": "In",
+  "start": 56.17,
+  "end": 56.27
+ },
+ {
+  "word": "the",
+  "start": 56.27,
+  "end": 56.34
+ },
+ {
+  "word": "ground",
+  "start": 56.34,
+  "end": 57.06
+ },
+ {
+  "word": "in",
+  "start": 57.06,
+  "end": 57.16
+ },
+ {
+  "word": "the",
+  "start": 57.16,
+  "end": 57.23
+ },
+ {
+  "word": "stones",
+  "start": 57.23,
+  "end": 57.93
+ },
+ {
+  "word": "and",
+  "start": 58.03,
+  "end": 58.15
+ },
+ {
+  "word": "even",
+  "start": 58.15,
+  "end": 58.57
+ },
+ {
+  "word": "in",
+  "start": 58.57,
+  "end": 58.72
+ },
+ {
+  "word": "their",
+  "start": 58.72,
+  "end": 58.85
+ },
+ {
+  "word": "bones",
+  "start": 58.85,
+  "end": 59.62
+ },
+ {
+  "word": "Stonehenge",
+  "start": 59.79,
+  "end": 60.39
+ },
+ {
+  "word": "was",
+  "start": 60.39,
+  "end": 60.57
+ },
+ {
+  "word": "not",
+  "start": 60.57,
+  "end": 60.94
+ },
+ {
+  "word": "built",
+  "start": 60.94,
+  "end": 61.21
+ },
+ {
+  "word": "in",
+  "start": 61.21,
+  "end": 61.32
+ },
+ {
+  "word": "a",
+  "start": 61.32,
+  "end": 61.36
+ },
+ {
+  "word": "day",
+  "start": 61.36,
+  "end": 61.76
+ },
+ {
+  "word": "It",
+  "start": 61.86,
+  "end": 61.95
+ },
+ {
+  "word": "was",
+  "start": 61.95,
+  "end": 62.14
+ },
+ {
+  "word": "built",
+  "start": 62.14,
+  "end": 62.4
+ },
+ {
+  "word": "over",
+  "start": 62.4,
+  "end": 62.64
+ },
+ {
+  "word": "more",
+  "start": 62.64,
+  "end": 62.92
+ },
+ {
+  "word": "than",
+  "start": 62.92,
+  "end": 63.08
+ },
+ {
+  "word": "a",
+  "start": 63.08,
+  "end": 63.15
+ },
+ {
+  "word": "thousand",
+  "start": 63.15,
+  "end": 63.78
+ },
+ {
+  "word": "years",
+  "start": 63.78,
+  "end": 64.36
+ },
+ {
+  "word": "Around",
+  "start": 64.5,
+  "end": 64.77
+ },
+ {
+  "word": "five",
+  "start": 64.77,
+  "end": 65.08
+ },
+ {
+  "word": "thousand",
+  "start": 65.08,
+  "end": 65.44
+ },
+ {
+  "word": "years",
+  "start": 65.44,
+  "end": 65.71
+ },
+ {
+  "word": "ago",
+  "start": 65.71,
+  "end": 66.13
+ },
+ {
+  "word": "people",
+  "start": 66.13,
+  "end": 66.43
+ },
+ {
+  "word": "first",
+  "start": 66.43,
+  "end": 66.84
+ },
+ {
+  "word": "dug",
+  "start": 66.84,
+  "end": 67.08
+ },
+ {
+  "word": "a",
+  "start": 67.08,
+  "end": 67.13
+ },
+ {
+  "word": "great",
+  "start": 67.13,
+  "end": 67.58
+ },
+ {
+  "word": "circular",
+  "start": 67.58,
+  "end": 68.12
+ },
+ {
+  "word": "ditch",
+  "start": 68.12,
+  "end": 68.53
+ },
+ {
+  "word": "with",
+  "start": 68.53,
+  "end": 68.7
+ },
+ {
+  "word": "picks",
+  "start": 68.7,
+  "end": 69.13
+ },
+ {
+  "word": "made",
+  "start": 69.13,
+  "end": 69.33
+ },
+ {
+  "word": "from",
+  "start": 69.33,
+  "end": 69.54
+ },
+ {
+  "word": "deer",
+  "start": 69.54,
+  "end": 69.84
+ },
+ {
+  "word": "antlers",
+  "start": 69.84,
+  "end": 70.3
+ },
+ {
+  "word": "Then",
+  "start": 70.45,
+  "end": 70.87
+ },
+ {
+  "word": "around",
+  "start": 70.87,
+  "end": 71.17
+ },
+ {
+  "word": "four",
+  "start": 71.17,
+  "end": 71.4
+ },
+ {
+  "word": "thousand",
+  "start": 71.4,
+  "end": 71.79
+ },
+ {
+  "word": "five",
+  "start": 71.79,
+  "end": 72.04
+ },
+ {
+  "word": "hundred",
+  "start": 72.04,
+  "end": 72.37
+ },
+ {
+  "word": "years",
+  "start": 72.37,
+  "end": 72.61
+ },
+ {
+  "word": "ago",
+  "start": 72.61,
+  "end": 73.07
+ },
+ {
+  "word": "they",
+  "start": 73.07,
+  "end": 73.19
+ },
+ {
+  "word": "raised",
+  "start": 73.19,
+  "end": 73.63
+ },
+ {
+  "word": "the",
+  "start": 73.63,
+  "end": 73.71
+ },
+ {
+  "word": "giant",
+  "start": 73.71,
+  "end": 74.06
+ },
+ {
+  "word": "stones",
+  "start": 74.06,
+  "end": 74.63
+ },
+ {
+  "word": "That's",
+  "start": 74.79,
+  "end": 75.0
+ },
+ {
+  "word": "about",
+  "start": 75.0,
+  "end": 75.21
+ },
+ {
+  "word": "the",
+  "start": 75.21,
+  "end": 75.28
+ },
+ {
+  "word": "same",
+  "start": 75.28,
+  "end": 75.61
+ },
+ {
+  "word": "time",
+  "start": 75.61,
+  "end": 75.9
+ },
+ {
+  "word": "the",
+  "start": 75.9,
+  "end": 76.01
+ },
+ {
+  "word": "Egyptians",
+  "start": 76.01,
+  "end": 76.6
+ },
+ {
+  "word": "were",
+  "start": 76.6,
+  "end": 76.71
+ },
+ {
+  "word": "building",
+  "start": 76.71,
+  "end": 77.07
+ },
+ {
+  "word": "the",
+  "start": 77.07,
+  "end": 77.13
+ },
+ {
+  "word": "Great",
+  "start": 77.13,
+  "end": 77.43
+ },
+ {
+  "word": "Pyramid",
+  "start": 77.43,
+  "end": 77.99
+ },
+ {
+  "word": "There",
+  "start": 78.17,
+  "end": 78.29
+ },
+ {
+  "word": "are",
+  "start": 78.29,
+  "end": 78.4
+ },
+ {
+  "word": "two",
+  "start": 78.4,
+  "end": 78.68
+ },
+ {
+  "word": "kinds",
+  "start": 78.68,
+  "end": 79.03
+ },
+ {
+  "word": "of",
+  "start": 79.03,
+  "end": 79.1
+ },
+ {
+  "word": "stone",
+  "start": 79.1,
+  "end": 79.54
+ },
+ {
+  "word": "The",
+  "start": 79.68,
+  "end": 79.76
+ },
+ {
+  "word": "giants",
+  "start": 79.76,
+  "end": 80.3
+ },
+ {
+  "word": "are",
+  "start": 80.3,
+  "end": 80.39
+ },
+ {
+  "word": "called",
+  "start": 80.39,
+  "end": 80.66
+ },
+ {
+  "word": "sarsens",
+  "start": 80.66,
+  "end": 81.45
+ },
+ {
+  "word": "In",
+  "start": 81.56,
+  "end": 81.68
+ },
+ {
+  "word": "2020",
+  "start": 81.68,
+  "end": 82.49
+ },
+ {
+  "word": "scientists",
+  "start": 82.49,
+  "end": 83.04
+ },
+ {
+  "word": "tested",
+  "start": 83.04,
+  "end": 83.42
+ },
+ {
+  "word": "a",
+  "start": 83.42,
+  "end": 83.47
+ },
+ {
+  "word": "piece",
+  "start": 83.47,
+  "end": 83.8
+ },
+ {
+  "word": "of",
+  "start": 83.8,
+  "end": 83.91
+ },
+ {
+  "word": "one",
+  "start": 83.91,
+  "end": 84.2
+ },
+ {
+  "word": "and",
+  "start": 84.2,
+  "end": 84.35
+ },
+ {
+  "word": "matched",
+  "start": 84.35,
+  "end": 84.72
+ },
+ {
+  "word": "it",
+  "start": 84.72,
+  "end": 84.81
+ },
+ {
+  "word": "to",
+  "start": 84.81,
+  "end": 84.97
+ },
+ {
+  "word": "a",
+  "start": 84.97,
+  "end": 85.0
+ },
+ {
+  "word": "place",
+  "start": 85.0,
+  "end": 85.35
+ },
+ {
+  "word": "called",
+  "start": 85.35,
+  "end": 85.59
+ },
+ {
+  "word": "West",
+  "start": 85.59,
+  "end": 85.97
+ },
+ {
+  "word": "Woods",
+  "start": 85.97,
+  "end": 86.49
+ },
+ {
+  "word": "about",
+  "start": 86.49,
+  "end": 86.74
+ },
+ {
+  "word": "twenty-five",
+  "start": 86.74,
+  "end": 87.26
+ },
+ {
+  "word": "kilometers",
+  "start": 87.26,
+  "end": 87.81
+ },
+ {
+  "word": "away",
+  "start": 87.81,
+  "end": 88.21
+ },
+ {
+  "word": "But",
+  "start": 88.34,
+  "end": 88.44
+ },
+ {
+  "word": "the",
+  "start": 88.44,
+  "end": 88.53
+ },
+ {
+  "word": "smaller",
+  "start": 88.53,
+  "end": 89.01
+ },
+ {
+  "word": "stones",
+  "start": 89.01,
+  "end": 89.58
+ },
+ {
+  "word": "the",
+  "start": 89.68,
+  "end": 89.76
+ },
+ {
+  "word": "bluestones",
+  "start": 89.76,
+  "end": 90.71
+ },
+ {
+  "word": "are",
+  "start": 90.71,
+  "end": 90.84
+ },
+ {
+  "word": "the",
+  "start": 90.84,
+  "end": 90.93
+ },
+ {
+  "word": "real",
+  "start": 90.93,
+  "end": 91.28
+ },
+ {
+  "word": "mystery",
+  "start": 91.28,
+  "end": 91.94
+ },
+ {
+  "word": "Each",
+  "start": 91.94,
+  "end": 92.18
+ },
+ {
+  "word": "one",
+  "start": 92.18,
+  "end": 92.51
+ },
+ {
+  "word": "weighs",
+  "start": 92.51,
+  "end": 92.89
+ },
+ {
+  "word": "two",
+  "start": 92.89,
+  "end": 93.24
+ },
+ {
+  "word": "to",
+  "start": 93.24,
+  "end": 93.37
+ },
+ {
+  "word": "five",
+  "start": 93.37,
+  "end": 93.87
+ },
+ {
+  "word": "tons",
+  "start": 93.87,
+  "end": 94.56
+ },
+ {
+  "word": "And",
+  "start": 94.67,
+  "end": 94.81
+ },
+ {
+  "word": "they",
+  "start": 94.81,
+  "end": 94.9
+ },
+ {
+  "word": "came",
+  "start": 94.9,
+  "end": 95.19
+ },
+ {
+  "word": "from",
+  "start": 95.19,
+  "end": 95.33
+ },
+ {
+  "word": "the",
+  "start": 95.33,
+  "end": 95.41
+ },
+ {
+  "word": "Preseli",
+  "start": 95.41,
+  "end": 95.95
+ },
+ {
+  "word": "Hills",
+  "start": 95.95,
+  "end": 96.26
+ },
+ {
+  "word": "in",
+  "start": 96.26,
+  "end": 96.33
+ },
+ {
+  "word": "Wales",
+  "start": 96.33,
+  "end": 96.99
+ },
+ {
+  "word": "more",
+  "start": 96.99,
+  "end": 97.15
+ },
+ {
+  "word": "than",
+  "start": 97.15,
+  "end": 97.33
+ },
+ {
+  "word": "two",
+  "start": 97.33,
+  "end": 97.64
+ },
+ {
+  "word": "hundred",
+  "start": 97.64,
+  "end": 98.1
+ },
+ {
+  "word": "kilometers",
+  "start": 98.1,
+  "end": 98.63
+ },
+ {
+  "word": "away",
+  "start": 98.63,
+  "end": 99.1
+ },
+ {
+  "word": "Archaeologists",
+  "start": 99.21,
+  "end": 99.97
+ },
+ {
+  "word": "even",
+  "start": 99.97,
+  "end": 100.3
+ },
+ {
+  "word": "found",
+  "start": 100.3,
+  "end": 100.61
+ },
+ {
+  "word": "the",
+  "start": 100.61,
+  "end": 100.75
+ },
+ {
+  "word": "ancient",
+  "start": 100.75,
+  "end": 101.15
+ },
+ {
+  "word": "quarries",
+  "start": 101.15,
+  "end": 101.82
+ },
+ {
+  "word": "with",
+  "start": 101.82,
+  "end": 101.96
+ },
+ {
+  "word": "stone",
+  "start": 101.96,
+  "end": 102.36
+ },
+ {
+  "word": "wedges",
+  "start": 102.36,
+  "end": 102.82
+ },
+ {
+  "word": "and",
+  "start": 102.82,
+  "end": 102.93
+ },
+ {
+  "word": "hammer",
+  "start": 102.93,
+  "end": 103.28
+ },
+ {
+  "word": "stones",
+  "start": 103.28,
+  "end": 103.68
+ },
+ {
+  "word": "still",
+  "start": 103.68,
+  "end": 104.09
+ },
+ {
+  "word": "lying",
+  "start": 104.09,
+  "end": 104.47
+ },
+ {
+  "word": "on",
+  "start": 104.47,
+  "end": 104.56
+ },
+ {
+  "word": "the",
+  "start": 104.56,
+  "end": 104.62
+ },
+ {
+  "word": "ground",
+  "start": 104.62,
+  "end": 105.13
+ },
+ {
+  "word": "Some",
+  "start": 105.28,
+  "end": 105.55
+ },
+ {
+  "word": "think",
+  "start": 105.55,
+  "end": 105.78
+ },
+ {
+  "word": "the",
+  "start": 105.78,
+  "end": 105.87
+ },
+ {
+  "word": "bluestones",
+  "start": 105.87,
+  "end": 106.55
+ },
+ {
+  "word": "first",
+  "start": 106.55,
+  "end": 106.87
+ },
+ {
+  "word": "stood",
+  "start": 106.87,
+  "end": 107.14
+ },
+ {
+  "word": "in",
+  "start": 107.14,
+  "end": 107.26
+ },
+ {
+  "word": "a",
+  "start": 107.26,
+  "end": 107.29
+ },
+ {
+  "word": "stone",
+  "start": 107.29,
+  "end": 107.73
+ },
+ {
+  "word": "circle",
+  "start": 107.73,
+  "end": 108.14
+ },
+ {
+  "word": "in",
+  "start": 108.14,
+  "end": 108.27
+ },
+ {
+  "word": "Wales",
+  "start": 108.27,
+  "end": 108.79
+ },
+ {
+  "word": "and",
+  "start": 108.79,
+  "end": 108.93
+ },
+ {
+  "word": "were",
+  "start": 108.93,
+  "end": 109.04
+ },
+ {
+  "word": "later",
+  "start": 109.04,
+  "end": 109.35
+ },
+ {
+  "word": "taken",
+  "start": 109.35,
+  "end": 109.74
+ },
+ {
+  "word": "down",
+  "start": 109.74,
+  "end": 110.12
+ },
+ {
+  "word": "and",
+  "start": 110.12,
+  "end": 110.27
+ },
+ {
+  "word": "carried",
+  "start": 110.27,
+  "end": 110.7
+ },
+ {
+  "word": "all",
+  "start": 110.7,
+  "end": 110.96
+ },
+ {
+  "word": "the",
+  "start": 110.96,
+  "end": 111.03
+ },
+ {
+  "word": "way",
+  "start": 111.03,
+  "end": 111.26
+ },
+ {
+  "word": "to",
+  "start": 111.26,
+  "end": 111.33
+ },
+ {
+  "word": "Stonehenge",
+  "start": 111.33,
+  "end": 112.07
+ },
+ {
+  "word": "As",
+  "start": 112.19,
+  "end": 112.37
+ },
+ {
+  "word": "if",
+  "start": 112.37,
+  "end": 112.47
+ },
+ {
+  "word": "a",
+  "start": 112.47,
+  "end": 112.53
+ },
+ {
+  "word": "whole",
+  "start": 112.53,
+  "end": 112.85
+ },
+ {
+  "word": "community",
+  "start": 112.85,
+  "end": 113.45
+ },
+ {
+  "word": "moved",
+  "start": 113.45,
+  "end": 113.79
+ },
+ {
+  "word": "house",
+  "start": 113.79,
+  "end": 114.28
+ },
+ {
+  "word": "and",
+  "start": 114.28,
+  "end": 114.42
+ },
+ {
+  "word": "took",
+  "start": 114.42,
+  "end": 114.6
+ },
+ {
+  "word": "their",
+  "start": 114.6,
+  "end": 114.72
+ },
+ {
+  "word": "monument",
+  "start": 114.72,
+  "end": 115.23
+ },
+ {
+  "word": "with",
+  "start": 115.23,
+  "end": 115.49
+ },
+ {
+  "word": "them",
+  "start": 115.49,
+  "end": 115.76
+ },
+ {
+  "word": "And",
+  "start": 115.86,
+  "end": 115.99
+ },
+ {
+  "word": "in",
+  "start": 115.99,
+  "end": 116.08
+ },
+ {
+  "word": "2024",
+  "start": 116.08,
+  "end": 117.17
+ },
+ {
+  "word": "there",
+  "start": 117.17,
+  "end": 117.28
+ },
+ {
+  "word": "was",
+  "start": 117.28,
+  "end": 117.43
+ },
+ {
+  "word": "a",
+  "start": 117.43,
+  "end": 117.47
+ },
+ {
+  "word": "new",
+  "start": 117.47,
+  "end": 117.75
+ },
+ {
+  "word": "surprise",
+  "start": 117.75,
+  "end": 118.45
+ },
+ {
+  "word": "The",
+  "start": 118.45,
+  "end": 118.7
+ },
+ {
+  "word": "Altar",
+  "start": 118.7,
+  "end": 119.09
+ },
+ {
+  "word": "Stone",
+  "start": 119.09,
+  "end": 119.54
+ },
+ {
+  "word": "a",
+  "start": 119.66,
+  "end": 119.72
+ },
+ {
+  "word": "six-ton",
+  "start": 119.72,
+  "end": 120.41
+ },
+ {
+  "word": "block",
+  "start": 120.41,
+  "end": 120.71
+ },
+ {
+  "word": "in",
+  "start": 120.71,
+  "end": 120.8
+ },
+ {
+  "word": "the",
+  "start": 120.8,
+  "end": 120.87
+ },
+ {
+  "word": "center",
+  "start": 120.87,
+  "end": 121.45
+ },
+ {
+  "word": "came",
+  "start": 121.45,
+  "end": 121.72
+ },
+ {
+  "word": "from",
+  "start": 121.72,
+  "end": 121.87
+ },
+ {
+  "word": "the",
+  "start": 121.87,
+  "end": 121.95
+ },
+ {
+  "word": "far",
+  "start": 121.95,
+  "end": 122.38
+ },
+ {
+  "word": "north",
+  "start": 122.38,
+  "end": 122.7
+ },
+ {
+  "word": "of",
+  "start": 122.7,
+  "end": 122.79
+ },
+ {
+  "word": "Scotland",
+  "start": 122.79,
+  "end": 123.47
+ },
+ {
+  "word": "Seven",
+  "start": 123.58,
+  "end": 124.05
+ },
+ {
+  "word": "hundred",
+  "start": 124.05,
+  "end": 124.52
+ },
+ {
+  "word": "kilometers",
+  "start": 124.52,
+  "end": 125.07
+ },
+ {
+  "word": "away",
+  "start": 125.07,
+  "end": 125.53
+ },
+ {
+  "word": "So",
+  "start": 125.65,
+  "end": 126.06
+ },
+ {
+  "word": "how",
+  "start": 126.06,
+  "end": 126.28
+ },
+ {
+  "word": "did",
+  "start": 126.28,
+  "end": 126.4
+ },
+ {
+  "word": "they",
+  "start": 126.4,
+  "end": 126.5
+ },
+ {
+  "word": "move",
+  "start": 126.5,
+  "end": 126.82
+ },
+ {
+  "word": "them",
+  "start": 126.82,
+  "end": 127.1
+ },
+ {
+  "word": "No",
+  "start": 127.23,
+  "end": 127.37
+ },
+ {
+  "word": "wheels",
+  "start": 127.37,
+  "end": 128.1
+ },
+ {
+  "word": "No",
+  "start": 128.1,
+  "end": 128.3
+ },
+ {
+  "word": "metal",
+  "start": 128.3,
+  "end": 128.58
+ },
+ {
+  "word": "tools",
+  "start": 128.58,
+  "end": 129.16
+ },
+ {
+  "word": "No",
+  "start": 129.26,
+  "end": 129.47
+ },
+ {
+  "word": "horses",
+  "start": 129.47,
+  "end": 129.9
+ },
+ {
+  "word": "to",
+  "start": 129.9,
+  "end": 130.0
+ },
+ {
+  "word": "pull",
+  "start": 130.0,
+  "end": 130.4
+ },
+ {
+  "word": "Experiments",
+  "start": 130.52,
+  "end": 131.09
+ },
+ {
+  "word": "show",
+  "start": 131.09,
+  "end": 131.42
+ },
+ {
+  "word": "that",
+  "start": 131.42,
+  "end": 131.54
+ },
+ {
+  "word": "if",
+  "start": 131.54,
+  "end": 131.65
+ },
+ {
+  "word": "you",
+  "start": 131.65,
+  "end": 131.76
+ },
+ {
+  "word": "put",
+  "start": 131.76,
+  "end": 131.99
+ },
+ {
+  "word": "a",
+  "start": 131.99,
+  "end": 132.02
+ },
+ {
+  "word": "stone",
+  "start": 132.02,
+  "end": 132.45
+ },
+ {
+  "word": "on",
+  "start": 132.45,
+  "end": 132.56
+ },
+ {
+  "word": "a",
+  "start": 132.56,
+  "end": 132.6
+ },
+ {
+  "word": "wooden",
+  "start": 132.6,
+  "end": 132.96
+ },
+ {
+  "word": "sledge",
+  "start": 132.96,
+  "end": 133.53
+ },
+ {
+  "word": "and",
+  "start": 133.53,
+  "end": 133.68
+ },
+ {
+  "word": "slide",
+  "start": 133.68,
+  "end": 134.07
+ },
+ {
+  "word": "it",
+  "start": 134.07,
+  "end": 134.17
+ },
+ {
+  "word": "over",
+  "start": 134.17,
+  "end": 134.43
+ },
+ {
+  "word": "timber",
+  "start": 134.43,
+  "end": 134.81
+ },
+ {
+  "word": "rails",
+  "start": 134.81,
+  "end": 135.27
+ },
+ {
+  "word": "just",
+  "start": 135.37,
+  "end": 135.62
+ },
+ {
+  "word": "ten",
+  "start": 135.62,
+  "end": 135.98
+ },
+ {
+  "word": "people",
+  "start": 135.98,
+  "end": 136.38
+ },
+ {
+  "word": "can",
+  "start": 136.38,
+  "end": 136.56
+ },
+ {
+  "word": "pull",
+  "start": 136.56,
+  "end": 136.77
+ },
+ {
+  "word": "a",
+  "start": 136.77,
+  "end": 136.81
+ },
+ {
+  "word": "one-ton",
+  "start": 136.81,
+  "end": 137.44
+ },
+ {
+  "word": "stone",
+  "start": 137.44,
+  "end": 137.89
+ },
+ {
+  "word": "With",
+  "start": 138.05,
+  "end": 138.19
+ },
+ {
+  "word": "enough",
+  "start": 138.19,
+  "end": 138.45
+ },
+ {
+  "word": "people",
+  "start": 138.45,
+  "end": 139.01
+ },
+ {
+  "word": "and",
+  "start": 139.01,
+  "end": 139.22
+ },
+ {
+  "word": "enough",
+  "start": 139.22,
+  "end": 139.48
+ },
+ {
+  "word": "rope",
+  "start": 139.48,
+  "end": 140.06
+ },
+ {
+  "word": "the",
+  "start": 140.06,
+  "end": 140.14
+ },
+ {
+  "word": "giants",
+  "start": 140.14,
+  "end": 140.66
+ },
+ {
+  "word": "could",
+  "start": 140.66,
+  "end": 140.82
+ },
+ {
+  "word": "move",
+  "start": 140.82,
+  "end": 141.05
+ },
+ {
+  "word": "too",
+  "start": 141.05,
+  "end": 141.43
+ },
+ {
+  "word": "A",
+  "start": 141.55,
+  "end": 141.62
+ },
+ {
+  "word": "twenty-five",
+  "start": 141.62,
+  "end": 142.3
+ },
+ {
+  "word": "ton",
+  "start": 142.3,
+  "end": 142.57
+ },
+ {
+  "word": "sarsen",
+  "start": 142.57,
+  "end": 143.14
+ },
+ {
+  "word": "may",
+  "start": 143.14,
+  "end": 143.36
+ },
+ {
+  "word": "have",
+  "start": 143.36,
+  "end": 143.45
+ },
+ {
+  "word": "needed",
+  "start": 143.45,
+  "end": 143.78
+ },
+ {
+  "word": "a",
+  "start": 143.78,
+  "end": 143.85
+ },
+ {
+  "word": "team",
+  "start": 143.85,
+  "end": 144.18
+ },
+ {
+  "word": "of",
+  "start": 144.18,
+  "end": 144.3
+ },
+ {
+  "word": "two",
+  "start": 144.3,
+  "end": 144.65
+ },
+ {
+  "word": "hundred",
+  "start": 144.65,
+  "end": 145.13
+ },
+ {
+  "word": "people",
+  "start": 145.13,
+  "end": 145.52
+ },
+ {
+  "word": "pulling",
+  "start": 145.52,
+  "end": 145.98
+ },
+ {
+  "word": "together",
+  "start": 145.98,
+  "end": 146.58
+ },
+ {
+  "word": "step",
+  "start": 146.58,
+  "end": 146.98
+ },
+ {
+  "word": "by",
+  "start": 146.98,
+  "end": 147.15
+ },
+ {
+  "word": "step",
+  "start": 147.15,
+  "end": 147.72
+ },
+ {
+  "word": "across",
+  "start": 147.72,
+  "end": 148.13
+ },
+ {
+  "word": "the",
+  "start": 148.13,
+  "end": 148.21
+ },
+ {
+  "word": "plain",
+  "start": 148.21,
+  "end": 148.69
+ },
+ {
+  "word": "Some",
+  "start": 148.8,
+  "end": 149.02
+ },
+ {
+  "word": "of",
+  "start": 149.02,
+  "end": 149.12
+ },
+ {
+  "word": "the",
+  "start": 149.12,
+  "end": 149.2
+ },
+ {
+  "word": "bluestones",
+  "start": 149.2,
+  "end": 149.88
+ },
+ {
+  "word": "may",
+  "start": 149.88,
+  "end": 150.02
+ },
+ {
+  "word": "even",
+  "start": 150.02,
+  "end": 150.32
+ },
+ {
+  "word": "have",
+  "start": 150.32,
+  "end": 150.45
+ },
+ {
+  "word": "traveled",
+  "start": 150.45,
+  "end": 150.83
+ },
+ {
+  "word": "part",
+  "start": 150.83,
+  "end": 151.12
+ },
+ {
+  "word": "of",
+  "start": 151.12,
+  "end": 151.2
+ },
+ {
+  "word": "the",
+  "start": 151.2,
+  "end": 151.27
+ },
+ {
+  "word": "way",
+  "start": 151.27,
+  "end": 151.51
+ },
+ {
+  "word": "by",
+  "start": 151.51,
+  "end": 151.67
+ },
+ {
+  "word": "river",
+  "start": 151.67,
+  "end": 152.24
+ },
+ {
+  "word": "or",
+  "start": 152.24,
+  "end": 152.44
+ },
+ {
+  "word": "along",
+  "start": 152.44,
+  "end": 152.73
+ },
+ {
+  "word": "the",
+  "start": 152.73,
+  "end": 152.79
+ },
+ {
+  "word": "coast",
+  "start": 152.79,
+  "end": 153.44
+ },
+ {
+  "word": "It",
+  "start": 153.44,
+  "end": 153.55
+ },
+ {
+  "word": "was",
+  "start": 153.55,
+  "end": 153.71
+ },
+ {
+  "word": "slow",
+  "start": 153.71,
+  "end": 154.35
+ },
+ {
+  "word": "heavy",
+  "start": 154.35,
+  "end": 154.88
+ },
+ {
+  "word": "work",
+  "start": 154.88,
+  "end": 155.34
+ },
+ {
+  "word": "A",
+  "start": 155.47,
+  "end": 155.52
+ },
+ {
+  "word": "single",
+  "start": 155.52,
+  "end": 155.98
+ },
+ {
+  "word": "journey",
+  "start": 155.98,
+  "end": 156.29
+ },
+ {
+  "word": "from",
+  "start": 156.29,
+  "end": 156.54
+ },
+ {
+  "word": "Wales",
+  "start": 156.54,
+  "end": 156.99
+ },
+ {
+  "word": "could",
+  "start": 156.99,
+  "end": 157.16
+ },
+ {
+  "word": "take",
+  "start": 157.16,
+  "end": 157.39
+ },
+ {
+  "word": "months",
+  "start": 157.39,
+  "end": 158.04
+ },
+ {
+  "word": "But",
+  "start": 158.18,
+  "end": 158.49
+ },
+ {
+  "word": "who",
+  "start": 158.49,
+  "end": 158.69
+ },
+ {
+  "word": "were",
+  "start": 158.69,
+  "end": 158.96
+ },
+ {
+  "word": "these",
+  "start": 158.96,
+  "end": 159.18
+ },
+ {
+  "word": "people",
+  "start": 159.18,
+  "end": 159.66
+ },
+ {
+  "word": "Two",
+  "start": 159.74,
+  "end": 159.94
+ },
+ {
+  "word": "kilometers",
+  "start": 159.94,
+  "end": 160.48
+ },
+ {
+  "word": "from",
+  "start": 160.48,
+  "end": 160.64
+ },
+ {
+  "word": "Stonehenge",
+  "start": 160.64,
+  "end": 161.37
+ },
+ {
+  "word": "archaeologists",
+  "start": 161.46,
+  "end": 162.21
+ },
+ {
+  "word": "found",
+  "start": 162.21,
+  "end": 162.51
+ },
+ {
+  "word": "a",
+  "start": 162.51,
+  "end": 162.56
+ },
+ {
+  "word": "huge",
+  "start": 162.56,
+  "end": 163.08
+ },
+ {
+  "word": "village",
+  "start": 163.08,
+  "end": 163.49
+ },
+ {
+  "word": "called",
+  "start": 163.49,
+  "end": 163.78
+ },
+ {
+  "word": "Durrington",
+  "start": 163.78,
+  "end": 164.23
+ },
+ {
+  "word": "Walls",
+  "start": 164.23,
+  "end": 164.79
+ },
+ {
+  "word": "Hundreds",
+  "start": 164.9,
+  "end": 165.4
+ },
+ {
+  "word": "of",
+  "start": 165.4,
+  "end": 165.5
+ },
+ {
+  "word": "houses",
+  "start": 165.5,
+  "end": 166.05
+ },
+ {
+  "word": "with",
+  "start": 166.05,
+  "end": 166.24
+ },
+ {
+  "word": "clay",
+  "start": 166.24,
+  "end": 166.56
+ },
+ {
+  "word": "floors",
+  "start": 166.56,
+  "end": 167.24
+ },
+ {
+  "word": "fireplaces",
+  "start": 167.24,
+  "end": 168.14
+ },
+ {
+  "word": "and",
+  "start": 168.14,
+  "end": 168.31
+ },
+ {
+  "word": "wooden",
+  "start": 168.31,
+  "end": 168.64
+ },
+ {
+  "word": "beds",
+  "start": 168.64,
+  "end": 169.11
+ },
+ {
+  "word": "Maybe",
+  "start": 169.23,
+  "end": 169.5
+ },
+ {
+  "word": "thousands",
+  "start": 169.5,
+  "end": 170.14
+ },
+ {
+  "word": "of",
+  "start": 170.14,
+  "end": 170.21
+ },
+ {
+  "word": "people",
+  "start": 170.21,
+  "end": 170.59
+ },
+ {
+  "word": "lived",
+  "start": 170.59,
+  "end": 170.82
+ },
+ {
+  "word": "there",
+  "start": 170.82,
+  "end": 170.99
+ },
+ {
+  "word": "while",
+  "start": 170.99,
+  "end": 171.18
+ },
+ {
+  "word": "the",
+  "start": 171.18,
+  "end": 171.24
+ },
+ {
+  "word": "stones",
+  "start": 171.24,
+  "end": 171.61
+ },
+ {
+  "word": "went",
+  "start": 171.61,
+  "end": 171.8
+ },
+ {
+  "word": "up",
+  "start": 171.8,
+  "end": 172.26
+ },
+ {
+  "word": "And",
+  "start": 172.26,
+  "end": 172.37
+ },
+ {
+  "word": "they",
+  "start": 172.37,
+  "end": 172.52
+ },
+ {
+  "word": "threw",
+  "start": 172.52,
+  "end": 172.87
+ },
+ {
+  "word": "enormous",
+  "start": 172.87,
+  "end": 173.65
+ },
+ {
+  "word": "parties",
+  "start": 173.65,
+  "end": 174.22
+ },
+ {
+  "word": "Archaeologists",
+  "start": 174.33,
+  "end": 175.09
+ },
+ {
+  "word": "found",
+  "start": 175.09,
+  "end": 175.4
+ },
+ {
+  "word": "tens",
+  "start": 175.4,
+  "end": 175.85
+ },
+ {
+  "word": "of",
+  "start": 175.85,
+  "end": 175.96
+ },
+ {
+  "word": "thousands",
+  "start": 175.96,
+  "end": 176.61
+ },
+ {
+  "word": "of",
+  "start": 176.61,
+  "end": 176.71
+ },
+ {
+  "word": "animal",
+  "start": 176.71,
+  "end": 177.06
+ },
+ {
+  "word": "bones",
+  "start": 177.06,
+  "end": 177.53
+ },
+ {
+  "word": "mostly",
+  "start": 177.69,
+  "end": 178.02
+ },
+ {
+  "word": "pigs",
+  "start": 178.02,
+  "end": 178.52
+ },
+ {
+  "word": "The",
+  "start": 178.65,
+  "end": 178.75
+ },
+ {
+  "word": "pigs'",
+  "start": 178.75,
+  "end": 179.09
+ },
+ {
+  "word": "teeth",
+  "start": 179.09,
+  "end": 179.49
+ },
+ {
+  "word": "show",
+  "start": 179.49,
+  "end": 179.75
+ },
+ {
+  "word": "they",
+  "start": 179.75,
+  "end": 179.85
+ },
+ {
+  "word": "were",
+  "start": 179.85,
+  "end": 179.98
+ },
+ {
+  "word": "killed",
+  "start": 179.98,
+  "end": 180.36
+ },
+ {
+  "word": "in",
+  "start": 180.36,
+  "end": 180.46
+ },
+ {
+  "word": "the",
+  "start": 180.46,
+  "end": 180.53
+ },
+ {
+  "word": "middle",
+  "start": 180.53,
+  "end": 180.89
+ },
+ {
+  "word": "of",
+  "start": 180.89,
+  "end": 180.99
+ },
+ {
+  "word": "winter",
+  "start": 180.99,
+  "end": 181.48
+ },
+ {
+  "word": "And",
+  "start": 181.55,
+  "end": 181.65
+ },
+ {
+  "word": "their",
+  "start": 181.65,
+  "end": 181.75
+ },
+ {
+  "word": "bones",
+  "start": 181.75,
+  "end": 182.15
+ },
+ {
+  "word": "show",
+  "start": 182.15,
+  "end": 182.46
+ },
+ {
+  "word": "they",
+  "start": 182.46,
+  "end": 182.55
+ },
+ {
+  "word": "were",
+  "start": 182.55,
+  "end": 182.7
+ },
+ {
+  "word": "raised",
+  "start": 182.7,
+  "end": 183.06
+ },
+ {
+  "word": "all",
+  "start": 183.06,
+  "end": 183.44
+ },
+ {
+  "word": "over",
+  "start": 183.44,
+  "end": 183.64
+ },
+ {
+  "word": "Britain",
+  "start": 183.64,
+  "end": 184.09
+ },
+ {
+  "word": "from",
+  "start": 184.21,
+  "end": 184.34
+ },
+ {
+  "word": "Scotland",
+  "start": 184.34,
+  "end": 184.94
+ },
+ {
+  "word": "to",
+  "start": 184.94,
+  "end": 185.04
+ },
+ {
+  "word": "Wales",
+  "start": 185.04,
+  "end": 185.57
+ },
+ {
+  "word": "People",
+  "start": 185.57,
+  "end": 186.0
+ },
+ {
+  "word": "traveled",
+  "start": 186.0,
+  "end": 186.42
+ },
+ {
+  "word": "hundreds",
+  "start": 186.42,
+  "end": 186.96
+ },
+ {
+  "word": "of",
+  "start": 186.96,
+  "end": 187.04
+ },
+ {
+  "word": "kilometers",
+  "start": 187.04,
+  "end": 187.79
+ },
+ {
+  "word": "and",
+  "start": 187.79,
+  "end": 187.94
+ },
+ {
+  "word": "brought",
+  "start": 187.94,
+  "end": 188.14
+ },
+ {
+  "word": "their",
+  "start": 188.14,
+  "end": 188.31
+ },
+ {
+  "word": "own",
+  "start": 188.31,
+  "end": 188.6
+ },
+ {
+  "word": "pigs",
+  "start": 188.6,
+  "end": 188.91
+ },
+ {
+  "word": "to",
+  "start": 188.91,
+  "end": 189.0
+ },
+ {
+  "word": "the",
+  "start": 189.0,
+  "end": 189.09
+ },
+ {
+  "word": "feast",
+  "start": 189.09,
+  "end": 189.61
+ },
+ {
+  "word": "They",
+  "start": 189.72,
+  "end": 189.81
+ },
+ {
+  "word": "roasted",
+  "start": 189.81,
+  "end": 190.25
+ },
+ {
+  "word": "meat",
+  "start": 190.25,
+  "end": 190.55
+ },
+ {
+  "word": "over",
+  "start": 190.55,
+  "end": 190.83
+ },
+ {
+  "word": "open",
+  "start": 190.83,
+  "end": 191.12
+ },
+ {
+  "word": "fires",
+  "start": 191.12,
+  "end": 191.79
+ },
+ {
+  "word": "and",
+  "start": 191.79,
+  "end": 191.91
+ },
+ {
+  "word": "left",
+  "start": 191.91,
+  "end": 192.09
+ },
+ {
+  "word": "the",
+  "start": 192.09,
+  "end": 192.15
+ },
+ {
+  "word": "leftovers",
+  "start": 192.15,
+  "end": 192.81
+ },
+ {
+  "word": "in",
+  "start": 192.81,
+  "end": 192.96
+ },
+ {
+  "word": "giant",
+  "start": 192.96,
+  "end": 193.38
+ },
+ {
+  "word": "rubbish",
+  "start": 193.38,
+  "end": 193.78
+ },
+ {
+  "word": "piles",
+  "start": 193.78,
+  "end": 194.25
+ },
+ {
+  "word": "Some",
+  "start": 194.4,
+  "end": 194.63
+ },
+ {
+  "word": "of",
+  "start": 194.63,
+  "end": 194.7
+ },
+ {
+  "word": "the",
+  "start": 194.7,
+  "end": 194.79
+ },
+ {
+  "word": "bones",
+  "start": 194.79,
+  "end": 195.13
+ },
+ {
+  "word": "were",
+  "start": 195.13,
+  "end": 195.24
+ },
+ {
+  "word": "thrown",
+  "start": 195.24,
+  "end": 195.53
+ },
+ {
+  "word": "away",
+  "start": 195.53,
+  "end": 195.81
+ },
+ {
+  "word": "half",
+  "start": 195.81,
+  "end": 196.17
+ },
+ {
+  "word": "eaten",
+  "start": 196.17,
+  "end": 196.54
+ },
+ {
+  "word": "It",
+  "start": 196.72,
+  "end": 196.8
+ },
+ {
+  "word": "was",
+  "start": 196.8,
+  "end": 196.99
+ },
+ {
+  "word": "the",
+  "start": 196.99,
+  "end": 197.09
+ },
+ {
+  "word": "biggest",
+  "start": 197.09,
+  "end": 197.61
+ },
+ {
+  "word": "party",
+  "start": 197.61,
+  "end": 198.04
+ },
+ {
+  "word": "in",
+  "start": 198.04,
+  "end": 198.17
+ },
+ {
+  "word": "ancient",
+  "start": 198.17,
+  "end": 198.55
+ },
+ {
+  "word": "Britain",
+  "start": 198.55,
+  "end": 198.93
+ },
+ {
+  "word": "The",
+  "start": 199.12,
+  "end": 199.2
+ },
+ {
+  "word": "builders",
+  "start": 199.2,
+  "end": 199.72
+ },
+ {
+  "word": "were",
+  "start": 199.72,
+  "end": 199.88
+ },
+ {
+  "word": "also",
+  "start": 199.88,
+  "end": 200.27
+ },
+ {
+  "word": "very",
+  "start": 200.27,
+  "end": 200.62
+ },
+ {
+  "word": "clever",
+  "start": 200.62,
+  "end": 201.06
+ },
+ {
+  "word": "engineers",
+  "start": 201.06,
+  "end": 201.76
+ },
+ {
+  "word": "They",
+  "start": 201.89,
+  "end": 202.0
+ },
+ {
+  "word": "shaped",
+  "start": 202.0,
+  "end": 202.36
+ },
+ {
+  "word": "the",
+  "start": 202.36,
+  "end": 202.44
+ },
+ {
+  "word": "stones",
+  "start": 202.44,
+  "end": 202.89
+ },
+ {
+  "word": "with",
+  "start": 202.89,
+  "end": 203.03
+ },
+ {
+  "word": "stone",
+  "start": 203.03,
+  "end": 203.39
+ },
+ {
+  "word": "hammers",
+  "start": 203.39,
+  "end": 204.03
+ },
+ {
+  "word": "and",
+  "start": 204.03,
+  "end": 204.18
+ },
+ {
+  "word": "joined",
+  "start": 204.18,
+  "end": 204.41
+ },
+ {
+  "word": "them",
+  "start": 204.41,
+  "end": 204.52
+ },
+ {
+  "word": "together",
+  "start": 204.52,
+  "end": 204.98
+ },
+ {
+  "word": "with",
+  "start": 204.98,
+  "end": 205.16
+ },
+ {
+  "word": "tricks",
+  "start": 205.16,
+  "end": 205.6
+ },
+ {
+  "word": "borrowed",
+  "start": 205.6,
+  "end": 205.93
+ },
+ {
+  "word": "from",
+  "start": 205.93,
+  "end": 206.09
+ },
+ {
+  "word": "carpentry",
+  "start": 206.09,
+  "end": 206.73
+ },
+ {
+  "word": "A",
+  "start": 206.82,
+  "end": 206.9
+ },
+ {
+  "word": "peg",
+  "start": 206.9,
+  "end": 207.27
+ },
+ {
+  "word": "on",
+  "start": 207.27,
+  "end": 207.4
+ },
+ {
+  "word": "top",
+  "start": 207.4,
+  "end": 207.65
+ },
+ {
+  "word": "of",
+  "start": 207.65,
+  "end": 207.77
+ },
+ {
+  "word": "each",
+  "start": 207.77,
+  "end": 208.08
+ },
+ {
+  "word": "upright",
+  "start": 208.08,
+  "end": 208.57
+ },
+ {
+  "word": "fits",
+  "start": 208.57,
+  "end": 208.88
+ },
+ {
+  "word": "into",
+  "start": 208.88,
+  "end": 209.18
+ },
+ {
+  "word": "a",
+  "start": 209.18,
+  "end": 209.22
+ },
+ {
+  "word": "hole",
+  "start": 209.22,
+  "end": 209.62
+ },
+ {
+  "word": "in",
+  "start": 209.62,
+  "end": 209.7
+ },
+ {
+  "word": "the",
+  "start": 209.7,
+  "end": 209.77
+ },
+ {
+  "word": "beam",
+  "start": 209.77,
+  "end": 210.03
+ },
+ {
+  "word": "above",
+  "start": 210.03,
+  "end": 210.51
+ },
+ {
+  "word": "And",
+  "start": 210.63,
+  "end": 210.73
+ },
+ {
+  "word": "the",
+  "start": 210.73,
+  "end": 210.8
+ },
+ {
+  "word": "beams",
+  "start": 210.8,
+  "end": 211.24
+ },
+ {
+  "word": "lock",
+  "start": 211.24,
+  "end": 211.59
+ },
+ {
+  "word": "into",
+  "start": 211.59,
+  "end": 211.89
+ },
+ {
+  "word": "each",
+  "start": 211.89,
+  "end": 212.05
+ },
+ {
+  "word": "other",
+  "start": 212.05,
+  "end": 212.34
+ },
+ {
+  "word": "end",
+  "start": 212.34,
+  "end": 212.59
+ },
+ {
+  "word": "to",
+  "start": 212.59,
+  "end": 212.68
+ },
+ {
+  "word": "end",
+  "start": 212.68,
+  "end": 213.25
+ },
+ {
+  "word": "like",
+  "start": 213.25,
+  "end": 213.41
+ },
+ {
+  "word": "pieces",
+  "start": 213.41,
+  "end": 213.77
+ },
+ {
+  "word": "of",
+  "start": 213.77,
+  "end": 213.85
+ },
+ {
+  "word": "a",
+  "start": 213.85,
+  "end": 213.92
+ },
+ {
+  "word": "puzzle",
+  "start": 213.92,
+  "end": 214.38
+ },
+ {
+  "word": "They",
+  "start": 214.49,
+  "end": 214.57
+ },
+ {
+  "word": "even",
+  "start": 214.57,
+  "end": 214.94
+ },
+ {
+  "word": "curved",
+  "start": 214.94,
+  "end": 215.41
+ },
+ {
+  "word": "the",
+  "start": 215.41,
+  "end": 215.51
+ },
+ {
+  "word": "beams",
+  "start": 215.51,
+  "end": 216.02
+ },
+ {
+  "word": "so",
+  "start": 216.02,
+  "end": 216.17
+ },
+ {
+  "word": "the",
+  "start": 216.17,
+  "end": 216.27
+ },
+ {
+  "word": "top",
+  "start": 216.27,
+  "end": 216.58
+ },
+ {
+  "word": "of",
+  "start": 216.58,
+  "end": 216.68
+ },
+ {
+  "word": "the",
+  "start": 216.68,
+  "end": 216.75
+ },
+ {
+  "word": "circle",
+  "start": 216.75,
+  "end": 217.19
+ },
+ {
+  "word": "is",
+  "start": 217.19,
+  "end": 217.39
+ },
+ {
+  "word": "perfectly",
+  "start": 217.39,
+  "end": 217.94
+ },
+ {
+  "word": "round",
+  "start": 217.94,
+  "end": 218.41
+ },
+ {
+  "word": "And",
+  "start": 218.53,
+  "end": 218.65
+ },
+ {
+  "word": "Stonehenge",
+  "start": 218.65,
+  "end": 219.23
+ },
+ {
+  "word": "was",
+  "start": 219.23,
+  "end": 219.41
+ },
+ {
+  "word": "built",
+  "start": 219.41,
+  "end": 219.72
+ },
+ {
+  "word": "to",
+  "start": 219.72,
+  "end": 219.81
+ },
+ {
+  "word": "follow",
+  "start": 219.81,
+  "end": 220.23
+ },
+ {
+  "word": "the",
+  "start": 220.23,
+  "end": 220.32
+ },
+ {
+  "word": "sun",
+  "start": 220.32,
+  "end": 220.82
+ },
+ {
+  "word": "On",
+  "start": 220.9,
+  "end": 221.03
+ },
+ {
+  "word": "the",
+  "start": 221.03,
+  "end": 221.09
+ },
+ {
+  "word": "longest",
+  "start": 221.09,
+  "end": 221.6
+ },
+ {
+  "word": "day",
+  "start": 221.6,
+  "end": 221.73
+ },
+ {
+  "word": "of",
+  "start": 221.73,
+  "end": 221.83
+ },
+ {
+  "word": "summer",
+  "start": 221.83,
+  "end": 222.41
+ },
+ {
+  "word": "the",
+  "start": 222.41,
+  "end": 222.48
+ },
+ {
+  "word": "sun",
+  "start": 222.48,
+  "end": 222.78
+ },
+ {
+  "word": "rises",
+  "start": 222.78,
+  "end": 223.25
+ },
+ {
+  "word": "right",
+  "start": 223.25,
+  "end": 223.56
+ },
+ {
+  "word": "along",
+  "start": 223.56,
+  "end": 223.9
+ },
+ {
+  "word": "its",
+  "start": 223.9,
+  "end": 224.03
+ },
+ {
+  "word": "main",
+  "start": 224.03,
+  "end": 224.3
+ },
+ {
+  "word": "path",
+  "start": 224.3,
+  "end": 224.72
+ },
+ {
+  "word": "On",
+  "start": 224.84,
+  "end": 224.95
+ },
+ {
+  "word": "the",
+  "start": 224.95,
+  "end": 225.01
+ },
+ {
+  "word": "shortest",
+  "start": 225.01,
+  "end": 225.44
+ },
+ {
+  "word": "day",
+  "start": 225.44,
+  "end": 225.58
+ },
+ {
+  "word": "of",
+  "start": 225.58,
+  "end": 225.69
+ },
+ {
+  "word": "winter",
+  "start": 225.69,
+  "end": 226.19
+ },
+ {
+  "word": "it",
+  "start": 226.3,
+  "end": 226.4
+ },
+ {
+  "word": "sets",
+  "start": 226.4,
+  "end": 226.83
+ },
+ {
+  "word": "in",
+  "start": 226.83,
+  "end": 226.91
+ },
+ {
+  "word": "the",
+  "start": 226.91,
+  "end": 226.99
+ },
+ {
+  "word": "same",
+  "start": 226.99,
+  "end": 227.34
+ },
+ {
+  "word": "line",
+  "start": 227.34,
+  "end": 227.7
+ },
+ {
+  "word": "That",
+  "start": 227.86,
+  "end": 228.17
+ },
+ {
+  "word": "was",
+  "start": 228.17,
+  "end": 228.34
+ },
+ {
+  "word": "the",
+  "start": 228.34,
+  "end": 228.43
+ },
+ {
+  "word": "time",
+  "start": 228.43,
+  "end": 228.81
+ },
+ {
+  "word": "of",
+  "start": 228.81,
+  "end": 228.92
+ },
+ {
+  "word": "the",
+  "start": 228.92,
+  "end": 229.0
+ },
+ {
+  "word": "great",
+  "start": 229.0,
+  "end": 229.42
+ },
+ {
+  "word": "winter",
+  "start": 229.42,
+  "end": 229.76
+ },
+ {
+  "word": "feast",
+  "start": 229.76,
+  "end": 230.3
+ },
+ {
+  "word": "Stonehenge",
+  "start": 230.43,
+  "end": 231.09
+ },
+ {
+  "word": "was",
+  "start": 231.09,
+  "end": 231.34
+ },
+ {
+  "word": "also",
+  "start": 231.34,
+  "end": 231.73
+ },
+ {
+  "word": "a",
+  "start": 231.73,
+  "end": 231.77
+ },
+ {
+  "word": "place",
+  "start": 231.77,
+  "end": 232.1
+ },
+ {
+  "word": "for",
+  "start": 232.1,
+  "end": 232.21
+ },
+ {
+  "word": "the",
+  "start": 232.21,
+  "end": 232.32
+ },
+ {
+  "word": "dead",
+  "start": 232.32,
+  "end": 232.76
+ },
+ {
+  "word": "Archaeologists",
+  "start": 232.86,
+  "end": 233.6
+ },
+ {
+  "word": "found",
+  "start": 233.6,
+  "end": 233.86
+ },
+ {
+  "word": "the",
+  "start": 233.86,
+  "end": 233.92
+ },
+ {
+  "word": "cremated",
+  "start": 233.92,
+  "end": 234.49
+ },
+ {
+  "word": "remains",
+  "start": 234.49,
+  "end": 234.99
+ },
+ {
+  "word": "of",
+  "start": 234.99,
+  "end": 235.07
+ },
+ {
+  "word": "around",
+  "start": 235.07,
+  "end": 235.39
+ },
+ {
+  "word": "two",
+  "start": 235.39,
+  "end": 235.76
+ },
+ {
+  "word": "hundred",
+  "start": 235.76,
+  "end": 236.2
+ },
+ {
+  "word": "people",
+  "start": 236.2,
+  "end": 236.54
+ },
+ {
+  "word": "buried",
+  "start": 236.54,
+  "end": 236.91
+ },
+ {
+  "word": "there",
+  "start": 236.91,
+  "end": 237.18
+ },
+ {
+  "word": "It",
+  "start": 237.29,
+  "end": 237.4
+ },
+ {
+  "word": "may",
+  "start": 237.4,
+  "end": 237.55
+ },
+ {
+  "word": "have",
+  "start": 237.55,
+  "end": 237.67
+ },
+ {
+  "word": "been",
+  "start": 237.67,
+  "end": 237.79
+ },
+ {
+  "word": "a",
+  "start": 237.79,
+  "end": 237.85
+ },
+ {
+  "word": "place",
+  "start": 237.85,
+  "end": 238.2
+ },
+ {
+  "word": "where",
+  "start": 238.2,
+  "end": 238.32
+ },
+ {
+  "word": "people",
+  "start": 238.32,
+  "end": 238.64
+ },
+ {
+  "word": "came",
+  "start": 238.64,
+  "end": 238.94
+ },
+ {
+  "word": "to",
+  "start": 238.94,
+  "end": 239.02
+ },
+ {
+  "word": "honor",
+  "start": 239.02,
+  "end": 239.35
+ },
+ {
+  "word": "their",
+  "start": 239.35,
+  "end": 239.56
+ },
+ {
+  "word": "ancestors",
+  "start": 239.56,
+  "end": 240.26
+ },
+ {
+  "word": "Some",
+  "start": 240.39,
+  "end": 240.67
+ },
+ {
+  "word": "archaeologists",
+  "start": 240.67,
+  "end": 241.38
+ },
+ {
+  "word": "think",
+  "start": 241.38,
+  "end": 241.64
+ },
+ {
+  "word": "the",
+  "start": 241.64,
+  "end": 241.7
+ },
+ {
+  "word": "wooden",
+  "start": 241.7,
+  "end": 242.1
+ },
+ {
+  "word": "village",
+  "start": 242.1,
+  "end": 242.43
+ },
+ {
+  "word": "was",
+  "start": 242.43,
+  "end": 242.61
+ },
+ {
+  "word": "for",
+  "start": 242.61,
+  "end": 242.72
+ },
+ {
+  "word": "the",
+  "start": 242.72,
+  "end": 242.81
+ },
+ {
+  "word": "living",
+  "start": 242.81,
+  "end": 243.39
+ },
+ {
+  "word": "and",
+  "start": 243.39,
+  "end": 243.49
+ },
+ {
+  "word": "the",
+  "start": 243.49,
+  "end": 243.55
+ },
+ {
+  "word": "stone",
+  "start": 243.55,
+  "end": 243.9
+ },
+ {
+  "word": "circle",
+  "start": 243.9,
+  "end": 244.44
+ },
+ {
+  "word": "was",
+  "start": 244.44,
+  "end": 244.62
+ },
+ {
+  "word": "for",
+  "start": 244.62,
+  "end": 244.72
+ },
+ {
+  "word": "the",
+  "start": 244.72,
+  "end": 244.82
+ },
+ {
+  "word": "dead",
+  "start": 244.82,
+  "end": 245.34
+ },
+ {
+  "word": "You",
+  "start": 245.34,
+  "end": 245.47
+ },
+ {
+  "word": "walked",
+  "start": 245.47,
+  "end": 245.76
+ },
+ {
+  "word": "from",
+  "start": 245.76,
+  "end": 246.05
+ },
+ {
+  "word": "one",
+  "start": 246.05,
+  "end": 246.32
+ },
+ {
+  "word": "to",
+  "start": 246.32,
+  "end": 246.42
+ },
+ {
+  "word": "the",
+  "start": 246.42,
+  "end": 246.61
+ },
+ {
+  "word": "other",
+  "start": 246.61,
+  "end": 246.9
+ },
+ {
+  "word": "along",
+  "start": 246.9,
+  "end": 247.25
+ },
+ {
+  "word": "the",
+  "start": 247.25,
+  "end": 247.32
+ },
+ {
+  "word": "river",
+  "start": 247.32,
+  "end": 247.77
+ },
+ {
+  "word": "from",
+  "start": 247.86,
+  "end": 248.04
+ },
+ {
+  "word": "life",
+  "start": 248.04,
+  "end": 248.51
+ },
+ {
+  "word": "to",
+  "start": 248.51,
+  "end": 248.67
+ },
+ {
+  "word": "the",
+  "start": 248.67,
+  "end": 248.75
+ },
+ {
+  "word": "world",
+  "start": 248.75,
+  "end": 249.2
+ },
+ {
+  "word": "of",
+  "start": 249.2,
+  "end": 249.3
+ },
+ {
+  "word": "the",
+  "start": 249.3,
+  "end": 249.46
+ },
+ {
+  "word": "ancestors",
+  "start": 249.46,
+  "end": 250.18
+ },
+ {
+  "word": "And",
+  "start": 250.34,
+  "end": 250.5
+ },
+ {
+  "word": "DNA",
+  "start": 250.5,
+  "end": 251.1
+ },
+ {
+  "word": "tells",
+  "start": 251.1,
+  "end": 251.45
+ },
+ {
+  "word": "us",
+  "start": 251.45,
+  "end": 251.58
+ },
+ {
+  "word": "who",
+  "start": 251.58,
+  "end": 251.77
+ },
+ {
+  "word": "the",
+  "start": 251.77,
+  "end": 251.86
+ },
+ {
+  "word": "builders",
+  "start": 251.86,
+  "end": 252.29
+ },
+ {
+  "word": "were",
+  "start": 252.29,
+  "end": 252.6
+ },
+ {
+  "word": "They",
+  "start": 252.74,
+  "end": 252.83
+ },
+ {
+  "word": "were",
+  "start": 252.83,
+  "end": 252.95
+ },
+ {
+  "word": "farmers",
+  "start": 252.95,
+  "end": 253.72
+ },
+ {
+  "word": "Their",
+  "start": 253.72,
+  "end": 253.97
+ },
+ {
+  "word": "ancestors",
+  "start": 253.97,
+  "end": 254.56
+ },
+ {
+  "word": "had",
+  "start": 254.56,
+  "end": 254.68
+ },
+ {
+  "word": "traveled",
+  "start": 254.68,
+  "end": 255.1
+ },
+ {
+  "word": "from",
+  "start": 255.1,
+  "end": 255.3
+ },
+ {
+  "word": "what",
+  "start": 255.3,
+  "end": 255.42
+ },
+ {
+  "word": "is",
+  "start": 255.42,
+  "end": 255.56
+ },
+ {
+  "word": "now",
+  "start": 255.56,
+  "end": 255.75
+ },
+ {
+  "word": "Turkey",
+  "start": 255.75,
+  "end": 256.42
+ },
+ {
+  "word": "slowly",
+  "start": 256.42,
+  "end": 256.97
+ },
+ {
+  "word": "across",
+  "start": 256.97,
+  "end": 257.38
+ },
+ {
+  "word": "Europe",
+  "start": 257.38,
+  "end": 257.81
+ },
+ {
+  "word": "and",
+  "start": 257.81,
+  "end": 257.93
+ },
+ {
+  "word": "arrived",
+  "start": 257.93,
+  "end": 258.31
+ },
+ {
+  "word": "in",
+  "start": 258.31,
+  "end": 258.44
+ },
+ {
+  "word": "Britain",
+  "start": 258.44,
+  "end": 258.79
+ },
+ {
+  "word": "about",
+  "start": 258.79,
+  "end": 259.06
+ },
+ {
+  "word": "six",
+  "start": 259.06,
+  "end": 259.43
+ },
+ {
+  "word": "thousand",
+  "start": 259.43,
+  "end": 259.86
+ },
+ {
+  "word": "years",
+  "start": 259.86,
+  "end": 260.1
+ },
+ {
+  "word": "ago",
+  "start": 260.1,
+  "end": 260.42
+ },
+ {
+  "word": "So",
+  "start": 260.56,
+  "end": 260.93
+ },
+ {
+  "word": "who",
+  "start": 261.04,
+  "end": 261.29
+ },
+ {
+  "word": "built",
+  "start": 261.29,
+  "end": 261.52
+ },
+ {
+  "word": "Stonehenge",
+  "start": 261.52,
+  "end": 262.23
+ },
+ {
+  "word": "Not",
+  "start": 262.38,
+  "end": 262.6
+ },
+ {
+  "word": "Merlin",
+  "start": 262.6,
+  "end": 263.11
+ },
+ {
+  "word": "Not",
+  "start": 263.26,
+  "end": 263.46
+ },
+ {
+  "word": "the",
+  "start": 263.46,
+  "end": 263.53
+ },
+ {
+  "word": "Druids",
+  "start": 263.53,
+  "end": 264.16
+ },
+ {
+  "word": "Not",
+  "start": 264.3,
+  "end": 264.63
+ },
+ {
+  "word": "aliens",
+  "start": 264.63,
+  "end": 265.27
+ },
+ {
+  "word": "It",
+  "start": 265.39,
+  "end": 265.47
+ },
+ {
+  "word": "was",
+  "start": 265.47,
+  "end": 265.68
+ },
+ {
+  "word": "built",
+  "start": 265.68,
+  "end": 266.0
+ },
+ {
+  "word": "by",
+  "start": 266.0,
+  "end": 266.14
+ },
+ {
+  "word": "farmers",
+  "start": 266.14,
+  "end": 266.88
+ },
+ {
+  "word": "with",
+  "start": 266.99,
+  "end": 267.12
+ },
+ {
+  "word": "antler",
+  "start": 267.12,
+  "end": 267.5
+ },
+ {
+  "word": "picks",
+  "start": 267.5,
+  "end": 268.04
+ },
+ {
+  "word": "stone",
+  "start": 268.04,
+  "end": 268.45
+ },
+ {
+  "word": "hammers",
+  "start": 268.45,
+  "end": 268.95
+ },
+ {
+  "word": "wooden",
+  "start": 269.09,
+  "end": 269.4
+ },
+ {
+  "word": "sledges",
+  "start": 269.4,
+  "end": 270.12
+ },
+ {
+  "word": "and",
+  "start": 270.12,
+  "end": 270.25
+ },
+ {
+  "word": "rope",
+  "start": 270.25,
+  "end": 270.79
+ },
+ {
+  "word": "Thousands",
+  "start": 270.79,
+  "end": 271.44
+ },
+ {
+  "word": "of",
+  "start": 271.44,
+  "end": 271.51
+ },
+ {
+  "word": "ordinary",
+  "start": 271.51,
+  "end": 272.1
+ },
+ {
+  "word": "people",
+  "start": 272.1,
+  "end": 272.49
+ },
+ {
+  "word": "from",
+  "start": 272.49,
+  "end": 272.68
+ },
+ {
+  "word": "all",
+  "start": 272.68,
+  "end": 273.07
+ },
+ {
+  "word": "over",
+  "start": 273.07,
+  "end": 273.28
+ },
+ {
+  "word": "Britain",
+  "start": 273.28,
+  "end": 273.78
+ },
+ {
+  "word": "who",
+  "start": 273.78,
+  "end": 273.88
+ },
+ {
+  "word": "worked",
+  "start": 273.88,
+  "end": 274.21
+ },
+ {
+  "word": "together",
+  "start": 274.21,
+  "end": 274.65
+ },
+ {
+  "word": "traveled",
+  "start": 274.65,
+  "end": 275.21
+ },
+ {
+  "word": "together",
+  "start": 275.21,
+  "end": 275.74
+ },
+ {
+  "word": "and",
+  "start": 275.74,
+  "end": 275.9
+ },
+ {
+  "word": "feasted",
+  "start": 275.9,
+  "end": 276.41
+ },
+ {
+  "word": "together",
+  "start": 276.41,
+  "end": 276.9
+ },
+ {
+  "word": "under",
+  "start": 276.9,
+  "end": 277.15
+ },
+ {
+  "word": "the",
+  "start": 277.15,
+  "end": 277.25
+ },
+ {
+  "word": "winter",
+  "start": 277.25,
+  "end": 277.61
+ },
+ {
+  "word": "sun",
+  "start": 277.61,
+  "end": 278.0
+ },
+ {
+  "word": "Five",
+  "start": 278.18,
+  "end": 278.53
+ },
+ {
+  "word": "thousand",
+  "start": 278.53,
+  "end": 279.0
+ },
+ {
+  "word": "years",
+  "start": 279.0,
+  "end": 279.27
+ },
+ {
+  "word": "later",
+  "start": 279.27,
+  "end": 279.74
+ },
+ {
+  "word": "their",
+  "start": 279.86,
+  "end": 279.99
+ },
+ {
+  "word": "stones",
+  "start": 279.99,
+  "end": 280.55
+ },
+ {
+  "word": "are",
+  "start": 280.55,
+  "end": 280.67
+ },
+ {
+  "word": "still",
+  "start": 280.67,
+  "end": 281.1
+ },
+ {
+  "word": "standing",
+  "start": 281.1,
+  "end": 281.69
+ },
+ {
+  "word": "And",
+  "start": 281.79,
+  "end": 281.94
+ },
+ {
+  "word": "they",
+  "start": 281.94,
+  "end": 282.04
+ },
+ {
+  "word": "are",
+  "start": 282.04,
+  "end": 282.14
+ },
+ {
+  "word": "still",
+  "start": 282.14,
+  "end": 282.67
+ },
+ {
+  "word": "telling",
+  "start": 282.67,
+  "end": 283.03
+ },
+ {
+  "word": "their",
+  "start": 283.03,
+  "end": 283.15
+ },
+ {
+  "word": "story",
+  "start": 283.15,
+  "end": 283.79
+ }
+]
