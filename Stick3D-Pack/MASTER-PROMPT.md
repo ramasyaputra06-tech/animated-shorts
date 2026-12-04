@@ -93,3 +93,7 @@ Read `rules/CREATIVE-FREEDOM.md`. For each scene: read the exact words -> write 
 ## 4g. SHINE + GLOW FINISH (user rule, v16)
 User wants sunlit stones/objects to glint like reality. hd.tsx HD_SHINE=true swaps Lambert→Phong (specular per material: rocks/grey/metal strong, leaves waxy, billboards none) at ~same render cost.
 Final encode MUST apply the bloom/grade from tools/glow.py: use its GLOW_FF string inside ffmpeg -vf (before unsharp). Stills previews: `python3 tools/glow.py <png...>`.
+
+## 4h. 16:9 OPTION (user request, 2026-12)
+- style/anim.tsx `Scene` now sizes its ThreeCanvas (and the whip offset) from useVideoConfig, so the same scene code renders 9:16 or 16:9: register a second Composition with width 1280/1920, height 720/1080 (example: `Constantinople169` in Root.tsx; test stills in 02-videos/constantinople/uji-16x9.png).
+- Scenes framed for 9:16 reveal set edges in 16:9 (e.g. the backing wall plane in Constantinople S1): for a 16:9 video, frame every shot for the wide frame from the start (wider sets, side dressing, a lower vertical fov ~45 for close shots) and keep captions centred at y~80%.

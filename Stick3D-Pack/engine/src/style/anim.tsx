@@ -19,13 +19,13 @@ export const Scene: React.FC<{ start: number; end: number; first?: boolean; tran
   return <Sequence from={from} durationInFrames={dur} layout="none"><Inner from={from} first={first} trans={trans} bg={bg} children={children} /></Sequence>;
 };
 const Inner: React.FC<{ from: number; first?: boolean; trans: Trans; bg: string; children: (c: Ctx) => React.ReactNode }> = ({ from, first, trans, bg, children }) => {
-  const fr = useCurrentFrame(), fps = useVideoConfig().fps, t = (fr + from) / fps, f = (fr * FPS) / fps; // f = local frame in 30-fps units (puppet/prop clocks)
+  const fr = useCurrentFrame(), { fps, width: W, height: H } = useVideoConfig(), t = (fr + from) / fps, f = (fr * FPS) / fps; // f = local frame in 30-fps units (puppet/prop clocks)
   const k = first ? 1 : clamp(f / (LEAD + 2)), ke = Easing.out(Easing.cubic)(k);
   const sc = !first && trans === "zoom" ? lerp(1.35, 1, ke) : 1;
-  const tx = !first && trans === "whip" ? (1 - ke) * 720 : 0, blur = !first && trans === "whip" ? (1 - ke) * 14 : 0;
+  const tx = !first && trans === "whip" ? (1 - ke) * W : 0, blur = !first && trans === "whip" ? (1 - ke) * 14 : 0;
   return (
     <AbsoluteFill style={{ opacity: first || trans === "flash" || trans === "whip" ? 1 : k, transform: `translateX(${tx}px) scale(${sc})`, background: bg, filter: `${HD_LOOK ? "saturate(1.2) contrast(1.05) brightness(1.0)" : "saturate(1.32) contrast(1.07) brightness(1.02)"}${blur > 0.2 ? ` blur(${blur.toFixed(1)}px)` : ""}` }}>
-      <ThreeCanvas shadows width={720} height={1280} camera={{ fov: 60, position: [0, 2, 8], near: 0.1, far: 400 }} gl={{ antialias: false }}>
+      <ThreeCanvas shadows width={W} height={H} camera={{ fov: 60, position: [0, 2, 8], near: 0.1, far: 400 }} gl={{ antialias: false }}>
         <color attach="background" args={[bg]} />{children({ t, f })}<HDify />
       </ThreeCanvas>
       {!first && trans === "flash" ? <AbsoluteFill style={{ background: "#fff", opacity: 1 - clamp(f / 7) }} /> : null}

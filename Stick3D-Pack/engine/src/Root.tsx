@@ -43,6 +43,7 @@ export const Root: React.FC = () => <>
   <Composition id="ThumbA" component={ThumbA} width={720} height={1280} fps={30} durationInFrames={20} />
   <Composition id="PuppetBig" component={PuppetBig} width={1024} height={1536} fps={30} durationInFrames={2} />
   <Composition id="Constantinople" component={Constantinople} width={720} height={1280} fps={30} durationInFrames={1489} />
+  <Composition id="Constantinople169" component={Constantinople} width={1280} height={720} fps={30} durationInFrames={1489} />
   <Composition id="PuppetMehmed" component={PuppetMehmed} width={1400} height={1536} fps={30} durationInFrames={2} />
   <Composition id="PuppetGuard" component={PuppetGuard} width={1400} height={1536} fps={30} durationInFrames={2} />
   <Composition id="PigPoseTest" component={PigPoseTest} width={1400} height={1600} fps={30} durationInFrames={2} />
