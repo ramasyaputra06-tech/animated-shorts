@@ -1,4 +1,6 @@
 import { HD_LOOK } from "./hd";
+// Sun shadow map size. 4096 costs ~4x 2048 on the CPU renderer (swangle) whatever the output size (Piramida 2026-12: dominant per-frame cost).
+export const SHADOW_RES = HD_LOOK ? 4096 : 2048;
 import React from "react";
 import { interpolate, Easing } from "remotion";
 import { useThree } from "@react-three/fiber";
@@ -40,7 +42,7 @@ export const Lights: React.FC<{ warm?: string; sun?: V3; power?: number; sky?: s
   return (<>
     <ambientLight intensity={0.12 * fill} />
     <hemisphereLight args={[sky, ground, (HD_LOOK ? 0.33 : 0.7) * fill]} />
-    <directionalLight ref={ref} position={[at[0] + sun[0], at[1] + sun[1], at[2] + sun[2]]} intensity={(HD_LOOK ? 7.4 : 6.0) * power} color={warm} castShadow shadow-mapSize-width={HD_LOOK ? 4096 : 2048} shadow-mapSize-height={HD_LOOK ? 4096 : 2048} shadow-bias={-0.0004} shadow-normalBias={0.03} />
+    <directionalLight ref={ref} position={[at[0] + sun[0], at[1] + sun[1], at[2] + sun[2]]} intensity={(HD_LOOK ? 7.4 : 6.0) * power} color={warm} castShadow shadow-mapSize-width={SHADOW_RES} shadow-mapSize-height={SHADOW_RES} shadow-bias={-0.0004} shadow-normalBias={0.03} />
     {HD_LOOK ? <directionalLight position={[at[0] - sun[0] * 0.8, at[1] + Math.abs(sun[1]) * 0.6, at[2] - sun[2] * 0.8]} intensity={0.7 * power} color="#d6e4ff" /> : null}
     <directionalLight position={[-6, 4, 3]} intensity={0.45} color="#9ab8ff" />
   </>);
