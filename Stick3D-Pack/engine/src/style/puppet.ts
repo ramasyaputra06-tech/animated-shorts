@@ -2,7 +2,7 @@
 export type Look = {
   skin: string; body: string; outfit?: "suit" | "leather" | "blazer" | "hoodie" | "shirt"; tie?: string; shirt?: string;
   hair?: "none" | "short" | "bob" | "swept" | "grey"; hairColor?: string; glasses?: boolean; badge?: string; hat?: string; shoe?: string;
-  bandage?: boolean /* head wrapped in bandages */; headdress?: "nemes" | "pschent" | "khepresh" | "veil" | "turban" | "helmet" | "cap" | "tophat" | "kepi" | "bicorne" | "straw"; collar?: string /* broad Egyptian collar main colour */; headColor?: string;
+  bandage?: boolean /* head wrapped in bandages */; headdress?: "nemes" | "pschent" | "khepresh" | "veil" | "turban" | "helmet" | "cap" | "tophat" | "kepi" | "bicorne" | "straw" | "wizard" | "hood"; collar?: string /* broad Egyptian collar main colour */; headColor?: string;
 };
 export type Arms = "down" | "up" | "hold" | "point" | "head" | "chest" | "box" | "shrug";
 export type Pose = {
@@ -193,6 +193,15 @@ export function drawPuppet(c: CanvasRenderingContext2D, W: number, H: number, lo
       c.strokeStyle = blue; c.lineWidth = 7 * S; for (let k = -6; k <= 6; k++) { c.beginPath(); c.moveTo(hx + k * 16 * S, hy - hr * 1.2); c.lineTo(hx + k * 22 * S, hy - hr * 0.3); c.stroke(); } c.restore();
       c.strokeStyle = INK; c.lineWidth = 6 * S; c.beginPath(); c.arc(hx, hy, hr * 1.06, Math.PI * 1.02, Math.PI * 1.98); c.lineTo(hx + hr * 1.04, hy - hr * 0.3); c.quadraticCurveTo(hx, hy - hr * 0.48, hx - hr * 1.04, hy - hr * 0.3); c.closePath(); c.stroke();
       if (hd === "nemes") { c.fillStyle = "#e8b830"; c.fillRect(hx - hr * 1.0, hy - hr * 0.42, hr * 2.0, 14 * S); c.strokeRect(hx - hr * 1.0, hy - hr * 0.42, hr * 2.0, 14 * S); c.fillStyle = "#e8b830"; c.beginPath(); c.ellipse(hx, hy - hr * 0.55, 9 * S, 16 * S, 0, 0, 7); c.fill(); c.stroke(); }
+    } else if (hd === "wizard") {
+      const tc = look.headColor ?? "#2a3a9a"; c.fillStyle = tc;
+      c.beginPath(); c.ellipse(hx, hy - hr * 0.5, hr * 1.35, hr * 0.24, 0, 0, 7); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(hx - hr * 0.85, hy - hr * 0.56); c.quadraticCurveTo(hx - hr * 0.2, hy - hr * 1.6, hx + hr * 0.55, hy - hr * 2.7); c.quadraticCurveTo(hx + hr * 0.3, hy - hr * 1.4, hx + hr * 0.85, hy - hr * 0.56); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = "#ffd24a"; for (const [sx, sy] of [[-0.25, -1.0], [0.25, -1.6], [0.05, -0.75]]) { const x = hx + sx * hr, y = hy + sy * hr, r = 10 * S; c.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r * 0.45 : r; c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } c.closePath(); c.fill(); }
+    } else if (hd === "hood") {
+      const tc = look.headColor ?? "#f2efe6"; c.fillStyle = tc;
+      c.beginPath(); c.moveTo(hx - hr * 1.15, hy + hr * 0.9); c.quadraticCurveTo(hx - hr * 1.3, hy - hr * 1.0, hx, hy - hr * 1.45); c.quadraticCurveTo(hx + hr * 1.3, hy - hr * 1.0, hx + hr * 1.15, hy + hr * 0.9);
+      c.lineTo(hx + hr * 0.82, hy + hr * 0.9); c.quadraticCurveTo(hx + hr * 0.95, hy - hr * 0.75, hx, hy - hr * 0.95); c.quadraticCurveTo(hx - hr * 0.95, hy - hr * 0.75, hx - hr * 0.82, hy + hr * 0.9); c.closePath(); c.fill(); c.stroke();
     } else if (hd === "turban") {
       const tc = look.headColor ?? "#f6f2e8"; c.fillStyle = "#b01c2a"; c.beginPath(); c.ellipse(hx, hy - hr * 1.05, hr * 0.32, hr * 0.42, 0, 0, 7); c.fill(); c.stroke();
       c.fillStyle = tc; c.beginPath(); c.ellipse(hx, hy - hr * 0.62, hr * 1.18, hr * 0.62, 0, Math.PI, 0); c.lineTo(hx + hr * 1.12, hy - hr * 0.42); c.quadraticCurveTo(hx, hy - hr * 0.22, hx - hr * 1.12, hy - hr * 0.42); c.closePath(); c.fill(); c.stroke();
