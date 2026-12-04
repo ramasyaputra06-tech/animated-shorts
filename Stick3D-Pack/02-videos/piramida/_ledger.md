@@ -9,3 +9,4 @@
 - Thumbnail: composition PiramidaThumb (1920x1080) + tools/glow.py glow() -> 99-exports/thumbnail-Piramida-16x9.jpg, 02-videos/piramida/thumbnail-16x9.jpg.
 - Thumbnail v2 (pro): PiramidaThumb2 -> 99-exports/thumbnail-Piramida-16x9-v2.jpg
 - Thumbnail v3: hook THEY LIED TO YOU + struck SLAVES? tag, 45° side-lit pyramid -> 99-exports/thumbnail-Piramida-16x9-v3.jpg
+- Thumbnail v4: + bottom question box SO WHO BUILT IT? -> 99-exports/thumbnail-Piramida-16x9-v4.jpg

@@ -780,6 +780,8 @@ export const PiramidaThumb2: React.FC = () => {
       <div style={{ position: "absolute", left: 830, top: 250, padding: "6px 30px 10px", background: "#e8302a", border: "9px solid #0b0d1a", borderRadius: 16, transform: "rotate(-6deg)", boxShadow: "0 14px 24px rgba(0,0,0,.45)" }}>
         <div style={{ ...tt, WebkitTextStroke: "0px", fontSize: 92, color: "#fff", textShadow: "0 5px 0 rgba(0,0,0,.35)", position: "relative" }}>SLAVES?
           <div style={{ position: "absolute", left: -10, right: -10, top: "48%", height: 14, background: "#fff", borderRadius: 7, transform: "rotate(-4deg)", boxShadow: "0 3px 0 #0b0d1a" }} /></div></div>
+      <div style={{ position: "absolute", left: 40, top: 850, padding: "10px 34px 18px", background: "rgba(11,13,26,.82)", border: "7px solid #ffd21f", borderRadius: 22, boxShadow: "0 14px 30px rgba(0,0,0,.5)" }}>
+        <div style={{ ...tt, WebkitTextStroke: "0px", fontSize: 118, color: "#fff", textShadow: "0 6px 0 rgba(0,0,0,.5)" }}>SO WHO <span style={{ color: "#ffd21f" }}>BUILT IT?</span></div></div>
       <svg width="1920" height="1080" style={{ position: "absolute", left: 0, top: 0 }}>
         <path d="M 900 400 Q 880 470 790 500" fill="none" stroke="#0b0d1a" strokeWidth="44" strokeLinecap="round" />
         <path d="M 900 400 Q 880 470 790 500" fill="none" stroke="#ff2a2a" strokeWidth="26" strokeLinecap="round" />
