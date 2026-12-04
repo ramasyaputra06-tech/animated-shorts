@@ -713,3 +713,35 @@ export const Piramida: React.FC<{ noCaptions?: boolean; only?: number }> = ({ no
 };
 void Box; void Cyl; void Ball; void INK; void LightBeam; void HotSpot; void track; void clamp; void MudBox; void Jar; void Column; void HieroWall;
 export type _W = Way;
+
+/* ===== YouTube thumbnail 16:9 (composition PiramidaThumb, 1920x1080): myths (chained slaves + UFO) crossed out, shocked tourist, Great Pyramid at sunset ===== */
+const BigX: React.FC<{ x: number; y: number; s: number }> = ({ x, y, s }) => (<div style={{ position: "absolute", left: `${x}%`, top: `${y}%`, width: s, height: s, transform: "translate(-50%,-50%)" }}>
+  {[45, -45].map((r) => <div key={r} style={{ position: "absolute", left: 0, top: "50%", width: "100%", height: s * 0.16, marginTop: -s * 0.08, background: "#e8302a", border: "7px solid #0b0d1a", borderRadius: s * 0.08, transform: `rotate(${r}deg)`, boxShadow: "0 10px 18px rgba(0,0,0,.45)" }} />)}
+</div>);
+export const PiramidaThumb: React.FC = () => {
+  const f = useCurrentFrame(), t = 6;
+  const tt: React.CSSProperties = { fontFamily: "Inter, Arial", fontWeight: 900, lineHeight: 0.95, WebkitTextStroke: "10px #0b0d1a", paintOrder: "stroke fill", textShadow: "0 12px 0 rgba(0,0,0,.45), 0 0 40px rgba(255,140,40,.55)" };
+  return (<AbsoluteFill>
+    <Scene first start={0} end={1} bg="#f4b080">{() => <>
+      <Env t={t} sun={SUNSET} warm="#ffb070" top="#2a3f7a" bottom="#ffb070" fog={["#f4b080", 140, 900]} power={1.15} spread={40} clouds={6} sunDisc={{ x: 0.55, y: 0.5, r: 0.06, color: "#ffd890" }} />
+      <Cam t={0} keys={[{ t: 0, pos: [1.5, 2.0, 18], look: [3.5, 5.2, -60], fov: 56 }]} />
+      <Plateau t={t} z={-190} s={1.15} rocks={[-60, 60, -60, 0]} />
+      <Palm p={[-7.5, 0, 4]} h={6.5} seed={2} /><Tent p={[-12, 0, -8]} rotY={0.6} /><Block p={[-1, 0.5, 2]} rot={[0, 0.4, 0]} />
+      <Person p={[-1.9, 0, 10]} h={3.4} look={tourist} f={f} pose={{ mood: "shock", nerv: 0.6, sweat: 0.6, arms: "head", armK: 1, lookX: 0.6, lookY: 0.4, squash: -0.05 }} />
+      <group position={[7, 0, -4]}>
+        <Sledge p={[-2.6, 0, 0]} block={[2.0, 1.4, 1.3]} ropeL={3.2} />
+        {[0, 1, 2].map((i) => <Person key={i} p={[0.6 + i * 1.0, 0, (i % 2) * 0.5 - 0.25]} h={2.6} look={slave} f={f + i * 5} pose={{ mood: "terrified", lean: 0.3, armR: [0.42, 0.42], armL: [0.32, 0.42], armRK: 1, armLK: 1, walk: i, speed: 0.6, sweat: 0.8 }} />)}
+        <Chain a={[0.8, 1.0, 0]} b={[2.8, 1.0, 0]} />
+        <Person p={[-3.4, 0, 1.2]} h={2.9} look={villain} f={f} pose={{ mood: "angry", holdR: { kind: "rope", angle: -1.2 }, arms: "up", armK: 0.6 }} />
+      </group>
+      <UFO p={[14, 9.5, -14]} t={t} beam={1} s={1.2} /><Block p={[14, 4, -14]} rot={[0.4, 0.9, 0.1]} />
+      <Dust t={t} n={30} area={[30, 8, 20]} color="rgba(255,210,150,.9)" />
+    </>}</Scene>
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      <div style={{ ...tt, position: "absolute", left: 60, top: 40, fontSize: 150, color: "#fff" }}>WHO REALLY</div>
+      <div style={{ ...tt, position: "absolute", left: 60, top: 195, fontSize: 190, color: "#ffc428" }}>BUILT THIS?</div>
+      <BigX x={76} y={58} s={300} /><BigX x={82} y={34} s={220} />
+      <div style={{ position: "absolute", right: 50, bottom: 46, padding: "14px 36px", background: "#e8302a", border: "8px solid #0b0d1a", borderRadius: 18, transform: "rotate(-3deg)", ...tt, WebkitTextStroke: "0px", fontSize: 76, color: "#fff", textShadow: "0 6px 0 rgba(0,0,0,.35)" }}>NOT SLAVES. NOT ALIENS.</div>
+    </AbsoluteFill>
+  </AbsoluteFill>);
+};
