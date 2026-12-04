@@ -1,8 +1,9 @@
 # Cinematic finish (preview for stills; video uses the same values via GLOW_FF in ffmpeg):
+# NOTE: format=gbrp first, else blend=screen runs on YUV chroma and the whole video turns pink/magenta.
 # bright highlights -> soft bloom (sun glints glow), mild warm grade, light vignette.
 import sys, numpy as np
 from PIL import Image, ImageFilter
-GLOW_FF = ("split[a][b];[b]lutrgb=r='max(val-188\\,0)*3.2':g='max(val-188\\,0)*3.2':b='max(val-195\\,0)*3',gblur=sigma=16[g];"
+GLOW_FF = ("format=gbrp,split[a][b];[b]lutrgb=r='max(val-188\\,0)*3.2':g='max(val-188\\,0)*3.2':b='max(val-195\\,0)*3',gblur=sigma=16[g];"
            "[a][g]blend=all_mode=screen:all_opacity=0.75,eq=contrast=1.05:saturation=1.08,vignette=angle=0.42")
 def glow(im):
     a = np.asarray(im.convert("RGB")).astype(np.float32)
