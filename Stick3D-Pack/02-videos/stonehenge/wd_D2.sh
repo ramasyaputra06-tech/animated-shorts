@@ -4,7 +4,7 @@ R=/home/user/animated-shorts/Stick3D-Pack/02-videos/stonehenge/render-parts
 T=/home/user/animated-shorts/Stick3D-Pack/tools/render_chunks.sh
 ok(){ for f in "$@"; do [ $(stat -c%s "$R/$f" 2>/dev/null || echo 0) -gt 1024 ] || return 1; done; }
 P1="part_c_05750-05979.mp4 part_c_05980-06209.mp4"
-P2="part_c_07130-07244.mp4 part_c_07245-07359.mp4 part_c_07360-07474.mp4 part_c_07475-07589.mp4"
+P2="part_c_07130-07244.mp4 part_c_07245-07359.mp4"  # 07360-07589 handed to helper F
 mkdir -p $R
 while true; do
   if ! ok $P1; then ARGS="5750 6209"
