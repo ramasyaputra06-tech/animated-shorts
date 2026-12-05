@@ -16,6 +16,8 @@ import {camAt, applyCam, oldF, charPts, ASPECT} from '../camera/camera';
 import {check} from './check_framing';
 import {logic} from './check_logic';
 import {GATE_WAIVERS} from '@story/solids';
+import * as STORY_SOLIDS from '@story/solids';
+const FLOOR_AT: (x: number, z: number) => number = (STORY_SOLIDS as any).FLOOR_AT ?? (() => 0);
 
 const HARD = ['LOGIC', 'FLOOR', 'CAMIN', 'CAMFACE', 'CROP', 'OCCL', 'FGBLOCK'];
 type G = {kind: string; key: string; f: number; msg: string};
@@ -29,7 +31,8 @@ const cam = new THREE.PerspectiveCamera(40, ASPECT, 0.05, 80);
 for (let fr = 0; fr < TOTAL; fr++) {
   const rt = fr / 30, f = oldF(rt), st = stage(f), vel = velocities(f, st), c = camAt(rt); applyCam(cam, c);
   st.people.forEach((p, i) => {
-    if (!p.inCar && !p.sit && Math.abs(p.p[1]) > 0.02) out.push({kind: 'FLOOR', key: c.key, f: fr, msg: `${p.who} ${p.p[1] > 0 ? 'floating' : 'sunk'} y=${p.p[1].toFixed(2)}`});
+    { const fl = FLOOR_AT(p.p[0], p.p[2]);   // v4: stories with raised pavements / river beds give FLOOR_AT(x, z); p.air = mid-jump
+      if (!p.inCar && !p.sit && !p.air && Math.abs(p.p[1] - fl) > 0.02) out.push({kind: 'FLOOR', key: c.key, f: fr, msg: `${p.who} ${p.p[1] > fl ? 'floating' : 'sunk'} y=${p.p[1].toFixed(2)} (floor ${fl.toFixed(2)})`}); }
     if (p.bg && Math.abs(p.p[0] - c.p.x) > 32) return;
     const q = charPts(p, f, c.p, vel[i]);
     if (q.basket && q.basket.y < -0.04) out.push({kind: 'FLOOR', key: c.key, f: fr, msg: `${p.who} basket sinks into the floor (bottom y=${q.basket.y.toFixed(2)})`});   // q.basket = basket bottom; <= 4 cm graze is invisible

@@ -26,7 +26,7 @@ const INK_DX = 0.005, INK_DY = 0.007;   // SHAPE: brush weight - ink is heavier 
 const LIMB = '#3a2a2c';                 // stick limbs (reference: dark sticks + ball hands)
 const LIMB_INK = 0.0062;                // STYLE v2: thin stick limbs (was 10.5 mm)                // limb/hand/foot outline (was 9 mm)
 
-export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngwoman' | 'shopper' | 'shopper2' | 'kid' | 'magee' | 'preacher' | 'rancher' | 'cop' | 'mason';
+export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngwoman' | 'shopper' | 'shopper2' | 'kid' | 'magee' | 'preacher' | 'rancher' | 'cop' | 'mason' | 'archduke' | 'sophie' | 'princip' | 'general' | 'chauffeur' | 'bomber';
 export type View = 'front' | 'side' | 'back';
 type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave' | 'tufts';
 type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater';
@@ -52,6 +52,13 @@ export const LOOKS: Record<Who, Look> = {
   rancher: {skin: '#e2b48e', hair: '#6a4a2a', hairStyle: 'part', hat: 'fedora', hatCol: '#c89a5a', hatBand: '#6a3a1e', outfit: 'vest', main: '#8a5a32', second: '#e8d8b8', accent: '#b2391f', pants: '#4a5a7a', mustache: true, wide: 1.1, shoe: '#5a3a22'},
   cop: {skin: '#f0d0b2', hair: '#2a1f1a', hairStyle: 'part', hat: 'cap', hatCol: '#26324e', outfit: 'suit', main: '#2e3c62', second: '#e8eaf0', accent: '#d8b040', pants: '#26324e', mustache: true, shoe: '#16161c'},
   mason: {skin: '#e2b48e', hair: '#4a2e1e', hairStyle: 'tufts', headband: true, goatee: true, outfit: 'tunic', main: '#d8bd8a', second: '#f6f1e4', accent: '#b07a3a', shoe: '#2a2024'},   // ancient Egyptian stone carver
+  // WW1 · Sarajevo 1914 (video 07)
+  archduke: {skin: '#f2d4bc', hair: '#5a4030', hairStyle: 'part', hat: 'cap', hatCol: '#2f4a3a', outfit: 'suit', main: '#9fbcd8', second: '#f6f2ea', accent: '#d8b040', pants: '#1f2230', mustache: true, wide: 1.14, shoe: '#16161c'},
+  sophie: {skin: '#f8e6d6', hair: '#5a3a22', hairStyle: 'bun', hat: 'cloche', hatCol: '#f4f0e8', hatBand: '#c84a3a', outfit: 'dress', main: '#f4f0e8', second: '#ffffff', accent: '#c84a3a', lace: true, scale: 0.95, shoe: '#e8e0d0'},
+  princip: {skin: '#ecd2bc', hair: '#2a1f1a', hairStyle: 'slick', outfit: 'suit', main: '#3a3c48', second: '#ece6da', accent: '#5a2a2a', pants: '#2c2e38', scale: 0.93, shoe: '#1a1618'},
+  general: {skin: '#f0d0b2', hair: '#c8c4c0', hairStyle: 'part', hat: 'cap', hatCol: '#4a5a72', outfit: 'suit', main: '#5d6f8a', second: '#ece6da', accent: '#d8b040', pants: '#2c3449', mustache: true, glasses: true, shoe: '#16161c'},
+  chauffeur: {skin: '#efcdb0', hair: '#2a1f1a', hairStyle: 'part', hat: 'cap', hatCol: '#26262e', outfit: 'suit', main: '#40404c', second: '#ece6da', accent: '#8a6a3a', pants: '#2a2a34', mustache: true, shoe: '#16161c'},
+  bomber: {skin: '#ecd0b4', hair: '#1e1612', hairStyle: 'slick', hat: 'fedora', hatCol: '#3a3028', hatBand: '#1e1612', outfit: 'suit', main: '#6a5040', second: '#ece6da', accent: '#2f4a5a', pants: '#3a3028', scale: 0.95, shoe: '#1a1618'},
 };
 
 // ---------- SHAPE language per character (see review_shape/SHAPE_GUIDE.md) ----------
@@ -74,6 +81,12 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   rancher:    {w: 1.05, h: 0.97, jaw: 0.14, sq: 2.45, sk: 0.03, lean: 0.018, tilt: 0.16},    // wide square jaw
   cop:        {w: 1.03, h: 0.98, jaw: 0.1, sq: 2.35, sk: 0.0, lean: 0.0, tilt: 0.0},         // square jaw, upright
   mason:      {w: 1.02, h: 0.98, jaw: 0.08, sq: 2.3, sk: 0.035, lean: 0.016, tilt: 0.0},    // ball with a firm jaw, cocky lean
+  archduke:   {w: 1.05, h: 0.97, jaw: 0.1, sq: 2.35, sk: 0.02, lean: 0.02, tilt: 0.06},     // broad, stern
+  sophie:     {w: 1.0, h: 0.99, jaw: -0.05, sq: 2.0, sk: -0.02, lean: 0.012, tilt: 0.12},   // soft egg
+  princip:    {w: 0.97, h: 1.0, jaw: -0.06, sq: 2.1, sk: 0.03, lean: -0.02, tilt: 0.0},     // narrow, young
+  general:    {w: 1.03, h: 0.97, jaw: 0.1, sq: 2.3, sk: -0.02, lean: 0.02, tilt: 0.08},     // stiff
+  chauffeur:  {w: 1.03, h: 0.98, jaw: 0.08, sq: 2.3, sk: 0.02, lean: 0.0, tilt: -0.1},      // plain
+  bomber:     {w: 0.99, h: 1.0, jaw: -0.02, sq: 2.15, sk: -0.03, lean: -0.015, tilt: 0.12}, // nervous
 };
 type Pt = [number, number];
 /** filled brush stroke along a quadratic curve p0-c-p1 with width w0 -> wm (middle) -> w1 (pointed or blunt ends) */

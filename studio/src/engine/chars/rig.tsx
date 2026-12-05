@@ -22,6 +22,8 @@ export type PersonP = {
   bg?: boolean; inCar?: boolean;
   /** v3: no sun shadow from this character (e.g. standing right in front of a wall at night: the shadow read as a dark halo) */
   noShadow?: boolean;
+  /** v4: in the air (a jump): the floor gate skips it */
+  air?: boolean;
   /** cart held with both hands: world cart centre p, yaw ry (handle at local x=-0.3), scale sc, id = index in carts[], k = grip weight 0..1 */
   hold?: {p: V3; ry: number; sc?: number; id?: number; k?: number};
   /** FACES: gaze target - a world point (scene partner's position / prop) or 'cam' (addressing the viewer). Drives pupils, a 3/4 face

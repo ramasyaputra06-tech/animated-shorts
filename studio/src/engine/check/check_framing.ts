@@ -14,6 +14,8 @@ import {camAt, applyCam, oldF, setupAt, charPts, findPerson, inWhip, ASPECT, Set
 import {TOTAL, type V3} from '../core/clock';
 import {stage, velocities} from '../core/staging';
 import {SOLIDS} from '@story/solids';
+import * as STORY_SOLIDS from '@story/solids';
+const FLOOR_AT: (x: number, z: number) => number = (STORY_SOLIDS as any).FLOOR_AT ?? (() => 0);
 import {CART_K} from '../chars/charparts';
 const camV2 = (_f: number): any => { throw new Error('v2 camera compare removed in the engine'); };
 
@@ -53,7 +55,7 @@ export function check(step = 2, from = 0, to = TOTAL, v2 = false) {
     const P = (v: THREE.Vector3) => v.clone().project(cam);
     const isIn = (n: THREE.Vector3, m = 0) => n.z < 1 && Math.abs(n.x) <= 1 - m && Math.abs(n.y) <= 1 - m;
     // camera inside geometry
-    if (c.p.y < 0.05) add('CAMIN', `camera under floor y=${c.p.y.toFixed(2)}`);
+    if (c.p.y < FLOOR_AT(c.p.x, c.p.z) + 0.05) add('CAMIN', `camera under floor y=${c.p.y.toFixed(2)}`);   // v4: story floor heights (FLOOR_AT)
     for (const b of SET) if (inside(c.p, b)) add('CAMIN', `camera inside ${b[6]}`);
     st.carts.forEach((ct) => { if (inside(c.p, cartBoxOf(ct), 0.02)) add('CAMIN', 'camera inside a cart'); });
     const CARS: Box[] = st.cars.map((k, j) => { const r = k.ry ?? 0, hx = Math.abs(2.16 * Math.cos(r)) + Math.abs(0.95 * Math.sin(r)), hz = Math.abs(2.16 * Math.sin(r)) + Math.abs(0.95 * Math.cos(r)); return [k.p[0] - hx, k.p[0] + hx, 0, 1.6, k.p[2] - hz, k.p[2] + hz, 'car ' + j] as Box; });
