@@ -49,21 +49,28 @@ export function gazeSeq(lf: number, list: [number, V3 | 'cam'][], fade = 12): Pi
 // ---------- v2 BEATS: stressed words of the voice-over -> head nods / brow lifts / small hand beats (reference: faces react 2-3x per second)
 type Beat = {f: number; e: number; k: number; stop: boolean; sd: number};
 let BEATS_: Beat[] | null = null;   // lazy: built on first use (hash() is defined further down)
-const getBeats = (): Beat[] => BEATS_ ?? (BEATS_ = (() => {   // v3: at most one beat per ~0.45 s (the strongest word wins), amplitude and side vary per beat
-  const all = (WORDS_REAL as [string, number, number][]).map(([w, a, b], i) => {
-    const letters = w.replace(/[^A-Za-z0-9]/g, '').length, stop = /[.,:!?"]$/.test(w);
-    return {f: a * 30, e: b * 30, k: (letters >= 6 ? 1 : letters >= 4 || stop ? 0.65 : 0) * (0.7 + 0.3 * hash(i * 2.1)), stop, sd: hash(i * 5.7) > 0.5 ? 1 : -1}; }).filter((x) => x.k > 0);
-  const out: Beat[] = [];
-  for (const b of [...all].sort((x, y) => y.k - x.k)) if (out.every((o) => Math.abs(o.f - b.f) >= 14)) out.push(b);
-  for (const b of all) if (b.stop && !out.includes(b)) out.push({...b, k: 0});   // keep the pause blinks
+/** v4 KEY POSES (reference: hold -> change pose on the key word -> hold): ONE accent per sentence, on its strongest word
+ *  (longest word, ties -> later), alternating sides; pause blinks stay on every sentence / clause end */
+const getBeats = (): Beat[] => BEATS_ ?? (BEATS_ = (() => {
+  const W = WORDS_REAL as [string, number, number][], out: Beat[] = []; let start = 0, n = 0;
+  for (let i = 0; i < W.length; i++) {
+    const [w, a, b] = W[i], stop = /[.,:!?"]$/.test(w);
+    if (stop) out.push({f: a * 30, e: b * 30, k: 0, stop: true, sd: 1});   // blink only
+    if (/[.!?]"?$/.test(w) || i === W.length - 1) {
+      let best = start; for (let j = start; j <= i; j++) if (W[j][0].replace(/[^A-Za-z0-9]/g, '').length >= W[best][0].replace(/[^A-Za-z0-9]/g, '').length) best = j;
+      out.push({f: W[best][1] * 30, e: W[best][2] * 30, k: 0.85 + 0.15 * hash(best * 2.1), stop: false, sd: n++ % 2 ? 1 : -1});
+      start = i + 1;
+    }
+  }
   return out.sort((x, y) => x.f - y.f); })());
 function beatAt(f: number): {pulse: number; side: number; blink: boolean} {
   let pulse = 0, side = 0, blink = false;
-  for (const b of getBeats()) { const d = f - b.f; if (d < -8 || d > 26) continue;
-    const sh = d < 0 ? sm((d + 8) / 8) : Math.exp(-d / 7);                   // rises over ~0.25 s into the word, eases out
-    pulse += b.k * sh; side += b.k * sh * b.sd;
-    if (b.stop && Math.abs(f - b.e - 2) < 1.5) blink = true; }
-  return {pulse: Math.min(1.2, pulse), side: Math.max(-1.2, Math.min(1.2, side)), blink};
+  for (const b of getBeats()) { const d = f - b.f;
+    if (b.stop && Math.abs(f - b.e - 2) < 1.5) blink = true;
+    if (b.k <= 0 || d < -4 || d > 32) continue;
+    const sh = d < 0 ? sm((d + 4) / 4) : d < 18 ? 1 : 1 - sm((d - 18) / 14);   // snap in 4 frames, HOLD 0.6 s, release 0.45 s
+    pulse += b.k * sh; side += b.k * sh * b.sd; }
+  return {pulse: Math.min(1, pulse), side: Math.max(-1, Math.min(1, side)), blink};
 }
 
 // ---------- math ----------
@@ -130,11 +137,12 @@ function idle(c: Ctx): Pose {
   const p = base(), t = c.t, s = c.s;
   const bph = (TAU * t) / 3.4 + s + 1.3 * nz(t * 0.16, s + 1), br = Math.sin(bph);
   const ws = nz2(t * 0.21, s + 2), nod = nz2(t * 0.33, s + 3), bob = nz(t * 0.55, s + 4), sw = nz(t * 0.27, s + 5);
-  p.tsy = 1 + 0.03 * br; p.sh = 0.012 * br; p.hy = 0.009 * br + 0.004 * bob;
-  p.x = 0.028 * ws; p.tilt = -0.045 * ws + 0.012 * sw; p.hd = 0.08 * nod + 0.04 * ws; p.y = 0.004 * pos(br);
+  // v4: ~40 % of the v3 amplitudes - the reference HOLDS its poses (life comes from the camera, props and key-pose changes)
+  p.tsy = 1 + 0.013 * br; p.sh = 0.005 * br; p.hy = 0.004 * br + 0.0015 * bob;
+  p.x = 0.011 * ws; p.tilt = -0.018 * ws + 0.005 * sw; p.hd = 0.03 * nod + 0.015 * ws; p.y = 0.002 * pos(br);
   const la = Math.sin(bph - 0.7), nl = nz(t * 0.38, s + 6), nr = nz(t * 0.35, s + 7);
-  p.aL = [0.1 + 0.035 * la + 0.05 * nl, 0.1 + 0.05 * la + 0.06 * nl, 0.04 * nl]; p.aR = [0.1 + 0.035 * la + 0.05 * nr, 0.1 + 0.05 * la + 0.06 * nr, 0.04 * nr];
-  p.lL = [0.035, 0, 0, 0.06 * pos(ws)]; p.lR = [0.035, 0, 0, 0.06 * pos(-ws)];
+  p.aL = [0.1 + 0.015 * la + 0.02 * nl, 0.1 + 0.02 * la + 0.025 * nl, 0.015 * nl]; p.aR = [0.1 + 0.015 * la + 0.02 * nr, 0.1 + 0.02 * la + 0.025 * nr, 0.015 * nr];
+  p.lL = [0.035, 0, 0, 0.025 * pos(ws)]; p.lR = [0.035, 0, 0, 0.025 * pos(-ws)];
   if (c.view === 'side') { p.lL = [0.06, -0.06, 0, 0]; p.lR = [-0.05 + 0.02 * ws, -0.04, 0, 0]; p.aL = [-0.08, 0.15, 0]; p.aR = [0.06 + 0.02 * la, 0.18, 0]; }
   // glances at irregular moments (the 70-frame grid is warped by noise), eased over 14 frames; the head follows the eyes a little
   const q0 = (c.f + s * 40) / 70, q = q0 + 0.33 * nz(q0 * 0.5, s + 8), g = Math.floor(q), gl = (i: number) => (hash(i + s) - 0.5) * 0.8 * (hash(i * 3 + s) > 0.5 ? 1 : 0);
@@ -389,8 +397,8 @@ function computePoseRaw(c: PersonP, f: number, view: View, dir: number, cam?: TH
   // v2 BEATS: every character in frame reacts to the stressed words (nod or lift, brows, a small hand beat); calmer while walking
   { const {pulse, side, blink} = beatAt(f + Math.round(hash(s * 2.7) * 4)), sd = hash(s * 5.3) > 0.5 ? 1 : -1, act = c.act ?? 'idle';
     const kk = act === 'walk' || act === 'run' || act === 'push' ? 0.35 : 1;
-    p.hd += 0.07 * side * sd * kk; p.hy += 0.01 * pulse * kk; p.brow += 0.016 * pulse * kk; p.y += 0.006 * pulse * kk; p.tsy += 0.012 * pulse * kk;
-    if (act === 'idle' || act === 'lookSide' || act === 'talk') { p.aR = [p.aR[0] + 0.16 * pulse, p.aR[1] + 0.26 * pulse, p.aR[2]]; }
+    p.hd += 0.1 * side * sd * kk; p.hy += 0.012 * pulse * kk; p.brow += 0.022 * pulse * kk; p.y += 0.004 * pulse * kk; p.tsy += 0.016 * pulse * kk;   // v4: a clear held key pose
+    if (act === 'idle' || act === 'lookSide' || act === 'talk') { p.aR = [p.aR[0] + 0.35 * pulse, p.aR[1] + 0.55 * pulse, p.aR[2]]; p.hR = pulse > 0.5 ? 'open' : p.hR; }
     if (blink) p.blink = true; }
   if (c.talk) { p.vis = viseme(f, s); p.hd += 0.03 * Math.sin(f * 0.37 + s); p.hy += 0.005 * Math.abs(Math.sin(f * 0.5 + s)); p.brow += 0.012 * Math.pow(pos(Math.sin(f * 0.21 + s)), 3); }
   if (c.hold && cam) applyGrip(p, c, view, dir, cam, L.scale ?? 1);

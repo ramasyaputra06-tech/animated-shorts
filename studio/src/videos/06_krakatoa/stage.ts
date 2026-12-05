@@ -23,9 +23,14 @@ export function stage(f: number): Stage {
     }
       break;
     case 'report':
-      P.push({who: 'cop', p: [5.2, 0, 2.8], noShadow: true, ...seq(lf, [[0, 'think', 'worried'], [W('report', 'like'), 'idle', 'neutral']]), gaze: [5.43, 0.8, 2.19]});
-      P.push({who: 'grandma', p: [1.2, 0, 1.6], ...seq(lf, [[0, 'idle', 'neutral'], [W('report', 'No'), 'shrug', 'worried']]), gaze: SEA});
-      P.push({who: 'shopper2', p: [2.2, 0, 1.2], ...seq(lf, [[0, 'idle', 'neutral'], [W('report', 'warships') + 6, 'shrug', 'smirk']]), gaze: SEA});
+    { // v4: the chief mouths the words he writes; the locals walk into frame just before "But" and settle (reference: entries ease out)
+      const but = W('report', 'But'), a0 = but - 24, a1 = but + 10;
+      P.push({who: 'cop', p: [5.2, 0, 2.8], noShadow: true, ...seq(lf, [[0, 'think', 'worried'], [W('report', 'like'), 'idle', 'neutral']]),
+        talk: lf >= W('report', 'like') && lf <= W('report', 'guns') + 8, gaze: [5.43, 0.8, 2.19]});
+      const [gx, gz] = pathAt([[a0, -1.6, 1.9], [a1, 1.2, 1.6]], lf), [sx, sz] = pathAt([[a0 + 5, -0.9, 1.5], [a1 + 6, 2.2, 1.2]], lf);
+      P.push({who: 'grandma', p: [gx, 0, gz], ...seq(lf, [[0, 'walk', 'neutral'], [a1, 'idle', 'neutral'], [W('report', 'No'), 'shrug', 'worried']]), gaze: SEA});
+      P.push({who: 'shopper2', p: [sx, 0, sz], ...seq(lf, [[0, 'walk', 'neutral'], [a1 + 6, 'idle', 'neutral'], [W('report', 'warships') + 6, 'shrug', 'smirk']]), gaze: SEA});
+    }
       extra.push('lamps');
       break;
     case 'ship':
@@ -44,7 +49,7 @@ export function stage(f: number): Stage {
     case 'crew':
       P.push({who: 'man', p: [1.4, 0, -2.2], ...seq(lf, [[0, 'slump', 'tired'], [W('crew', 'burst'), 'tired', 'sad']]), gaze: 'cam'});
       P.push({who: 'youngman', p: [-1.2, 0, -1.4], ...seq(lf, [[0, 'tired', 'worried'], [W('crew', 'burst'), 'slump', 'sad']]), gaze: 'cam'});
-      P.push({who: 'magee', p: [-1.6, 0, 7.05], ...seq(lf, [[0, 'idle', 'worried'], [W('crew', 'captain'), 'think', 'worried']]), gaze: [-1.6, 0.83, 7.7]});
+      P.push({who: 'magee', p: [-1.6, 0, 7.05], ...seq(lf, [[0, 'idle', 'worried'], [W('crew', 'captain'), 'think', 'worried']]), gaze: [-1.6, 0.83, 7.7], talk: lf >= W('crew', 'I') && lf <= W('crew', 'come') + 8});
       break;
     case 'globe':
       P.push({who: 'goldman', p: [-0.6, 0, -1.4], ...seq(lf, [[0, 'think', 'neutral'], [W('globe', 'barometers'), 'point', 'surprised'], [W('globe', 'again'), 'eureka', 'shock']]), gaze: [-1.3, 1.9, -3]});
