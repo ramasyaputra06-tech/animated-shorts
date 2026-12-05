@@ -1,0 +1,442 @@
+[
+ {
+  "word": "It",
+  "start": 0.1,
+  "end": 0.22
+ },
+ {
+  "word": "will",
+  "start": 0.22,
+  "end": 0.4
+ },
+ {
+  "word": "all",
+  "start": 0.4,
+  "end": 0.69
+ },
+ {
+  "word": "be",
+  "start": 0.69,
+  "end": 0.86
+ },
+ {
+  "word": "over",
+  "start": 0.86,
+  "end": 1.09
+ },
+ {
+  "word": "by",
+  "start": 1.09,
+  "end": 1.25
+ },
+ {
+  "word": "Christmas",
+  "start": 1.25,
+  "end": 1.99
+ },
+ {
+  "word": "they",
+  "start": 2.17,
+  "end": 2.28
+ },
+ {
+  "word": "said",
+  "start": 2.28,
+  "end": 2.64
+ },
+ {
+  "word": "Millions",
+  "start": 2.88,
+  "end": 3.33
+ },
+ {
+  "word": "of",
+  "start": 3.33,
+  "end": 3.4
+ },
+ {
+  "word": "soldiers",
+  "start": 3.4,
+  "end": 3.99
+ },
+ {
+  "word": "boarded",
+  "start": 3.99,
+  "end": 4.35
+ },
+ {
+  "word": "the",
+  "start": 4.35,
+  "end": 4.42
+ },
+ {
+  "word": "trains",
+  "start": 4.42,
+  "end": 4.91
+ },
+ {
+  "word": "with",
+  "start": 4.91,
+  "end": 5.03
+ },
+ {
+  "word": "flowers",
+  "start": 5.03,
+  "end": 5.6
+ },
+ {
+  "word": "in",
+  "start": 5.6,
+  "end": 5.7
+ },
+ {
+  "word": "their",
+  "start": 5.7,
+  "end": 5.83
+ },
+ {
+  "word": "rifles",
+  "start": 5.83,
+  "end": 6.41
+ },
+ {
+  "word": "waving",
+  "start": 6.53,
+  "end": 6.84
+ },
+ {
+  "word": "goodbye",
+  "start": 6.84,
+  "end": 7.24
+ },
+ {
+  "word": "to",
+  "start": 7.24,
+  "end": 7.34
+ },
+ {
+  "word": "their",
+  "start": 7.34,
+  "end": 7.47
+ },
+ {
+  "word": "families",
+  "start": 7.47,
+  "end": 8.11
+ },
+ {
+  "word": "They",
+  "start": 8.26,
+  "end": 8.39
+ },
+ {
+  "word": "had",
+  "start": 8.39,
+  "end": 8.6
+ },
+ {
+  "word": "no",
+  "start": 8.6,
+  "end": 8.94
+ },
+ {
+  "word": "idea",
+  "start": 8.94,
+  "end": 9.45
+ },
+ {
+  "word": "what",
+  "start": 9.45,
+  "end": 9.62
+ },
+ {
+  "word": "was",
+  "start": 9.62,
+  "end": 9.78
+ },
+ {
+  "word": "waiting",
+  "start": 9.78,
+  "end": 10.08
+ },
+ {
+  "word": "for",
+  "start": 10.08,
+  "end": 10.29
+ },
+ {
+  "word": "them",
+  "start": 10.29,
+  "end": 10.48
+ },
+ {
+  "word": "Because",
+  "start": 10.65,
+  "end": 10.95
+ },
+ {
+  "word": "this",
+  "start": 10.95,
+  "end": 11.18
+ },
+ {
+  "word": "would",
+  "start": 11.18,
+  "end": 11.36
+ },
+ {
+  "word": "not",
+  "start": 11.36,
+  "end": 11.65
+ },
+ {
+  "word": "be",
+  "start": 11.65,
+  "end": 11.77
+ },
+ {
+  "word": "a",
+  "start": 11.77,
+  "end": 11.82
+ },
+ {
+  "word": "war",
+  "start": 11.82,
+  "end": 12.22
+ },
+ {
+  "word": "of",
+  "start": 12.22,
+  "end": 12.37
+ },
+ {
+  "word": "brave",
+  "start": 12.37,
+  "end": 12.75
+ },
+ {
+  "word": "cavalry",
+  "start": 12.75,
+  "end": 13.27
+ },
+ {
+  "word": "charges",
+  "start": 13.27,
+  "end": 13.79
+ },
+ {
+  "word": "and",
+  "start": 13.79,
+  "end": 13.91
+ },
+ {
+  "word": "quick",
+  "start": 13.91,
+  "end": 14.19
+ },
+ {
+  "word": "victories",
+  "start": 14.19,
+  "end": 14.85
+ },
+ {
+  "word": "It",
+  "start": 14.99,
+  "end": 15.08
+ },
+ {
+  "word": "would",
+  "start": 15.08,
+  "end": 15.22
+ },
+ {
+  "word": "be",
+  "start": 15.22,
+  "end": 15.36
+ },
+ {
+  "word": "a",
+  "start": 15.36,
+  "end": 15.4
+ },
+ {
+  "word": "war",
+  "start": 15.4,
+  "end": 15.82
+ },
+ {
+  "word": "of",
+  "start": 15.82,
+  "end": 15.92
+ },
+ {
+  "word": "machine",
+  "start": 15.92,
+  "end": 16.42
+ },
+ {
+  "word": "guns",
+  "start": 16.42,
+  "end": 16.85
+ },
+ {
+  "word": "poison",
+  "start": 16.85,
+  "end": 17.41
+ },
+ {
+  "word": "gas",
+  "start": 17.41,
+  "end": 17.95
+ },
+ {
+  "word": "and",
+  "start": 18.1,
+  "end": 18.26
+ },
+ {
+  "word": "trenches",
+  "start": 18.26,
+  "end": 18.96
+ },
+ {
+  "word": "In",
+  "start": 19.16,
+  "end": 19.27
+ },
+ {
+  "word": "the",
+  "start": 19.27,
+  "end": 19.34
+ },
+ {
+  "word": "next",
+  "start": 19.34,
+  "end": 19.62
+ },
+ {
+  "word": "episode",
+  "start": 19.62,
+  "end": 20.17
+ },
+ {
+  "word": "the",
+  "start": 20.31,
+  "end": 20.4
+ },
+ {
+  "word": "German",
+  "start": 20.4,
+  "end": 20.76
+ },
+ {
+  "word": "army",
+  "start": 20.76,
+  "end": 21.12
+ },
+ {
+  "word": "races",
+  "start": 21.12,
+  "end": 21.65
+ },
+ {
+  "word": "toward",
+  "start": 21.65,
+  "end": 21.94
+ },
+ {
+  "word": "Paris",
+  "start": 21.94,
+  "end": 22.51
+ },
+ {
+  "word": "and",
+  "start": 22.61,
+  "end": 22.78
+ },
+ {
+  "word": "one",
+  "start": 22.78,
+  "end": 23.04
+ },
+ {
+  "word": "battle",
+  "start": 23.04,
+  "end": 23.35
+ },
+ {
+  "word": "by",
+  "start": 23.35,
+  "end": 23.54
+ },
+ {
+  "word": "a",
+  "start": 23.54,
+  "end": 23.57
+ },
+ {
+  "word": "river",
+  "start": 23.57,
+  "end": 24.0
+ },
+ {
+  "word": "decides",
+  "start": 24.0,
+  "end": 24.53
+ },
+ {
+  "word": "the",
+  "start": 24.53,
+  "end": 24.61
+ },
+ {
+  "word": "fate",
+  "start": 24.61,
+  "end": 24.98
+ },
+ {
+  "word": "of",
+  "start": 24.98,
+  "end": 25.09
+ },
+ {
+  "word": "the",
+  "start": 25.09,
+  "end": 25.16
+ },
+ {
+  "word": "war",
+  "start": 25.16,
+  "end": 25.62
+ },
+ {
+  "word": "Subscribe",
+  "start": 25.76,
+  "end": 26.3
+ },
+ {
+  "word": "so",
+  "start": 26.3,
+  "end": 26.43
+ },
+ {
+  "word": "you",
+  "start": 26.43,
+  "end": 26.54
+ },
+ {
+  "word": "don't",
+  "start": 26.54,
+  "end": 26.75
+ },
+ {
+  "word": "miss",
+  "start": 26.75,
+  "end": 26.97
+ },
+ {
+  "word": "it",
+  "start": 26.97,
+  "end": 27.13
+ }
+]

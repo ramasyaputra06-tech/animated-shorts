@@ -1,1302 +1,4267 @@
 [
  {
-  "word": "But",
+  "word": "World",
   "start": 0.0,
-  "end": 0.21
+  "end": 0.42
  },
  {
-  "word": "the",
-  "start": 0.21,
-  "end": 0.38
+  "word": "War",
+  "start": 0.42,
+  "end": 0.61
  },
  {
-  "word": "generals",
-  "start": 0.38,
-  "end": 0.87
+  "word": "One",
+  "start": 0.61,
+  "end": 1.07
  },
  {
-  "word": "had",
-  "start": 0.87,
-  "end": 1.03
+  "word": "Twenty",
+  "start": 1.27,
+  "end": 1.69
  },
  {
-  "word": "their",
-  "start": 1.03,
-  "end": 1.17
+  "word": "million",
+  "start": 1.69,
+  "end": 2.26
  },
  {
-  "word": "plans",
-  "start": 1.17,
-  "end": 1.65
+  "word": "people",
+  "start": 2.26,
+  "end": 2.64
  },
  {
-  "word": "and",
-  "start": 1.65,
-  "end": 1.85
- },
- {
-  "word": "the",
-  "start": 1.85,
-  "end": 1.94
- },
- {
-  "word": "trains",
-  "start": 1.94,
-  "end": 2.43
- },
- {
-  "word": "were",
-  "start": 2.43,
-  "end": 2.55
- },
- {
-  "word": "already",
-  "start": 2.55,
+  "word": "dead",
+  "start": 2.64,
   "end": 3.03
  },
  {
-  "word": "moving",
-  "start": 3.36,
-  "end": 3.7
+  "word": "Four",
+  "start": 3.28,
+  "end": 3.61
  },
  {
-  "word": "On",
-  "start": 3.7,
-  "end": 3.85
+  "word": "empires",
+  "start": 3.61,
+  "end": 4.2
  },
  {
-  "word": "August",
-  "start": 3.85,
-  "end": 4.45
- },
- {
-  "word": "1st",
-  "start": 4.45,
+  "word": "destroyed",
+  "start": 4.2,
   "end": 4.9
  },
  {
-  "word": "Germany",
-  "start": 5.43,
-  "end": 5.95
+  "word": "A",
+  "start": 5.03,
+  "end": 5.08
  },
  {
-  "word": "declared",
-  "start": 5.95,
-  "end": 6.21
+  "word": "whole",
+  "start": 5.08,
+  "end": 5.45
  },
  {
-  "word": "war",
-  "start": 6.21,
-  "end": 6.42
+  "word": "generation",
+  "start": 5.45,
+  "end": 6.2
  },
  {
-  "word": "on",
-  "start": 6.42,
-  "end": 6.51
+  "word": "lost",
+  "start": 6.2,
+  "end": 6.69
  },
  {
-  "word": "Russia",
-  "start": 6.51,
+  "word": "in",
+  "start": 6.69,
   "end": 6.79
  },
  {
-  "word": "On",
+  "word": "the",
   "start": 6.79,
-  "end": 6.97
+  "end": 6.85
  },
  {
-  "word": "August",
-  "start": 6.97,
-  "end": 7.39
+  "word": "mud",
+  "start": 6.85,
+  "end": 7.22
  },
  {
-  "word": "3rd",
+  "word": "The",
   "start": 7.39,
-  "end": 7.55
+  "end": 7.46
  },
  {
-  "word": "Germany",
-  "start": 7.55,
-  "end": 7.92
- },
- {
-  "word": "declared",
-  "start": 7.92,
-  "end": 8.18
+  "word": "bloodiest",
+  "start": 7.46,
+  "end": 8.06
  },
  {
   "word": "war",
-  "start": 8.18,
+  "start": 8.06,
   "end": 8.38
  },
  {
-  "word": "on",
+  "word": "the",
   "start": 8.38,
-  "end": 8.63
+  "end": 8.47
  },
  {
-  "word": "France",
-  "start": 8.63,
-  "end": 8.95
+  "word": "world",
+  "start": 8.47,
+  "end": 8.86
+ },
+ {
+  "word": "had",
+  "start": 8.86,
+  "end": 9.04
+ },
+ {
+  "word": "ever",
+  "start": 9.04,
+  "end": 9.37
+ },
+ {
+  "word": "seen",
+  "start": 9.37,
+  "end": 9.82
  },
  {
   "word": "And",
-  "start": 8.95,
-  "end": 9.24
+  "start": 10.03,
+  "end": 10.13
  },
  {
-  "word": "to",
-  "start": 9.24,
-  "end": 9.3
+  "word": "it",
+  "start": 10.13,
+  "end": 10.22
  },
  {
-  "word": "reach",
-  "start": 9.3,
-  "end": 9.43
+  "word": "all",
+  "start": 10.22,
+  "end": 10.38
  },
  {
-  "word": "France",
-  "start": 9.43,
-  "end": 9.83
+  "word": "started",
+  "start": 10.38,
+  "end": 10.94
  },
  {
-  "word": "quickly",
-  "start": 9.98,
-  "end": 10.39
+  "word": "with",
+  "start": 11.12,
+  "end": 11.28
  },
  {
-  "word": "the",
-  "start": 10.39,
-  "end": 10.88
+  "word": "one",
+  "start": 11.28,
+  "end": 11.67
  },
  {
-  "word": "Schlieffen",
-  "start": 11.24,
+  "word": "wrong",
+  "start": 11.67,
   "end": 12.0
  },
  {
-  "word": "Plan",
+  "word": "turn",
   "start": 12.0,
   "end": 12.37
  },
  {
-  "word": "sent",
-  "start": 12.82,
-  "end": 13.18
+  "word": "This",
+  "start": 12.61,
+  "end": 13.01
+ },
+ {
+  "word": "is",
+  "start": 13.01,
+  "end": 13.19
  },
  {
   "word": "the",
-  "start": 13.18,
-  "end": 13.46
+  "start": 13.19,
+  "end": 13.3
  },
  {
-  "word": "German",
-  "start": 13.46,
-  "end": 13.63
- },
- {
-  "word": "army",
-  "start": 13.63,
-  "end": 13.82
- },
- {
-  "word": "through",
-  "start": 13.82,
-  "end": 13.94
- },
- {
-  "word": "a",
-  "start": 13.94,
-  "end": 13.99
- },
- {
-  "word": "small",
-  "start": 13.99,
-  "end": 14.41
- },
- {
-  "word": "neutral",
-  "start": 14.41,
-  "end": 14.9
- },
- {
-  "word": "country",
-  "start": 15.57,
-  "end": 16.2
- },
- {
-  "word": "Belgium",
-  "start": 16.2,
-  "end": 17.32
- },
- {
-  "word": "Britain",
-  "start": 17.93,
-  "end": 18.35
- },
- {
-  "word": "had",
-  "start": 18.35,
-  "end": 18.71
- },
- {
-  "word": "promised",
-  "start": 19.43,
-  "end": 19.91
- },
- {
-  "word": "to",
-  "start": 19.91,
-  "end": 20.17
- },
- {
-  "word": "protect",
-  "start": 20.73,
-  "end": 21.17
- },
- {
-  "word": "Belgium",
-  "start": 21.17,
-  "end": 22.22
- },
- {
-  "word": "in",
-  "start": 22.22,
-  "end": 22.3
- },
- {
-  "word": "a",
-  "start": 22.3,
-  "end": 22.39
- },
- {
-  "word": "treaty",
-  "start": 22.69,
-  "end": 23.02
- },
- {
-  "word": "signed",
-  "start": 23.02,
-  "end": 23.5
- },
- {
-  "word": "seventy-five",
-  "start": 23.61,
-  "end": 24.4
- },
- {
-  "word": "years",
-  "start": 24.4,
-  "end": 24.55
- },
- {
-  "word": "earlier",
-  "start": 24.55,
-  "end": 24.86
- },
- {
-  "word": "The",
-  "start": 24.86,
-  "end": 25.03
- },
- {
-  "word": "Germans",
-  "start": 25.03,
-  "end": 25.38
- },
- {
-  "word": "called",
-  "start": 26.54,
-  "end": 26.8
- },
- {
-  "word": "it",
-  "start": 26.8,
-  "end": 26.9
- },
- {
-  "word": "a",
-  "start": 26.9,
-  "end": 26.95
- },
- {
-  "word": "scrap",
-  "start": 26.95,
-  "end": 27.28
+  "word": "story",
+  "start": 13.3,
+  "end": 13.86
  },
  {
   "word": "of",
-  "start": 27.28,
-  "end": 27.36
+  "start": 13.86,
+  "end": 14.03
  },
  {
-  "word": "paper",
-  "start": 27.36,
-  "end": 27.54
+  "word": "World",
+  "start": 14.03,
+  "end": 14.37
  },
  {
-  "word": "On",
-  "start": 27.54,
-  "end": 27.81
+  "word": "War",
+  "start": 14.37,
+  "end": 14.65
  },
  {
-  "word": "August",
-  "start": 28.0,
-  "end": 28.19
+  "word": "One",
+  "start": 14.65,
+  "end": 15.02
  },
  {
-  "word": "4th",
-  "start": 28.19,
-  "end": 28.31
- },
- {
-  "word": "Britain",
-  "start": 28.31,
-  "end": 28.7
- },
- {
-  "word": "declared",
-  "start": 28.7,
-  "end": 29.35
- },
- {
-  "word": "war",
-  "start": 29.35,
-  "end": 29.46
- },
- {
-  "word": "on",
-  "start": 29.46,
-  "end": 29.52
- },
- {
-  "word": "Germany",
-  "start": 29.52,
-  "end": 29.82
- },
- {
-  "word": "In",
-  "start": 29.91,
-  "end": 30.04
- },
- {
-  "word": "just",
-  "start": 30.04,
-  "end": 30.36
+  "word": "Part",
+  "start": 15.33,
+  "end": 15.53
  },
  {
   "word": "one",
-  "start": 30.5,
-  "end": 30.65
+  "start": 15.53,
+  "end": 15.94
  },
  {
-  "word": "week",
-  "start": 30.65,
-  "end": 30.74
- },
- {
-  "word": "the",
-  "start": 30.74,
-  "end": 31.14
- },
- {
-  "word": "great",
-  "start": 31.14,
-  "end": 31.56
- },
- {
-  "word": "powers",
-  "start": 31.56,
-  "end": 31.69
- },
- {
-  "word": "of",
-  "start": 31.69,
-  "end": 31.81
- },
- {
-  "word": "Europe",
-  "start": 31.81,
-  "end": 32.12
- },
- {
-  "word": "were",
-  "start": 32.12,
-  "end": 32.18
- },
- {
-  "word": "at",
-  "start": 32.18,
-  "end": 32.24
- },
- {
-  "word": "war",
-  "start": 32.24,
-  "end": 32.43
- },
- {
-  "word": "And",
-  "start": 32.43,
-  "end": 32.52
- },
- {
-  "word": "with",
-  "start": 32.52,
-  "end": 32.85
- },
- {
-  "word": "their",
-  "start": 33.02,
-  "end": 33.26
- },
- {
-  "word": "empires",
-  "start": 33.26,
-  "end": 33.75
- },
- {
-  "word": "came",
-  "start": 33.75,
-  "end": 34.11
+  "word": "how",
+  "start": 16.11,
+  "end": 16.3
  },
  {
   "word": "the",
-  "start": 34.34,
-  "end": 34.68
- },
- {
-  "word": "rest",
-  "start": 34.68,
-  "end": 34.83
- },
- {
-  "word": "of",
-  "start": 34.83,
-  "end": 34.92
- },
- {
-  "word": "the",
-  "start": 34.92,
-  "end": 35.09
+  "start": 16.3,
+  "end": 16.37
  },
  {
   "word": "world",
-  "start": 35.09,
-  "end": 35.28
+  "start": 16.37,
+  "end": 16.76
  },
  {
-  "word": "India",
-  "start": 35.28,
-  "end": 35.53
+  "word": "went",
+  "start": 16.76,
+  "end": 17.04
  },
  {
-  "word": "Canada",
-  "start": 35.81,
-  "end": 36.58
+  "word": "to",
+  "start": 17.04,
+  "end": 17.13
  },
  {
-  "word": "Australia",
-  "start": 36.58,
-  "end": 36.99
- },
- {
-  "word": "Africa",
-  "start": 37.65,
-  "end": 38.18
- },
- {
-  "word": "Before",
-  "start": 38.69,
-  "end": 39.06
- },
- {
-  "word": "the",
-  "start": 39.06,
-  "end": 39.2
- },
- {
-  "word": "month",
-  "start": 39.2,
-  "end": 39.33
- },
- {
-  "word": "was",
-  "start": 39.33,
-  "end": 39.6
- },
- {
-  "word": "over",
-  "start": 39.6,
-  "end": 39.79
- },
- {
-  "word": "even",
-  "start": 39.79,
-  "end": 39.97
- },
- {
-  "word": "Japan",
-  "start": 40.65,
-  "end": 40.87
- },
- {
-  "word": "had",
-  "start": 40.87,
-  "end": 40.99
- },
- {
-  "word": "joined",
-  "start": 41.25,
-  "end": 41.48
+  "word": "war",
+  "start": 17.13,
+  "end": 17.53
  },
  {
   "word": "In",
-  "start": 41.76,
-  "end": 41.89
+  "start": 17.82,
+  "end": 17.92
  },
  {
-  "word": "London",
-  "start": 41.89,
-  "end": 42.08
- },
- {
-  "word": "the",
-  "start": 42.08,
-  "end": 42.65
- },
- {
-  "word": "British",
-  "start": 43.02,
-  "end": 43.38
- },
- {
-  "word": "foreign",
-  "start": 43.38,
-  "end": 43.54
- },
- {
-  "word": "secretary",
-  "start": 43.54,
-  "end": 44.48
- },
- {
-  "word": "looked",
-  "start": 45.04,
-  "end": 45.75
- },
- {
-  "word": "out",
-  "start": 45.75,
-  "end": 46.0
- },
- {
-  "word": "of",
-  "start": 46.0,
-  "end": 46.25
- },
- {
-  "word": "his",
-  "start": 46.53,
-  "end": 46.72
- },
- {
-  "word": "window",
-  "start": 46.72,
-  "end": 47.45
- },
- {
-  "word": "and",
-  "start": 47.45,
-  "end": 47.64
- },
- {
-  "word": "said",
-  "start": 47.64,
-  "end": 47.86
- },
- {
-  "word": "The",
-  "start": 47.86,
-  "end": 48.39
- },
- {
-  "word": "lamps",
-  "start": 48.39,
-  "end": 48.65
- },
- {
-  "word": "are",
-  "start": 48.65,
-  "end": 48.72
- },
- {
-  "word": "going",
-  "start": 48.72,
-  "end": 49.39
- },
- {
-  "word": "out",
-  "start": 49.39,
-  "end": 49.7
- },
- {
-  "word": "all",
-  "start": 49.7,
-  "end": 49.81
- },
- {
-  "word": "over",
-  "start": 49.81,
-  "end": 50.12
+  "word": "1914",
+  "start": 17.92,
+  "end": 19.0
  },
  {
   "word": "Europe",
-  "start": 50.12,
-  "end": 50.34
+  "start": 19.15,
+  "end": 19.53
  },
  {
-  "word": "We",
-  "start": 50.34,
-  "end": 50.5
- },
- {
-  "word": "shall",
-  "start": 50.5,
-  "end": 50.76
- },
- {
-  "word": "not",
-  "start": 50.76,
-  "end": 50.95
- },
- {
-  "word": "see",
-  "start": 50.95,
-  "end": 51.03
- },
- {
-  "word": "them",
-  "start": 51.03,
-  "end": 51.28
- },
- {
-  "word": "lit",
-  "start": 51.28,
-  "end": 51.44
- },
- {
-  "word": "again",
-  "start": 51.44,
-  "end": 51.61
- },
- {
-  "word": "in",
-  "start": 51.61,
-  "end": 51.84
- },
- {
-  "word": "our",
-  "start": 51.84,
-  "end": 52.16
- },
- {
-  "word": "lifetime",
-  "start": 52.37,
-  "end": 52.92
- },
- {
-  "word": "But",
-  "start": 52.92,
-  "end": 53.7
- },
- {
-  "word": "in",
-  "start": 53.83,
-  "end": 53.97
+  "word": "ruled",
+  "start": 19.53,
+  "end": 19.92
  },
  {
   "word": "the",
-  "start": 53.97,
-  "end": 55.21
+  "start": 19.92,
+  "end": 19.98
  },
  {
-  "word": "streets",
-  "start": 55.89,
-  "end": 56.57
+  "word": "world",
+  "start": 19.98,
+  "end": 20.49
  },
  {
-  "word": "people",
-  "start": 57.51,
-  "end": 57.72
+  "word": "The",
+  "start": 20.63,
+  "end": 20.71
  },
  {
-  "word": "celebrated",
-  "start": 57.72,
-  "end": 58.26
+  "word": "British",
+  "start": 20.71,
+  "end": 21.03
  },
  {
-  "word": "In",
-  "start": 58.26,
-  "end": 58.33
+  "word": "Empire",
+  "start": 21.03,
+  "end": 21.49
  },
  {
-  "word": "Berlin",
-  "start": 58.33,
-  "end": 58.87
+  "word": "alone",
+  "start": 21.49,
+  "end": 22.03
  },
  {
-  "word": "Paris",
-  "start": 59.14,
-  "end": 59.51
- },
- {
-  "word": "and",
-  "start": 59.51,
-  "end": 59.68
- },
- {
-  "word": "London",
-  "start": 59.68,
-  "end": 59.95
- },
- {
-  "word": "huge",
-  "start": 59.95,
-  "end": 60.14
- },
- {
-  "word": "crowds",
-  "start": 60.14,
-  "end": 60.34
- },
- {
-  "word": "cheered",
-  "start": 61.0,
-  "end": 61.25
- },
- {
-  "word": "Young",
-  "start": 61.25,
-  "end": 61.46
- },
- {
-  "word": "men",
-  "start": 61.46,
-  "end": 62.21
- },
- {
-  "word": "rushed",
-  "start": 62.21,
-  "end": 62.37
- },
- {
-  "word": "to",
-  "start": 62.37,
-  "end": 62.82
- },
- {
-  "word": "sign",
-  "start": 63.09,
-  "end": 63.22
- },
- {
-  "word": "up",
-  "start": 63.22,
-  "end": 63.32
- },
- {
-  "word": "They",
-  "start": 63.32,
-  "end": 63.47
- },
- {
-  "word": "thought",
-  "start": 63.47,
-  "end": 63.74
- },
- {
-  "word": "war",
-  "start": 63.74,
-  "end": 63.83
- },
- {
-  "word": "would",
-  "start": 63.83,
-  "end": 64.08
- },
- {
-  "word": "be",
-  "start": 64.08,
-  "end": 64.18
+  "word": "covered",
+  "start": 22.03,
+  "end": 22.31
  },
  {
   "word": "a",
-  "start": 64.18,
-  "end": 64.23
+  "start": 22.31,
+  "end": 22.35
  },
  {
-  "word": "great",
-  "start": 64.23,
-  "end": 64.8
+  "word": "quarter",
+  "start": 22.35,
+  "end": 22.85
  },
  {
-  "word": "adventure",
-  "start": 64.8,
-  "end": 65.28
+  "word": "of",
+  "start": 22.85,
+  "end": 22.91
  },
  {
-  "word": "quick",
-  "start": 65.28,
-  "end": 65.43
+  "word": "the",
+  "start": 22.91,
+  "end": 22.98
+ },
+ {
+  "word": "planet",
+  "start": 22.98,
+  "end": 23.5
+ },
+ {
+  "word": "And",
+  "start": 23.57,
+  "end": 23.71
+ },
+ {
+  "word": "the",
+  "start": 23.71,
+  "end": 23.77
+ },
+ {
+  "word": "most",
+  "start": 23.77,
+  "end": 23.97
+ },
+ {
+  "word": "powerful",
+  "start": 23.97,
+  "end": 24.48
+ },
+ {
+  "word": "rulers",
+  "start": 24.48,
+  "end": 24.91
+ },
+ {
+  "word": "in",
+  "start": 24.91,
+  "end": 25.01
+ },
+ {
+  "word": "Europe",
+  "start": 25.01,
+  "end": 25.56
+ },
+ {
+  "word": "were",
+  "start": 25.56,
+  "end": 25.66
+ },
+ {
+  "word": "family",
+  "start": 25.66,
+  "end": 26.18
+ },
+ {
+  "word": "King",
+  "start": 26.34,
+  "end": 26.57
+ },
+ {
+  "word": "George",
+  "start": 26.57,
+  "end": 26.86
+ },
+ {
+  "word": "the",
+  "start": 26.86,
+  "end": 26.96
+ },
+ {
+  "word": "Fifth",
+  "start": 26.96,
+  "end": 27.29
+ },
+ {
+  "word": "of",
+  "start": 27.29,
+  "end": 27.4
+ },
+ {
+  "word": "Britain",
+  "start": 27.4,
+  "end": 27.92
+ },
+ {
+  "word": "Kaiser",
+  "start": 27.92,
+  "end": 28.3
+ },
+ {
+  "word": "Wilhelm",
+  "start": 28.3,
+  "end": 28.7
+ },
+ {
+  "word": "the",
+  "start": 28.7,
+  "end": 28.76
+ },
+ {
+  "word": "Second",
+  "start": 28.76,
+  "end": 29.2
+ },
+ {
+  "word": "of",
+  "start": 29.2,
+  "end": 29.3
+ },
+ {
+  "word": "Germany",
+  "start": 29.3,
+  "end": 29.84
  },
  {
   "word": "and",
-  "start": 65.43,
-  "end": 65.59
+  "start": 29.84,
+  "end": 30.04
  },
  {
-  "word": "glorious",
-  "start": 65.59,
-  "end": 65.99
+  "word": "Tsar",
+  "start": 30.04,
+  "end": 30.29
  },
  {
-  "word": "It",
-  "start": 65.99,
-  "end": 66.3
+  "word": "Nicholas",
+  "start": 30.29,
+  "end": 30.73
  },
  {
-  "word": "will",
-  "start": 66.3,
-  "end": 66.39
+  "word": "the",
+  "start": 30.73,
+  "end": 30.81
+ },
+ {
+  "word": "Second",
+  "start": 30.81,
+  "end": 31.21
+ },
+ {
+  "word": "of",
+  "start": 31.21,
+  "end": 31.35
+ },
+ {
+  "word": "Russia",
+  "start": 31.35,
+  "end": 31.83
+ },
+ {
+  "word": "were",
+  "start": 31.83,
+  "end": 32.07
  },
  {
   "word": "all",
-  "start": 66.39,
-  "end": 66.5
+  "start": 32.07,
+  "end": 32.34
  },
  {
-  "word": "be",
-  "start": 66.5,
-  "end": 66.64
- },
- {
-  "word": "over",
-  "start": 66.64,
-  "end": 66.8
- },
- {
-  "word": "by",
-  "start": 66.8,
-  "end": 67.05
- },
- {
-  "word": "Christmas",
-  "start": 67.7,
-  "end": 68.21
- },
- {
-  "word": "they",
-  "start": 68.83,
-  "end": 68.89
- },
- {
-  "word": "said",
-  "start": 68.89,
-  "end": 69.07
- },
- {
-  "word": "Millions",
-  "start": 69.07,
-  "end": 69.92
- },
- {
-  "word": "of",
-  "start": 69.92,
-  "end": 70.14
- },
- {
-  "word": "soldiers",
-  "start": 70.14,
-  "end": 70.42
- },
- {
-  "word": "boarded",
-  "start": 70.74,
-  "end": 71.62
- },
- {
-  "word": "the",
-  "start": 71.62,
-  "end": 72.14
- },
- {
-  "word": "trains",
-  "start": 72.77,
-  "end": 73.09
- },
- {
-  "word": "with",
-  "start": 73.09,
-  "end": 73.65
- },
- {
-  "word": "flowers",
-  "start": 73.65,
-  "end": 73.95
- },
- {
-  "word": "in",
-  "start": 74.21,
-  "end": 74.28
- },
- {
-  "word": "their",
-  "start": 74.28,
-  "end": 74.55
- },
- {
-  "word": "rifles",
-  "start": 74.65,
-  "end": 75.06
- },
- {
-  "word": "waving",
-  "start": 75.06,
-  "end": 75.52
- },
- {
-  "word": "goodbye",
-  "start": 76.18,
-  "end": 76.42
- },
- {
-  "word": "to",
-  "start": 76.42,
-  "end": 76.59
- },
- {
-  "word": "their",
-  "start": 76.59,
-  "end": 76.7
- },
- {
-  "word": "families",
-  "start": 76.7,
-  "end": 77.28
+  "word": "related",
+  "start": 32.34,
+  "end": 32.92
  },
  {
   "word": "They",
-  "start": 77.7,
-  "end": 77.9
+  "start": 33.05,
+  "end": 33.13
  },
  {
-  "word": "had",
-  "start": 77.9,
-  "end": 77.99
+  "word": "wrote",
+  "start": 33.13,
+  "end": 33.35
  },
  {
-  "word": "no",
-  "start": 77.99,
-  "end": 78.26
+  "word": "letters",
+  "start": 33.35,
+  "end": 33.67
  },
  {
-  "word": "idea",
-  "start": 78.48,
-  "end": 78.86
+  "word": "to",
+  "start": 33.67,
+  "end": 33.79
  },
  {
-  "word": "what",
-  "start": 79.01,
-  "end": 79.1
+  "word": "each",
+  "start": 33.79,
+  "end": 33.95
+ },
+ {
+  "word": "other",
+  "start": 33.95,
+  "end": 34.24
+ },
+ {
+  "word": "They",
+  "start": 34.34,
+  "end": 34.41
+ },
+ {
+  "word": "went",
+  "start": 34.41,
+  "end": 34.6
+ },
+ {
+  "word": "to",
+  "start": 34.6,
+  "end": 34.71
+ },
+ {
+  "word": "each",
+  "start": 34.71,
+  "end": 34.84
+ },
+ {
+  "word": "other's",
+  "start": 34.84,
+  "end": 35.08
+ },
+ {
+  "word": "weddings",
+  "start": 35.08,
+  "end": 35.61
+ },
+ {
+  "word": "They",
+  "start": 35.72,
+  "end": 35.83
+ },
+ {
+  "word": "called",
+  "start": 35.83,
+  "end": 36.12
+ },
+ {
+  "word": "each",
+  "start": 36.12,
+  "end": 36.28
+ },
+ {
+  "word": "other",
+  "start": 36.28,
+  "end": 36.51
+ },
+ {
+  "word": "Willy",
+  "start": 36.51,
+  "end": 37.15
+ },
+ {
+  "word": "Nicky",
+  "start": 37.15,
+  "end": 37.64
+ },
+ {
+  "word": "and",
+  "start": 37.64,
+  "end": 37.8
+ },
+ {
+  "word": "Georgie",
+  "start": 37.8,
+  "end": 38.29
+ },
+ {
+  "word": "Surely",
+  "start": 38.41,
+  "end": 38.8
+ },
+ {
+  "word": "cousins",
+  "start": 38.8,
+  "end": 39.34
+ },
+ {
+  "word": "would",
+  "start": 39.34,
+  "end": 39.48
+ },
+ {
+  "word": "never",
+  "start": 39.48,
+  "end": 39.81
+ },
+ {
+  "word": "go",
+  "start": 39.81,
+  "end": 39.95
+ },
+ {
+  "word": "to",
+  "start": 39.95,
+  "end": 40.01
+ },
+ {
+  "word": "war",
+  "start": 40.01,
+  "end": 40.55
+ },
+ {
+  "word": "right",
+  "start": 40.71,
+  "end": 41.0
+ },
+ {
+  "word": "But",
+  "start": 41.24,
+  "end": 41.56
+ },
+ {
+  "word": "under",
+  "start": 41.72,
+  "end": 41.96
+ },
+ {
+  "word": "the",
+  "start": 41.96,
+  "end": 42.06
+ },
+ {
+  "word": "smiles",
+  "start": 42.06,
+  "end": 42.8
+ },
+ {
+  "word": "Europe",
+  "start": 42.96,
+  "end": 43.39
  },
  {
   "word": "was",
-  "start": 79.1,
-  "end": 79.29
- },
- {
-  "word": "waiting",
-  "start": 79.29,
-  "end": 79.67
- },
- {
-  "word": "for",
-  "start": 79.67,
-  "end": 79.79
- },
- {
-  "word": "them",
-  "start": 79.79,
-  "end": 79.88
- },
- {
-  "word": "Because",
-  "start": 79.88,
-  "end": 80.31
- },
- {
-  "word": "this",
-  "start": 80.31,
-  "end": 80.46
- },
- {
-  "word": "would",
-  "start": 80.66,
-  "end": 80.77
- },
- {
-  "word": "not",
-  "start": 80.77,
-  "end": 81.12
- },
- {
-  "word": "be",
-  "start": 81.4,
-  "end": 81.53
+  "start": 43.39,
+  "end": 43.57
  },
  {
   "word": "a",
-  "start": 81.53,
-  "end": 81.56
+  "start": 43.57,
+  "end": 43.62
  },
  {
-  "word": "war",
-  "start": 81.56,
-  "end": 81.77
+  "word": "powder",
+  "start": 43.62,
+  "end": 44.04
  },
  {
-  "word": "of",
-  "start": 81.77,
-  "end": 81.91
+  "word": "keg",
+  "start": 44.04,
+  "end": 44.45
  },
  {
-  "word": "brave",
-  "start": 82.03,
-  "end": 82.18
+  "word": "Germany",
+  "start": 44.61,
+  "end": 45.06
  },
  {
-  "word": "cavalry",
-  "start": 82.18,
-  "end": 82.71
+  "word": "was",
+  "start": 45.06,
+  "end": 45.26
  },
  {
-  "word": "charges",
-  "start": 82.71,
-  "end": 83.62
+  "word": "the",
+  "start": 45.26,
+  "end": 45.34
  },
  {
-  "word": "and",
-  "start": 83.62,
-  "end": 84.13
+  "word": "new",
+  "start": 45.34,
+  "end": 45.58
  },
  {
-  "word": "quick",
-  "start": 85.06,
-  "end": 85.2
+  "word": "kid",
+  "start": 45.58,
+  "end": 45.76
  },
  {
-  "word": "victories",
-  "start": 85.2,
-  "end": 85.68
+  "word": "on",
+  "start": 45.76,
+  "end": 45.87
+ },
+ {
+  "word": "the",
+  "start": 45.87,
+  "end": 45.94
+ },
+ {
+  "word": "block",
+  "start": 45.94,
+  "end": 46.4
  },
  {
   "word": "It",
-  "start": 86.02,
-  "end": 86.29
+  "start": 46.53,
+  "end": 46.62
  },
  {
-  "word": "would",
-  "start": 86.29,
-  "end": 86.84
+  "word": "had",
+  "start": 46.62,
+  "end": 46.73
  },
  {
-  "word": "be",
-  "start": 86.84,
-  "end": 87.1
+  "word": "only",
+  "start": 46.73,
+  "end": 46.95
  },
  {
-  "word": "a",
-  "start": 88.0,
-  "end": 88.21
- },
- {
-  "word": "war",
-  "start": 88.89,
-  "end": 89.14
- },
- {
-  "word": "of",
-  "start": 89.14,
-  "end": 89.38
- },
- {
-  "word": "machine",
-  "start": 89.38,
-  "end": 89.86
- },
- {
-  "word": "guns",
-  "start": 89.86,
-  "end": 90.17
- },
- {
-  "word": "poison",
-  "start": 90.3,
-  "end": 90.69
- },
- {
-  "word": "gas",
-  "start": 91.0,
-  "end": 91.26
- },
- {
-  "word": "and",
-  "start": 91.26,
-  "end": 91.66
- },
- {
-  "word": "trenches",
-  "start": 91.66,
-  "end": 92.16
- },
- {
-  "word": "In",
-  "start": 92.16,
-  "end": 92.25
- },
- {
-  "word": "the",
-  "start": 92.25,
-  "end": 92.47
- },
- {
-  "word": "next",
-  "start": 92.73,
-  "end": 93.05
- },
- {
-  "word": "episode",
-  "start": 93.05,
-  "end": 93.74
- },
- {
-  "word": "the",
-  "start": 94.13,
-  "end": 94.39
- },
- {
-  "word": "German",
-  "start": 94.92,
-  "end": 95.75
- },
- {
-  "word": "army",
-  "start": 95.87,
-  "end": 96.07
- },
- {
-  "word": "races",
-  "start": 96.07,
-  "end": 96.36
- },
- {
-  "word": "toward",
-  "start": 96.36,
-  "end": 96.7
- },
- {
-  "word": "Paris",
-  "start": 97.16,
-  "end": 97.45
- },
- {
-  "word": "and",
-  "start": 97.45,
-  "end": 97.6
+  "word": "become",
+  "start": 46.95,
+  "end": 47.35
  },
  {
   "word": "one",
-  "start": 97.6,
-  "end": 97.77
+  "start": 47.35,
+  "end": 47.58
  },
  {
-  "word": "battle",
-  "start": 97.77,
-  "end": 98.01
+  "word": "country",
+  "start": 47.58,
+  "end": 48.04
  },
  {
-  "word": "by",
-  "start": 98.01,
-  "end": 98.11
+  "word": "in",
+  "start": 48.04,
+  "end": 48.15
+ },
+ {
+  "word": "1871",
+  "start": 48.15,
+  "end": 49.37
+ },
+ {
+  "word": "after",
+  "start": 49.37,
+  "end": 49.62
+ },
+ {
+  "word": "beating",
+  "start": 49.62,
+  "end": 49.9
+ },
+ {
+  "word": "France",
+  "start": 49.9,
+  "end": 50.36
+ },
+ {
+  "word": "in",
+  "start": 50.36,
+  "end": 50.46
  },
  {
   "word": "a",
-  "start": 98.42,
-  "end": 98.61
+  "start": 50.46,
+  "end": 50.5
  },
  {
-  "word": "river",
-  "start": 98.61,
-  "end": 98.88
+  "word": "short",
+  "start": 50.5,
+  "end": 50.91
  },
  {
-  "word": "decides",
-  "start": 98.88,
-  "end": 99.65
- },
- {
-  "word": "the",
-  "start": 99.65,
-  "end": 99.93
- },
- {
-  "word": "fate",
-  "start": 99.93,
-  "end": 100.14
- },
- {
-  "word": "of",
-  "start": 100.14,
-  "end": 100.3
- },
- {
-  "word": "the",
-  "start": 100.3,
-  "end": 100.45
+  "word": "humiliating",
+  "start": 50.91,
+  "end": 51.8
  },
  {
   "word": "war",
-  "start": 100.45,
-  "end": 100.68
+  "start": 51.8,
+  "end": 52.12
  },
  {
-  "word": "Subscribe",
-  "start": 100.68,
-  "end": 101.7
+  "word": "France",
+  "start": 52.3,
+  "end": 52.77
  },
  {
-  "word": "so",
-  "start": 101.7,
-  "end": 101.88
+  "word": "never",
+  "start": 52.77,
+  "end": 53.18
+ },
+ {
+  "word": "forgot",
+  "start": 53.18,
+  "end": 53.7
+ },
+ {
+  "word": "It",
+  "start": 53.83,
+  "end": 53.96
+ },
+ {
+  "word": "wanted",
+  "start": 53.96,
+  "end": 54.29
+ },
+ {
+  "word": "its",
+  "start": 54.29,
+  "end": 54.45
+ },
+ {
+  "word": "lost",
+  "start": 54.45,
+  "end": 54.81
+ },
+ {
+  "word": "lands",
+  "start": 54.81,
+  "end": 55.35
+ },
+ {
+  "word": "Alsace",
+  "start": 55.48,
+  "end": 56.0
+ },
+ {
+  "word": "and",
+  "start": 56.0,
+  "end": 56.1
+ },
+ {
+  "word": "Lorraine",
+  "start": 56.1,
+  "end": 56.68
+ },
+ {
+  "word": "back",
+  "start": 56.68,
+  "end": 57.08
+ },
+ {
+  "word": "Germany's",
+  "start": 57.23,
+  "end": 57.72
+ },
+ {
+  "word": "factories",
+  "start": 57.72,
+  "end": 58.23
+ },
+ {
+  "word": "were",
+  "start": 58.23,
+  "end": 58.34
+ },
+ {
+  "word": "booming",
+  "start": 58.34,
+  "end": 58.87
+ },
+ {
+  "word": "and",
+  "start": 58.99,
+  "end": 59.08
+ },
+ {
+  "word": "the",
+  "start": 59.08,
+  "end": 59.15
+ },
+ {
+  "word": "Kaiser",
+  "start": 59.15,
+  "end": 59.61
+ },
+ {
+  "word": "wanted",
+  "start": 59.61,
+  "end": 59.91
+ },
+ {
+  "word": "what",
+  "start": 59.91,
+  "end": 60.08
+ },
+ {
+  "word": "Britain",
+  "start": 60.08,
+  "end": 60.4
+ },
+ {
+  "word": "had",
+  "start": 60.4,
+  "end": 60.74
+ },
+ {
+  "word": "a",
+  "start": 60.83,
+  "end": 60.9
+ },
+ {
+  "word": "great",
+  "start": 60.9,
+  "end": 61.29
+ },
+ {
+  "word": "empire",
+  "start": 61.29,
+  "end": 61.89
+ },
+ {
+  "word": "and",
+  "start": 61.89,
+  "end": 62.0
+ },
+ {
+  "word": "a",
+  "start": 62.0,
+  "end": 62.05
+ },
+ {
+  "word": "mighty",
+  "start": 62.05,
+  "end": 62.46
+ },
+ {
+  "word": "navy",
+  "start": 62.46,
+  "end": 62.91
+ },
+ {
+  "word": "So",
+  "start": 63.09,
+  "end": 63.18
+ },
+ {
+  "word": "the",
+  "start": 63.18,
+  "end": 63.29
+ },
+ {
+  "word": "two",
+  "start": 63.29,
+  "end": 63.49
+ },
+ {
+  "word": "countries",
+  "start": 63.49,
+  "end": 63.95
+ },
+ {
+  "word": "began",
+  "start": 63.95,
+  "end": 64.26
+ },
+ {
+  "word": "a",
+  "start": 64.26,
+  "end": 64.29
+ },
+ {
+  "word": "race",
+  "start": 64.29,
+  "end": 64.75
+ },
+ {
+  "word": "to",
+  "start": 64.75,
+  "end": 64.84
+ },
+ {
+  "word": "build",
+  "start": 64.84,
+  "end": 65.12
+ },
+ {
+  "word": "giant",
+  "start": 65.12,
+  "end": 65.57
+ },
+ {
+  "word": "battleships",
+  "start": 65.57,
+  "end": 66.25
+ },
+ {
+  "word": "called",
+  "start": 66.25,
+  "end": 66.57
+ },
+ {
+  "word": "dreadnoughts",
+  "start": 66.57,
+  "end": 67.31
+ },
+ {
+  "word": "In",
+  "start": 67.48,
+  "end": 67.62
+ },
+ {
+  "word": "the",
+  "start": 67.62,
+  "end": 67.74
+ },
+ {
+  "word": "east",
+  "start": 67.74,
+  "end": 68.32
+ },
+ {
+  "word": "the",
+  "start": 68.32,
+  "end": 68.45
+ },
+ {
+  "word": "old",
+  "start": 68.45,
+  "end": 68.7
+ },
+ {
+  "word": "Austro-Hungarian",
+  "start": 68.7,
+  "end": 69.69
+ },
+ {
+  "word": "Empire",
+  "start": 69.69,
+  "end": 70.19
+ },
+ {
+  "word": "was",
+  "start": 70.19,
+  "end": 70.36
+ },
+ {
+  "word": "a",
+  "start": 70.36,
+  "end": 70.4
+ },
+ {
+  "word": "patchwork",
+  "start": 70.4,
+  "end": 71.05
+ },
+ {
+  "word": "of",
+  "start": 71.05,
+  "end": 71.16
+ },
+ {
+  "word": "more",
+  "start": 71.16,
+  "end": 71.33
+ },
+ {
+  "word": "than",
+  "start": 71.33,
+  "end": 71.53
+ },
+ {
+  "word": "ten",
+  "start": 71.53,
+  "end": 71.9
+ },
+ {
+  "word": "peoples",
+  "start": 71.9,
+  "end": 72.54
+ },
+ {
+  "word": "and",
+  "start": 72.54,
+  "end": 72.66
+ },
+ {
+  "word": "many",
+  "start": 72.66,
+  "end": 72.93
+ },
+ {
+  "word": "of",
+  "start": 72.93,
+  "end": 73.01
+ },
+ {
+  "word": "them",
+  "start": 73.01,
+  "end": 73.21
+ },
+ {
+  "word": "wanted",
+  "start": 73.21,
+  "end": 73.45
+ },
+ {
+  "word": "to",
+  "start": 73.45,
+  "end": 73.52
+ },
+ {
+  "word": "be",
+  "start": 73.52,
+  "end": 73.65
+ },
+ {
+  "word": "free",
+  "start": 73.65,
+  "end": 74.11
+ },
+ {
+  "word": "Especially",
+  "start": 74.22,
+  "end": 74.79
+ },
+ {
+  "word": "the",
+  "start": 74.79,
+  "end": 74.91
+ },
+ {
+  "word": "Slavs",
+  "start": 74.91,
+  "end": 75.42
+ },
+ {
+  "word": "in",
+  "start": 75.42,
+  "end": 75.51
+ },
+ {
+  "word": "the",
+  "start": 75.51,
+  "end": 75.58
+ },
+ {
+  "word": "south",
+  "start": 75.58,
+  "end": 76.19
+ },
+ {
+  "word": "who",
+  "start": 76.19,
+  "end": 76.3
+ },
+ {
+  "word": "looked",
+  "start": 76.3,
+  "end": 76.51
+ },
+ {
+  "word": "to",
+  "start": 76.51,
+  "end": 76.59
+ },
+ {
+  "word": "the",
+  "start": 76.59,
+  "end": 76.69
+ },
+ {
+  "word": "small",
+  "start": 76.69,
+  "end": 77.24
+ },
+ {
+  "word": "proud",
+  "start": 77.24,
+  "end": 77.75
+ },
+ {
+  "word": "kingdom",
+  "start": 77.75,
+  "end": 78.17
+ },
+ {
+  "word": "of",
+  "start": 78.17,
+  "end": 78.29
+ },
+ {
+  "word": "Serbia",
+  "start": 78.29,
+  "end": 78.85
+ },
+ {
+  "word": "And",
+  "start": 79.01,
+  "end": 79.14
+ },
+ {
+  "word": "Serbia",
+  "start": 79.14,
+  "end": 79.64
+ },
+ {
+  "word": "had",
+  "start": 79.64,
+  "end": 79.83
+ },
+ {
+  "word": "a",
+  "start": 79.83,
+  "end": 79.87
+ },
+ {
+  "word": "big",
+  "start": 79.87,
+  "end": 80.1
+ },
+ {
+  "word": "brother",
+  "start": 80.1,
+  "end": 80.59
+ },
+ {
+  "word": "Russia",
+  "start": 80.68,
+  "end": 81.14
+ },
+ {
+  "word": "Meanwhile",
+  "start": 81.35,
+  "end": 82.04
+ },
+ {
+  "word": "the",
+  "start": 82.04,
+  "end": 82.17
+ },
+ {
+  "word": "Ottoman",
+  "start": 82.17,
+  "end": 82.55
+ },
+ {
+  "word": "Empire",
+  "start": 82.55,
+  "end": 83.22
+ },
+ {
+  "word": "the",
+  "start": 83.22,
+  "end": 83.37
+ },
+ {
+  "word": "sick",
+  "start": 83.37,
+  "end": 83.76
+ },
+ {
+  "word": "man",
+  "start": 83.76,
+  "end": 84.02
+ },
+ {
+  "word": "of",
+  "start": 84.02,
+  "end": 84.13
+ },
+ {
+  "word": "Europe",
+  "start": 84.13,
+  "end": 84.56
+ },
+ {
+  "word": "was",
+  "start": 84.56,
+  "end": 84.86
+ },
+ {
+  "word": "falling",
+  "start": 84.86,
+  "end": 85.22
+ },
+ {
+  "word": "apart",
+  "start": 85.22,
+  "end": 85.76
+ },
+ {
+  "word": "and",
+  "start": 85.76,
+  "end": 85.98
+ },
+ {
+  "word": "everyone",
+  "start": 85.98,
+  "end": 86.46
+ },
+ {
+  "word": "wanted",
+  "start": 86.46,
+  "end": 86.76
+ },
+ {
+  "word": "a",
+  "start": 86.76,
+  "end": 86.8
+ },
+ {
+  "word": "piece",
+  "start": 86.8,
+  "end": 87.29
+ },
+ {
+  "word": "To",
+  "start": 87.5,
+  "end": 87.59
+ },
+ {
+  "word": "feel",
+  "start": 87.59,
+  "end": 87.84
+ },
+ {
+  "word": "safe",
+  "start": 87.84,
+  "end": 88.37
+ },
+ {
+  "word": "the",
+  "start": 88.46,
+  "end": 88.53
+ },
+ {
+  "word": "great",
+  "start": 88.53,
+  "end": 88.81
+ },
+ {
+  "word": "powers",
+  "start": 88.81,
+  "end": 89.28
+ },
+ {
+  "word": "chose",
+  "start": 89.28,
+  "end": 89.59
+ },
+ {
+  "word": "sides",
+  "start": 89.59,
+  "end": 90.17
+ },
+ {
+  "word": "Germany",
+  "start": 90.32,
+  "end": 90.98
+ },
+ {
+  "word": "Austria-Hungary",
+  "start": 90.98,
+  "end": 91.88
+ },
+ {
+  "word": "and",
+  "start": 91.88,
+  "end": 92.06
+ },
+ {
+  "word": "Italy",
+  "start": 92.06,
+  "end": 92.44
+ },
+ {
+  "word": "formed",
+  "start": 92.44,
+  "end": 92.83
+ },
+ {
+  "word": "the",
+  "start": 92.83,
+  "end": 92.9
+ },
+ {
+  "word": "Triple",
+  "start": 92.9,
+  "end": 93.3
+ },
+ {
+  "word": "Alliance",
+  "start": 93.3,
+  "end": 93.9
+ },
+ {
+  "word": "France",
+  "start": 94.0,
+  "end": 94.59
+ },
+ {
+  "word": "Russia",
+  "start": 94.73,
+  "end": 95.11
+ },
+ {
+  "word": "and",
+  "start": 95.11,
+  "end": 95.3
+ },
+ {
+  "word": "Britain",
+  "start": 95.3,
+  "end": 95.73
+ },
+ {
+  "word": "formed",
+  "start": 95.73,
+  "end": 96.08
+ },
+ {
+  "word": "the",
+  "start": 96.08,
+  "end": 96.15
+ },
+ {
+  "word": "Triple",
+  "start": 96.15,
+  "end": 96.49
+ },
+ {
+  "word": "Entente",
+  "start": 96.49,
+  "end": 97.15
+ },
+ {
+  "word": "The",
+  "start": 97.15,
+  "end": 97.32
+ },
+ {
+  "word": "idea",
+  "start": 97.32,
+  "end": 97.62
+ },
+ {
+  "word": "was",
+  "start": 97.62,
+  "end": 97.77
+ },
+ {
+  "word": "simple",
+  "start": 97.77,
+  "end": 98.25
+ },
+ {
+  "word": "nobody",
+  "start": 98.38,
+  "end": 98.76
+ },
+ {
+  "word": "would",
+  "start": 98.76,
+  "end": 98.98
+ },
+ {
+  "word": "dare",
+  "start": 98.98,
+  "end": 99.26
+ },
+ {
+  "word": "attack",
+  "start": 99.26,
+  "end": 99.65
  },
  {
   "word": "you",
-  "start": 101.88,
-  "end": 101.99
+  "start": 99.65,
+  "end": 99.88
  },
  {
-  "word": "don't",
-  "start": 101.99,
-  "end": 102.64
+  "word": "if",
+  "start": 99.88,
+  "end": 99.99
  },
  {
-  "word": "miss",
-  "start": 103.95,
-  "end": 104.13
+  "word": "you",
+  "start": 99.99,
+  "end": 100.09
+ },
+ {
+  "word": "had",
+  "start": 100.09,
+  "end": 100.26
+ },
+ {
+  "word": "strong",
+  "start": 100.26,
+  "end": 100.67
+ },
+ {
+  "word": "friends",
+  "start": 100.67,
+  "end": 101.21
+ },
+ {
+  "word": "But",
+  "start": 101.35,
+  "end": 101.46
  },
  {
   "word": "it",
-  "start": 104.13,
-  "end": 104.46
+  "start": 101.46,
+  "end": 101.55
+ },
+ {
+  "word": "also",
+  "start": 101.55,
+  "end": 101.87
+ },
+ {
+  "word": "meant",
+  "start": 101.87,
+  "end": 102.11
+ },
+ {
+  "word": "something",
+  "start": 102.11,
+  "end": 102.51
+ },
+ {
+  "word": "terrifying",
+  "start": 102.51,
+  "end": 103.35
+ },
+ {
+  "word": "If",
+  "start": 103.46,
+  "end": 103.6
+ },
+ {
+  "word": "one",
+  "start": 103.6,
+  "end": 103.87
+ },
+ {
+  "word": "country",
+  "start": 103.87,
+  "end": 104.21
+ },
+ {
+  "word": "went",
+  "start": 104.21,
+  "end": 104.42
+ },
+ {
+  "word": "to",
+  "start": 104.42,
+  "end": 104.5
+ },
+ {
+  "word": "war",
+  "start": 104.5,
+  "end": 105.03
+ },
+ {
+  "word": "its",
+  "start": 105.12,
+  "end": 105.29
+ },
+ {
+  "word": "friends",
+  "start": 105.29,
+  "end": 105.71
+ },
+ {
+  "word": "would",
+  "start": 105.71,
+  "end": 105.82
+ },
+ {
+  "word": "follow",
+  "start": 105.82,
+  "end": 106.37
+ },
+ {
+  "word": "One",
+  "start": 106.48,
+  "end": 106.73
+ },
+ {
+  "word": "spark",
+  "start": 106.73,
+  "end": 107.42
+ },
+ {
+  "word": "and",
+  "start": 107.42,
+  "end": 107.53
+ },
+ {
+  "word": "the",
+  "start": 107.53,
+  "end": 107.59
+ },
+ {
+  "word": "whole",
+  "start": 107.59,
+  "end": 107.95
+ },
+ {
+  "word": "continent",
+  "start": 107.95,
+  "end": 108.54
+ },
+ {
+  "word": "would",
+  "start": 108.54,
+  "end": 108.69
+ },
+ {
+  "word": "explode",
+  "start": 108.69,
+  "end": 109.38
+ },
+ {
+  "word": "And",
+  "start": 109.51,
+  "end": 109.72
+ },
+ {
+  "word": "every",
+  "start": 109.72,
+  "end": 110.11
+ },
+ {
+  "word": "army",
+  "start": 110.11,
+  "end": 110.51
+ },
+ {
+  "word": "had",
+  "start": 110.51,
+  "end": 110.66
+ },
+ {
+  "word": "a",
+  "start": 110.66,
+  "end": 110.7
+ },
+ {
+  "word": "plan",
+  "start": 110.7,
+  "end": 111.09
+ },
+ {
+  "word": "ready",
+  "start": 111.09,
+  "end": 111.51
+ },
+ {
+  "word": "Germany's",
+  "start": 111.64,
+  "end": 112.18
+ },
+ {
+  "word": "was",
+  "start": 112.18,
+  "end": 112.32
+ },
+ {
+  "word": "called",
+  "start": 112.32,
+  "end": 112.61
+ },
+ {
+  "word": "the",
+  "start": 112.61,
+  "end": 112.67
+ },
+ {
+  "word": "Schlieffen",
+  "start": 112.67,
+  "end": 113.19
+ },
+ {
+  "word": "Plan",
+  "start": 113.19,
+  "end": 113.59
+ },
+ {
+  "word": "if",
+  "start": 113.71,
+  "end": 113.87
+ },
+ {
+  "word": "war",
+  "start": 113.87,
+  "end": 114.08
+ },
+ {
+  "word": "came",
+  "start": 114.08,
+  "end": 114.52
+ },
+ {
+  "word": "knock",
+  "start": 114.73,
+  "end": 115.0
+ },
+ {
+  "word": "out",
+  "start": 115.0,
+  "end": 115.18
+ },
+ {
+  "word": "France",
+  "start": 115.18,
+  "end": 115.56
+ },
+ {
+  "word": "in",
+  "start": 115.56,
+  "end": 115.67
+ },
+ {
+  "word": "six",
+  "start": 115.67,
+  "end": 116.01
+ },
+ {
+  "word": "weeks",
+  "start": 116.01,
+  "end": 116.42
+ },
+ {
+  "word": "then",
+  "start": 116.54,
+  "end": 116.74
+ },
+ {
+  "word": "turn",
+  "start": 116.74,
+  "end": 116.94
+ },
+ {
+  "word": "around",
+  "start": 116.94,
+  "end": 117.33
+ },
+ {
+  "word": "and",
+  "start": 117.33,
+  "end": 117.47
+ },
+ {
+  "word": "fight",
+  "start": 117.47,
+  "end": 117.76
+ },
+ {
+  "word": "Russia",
+  "start": 117.76,
+  "end": 118.16
+ },
+ {
+  "word": "All",
+  "start": 118.32,
+  "end": 118.59
+ },
+ {
+  "word": "Europe",
+  "start": 118.59,
+  "end": 118.9
+ },
+ {
+  "word": "needed",
+  "start": 118.9,
+  "end": 119.19
+ },
+ {
+  "word": "now",
+  "start": 119.19,
+  "end": 119.65
+ },
+ {
+  "word": "was",
+  "start": 119.76,
+  "end": 119.9
+ },
+ {
+  "word": "a",
+  "start": 119.9,
+  "end": 119.94
+ },
+ {
+  "word": "spark",
+  "start": 119.94,
+  "end": 120.51
+ },
+ {
+  "word": "June",
+  "start": 120.8,
+  "end": 121.08
+ },
+ {
+  "word": "28th",
+  "start": 121.08,
+  "end": 121.77
+ },
+ {
+  "word": "1914",
+  "start": 121.77,
+  "end": 122.88
+ },
+ {
+  "word": "Sarajevo",
+  "start": 123.02,
+  "end": 123.8
+ },
+ {
+  "word": "the",
+  "start": 123.8,
+  "end": 123.88
+ },
+ {
+  "word": "capital",
+  "start": 123.88,
+  "end": 124.36
+ },
+ {
+  "word": "of",
+  "start": 124.36,
+  "end": 124.45
+ },
+ {
+  "word": "Bosnia",
+  "start": 124.45,
+  "end": 124.99
+ },
+ {
+  "word": "Archduke",
+  "start": 125.19,
+  "end": 125.63
+ },
+ {
+  "word": "Franz",
+  "start": 125.63,
+  "end": 126.04
+ },
+ {
+  "word": "Ferdinand",
+  "start": 126.04,
+  "end": 126.75
+ },
+ {
+  "word": "the",
+  "start": 126.75,
+  "end": 126.92
+ },
+ {
+  "word": "heir",
+  "start": 126.92,
+  "end": 127.11
+ },
+ {
+  "word": "to",
+  "start": 127.11,
+  "end": 127.22
+ },
+ {
+  "word": "the",
+  "start": 127.22,
+  "end": 127.36
+ },
+ {
+  "word": "Austro-Hungarian",
+  "start": 127.36,
+  "end": 128.27
+ },
+ {
+  "word": "throne",
+  "start": 128.27,
+  "end": 128.72
+ },
+ {
+  "word": "arrives",
+  "start": 128.87,
+  "end": 129.31
+ },
+ {
+  "word": "with",
+  "start": 129.31,
+  "end": 129.41
+ },
+ {
+  "word": "his",
+  "start": 129.41,
+  "end": 129.57
+ },
+ {
+  "word": "wife",
+  "start": 129.57,
+  "end": 129.82
+ },
+ {
+  "word": "Sophie",
+  "start": 129.82,
+  "end": 130.37
+ },
+ {
+  "word": "It",
+  "start": 130.49,
+  "end": 130.58
+ },
+ {
+  "word": "is",
+  "start": 130.58,
+  "end": 130.69
+ },
+ {
+  "word": "their",
+  "start": 130.69,
+  "end": 130.82
+ },
+ {
+  "word": "wedding",
+  "start": 130.82,
+  "end": 131.14
+ },
+ {
+  "word": "anniversary",
+  "start": 131.14,
+  "end": 131.75
+ },
+ {
+  "word": "But",
+  "start": 131.84,
+  "end": 132.02
+ },
+ {
+  "word": "hidden",
+  "start": 132.02,
+  "end": 132.31
+ },
+ {
+  "word": "in",
+  "start": 132.31,
+  "end": 132.41
+ },
+ {
+  "word": "the",
+  "start": 132.41,
+  "end": 132.48
+ },
+ {
+  "word": "crowd",
+  "start": 132.48,
+  "end": 133.01
+ },
+ {
+  "word": "is",
+  "start": 133.01,
+  "end": 133.13
+ },
+ {
+  "word": "a",
+  "start": 133.13,
+  "end": 133.17
+ },
+ {
+  "word": "group",
+  "start": 133.17,
+  "end": 133.49
+ },
+ {
+  "word": "of",
+  "start": 133.49,
+  "end": 133.62
+ },
+ {
+  "word": "young",
+  "start": 133.62,
+  "end": 133.89
+ },
+ {
+  "word": "men",
+  "start": 133.89,
+  "end": 134.22
+ },
+ {
+  "word": "They",
+  "start": 134.4,
+  "end": 134.56
+ },
+ {
+  "word": "want",
+  "start": 134.56,
+  "end": 134.84
+ },
+ {
+  "word": "Bosnia",
+  "start": 134.84,
+  "end": 135.32
+ },
+ {
+  "word": "free",
+  "start": 135.32,
+  "end": 135.76
+ },
+ {
+  "word": "from",
+  "start": 135.76,
+  "end": 135.96
+ },
+ {
+  "word": "Austria",
+  "start": 135.96,
+  "end": 136.49
+ },
+ {
+  "word": "and",
+  "start": 136.63,
+  "end": 136.73
+ },
+ {
+  "word": "they",
+  "start": 136.73,
+  "end": 136.82
+ },
+ {
+  "word": "are",
+  "start": 136.82,
+  "end": 136.95
+ },
+ {
+  "word": "armed",
+  "start": 136.95,
+  "end": 137.26
+ },
+ {
+  "word": "with",
+  "start": 137.26,
+  "end": 137.41
+ },
+ {
+  "word": "bombs",
+  "start": 137.41,
+  "end": 137.95
+ },
+ {
+  "word": "and",
+  "start": 137.95,
+  "end": 138.15
+ },
+ {
+  "word": "pistols",
+  "start": 138.15,
+  "end": 138.83
+ },
+ {
+  "word": "helped",
+  "start": 138.83,
+  "end": 139.1
+ },
+ {
+  "word": "by",
+  "start": 139.1,
+  "end": 139.27
+ },
+ {
+  "word": "a",
+  "start": 139.27,
+  "end": 139.3
+ },
+ {
+  "word": "secret",
+  "start": 139.3,
+  "end": 139.77
+ },
+ {
+  "word": "Serbian",
+  "start": 139.77,
+  "end": 140.22
+ },
+ {
+  "word": "society",
+  "start": 140.22,
+  "end": 140.92
+ },
+ {
+  "word": "called",
+  "start": 140.92,
+  "end": 141.19
+ },
+ {
+  "word": "the",
+  "start": 141.19,
+  "end": 141.26
+ },
+ {
+  "word": "Black",
+  "start": 141.26,
+  "end": 141.66
+ },
+ {
+  "word": "Hand",
+  "start": 141.66,
+  "end": 142.11
+ },
+ {
+  "word": "As",
+  "start": 142.19,
+  "end": 142.4
+ },
+ {
+  "word": "the",
+  "start": 142.4,
+  "end": 142.49
+ },
+ {
+  "word": "cars",
+  "start": 142.49,
+  "end": 142.86
+ },
+ {
+  "word": "drive",
+  "start": 142.86,
+  "end": 143.16
+ },
+ {
+  "word": "along",
+  "start": 143.16,
+  "end": 143.46
+ },
+ {
+  "word": "the",
+  "start": 143.46,
+  "end": 143.52
+ },
+ {
+  "word": "river",
+  "start": 143.52,
+  "end": 143.98
+ },
+ {
+  "word": "one",
+  "start": 144.16,
+  "end": 144.31
+ },
+ {
+  "word": "of",
+  "start": 144.31,
+  "end": 144.42
+ },
+ {
+  "word": "them",
+  "start": 144.42,
+  "end": 144.61
+ },
+ {
+  "word": "throws",
+  "start": 144.61,
+  "end": 144.89
+ },
+ {
+  "word": "a",
+  "start": 144.89,
+  "end": 144.93
+ },
+ {
+  "word": "bomb",
+  "start": 144.93,
+  "end": 145.45
+ },
+ {
+  "word": "It",
+  "start": 145.57,
+  "end": 145.71
+ },
+ {
+  "word": "bounces",
+  "start": 145.71,
+  "end": 146.14
+ },
+ {
+  "word": "off",
+  "start": 146.14,
+  "end": 146.39
+ },
+ {
+  "word": "the",
+  "start": 146.39,
+  "end": 146.53
+ },
+ {
+  "word": "Archduke's",
+  "start": 146.53,
+  "end": 147.03
+ },
+ {
+  "word": "car",
+  "start": 147.03,
+  "end": 147.46
+ },
+ {
+  "word": "and",
+  "start": 147.46,
+  "end": 147.56
+ },
+ {
+  "word": "explodes",
+  "start": 147.56,
+  "end": 148.24
+ },
+ {
+  "word": "under",
+  "start": 148.24,
+  "end": 148.4
+ },
+ {
+  "word": "the",
+  "start": 148.4,
+  "end": 148.49
+ },
+ {
+  "word": "next",
+  "start": 148.49,
+  "end": 148.78
+ },
+ {
+  "word": "one",
+  "start": 148.78,
+  "end": 149.03
+ },
+ {
+  "word": "wounding",
+  "start": 149.19,
+  "end": 149.56
+ },
+ {
+  "word": "several",
+  "start": 149.56,
+  "end": 150.0
+ },
+ {
+  "word": "officers",
+  "start": 150.0,
+  "end": 150.67
+ },
+ {
+  "word": "The",
+  "start": 150.77,
+  "end": 150.91
+ },
+ {
+  "word": "plan",
+  "start": 150.91,
+  "end": 151.33
+ },
+ {
+  "word": "has",
+  "start": 151.33,
+  "end": 151.57
+ },
+ {
+  "word": "failed",
+  "start": 151.57,
+  "end": 152.07
+ },
+ {
+  "word": "The",
+  "start": 152.19,
+  "end": 152.27
+ },
+ {
+  "word": "young",
+  "start": 152.27,
+  "end": 152.5
+ },
+ {
+  "word": "men",
+  "start": 152.5,
+  "end": 152.73
+ },
+ {
+  "word": "scatter",
+  "start": 152.73,
+  "end": 153.34
+ },
+ {
+  "word": "One",
+  "start": 153.45,
+  "end": 153.62
+ },
+ {
+  "word": "of",
+  "start": 153.62,
+  "end": 153.73
+ },
+ {
+  "word": "them",
+  "start": 153.73,
+  "end": 154.13
+ },
+ {
+  "word": "nineteen-year-old",
+  "start": 154.13,
+  "end": 154.86
+ },
+ {
+  "word": "Gavrilo",
+  "start": 154.86,
+  "end": 155.38
+ },
+ {
+  "word": "Princip",
+  "start": 155.38,
+  "end": 155.93
+ },
+ {
+  "word": "walks",
+  "start": 156.08,
+  "end": 156.42
+ },
+ {
+  "word": "away",
+  "start": 156.42,
+  "end": 156.81
+ },
+ {
+  "word": "thinking",
+  "start": 156.92,
+  "end": 157.29
+ },
+ {
+  "word": "it",
+  "start": 157.29,
+  "end": 157.38
+ },
+ {
+  "word": "is",
+  "start": 157.38,
+  "end": 157.52
+ },
+ {
+  "word": "all",
+  "start": 157.52,
+  "end": 157.85
+ },
+ {
+  "word": "over",
+  "start": 157.85,
+  "end": 158.22
+ },
+ {
+  "word": "The",
+  "start": 158.34,
+  "end": 158.47
+ },
+ {
+  "word": "Archduke",
+  "start": 158.47,
+  "end": 158.99
+ },
+ {
+  "word": "is",
+  "start": 158.99,
+  "end": 159.23
+ },
+ {
+  "word": "furious",
+  "start": 159.23,
+  "end": 160.05
+ },
+ {
+  "word": "but",
+  "start": 160.18,
+  "end": 160.27
+ },
+ {
+  "word": "he",
+  "start": 160.27,
+  "end": 160.35
+ },
+ {
+  "word": "carries",
+  "start": 160.35,
+  "end": 160.76
+ },
+ {
+  "word": "on",
+  "start": 160.76,
+  "end": 160.97
+ },
+ {
+  "word": "to",
+  "start": 160.97,
+  "end": 161.08
+ },
+ {
+  "word": "the",
+  "start": 161.08,
+  "end": 161.16
+ },
+ {
+  "word": "town",
+  "start": 161.16,
+  "end": 161.45
+ },
+ {
+  "word": "hall",
+  "start": 161.45,
+  "end": 161.86
+ },
+ {
+  "word": "Then",
+  "start": 161.99,
+  "end": 162.31
+ },
+ {
+  "word": "he",
+  "start": 162.31,
+  "end": 162.44
+ },
+ {
+  "word": "decides",
+  "start": 162.44,
+  "end": 162.87
+ },
+ {
+  "word": "to",
+  "start": 162.87,
+  "end": 162.97
+ },
+ {
+  "word": "visit",
+  "start": 162.97,
+  "end": 163.26
+ },
+ {
+  "word": "the",
+  "start": 163.26,
+  "end": 163.34
+ },
+ {
+  "word": "wounded",
+  "start": 163.34,
+  "end": 163.71
+ },
+ {
+  "word": "officers",
+  "start": 163.71,
+  "end": 164.23
+ },
+ {
+  "word": "in",
+  "start": 164.23,
+  "end": 164.32
+ },
+ {
+  "word": "hospital",
+  "start": 164.32,
+  "end": 164.91
+ },
+ {
+  "word": "And",
+  "start": 164.98,
+  "end": 165.24
+ },
+ {
+  "word": "this",
+  "start": 165.24,
+  "end": 165.7
+ },
+ {
+  "word": "is",
+  "start": 165.7,
+  "end": 165.87
+ },
+ {
+  "word": "where",
+  "start": 165.87,
+  "end": 166.03
+ },
+ {
+  "word": "history",
+  "start": 166.03,
+  "end": 166.5
+ },
+ {
+  "word": "takes",
+  "start": 166.5,
+  "end": 166.8
+ },
+ {
+  "word": "a",
+  "start": 166.8,
+  "end": 166.84
+ },
+ {
+  "word": "wrong",
+  "start": 166.84,
+  "end": 167.29
+ },
+ {
+  "word": "turn",
+  "start": 167.29,
+  "end": 167.68
+ },
+ {
+  "word": "Literally",
+  "start": 167.88,
+  "end": 168.42
+ },
+ {
+  "word": "Nobody",
+  "start": 168.58,
+  "end": 168.96
+ },
+ {
+  "word": "tells",
+  "start": 168.96,
+  "end": 169.28
+ },
+ {
+  "word": "the",
+  "start": 169.28,
+  "end": 169.36
+ },
+ {
+  "word": "driver",
+  "start": 169.36,
+  "end": 169.82
+ },
+ {
+  "word": "about",
+  "start": 169.82,
+  "end": 170.05
+ },
+ {
+  "word": "the",
+  "start": 170.05,
+  "end": 170.11
+ },
+ {
+  "word": "new",
+  "start": 170.11,
+  "end": 170.32
+ },
+ {
+  "word": "route",
+  "start": 170.32,
+  "end": 170.78
+ },
+ {
+  "word": "He",
+  "start": 170.78,
+  "end": 170.88
+ },
+ {
+  "word": "turns",
+  "start": 170.88,
+  "end": 171.27
+ },
+ {
+  "word": "into",
+  "start": 171.27,
+  "end": 171.43
+ },
+ {
+  "word": "the",
+  "start": 171.43,
+  "end": 171.52
+ },
+ {
+  "word": "wrong",
+  "start": 171.52,
+  "end": 171.91
+ },
+ {
+  "word": "street",
+  "start": 171.91,
+  "end": 172.52
+ },
+ {
+  "word": "Someone",
+  "start": 172.52,
+  "end": 172.84
+ },
+ {
+  "word": "shouts",
+  "start": 172.84,
+  "end": 173.4
+ },
+ {
+  "word": "The",
+  "start": 173.53,
+  "end": 173.6
+ },
+ {
+  "word": "driver",
+  "start": 173.6,
+  "end": 173.92
+ },
+ {
+  "word": "stops",
+  "start": 173.92,
+  "end": 174.53
+ },
+ {
+  "word": "and",
+  "start": 174.71,
+  "end": 174.84
+ },
+ {
+  "word": "tries",
+  "start": 174.84,
+  "end": 175.23
+ },
+ {
+  "word": "to",
+  "start": 175.23,
+  "end": 175.32
+ },
+ {
+  "word": "reverse",
+  "start": 175.32,
+  "end": 176.02
+ },
+ {
+  "word": "Right",
+  "start": 176.18,
+  "end": 176.53
+ },
+ {
+  "word": "in",
+  "start": 176.53,
+  "end": 176.67
+ },
+ {
+  "word": "front",
+  "start": 176.67,
+  "end": 177.06
+ },
+ {
+  "word": "of",
+  "start": 177.06,
+  "end": 177.17
+ },
+ {
+  "word": "Gavrilo",
+  "start": 177.17,
+  "end": 177.72
+ },
+ {
+  "word": "Princip",
+  "start": 177.72,
+  "end": 178.39
+ },
+ {
+  "word": "Princip",
+  "start": 178.39,
+  "end": 178.78
+ },
+ {
+  "word": "steps",
+  "start": 178.78,
+  "end": 179.14
+ },
+ {
+  "word": "forward",
+  "start": 179.14,
+  "end": 179.61
+ },
+ {
+  "word": "and",
+  "start": 179.75,
+  "end": 179.85
+ },
+ {
+  "word": "fires",
+  "start": 179.85,
+  "end": 180.29
+ },
+ {
+  "word": "two",
+  "start": 180.29,
+  "end": 180.55
+ },
+ {
+  "word": "shots",
+  "start": 180.55,
+  "end": 181.11
+ },
+ {
+  "word": "Within",
+  "start": 181.25,
+  "end": 181.52
+ },
+ {
+  "word": "minutes",
+  "start": 181.52,
+  "end": 182.15
+ },
+ {
+  "word": "Franz",
+  "start": 182.15,
+  "end": 182.55
+ },
+ {
+  "word": "Ferdinand",
+  "start": 182.55,
+  "end": 183.1
+ },
+ {
+  "word": "and",
+  "start": 183.1,
+  "end": 183.24
+ },
+ {
+  "word": "Sophie",
+  "start": 183.24,
+  "end": 183.8
+ },
+ {
+  "word": "are",
+  "start": 183.93,
+  "end": 184.02
+ },
+ {
+  "word": "dead",
+  "start": 184.02,
+  "end": 184.46
+ },
+ {
+  "word": "Austria-Hungary",
+  "start": 184.59,
+  "end": 185.47
+ },
+ {
+  "word": "blamed",
+  "start": 185.47,
+  "end": 185.84
+ },
+ {
+  "word": "Serbia",
+  "start": 185.84,
+  "end": 186.41
+ },
+ {
+  "word": "And",
+  "start": 186.52,
+  "end": 186.62
+ },
+ {
+  "word": "it",
+  "start": 186.62,
+  "end": 186.69
+ },
+ {
+  "word": "saw",
+  "start": 186.69,
+  "end": 186.91
+ },
+ {
+  "word": "a",
+  "start": 186.91,
+  "end": 186.97
+ },
+ {
+  "word": "chance",
+  "start": 186.97,
+  "end": 187.31
+ },
+ {
+  "word": "to",
+  "start": 187.31,
+  "end": 187.4
+ },
+ {
+  "word": "crush",
+  "start": 187.4,
+  "end": 187.85
+ },
+ {
+  "word": "its",
+  "start": 187.85,
+  "end": 188.01
+ },
+ {
+  "word": "troublesome",
+  "start": 188.01,
+  "end": 188.54
+ },
+ {
+  "word": "neighbour",
+  "start": 188.54,
+  "end": 188.87
+ },
+ {
+  "word": "once",
+  "start": 188.87,
+  "end": 189.25
+ },
+ {
+  "word": "and",
+  "start": 189.25,
+  "end": 189.41
+ },
+ {
+  "word": "for",
+  "start": 189.41,
+  "end": 189.63
+ },
+ {
+  "word": "all",
+  "start": 189.63,
+  "end": 189.95
+ },
+ {
+  "word": "But",
+  "start": 189.95,
+  "end": 190.12
+ },
+ {
+  "word": "first",
+  "start": 190.12,
+  "end": 190.78
+ },
+ {
+  "word": "it",
+  "start": 190.78,
+  "end": 190.89
+ },
+ {
+  "word": "asked",
+  "start": 190.89,
+  "end": 191.19
+ },
+ {
+  "word": "Germany",
+  "start": 191.19,
+  "end": 191.72
+ },
+ {
+  "word": "if",
+  "start": 191.84,
+  "end": 191.99
+ },
+ {
+  "word": "Russia",
+  "start": 191.99,
+  "end": 192.3
+ },
+ {
+  "word": "steps",
+  "start": 192.3,
+  "end": 192.68
+ },
+ {
+  "word": "in",
+  "start": 192.68,
+  "end": 193.03
+ },
+ {
+  "word": "will",
+  "start": 193.12,
+  "end": 193.22
+ },
+ {
+  "word": "you",
+  "start": 193.22,
+  "end": 193.36
+ },
+ {
+  "word": "back",
+  "start": 193.36,
+  "end": 193.63
+ },
+ {
+  "word": "us",
+  "start": 193.63,
+  "end": 193.93
+ },
+ {
+  "word": "The",
+  "start": 193.93,
+  "end": 194.14
+ },
+ {
+  "word": "Kaiser",
+  "start": 194.14,
+  "end": 194.64
+ },
+ {
+  "word": "said",
+  "start": 194.64,
+  "end": 194.91
+ },
+ {
+  "word": "yes",
+  "start": 194.91,
+  "end": 195.45
+ },
+ {
+  "word": "Whatever",
+  "start": 195.59,
+  "end": 195.95
+ },
+ {
+  "word": "happened",
+  "start": 195.95,
+  "end": 196.57
+ },
+ {
+  "word": "Germany",
+  "start": 196.57,
+  "end": 197.0
+ },
+ {
+  "word": "would",
+  "start": 197.0,
+  "end": 197.16
+ },
+ {
+  "word": "stand",
+  "start": 197.16,
+  "end": 197.6
+ },
+ {
+  "word": "behind",
+  "start": 197.6,
+  "end": 197.97
+ },
+ {
+  "word": "Austria",
+  "start": 197.97,
+  "end": 198.5
+ },
+ {
+  "word": "Historians",
+  "start": 198.67,
+  "end": 199.23
+ },
+ {
+  "word": "call",
+  "start": 199.23,
+  "end": 199.5
+ },
+ {
+  "word": "it",
+  "start": 199.5,
+  "end": 199.61
+ },
+ {
+  "word": "the",
+  "start": 199.61,
+  "end": 199.78
+ },
+ {
+  "word": "blank",
+  "start": 199.78,
+  "end": 200.17
+ },
+ {
+  "word": "cheque",
+  "start": 200.17,
+  "end": 200.7
+ },
+ {
+  "word": "On",
+  "start": 200.77,
+  "end": 200.94
+ },
+ {
+  "word": "July",
+  "start": 200.94,
+  "end": 201.26
+ },
+ {
+  "word": "23rd",
+  "start": 201.26,
+  "end": 201.99
+ },
+ {
+  "word": "Austria",
+  "start": 202.15,
+  "end": 202.59
+ },
+ {
+  "word": "sent",
+  "start": 202.59,
+  "end": 202.85
+ },
+ {
+  "word": "Serbia",
+  "start": 202.85,
+  "end": 203.34
+ },
+ {
+  "word": "an",
+  "start": 203.34,
+  "end": 203.45
+ },
+ {
+  "word": "ultimatum",
+  "start": 203.45,
+  "end": 204.17
+ },
+ {
+  "word": "a",
+  "start": 204.3,
+  "end": 204.34
+ },
+ {
+  "word": "list",
+  "start": 204.34,
+  "end": 204.65
+ },
+ {
+  "word": "of",
+  "start": 204.65,
+  "end": 204.72
+ },
+ {
+  "word": "demands",
+  "start": 204.72,
+  "end": 205.15
+ },
+ {
+  "word": "so",
+  "start": 205.15,
+  "end": 205.51
+ },
+ {
+  "word": "harsh",
+  "start": 205.51,
+  "end": 205.99
+ },
+ {
+  "word": "it",
+  "start": 205.99,
+  "end": 206.08
+ },
+ {
+  "word": "was",
+  "start": 206.08,
+  "end": 206.24
+ },
+ {
+  "word": "designed",
+  "start": 206.24,
+  "end": 206.79
+ },
+ {
+  "word": "to",
+  "start": 206.79,
+  "end": 206.86
+ },
+ {
+  "word": "be",
+  "start": 206.86,
+  "end": 207.0
+ },
+ {
+  "word": "refused",
+  "start": 207.0,
+  "end": 207.64
+ },
+ {
+  "word": "Serbia",
+  "start": 207.79,
+  "end": 208.27
+ },
+ {
+  "word": "had",
+  "start": 208.27,
+  "end": 208.49
+ },
+ {
+  "word": "forty-eight",
+  "start": 208.49,
+  "end": 209.19
+ },
+ {
+  "word": "hours",
+  "start": 209.19,
+  "end": 209.7
+ },
+ {
+  "word": "Serbia",
+  "start": 209.84,
+  "end": 210.33
+ },
+ {
+  "word": "accepted",
+  "start": 210.33,
+  "end": 210.8
+ },
+ {
+  "word": "almost",
+  "start": 210.8,
+  "end": 211.32
+ },
+ {
+  "word": "everything",
+  "start": 211.32,
+  "end": 211.96
+ },
+ {
+  "word": "Almost",
+  "start": 212.12,
+  "end": 212.76
+ },
+ {
+  "word": "It",
+  "start": 212.83,
+  "end": 212.96
+ },
+ {
+  "word": "was",
+  "start": 212.96,
+  "end": 213.13
+ },
+ {
+  "word": "not",
+  "start": 213.13,
+  "end": 213.41
+ },
+ {
+  "word": "enough",
+  "start": 213.41,
+  "end": 213.86
+ },
+ {
+  "word": "On",
+  "start": 214.01,
+  "end": 214.12
+ },
+ {
+  "word": "July",
+  "start": 214.12,
+  "end": 214.44
+ },
+ {
+  "word": "28th",
+  "start": 214.44,
+  "end": 215.22
+ },
+ {
+  "word": "exactly",
+  "start": 215.22,
+  "end": 215.72
+ },
+ {
+  "word": "one",
+  "start": 215.72,
+  "end": 216.08
+ },
+ {
+  "word": "month",
+  "start": 216.08,
+  "end": 216.42
+ },
+ {
+  "word": "after",
+  "start": 216.42,
+  "end": 216.65
+ },
+ {
+  "word": "the",
+  "start": 216.65,
+  "end": 216.74
+ },
+ {
+  "word": "shooting",
+  "start": 216.74,
+  "end": 217.21
+ },
+ {
+  "word": "Austria-Hungary",
+  "start": 217.32,
+  "end": 218.18
+ },
+ {
+  "word": "declared",
+  "start": 218.18,
+  "end": 218.64
+ },
+ {
+  "word": "war",
+  "start": 218.64,
+  "end": 219.11
+ },
+ {
+  "word": "on",
+  "start": 219.11,
+  "end": 219.27
+ },
+ {
+  "word": "Serbia",
+  "start": 219.27,
+  "end": 219.85
+ },
+ {
+  "word": "And",
+  "start": 219.96,
+  "end": 220.11
+ },
+ {
+  "word": "now",
+  "start": 220.11,
+  "end": 220.57
+ },
+ {
+  "word": "the",
+  "start": 220.57,
+  "end": 220.71
+ },
+ {
+  "word": "alliances",
+  "start": 220.71,
+  "end": 221.33
+ },
+ {
+  "word": "began",
+  "start": 221.33,
+  "end": 221.72
+ },
+ {
+  "word": "to",
+  "start": 221.72,
+  "end": 221.82
+ },
+ {
+  "word": "pull",
+  "start": 221.82,
+  "end": 222.27
+ },
+ {
+  "word": "Russia",
+  "start": 222.4,
+  "end": 222.76
+ },
+ {
+  "word": "started",
+  "start": 222.76,
+  "end": 223.09
+ },
+ {
+  "word": "to",
+  "start": 223.09,
+  "end": 223.17
+ },
+ {
+  "word": "mobilise",
+  "start": 223.17,
+  "end": 223.79
+ },
+ {
+  "word": "its",
+  "start": 223.79,
+  "end": 223.94
+ },
+ {
+  "word": "huge",
+  "start": 223.94,
+  "end": 224.38
+ },
+ {
+  "word": "army",
+  "start": 224.38,
+  "end": 224.71
+ },
+ {
+  "word": "to",
+  "start": 224.71,
+  "end": 224.82
+ },
+ {
+  "word": "protect",
+  "start": 224.82,
+  "end": 225.19
+ },
+ {
+  "word": "Serbia",
+  "start": 225.19,
+  "end": 225.68
+ },
+ {
+  "word": "Germany",
+  "start": 225.81,
+  "end": 226.3
+ },
+ {
+  "word": "demanded",
+  "start": 226.3,
+  "end": 226.88
+ },
+ {
+  "word": "that",
+  "start": 226.88,
+  "end": 226.97
+ },
+ {
+  "word": "Russia",
+  "start": 226.97,
+  "end": 227.28
+ },
+ {
+  "word": "stop",
+  "start": 227.28,
+  "end": 227.96
+ },
+ {
+  "word": "Russia",
+  "start": 227.96,
+  "end": 228.35
+ },
+ {
+  "word": "refused",
+  "start": 228.35,
+  "end": 229.09
+ },
+ {
+  "word": "The",
+  "start": 229.21,
+  "end": 229.29
+ },
+ {
+  "word": "cousins",
+  "start": 229.29,
+  "end": 229.77
+ },
+ {
+  "word": "sent",
+  "start": 229.77,
+  "end": 230.04
+ },
+ {
+  "word": "desperate",
+  "start": 230.04,
+  "end": 230.52
+ },
+ {
+  "word": "telegrams",
+  "start": 230.52,
+  "end": 231.22
+ },
+ {
+  "word": "Willy",
+  "start": 231.44,
+  "end": 231.69
+ },
+ {
+  "word": "begged",
+  "start": 231.69,
+  "end": 232.12
+ },
+ {
+  "word": "Nicky",
+  "start": 232.12,
+  "end": 232.45
+ },
+ {
+  "word": "to",
+  "start": 232.45,
+  "end": 232.52
+ },
+ {
+  "word": "stop",
+  "start": 232.52,
+  "end": 233.1
+ },
+ {
+  "word": "Nicky",
+  "start": 233.1,
+  "end": 233.46
+ },
+ {
+  "word": "begged",
+  "start": 233.46,
+  "end": 233.84
+ },
+ {
+  "word": "Willy",
+  "start": 233.84,
+  "end": 234.13
+ },
+ {
+  "word": "to",
+  "start": 234.13,
+  "end": 234.23
+ },
+ {
+  "word": "hold",
+  "start": 234.23,
+  "end": 234.56
+ },
+ {
+  "word": "Austria",
+  "start": 234.56,
+  "end": 234.97
+ },
+ {
+  "word": "back",
+  "start": 234.97,
+  "end": 235.54
+ },
+ {
+  "word": "But",
+  "start": 235.54,
+  "end": 235.66
+ },
+ {
+  "word": "the",
+  "start": 235.66,
+  "end": 235.74
+ },
+ {
+  "word": "generals",
+  "start": 235.74,
+  "end": 236.27
+ },
+ {
+  "word": "had",
+  "start": 236.27,
+  "end": 236.52
+ },
+ {
+  "word": "their",
+  "start": 236.52,
+  "end": 236.65
+ },
+ {
+  "word": "plans",
+  "start": 236.65,
+  "end": 237.25
+ },
+ {
+  "word": "and",
+  "start": 237.38,
+  "end": 237.48
+ },
+ {
+  "word": "the",
+  "start": 237.48,
+  "end": 237.54
+ },
+ {
+  "word": "trains",
+  "start": 237.54,
+  "end": 238.03
+ },
+ {
+  "word": "were",
+  "start": 238.03,
+  "end": 238.2
+ },
+ {
+  "word": "already",
+  "start": 238.2,
+  "end": 238.62
+ },
+ {
+  "word": "moving",
+  "start": 238.62,
+  "end": 239.09
+ },
+ {
+  "word": "On",
+  "start": 239.16,
+  "end": 239.33
+ },
+ {
+  "word": "August",
+  "start": 239.33,
+  "end": 239.72
+ },
+ {
+  "word": "1st",
+  "start": 239.72,
+  "end": 240.33
+ },
+ {
+  "word": "Germany",
+  "start": 240.33,
+  "end": 240.77
+ },
+ {
+  "word": "declared",
+  "start": 240.77,
+  "end": 241.2
+ },
+ {
+  "word": "war",
+  "start": 241.2,
+  "end": 241.57
+ },
+ {
+  "word": "on",
+  "start": 241.57,
+  "end": 241.75
+ },
+ {
+  "word": "Russia",
+  "start": 241.75,
+  "end": 242.22
+ },
+ {
+  "word": "On",
+  "start": 242.32,
+  "end": 242.43
+ },
+ {
+  "word": "August",
+  "start": 242.43,
+  "end": 242.81
+ },
+ {
+  "word": "3rd",
+  "start": 242.81,
+  "end": 243.26
+ },
+ {
+  "word": "Germany",
+  "start": 243.41,
+  "end": 243.81
+ },
+ {
+  "word": "declared",
+  "start": 243.81,
+  "end": 244.2
+ },
+ {
+  "word": "war",
+  "start": 244.2,
+  "end": 244.56
+ },
+ {
+  "word": "on",
+  "start": 244.56,
+  "end": 244.71
+ },
+ {
+  "word": "France",
+  "start": 244.71,
+  "end": 245.31
+ },
+ {
+  "word": "And",
+  "start": 245.45,
+  "end": 245.57
+ },
+ {
+  "word": "to",
+  "start": 245.57,
+  "end": 245.64
+ },
+ {
+  "word": "reach",
+  "start": 245.64,
+  "end": 245.96
+ },
+ {
+  "word": "France",
+  "start": 245.96,
+  "end": 246.26
+ },
+ {
+  "word": "quickly",
+  "start": 246.26,
+  "end": 246.82
+ },
+ {
+  "word": "the",
+  "start": 246.82,
+  "end": 246.95
+ },
+ {
+  "word": "Schlieffen",
+  "start": 246.95,
+  "end": 247.46
+ },
+ {
+  "word": "Plan",
+  "start": 247.46,
+  "end": 247.8
+ },
+ {
+  "word": "sent",
+  "start": 247.8,
+  "end": 248.05
+ },
+ {
+  "word": "the",
+  "start": 248.05,
+  "end": 248.13
+ },
+ {
+  "word": "German",
+  "start": 248.13,
+  "end": 248.46
+ },
+ {
+  "word": "army",
+  "start": 248.46,
+  "end": 248.79
+ },
+ {
+  "word": "through",
+  "start": 248.79,
+  "end": 249.0
+ },
+ {
+  "word": "a",
+  "start": 249.0,
+  "end": 249.03
+ },
+ {
+  "word": "small",
+  "start": 249.03,
+  "end": 249.55
+ },
+ {
+  "word": "neutral",
+  "start": 249.55,
+  "end": 249.93
+ },
+ {
+  "word": "country",
+  "start": 249.93,
+  "end": 250.47
+ },
+ {
+  "word": "Belgium",
+  "start": 250.58,
+  "end": 251.08
+ },
+ {
+  "word": "Britain",
+  "start": 251.23,
+  "end": 251.61
+ },
+ {
+  "word": "had",
+  "start": 251.61,
+  "end": 251.75
+ },
+ {
+  "word": "promised",
+  "start": 251.75,
+  "end": 252.24
+ },
+ {
+  "word": "to",
+  "start": 252.24,
+  "end": 252.31
+ },
+ {
+  "word": "protect",
+  "start": 252.31,
+  "end": 252.74
+ },
+ {
+  "word": "Belgium",
+  "start": 252.74,
+  "end": 253.13
+ },
+ {
+  "word": "in",
+  "start": 253.13,
+  "end": 253.22
+ },
+ {
+  "word": "a",
+  "start": 253.22,
+  "end": 253.27
+ },
+ {
+  "word": "treaty",
+  "start": 253.27,
+  "end": 253.67
+ },
+ {
+  "word": "signed",
+  "start": 253.67,
+  "end": 253.98
+ },
+ {
+  "word": "seventy-five",
+  "start": 253.98,
+  "end": 254.71
+ },
+ {
+  "word": "years",
+  "start": 254.71,
+  "end": 255.01
+ },
+ {
+  "word": "earlier",
+  "start": 255.01,
+  "end": 255.52
+ },
+ {
+  "word": "The",
+  "start": 255.62,
+  "end": 255.68
+ },
+ {
+  "word": "Germans",
+  "start": 255.68,
+  "end": 256.15
+ },
+ {
+  "word": "called",
+  "start": 256.15,
+  "end": 256.43
+ },
+ {
+  "word": "it",
+  "start": 256.43,
+  "end": 256.65
+ },
+ {
+  "word": "a",
+  "start": 256.65,
+  "end": 256.69
+ },
+ {
+  "word": "scrap",
+  "start": 256.69,
+  "end": 257.14
+ },
+ {
+  "word": "of",
+  "start": 257.14,
+  "end": 257.26
+ },
+ {
+  "word": "paper",
+  "start": 257.26,
+  "end": 257.76
+ },
+ {
+  "word": "On",
+  "start": 257.88,
+  "end": 257.99
+ },
+ {
+  "word": "August",
+  "start": 257.99,
+  "end": 258.35
+ },
+ {
+  "word": "4th",
+  "start": 258.35,
+  "end": 258.88
+ },
+ {
+  "word": "Britain",
+  "start": 258.88,
+  "end": 259.36
+ },
+ {
+  "word": "declared",
+  "start": 259.36,
+  "end": 259.82
+ },
+ {
+  "word": "war",
+  "start": 259.82,
+  "end": 260.25
+ },
+ {
+  "word": "on",
+  "start": 260.25,
+  "end": 260.42
+ },
+ {
+  "word": "Germany",
+  "start": 260.42,
+  "end": 260.92
+ },
+ {
+  "word": "In",
+  "start": 260.98,
+  "end": 261.18
+ },
+ {
+  "word": "just",
+  "start": 261.18,
+  "end": 261.4
+ },
+ {
+  "word": "one",
+  "start": 261.4,
+  "end": 261.74
+ },
+ {
+  "word": "week",
+  "start": 261.74,
+  "end": 262.18
+ },
+ {
+  "word": "the",
+  "start": 262.3,
+  "end": 262.37
+ },
+ {
+  "word": "great",
+  "start": 262.37,
+  "end": 262.76
+ },
+ {
+  "word": "powers",
+  "start": 262.76,
+  "end": 263.15
+ },
+ {
+  "word": "of",
+  "start": 263.15,
+  "end": 263.25
+ },
+ {
+  "word": "Europe",
+  "start": 263.25,
+  "end": 263.63
+ },
+ {
+  "word": "were",
+  "start": 263.63,
+  "end": 263.79
+ },
+ {
+  "word": "at",
+  "start": 263.79,
+  "end": 263.85
+ },
+ {
+  "word": "war",
+  "start": 263.85,
+  "end": 264.32
+ },
+ {
+  "word": "And",
+  "start": 264.43,
+  "end": 264.56
+ },
+ {
+  "word": "with",
+  "start": 264.56,
+  "end": 264.72
+ },
+ {
+  "word": "their",
+  "start": 264.72,
+  "end": 264.88
+ },
+ {
+  "word": "empires",
+  "start": 264.88,
+  "end": 265.47
+ },
+ {
+  "word": "came",
+  "start": 265.47,
+  "end": 265.67
+ },
+ {
+  "word": "the",
+  "start": 265.67,
+  "end": 265.74
+ },
+ {
+  "word": "rest",
+  "start": 265.74,
+  "end": 266.06
+ },
+ {
+  "word": "of",
+  "start": 266.06,
+  "end": 266.15
+ },
+ {
+  "word": "the",
+  "start": 266.15,
+  "end": 266.21
+ },
+ {
+  "word": "world",
+  "start": 266.21,
+  "end": 266.73
+ },
+ {
+  "word": "India",
+  "start": 266.85,
+  "end": 267.34
+ },
+ {
+  "word": "Canada",
+  "start": 267.55,
+  "end": 268.04
+ },
+ {
+  "word": "Australia",
+  "start": 268.04,
+  "end": 268.95
+ },
+ {
+  "word": "Africa",
+  "start": 268.95,
+  "end": 269.6
+ },
+ {
+  "word": "Before",
+  "start": 269.74,
+  "end": 270.05
+ },
+ {
+  "word": "the",
+  "start": 270.05,
+  "end": 270.13
+ },
+ {
+  "word": "month",
+  "start": 270.13,
+  "end": 270.34
+ },
+ {
+  "word": "was",
+  "start": 270.34,
+  "end": 270.53
+ },
+ {
+  "word": "over",
+  "start": 270.53,
+  "end": 270.96
+ },
+ {
+  "word": "even",
+  "start": 271.06,
+  "end": 271.31
+ },
+ {
+  "word": "Japan",
+  "start": 271.31,
+  "end": 271.86
+ },
+ {
+  "word": "had",
+  "start": 271.86,
+  "end": 271.98
+ },
+ {
+  "word": "joined",
+  "start": 271.98,
+  "end": 272.43
+ },
+ {
+  "word": "In",
+  "start": 272.51,
+  "end": 272.68
+ },
+ {
+  "word": "London",
+  "start": 272.68,
+  "end": 273.29
+ },
+ {
+  "word": "the",
+  "start": 273.29,
+  "end": 273.37
+ },
+ {
+  "word": "British",
+  "start": 273.37,
+  "end": 273.7
+ },
+ {
+  "word": "foreign",
+  "start": 273.7,
+  "end": 273.98
+ },
+ {
+  "word": "secretary",
+  "start": 273.98,
+  "end": 274.57
+ },
+ {
+  "word": "looked",
+  "start": 274.57,
+  "end": 274.87
+ },
+ {
+  "word": "out",
+  "start": 274.87,
+  "end": 274.99
+ },
+ {
+  "word": "of",
+  "start": 274.99,
+  "end": 275.05
+ },
+ {
+  "word": "his",
+  "start": 275.05,
+  "end": 275.19
+ },
+ {
+  "word": "window",
+  "start": 275.19,
+  "end": 275.57
+ },
+ {
+  "word": "and",
+  "start": 275.57,
+  "end": 275.68
+ },
+ {
+  "word": "said",
+  "start": 275.68,
+  "end": 276.04
+ },
+ {
+  "word": "The",
+  "start": 276.18,
+  "end": 276.25
+ },
+ {
+  "word": "lamps",
+  "start": 276.25,
+  "end": 276.7
+ },
+ {
+  "word": "are",
+  "start": 276.7,
+  "end": 276.76
+ },
+ {
+  "word": "going",
+  "start": 276.76,
+  "end": 277.11
+ },
+ {
+  "word": "out",
+  "start": 277.11,
+  "end": 277.31
+ },
+ {
+  "word": "all",
+  "start": 277.31,
+  "end": 277.67
+ },
+ {
+  "word": "over",
+  "start": 277.67,
+  "end": 277.89
+ },
+ {
+  "word": "Europe",
+  "start": 277.89,
+  "end": 278.48
+ },
+ {
+  "word": "We",
+  "start": 278.48,
+  "end": 278.57
+ },
+ {
+  "word": "shall",
+  "start": 278.57,
+  "end": 278.76
+ },
+ {
+  "word": "not",
+  "start": 278.76,
+  "end": 279.05
+ },
+ {
+  "word": "see",
+  "start": 279.05,
+  "end": 279.25
+ },
+ {
+  "word": "them",
+  "start": 279.25,
+  "end": 279.43
+ },
+ {
+  "word": "lit",
+  "start": 279.43,
+  "end": 279.57
+ },
+ {
+  "word": "again",
+  "start": 279.57,
+  "end": 280.05
+ },
+ {
+  "word": "in",
+  "start": 280.05,
+  "end": 280.16
+ },
+ {
+  "word": "our",
+  "start": 280.16,
+  "end": 280.28
+ },
+ {
+  "word": "lifetime",
+  "start": 280.28,
+  "end": 280.99
+ },
+ {
+  "word": "But",
+  "start": 280.99,
+  "end": 281.16
+ },
+ {
+  "word": "in",
+  "start": 281.16,
+  "end": 281.26
+ },
+ {
+  "word": "the",
+  "start": 281.26,
+  "end": 281.32
+ },
+ {
+  "word": "streets",
+  "start": 281.32,
+  "end": 281.96
+ },
+ {
+  "word": "people",
+  "start": 282.09,
+  "end": 282.38
+ },
+ {
+  "word": "celebrated",
+  "start": 282.38,
+  "end": 283.19
+ },
+ {
+  "word": "In",
+  "start": 283.31,
+  "end": 283.43
+ },
+ {
+  "word": "Berlin",
+  "start": 283.43,
+  "end": 284.04
+ },
+ {
+  "word": "Paris",
+  "start": 284.16,
+  "end": 284.63
+ },
+ {
+  "word": "and",
+  "start": 284.63,
+  "end": 284.78
+ },
+ {
+  "word": "London",
+  "start": 284.78,
+  "end": 285.26
+ },
+ {
+  "word": "huge",
+  "start": 285.4,
+  "end": 285.81
+ },
+ {
+  "word": "crowds",
+  "start": 285.81,
+  "end": 286.36
+ },
+ {
+  "word": "cheered",
+  "start": 286.36,
+  "end": 286.94
+ },
+ {
+  "word": "Young",
+  "start": 286.94,
+  "end": 287.24
+ },
+ {
+  "word": "men",
+  "start": 287.24,
+  "end": 287.51
+ },
+ {
+  "word": "rushed",
+  "start": 287.51,
+  "end": 288.02
+ },
+ {
+  "word": "to",
+  "start": 288.02,
+  "end": 288.12
+ },
+ {
+  "word": "sign",
+  "start": 288.12,
+  "end": 288.47
+ },
+ {
+  "word": "up",
+  "start": 288.47,
+  "end": 288.69
+ },
+ {
+  "word": "They",
+  "start": 288.86,
+  "end": 289.0
+ },
+ {
+  "word": "thought",
+  "start": 289.0,
+  "end": 289.27
+ },
+ {
+  "word": "war",
+  "start": 289.27,
+  "end": 289.53
+ },
+ {
+  "word": "would",
+  "start": 289.53,
+  "end": 289.68
+ },
+ {
+  "word": "be",
+  "start": 289.68,
+  "end": 289.84
+ },
+ {
+  "word": "a",
+  "start": 289.84,
+  "end": 289.88
+ },
+ {
+  "word": "great",
+  "start": 289.88,
+  "end": 290.26
+ },
+ {
+  "word": "adventure",
+  "start": 290.26,
+  "end": 290.89
+ },
+ {
+  "word": "quick",
+  "start": 290.96,
+  "end": 291.46
+ },
+ {
+  "word": "and",
+  "start": 291.46,
+  "end": 291.65
+ },
+ {
+  "word": "glorious",
+  "start": 291.65,
+  "end": 292.44
  }
 ]

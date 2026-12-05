@@ -1,127 +1,157 @@
 [
  {
-  "word": "In",
+  "word": "But",
   "start": 0.0,
+  "end": 0.17
+ },
+ {
+  "word": "in",
+  "start": 0.17,
   "end": 0.27
  },
  {
-  "word": "Berlin",
+  "word": "the",
   "start": 0.27,
-  "end": 0.66
+  "end": 0.33
+ },
+ {
+  "word": "streets",
+  "start": 0.33,
+  "end": 0.97
+ },
+ {
+  "word": "people",
+  "start": 1.1,
+  "end": 1.39
+ },
+ {
+  "word": "celebrated",
+  "start": 1.39,
+  "end": 2.2
+ },
+ {
+  "word": "In",
+  "start": 2.32,
+  "end": 2.44
+ },
+ {
+  "word": "Berlin",
+  "start": 2.44,
+  "end": 3.05
  },
  {
   "word": "Paris",
-  "start": 1.22,
-  "end": 1.67
+  "start": 3.17,
+  "end": 3.64
  },
  {
   "word": "and",
-  "start": 1.67,
-  "end": 1.96
+  "start": 3.64,
+  "end": 3.79
  },
  {
   "word": "London",
-  "start": 2.7,
-  "end": 3.29
+  "start": 3.79,
+  "end": 4.27
  },
  {
   "word": "huge",
-  "start": 3.68,
-  "end": 4.15
+  "start": 4.41,
+  "end": 4.82
  },
  {
   "word": "crowds",
-  "start": 4.32,
-  "end": 4.74
+  "start": 4.82,
+  "end": 5.37
  },
  {
   "word": "cheered",
-  "start": 4.74,
-  "end": 4.93
+  "start": 5.37,
+  "end": 5.95
  },
  {
   "word": "Young",
-  "start": 4.93,
-  "end": 5.17
+  "start": 5.95,
+  "end": 6.25
  },
  {
   "word": "men",
-  "start": 5.17,
-  "end": 5.42
+  "start": 6.25,
+  "end": 6.52
  },
  {
   "word": "rushed",
-  "start": 6.09,
-  "end": 6.53
+  "start": 6.52,
+  "end": 7.03
  },
  {
   "word": "to",
-  "start": 6.53,
-  "end": 7.18
+  "start": 7.03,
+  "end": 7.13
  },
  {
   "word": "sign",
-  "start": 7.18,
-  "end": 7.68
+  "start": 7.13,
+  "end": 7.48
  },
  {
   "word": "up",
-  "start": 7.68,
-  "end": 7.75
+  "start": 7.48,
+  "end": 7.7
  },
  {
   "word": "They",
-  "start": 8.13,
-  "end": 8.29
+  "start": 7.87,
+  "end": 8.01
  },
  {
   "word": "thought",
-  "start": 8.29,
-  "end": 8.89
+  "start": 8.01,
+  "end": 8.28
  },
  {
   "word": "war",
-  "start": 9.22,
-  "end": 9.67
+  "start": 8.28,
+  "end": 8.54
  },
  {
   "word": "would",
-  "start": 9.67,
-  "end": 9.83
+  "start": 8.54,
+  "end": 8.69
  },
  {
   "word": "be",
-  "start": 9.83,
-  "end": 9.99
+  "start": 8.69,
+  "end": 8.85
  },
  {
   "word": "a",
-  "start": 9.99,
-  "end": 10.04
+  "start": 8.85,
+  "end": 8.89
  },
  {
   "word": "great",
-  "start": 10.04,
-  "end": 10.41
+  "start": 8.89,
+  "end": 9.27
  },
  {
   "word": "adventure",
-  "start": 10.41,
-  "end": 11.04
+  "start": 9.27,
+  "end": 9.9
  },
  {
   "word": "quick",
-  "start": 11.12,
-  "end": 11.62
+  "start": 9.97,
+  "end": 10.47
  },
  {
   "word": "and",
-  "start": 11.62,
-  "end": 11.81
+  "start": 10.47,
+  "end": 10.66
  },
  {
   "word": "glorious",
-  "start": 11.81,
-  "end": 12.6
+  "start": 10.66,
+  "end": 11.45
  }
 ]
