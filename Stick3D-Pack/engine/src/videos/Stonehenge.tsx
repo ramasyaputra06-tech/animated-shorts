@@ -74,8 +74,8 @@ const kf = (n: number, keys: [number, V3, V3, number?][], z = ZM): Key[] => { co
 const orbit = (n: number, c: V3, r: number, y: number, a0: number, a1: number, ly = 2, fov = 46, steps = 4): Key[] => { const [a, b] = span(n); return Array.from({ length: steps + 1 }, (_, i) => { const u = i / steps, ang = lerp(a0, a1, u); return { t: lerp(a, b + 0.3, u), pos: [c[0] + Math.sin(ang) * r, y, c[2] + Math.cos(ang) * r] as V3, look: [c[0], ly, c[2]] as V3, fov }; }); };
 
 /* ---------------- environment presets ---------------- */
-type Pre = "day" | "dawn" | "sunset" | "night" | "winter" | "dusk";
-const PRE: Record<Pre, { top: string; bottom: string; fog: string; sun: V3; warm: string; power: number; fill: number; disc?: { x: number; y: number; r: number; color: string }; ground: string; grass: string[] }> = {
+export type Pre = "day" | "dawn" | "sunset" | "night" | "winter" | "dusk";
+export const PRE: Record<Pre, { top: string; bottom: string; fog: string; sun: V3; warm: string; power: number; fill: number; disc?: { x: number; y: number; r: number; color: string }; ground: string; grass: string[] }> = {
   day: { top: "#4f9be8", bottom: "#e4f2ff", fog: "#dcebf6", sun: [-30, 38, 22], warm: "#fff2d8", power: 1.05, fill: 1, ground: "#6aa03e", grass: ["#7cb83e", "#94c84e", "#6aa836", "#a8d860", "#86bc46"] },
   dawn: { top: "#3a4f96", bottom: "#ffc890", fog: "#f2d2b4", sun: [30, 10, -60], warm: "#ffc890", power: 1.0, fill: 0.8, disc: { x: 0.5, y: 0.66, r: 0.06, color: "#fff0c0" }, ground: "#5f9a3c", grass: ["#7cb83e", "#94c84e", "#6aa836", "#b8d860", "#86bc46"] },
   sunset: { top: "#2a2f6a", bottom: "#ff9a50", fog: "#f0a878", sun: [-40, 9, -60], warm: "#ffb070", power: 1.15, fill: 0.6, disc: { x: 0.3, y: 0.68, r: 0.07, color: "#fff0b0" }, ground: "#5a8a38", grass: ["#7aa83a", "#98b84a", "#6a9a34", "#c8c050", "#86ac40"] },
@@ -86,7 +86,7 @@ const PRE: Record<Pre, { top: string; bottom: string; fog: string; sun: V3; warm
 const mixC = (a: string, b: string, k: number) => "#" + new THREE.Color(a).lerp(new THREE.Color(b), k).getHexString();
 const mixPre = (a: Pre, b: Pre, k: number) => { const A = PRE[a], B = PRE[b], kk = Math.round(k * 24) / 24; // quantised so the sky texture is rebuilt at most 24x per change
   return { ...A, top: mixC(A.top, B.top, kk), bottom: mixC(A.bottom, B.bottom, kk), fog: mixC(A.fog, B.fog, kk), warm: mixC(A.warm, B.warm, kk), ground: mixC(A.ground, B.ground, kk), power: lerp(A.power, B.power, k), fill: lerp(A.fill, B.fill, k), sun: [lerp(A.sun[0], B.sun[0], k), lerp(A.sun[1], B.sun[1], k), lerp(A.sun[2], B.sun[2], k)] as V3, disc: k < 0.5 ? A.disc : B.disc }; };
-const Env: React.FC<{ t: number; pre?: Pre; to?: Pre; k?: number; clouds?: number; at?: V3; spread?: number; disc?: boolean; fogFar?: number }> = ({ t, pre: pre0 = "day", to, k = 0, clouds = 8, at = [0, 0, 0], spread = 40, disc = true, fogFar = 520 }) => {
+export const Env: React.FC<{ t: number; pre?: Pre; to?: Pre; k?: number; clouds?: number; at?: V3; spread?: number; disc?: boolean; fogFar?: number }> = ({ t, pre: pre0 = "day", to, k = 0, clouds = 8, at = [0, 0, 0], spread = 40, disc = true, fogFar = 520 }) => {
   const P = to ? mixPre(pre0, to, clamp(k)) : PRE[pre0], nightK = to ? (to === "night" ? k : pre0 === "night" ? 1 - k : 0) : pre0 === "night" ? 1 : 0, pre: Pre = to && k > 0.5 ? to : pre0;
   return (<>
     <fog attach="fog" args={[P.fog, 90, lerp(fogFar, 2400, nightK)]} /><Sky top={P.top} bottom={P.bottom} z={-950} y={160} k={14} sun={disc ? P.disc : undefined} />
@@ -96,7 +96,7 @@ const Env: React.FC<{ t: number; pre?: Pre; to?: Pre; k?: number; clouds?: numbe
   </>);
 };
 // lush plain: ground + dense grass + flowers + trees/bushes/rocks around the edges + far rolling hills. avoid(x,z) keeps a clearing.
-const Plain: React.FC<{ t: number; pre?: Pre; area?: [number, number, number, number]; clear?: number; cx?: number; cz?: number; n?: number; trees?: number; hills?: boolean; seed?: number; avoid?: (x: number, z: number) => boolean; aerial?: number; path?: [number, number][]; fields?: boolean; blooms?: number }> = ({ t, pre = "day", area = [-70, 70, -90, 120], clear = 0, cx = 0, cz = 0, n = 13000, trees = 140, hills = true, seed = 3, avoid, aerial = 0, path, fields = true, blooms = 120 }) => {
+export const Plain: React.FC<{ t: number; pre?: Pre; area?: [number, number, number, number]; clear?: number; cx?: number; cz?: number; n?: number; trees?: number; hills?: boolean; seed?: number; avoid?: (x: number, z: number) => boolean; aerial?: number; path?: [number, number][]; fields?: boolean; blooms?: number }> = ({ t, pre = "day", area = [-70, 70, -90, 120], clear = 0, cx = 0, cz = 0, n = 13000, trees = 140, hills = true, seed = 3, avoid, aerial = 0, path, fields = true, blooms = 120 }) => {
   const P = PRE[pre]; const onPath = (x: number, z: number) => !!path && nearPath(path, x, z) < 1.9;
   const av = (x: number, z: number) => (clear > 0 && Math.hypot(x - cx, z - cz) < clear) || (avoid ? avoid(x, z) : false) || onPath(x, z);
   return (<>

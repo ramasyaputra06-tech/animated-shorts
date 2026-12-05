@@ -6,7 +6,7 @@ import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js";
 import { useThree } from "@react-three/fiber";
 
 export const INK = "#0b0d1a";
-const ramp = (() => { const d = new Uint8Array([90, 170, 255]); const t = new THREE.DataTexture(d, 3, 1, THREE.RedFormat); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
+export const ramp = (() => { const d = new Uint8Array([90, 170, 255]); const t = new THREE.DataTexture(d, 3, 1, THREE.RedFormat); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
 
 // Toon box with thick ink outline (fat lines, width in px)
 export const Box: React.FC<{ p: [number, number, number]; s: [number, number, number]; color: string; rot?: [number, number, number]; line?: number; opacity?: number }> = ({ p, s, color, rot = [0, 0, 0], line = 4 }) => {
