@@ -17,6 +17,7 @@ import { Piramida, PiramidaThumb, PiramidaThumb2 } from "./videos/Piramida";
 import { Stonehenge169, HENGE_DUR, HengeCast, HengeThumb } from "./videos/Stonehenge";
 import { WW1Still } from "./videos/WW1";
 import { WW1Ep1, WW1_DUR } from "./videos/WW1Ep1";
+import { WW1Thumb } from "./videos/WW1Thumb";
 import { PigWar, PigPoseTest } from "./videos/PigWar";
 import { ThumbA, PuppetBig } from "./videos/ThumbA";
 import { WalkSheet } from "./videos/WalkSheet";
@@ -54,6 +55,7 @@ export const Root: React.FC = () => <>
   <Composition id="HengeCast" component={HengeCast} width={1280} height={720} fps={30} durationInFrames={1} />
   <Composition id="HengeThumb" component={HengeThumb} width={1920} height={1080} fps={30} durationInFrames={1} />
   <Composition id="WW1Ep1" component={WW1Ep1} width={1280} height={720} fps={30} durationInFrames={Math.ceil(WW1_DUR * 30)} defaultProps={{}} />
+  <Composition id="WW1Thumb" component={WW1Thumb} width={1280} height={720} fps={30} durationInFrames={1} />
   <Composition id="WW1Still" component={WW1Still} width={1280} height={720} fps={30} durationInFrames={1} defaultProps={{ s: 1, label: true }} />
   <Composition id="Constantinople169" component={Constantinople} width={1280} height={720} fps={30} durationInFrames={1489} />
   <Composition id="PuppetMehmed" component={PuppetMehmed} width={1400} height={1536} fps={30} durationInFrames={2} />
