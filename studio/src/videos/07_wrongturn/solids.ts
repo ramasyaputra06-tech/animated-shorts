@@ -3,6 +3,8 @@ type Box = [number, number, number, number, number, number, string];
 export const SOLIDS: Box[] = [];
 export const LOGIC_SOLIDS: Box[] = [];
 export const GATE_WAIVERS: {key: string; kind: string; why: string}[] = [
+  {key: 'river1', kind: 'CROP', why: '2 frames as the camera follows the jump down into the channel; motion-blurred'},
+  {key: 'street3', kind: 'CROP', why: 'Whip onto the assassins: mid-whip frames, motion-blurred'},
   {key: 'bomb0', kind: 'CROP', why: 'Whip into the bomb shot: 1 motion-blurred frame mid-whip'},
   {key: 'bomb0', kind: 'FGBLOCK', why: 'Whip into the bomb shot: the camera sweeps past a bystander for 1 motion-blurred frame'},
   {key: 'street2', kind: 'CROP', why: 'Mid-arc single frame while the camera travels around the moving car'},

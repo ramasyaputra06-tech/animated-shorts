@@ -15,8 +15,8 @@ export const TAKES: Take[] = [
     K(R.street, ['archduke', 'sophie'], 'WS', -78, 22, 40, {push: 1.08}),   // from behind the car: the couple side by side
     K(T('street', 'Archduke'), ['archduke', 'sophie'], 'MS', -96, 20, 36, A(0.6)),
     K(T('street', 'Sarajevo'), ['archduke', 'sophie'], 'FS', -70, 20, 38, A(0.7)),
-    K(T('street', 'Along'), ['youngman', 'bomber'], 'WS', 200, 8, 38, {move: 'whip', lead: 0.15}),
-    K(T('street', 'assassins'), ['bomber', 'princip'], 'MS', 192, 4, 36, D(0.5))]},
+    K(T('street', 'Along'), ['youngman', 'bomber'], 'WS', 22, 12, 40, {move: 'whip', lead: 0.15}),
+    K(T('street', 'assassins'), ['bomber', 'princip'], 'MS', 14, 6, 36, D(0.5))]},
   {name: 'bomb', why: 'the first freezes, the second throws; the bomb bounces off the car and explodes behind it', keys: [
     K(R.bomb, 'youngman', 'MCU', 195, 16, 34, {push: 1.08}),
     K(T('bomb', 'second'), 'bomber', 'MS', -62, 14, 36, D(0.4)),   // from above the river: the car passes BEHIND him
@@ -24,7 +24,7 @@ export const TAKES: Take[] = [
     K(T('bomb', 'exploded'), ['archduke', 'sophie'], 'WS', 140, 8, 42, {move: 'pullpush', lead: 0.1, dur: 0.6})]},
   {name: 'river', why: 'poison, the jump over the wall - into ankle-deep water', keys: [
     K(R.river, 'bomber', 'MS', 195, 6, 36, {push: 1.08}),
-    K(T('river', 'jumped'), 'pos:9.2,-0.6,5.6,3.2', 'FS', 175, 22, 40, A(0.6)),
+    K(T('river', 'jumped'), 'bomber', 'FS', -15, 16, 38, A(0.6)),
     K(T('river', 'ten'), 'bomber', 'FS', -90, 12, 36, D(0.6))]},   // down in the river channel, looking along the water
   {name: 'princip', why: 'Princip alone on the corner by the deli, the plot failed', keys: [
     K(R.princip, 'princip', 'FS', 18, 5, 38, {push: 1.1}),
