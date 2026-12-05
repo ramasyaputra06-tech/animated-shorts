@@ -27,9 +27,10 @@ export function stage(f: number): Stage {
       const but = W('report', 'But'), a0 = but - 24, a1 = but + 10;
       P.push({who: 'cop', p: [5.2, 0, 2.8], noShadow: true, ...seq(lf, [[0, 'think', 'worried'], [W('report', 'like'), 'idle', 'neutral']]),
         talk: lf >= W('report', 'like') && lf <= W('report', 'guns') + 8, gaze: [5.43, 0.8, 2.19]});
-      const [gx, gz] = pathAt([[a0, -1.6, 1.9], [a1, 1.2, 1.6]], lf), [sx, sz] = pathAt([[a0 + 5, -0.9, 1.5], [a1 + 6, 2.2, 1.2]], lf);
-      P.push({who: 'grandma', p: [gx, 0, gz], ...seq(lf, [[0, 'walk', 'neutral'], [a1, 'idle', 'neutral'], [W('report', 'No'), 'shrug', 'worried']]), gaze: SEA});
-      P.push({who: 'shopper2', p: [sx, 0, sz], ...seq(lf, [[0, 'walk', 'neutral'], [a1 + 6, 'idle', 'neutral'], [W('report', 'warships') + 6, 'shrug', 'smirk']]), gaze: SEA});
+      // shopper2 leads in the front lane and stops on "But"; grandma follows in the back lane, always behind him (no crossing)
+      const [sx, sz] = pathAt([[a0, -0.9, 1.2], [but, 2.2, 1.2]], lf), [gx, gz] = pathAt([[a0 + 6, -2.4, 1.6], [a1 + 8, 1.2, 1.6]], lf);
+      P.push({who: 'grandma', p: [gx, 0, gz], ...seq(lf, [[0, 'walk', 'neutral'], [a1 + 8, 'idle', 'neutral'], [W('report', 'No'), 'shrug', 'worried']]), gaze: SEA});
+      P.push({who: 'shopper2', p: [sx, 0, sz], ...seq(lf, [[0, 'walk', 'neutral'], [but, 'idle', 'neutral'], [W('report', 'warships') + 6, 'shrug', 'smirk']]), gaze: SEA});
     }
       extra.push('lamps');
       break;
