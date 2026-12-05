@@ -263,46 +263,72 @@ const MapArrow: React.FC<{ a: LL; b: LL; y?: number; color?: string; depth?: num
 };
 
 /* ================= STILL PREVIEWS ================= */
+// trench seen from INSIDE: deep mud walls on both sides, sandbag parapet, fire-step, duckboards, ladders, machine gun,
+// dugout, shell bursts + flares over the lip. Enemy side = -z (left of frame when looking down +x).
+const MachineGun: React.FC<{ p: V3; rotY?: number }> = ({ p, rotY = 0 }) => (
+  <group position={p} rotation={[0, rotY, 0]}>
+    <Cyl p={[0, 0.35, 0]} rt={0.18} h={0.75} color="#3a3e36" rot={[0, 0, Math.PI / 2]} line={2} /><Cyl p={[0.75, 0.35, 0]} rt={0.05} h={0.8} color="#2a2a2a" rot={[0, 0, Math.PI / 2]} line={1} />
+    <Box p={[-0.45, 0.35, 0]} s={[0.2, 0.25, 0.22]} color="#3a3e36" line={2} /><Box p={[0, 0.52, 0.2]} s={[0.3, 0.12, 0.28]} color="#5a4a2a" line={1} />
+    {[[-0.3, 0.35], [-0.3, -0.35], [0.35, 0]].map(([x, z], i) => <Cyl key={i} p={[x * 0.6, 0.12, z * 0.6]} rt={0.03} h={0.42} color="#2a2a2a" line={1} rot={[z * 0.9, 0, -x * 0.9]} />)}
+  </group>
+);
+const Ladder: React.FC<{ p: V3; h: number }> = ({ p, h }) => (
+  <group position={p} rotation={[0.22, 0, 0]}>
+    {[-0.32, 0.32].map((x) => <Box key={x} p={[x, h / 2, 0]} s={[0.1, h, 0.1]} color="#7a5a32" line={1} />)}
+    {Array.from({ length: Math.floor(h / 0.45) }, (_, i) => <Box key={i} p={[0, 0.35 + i * 0.45, 0]} s={[0.64, 0.07, 0.08]} color="#8a6a3a" line={1} />)}
+  </group>
+);
 const S1Trench: React.FC<{ f: number }> = ({ f }) => {
-  const TOP = 2.3;
+  const TOP = 3.0, X0 = -20, X1 = 70, Z = 1.8;
+  const n = (a: number, b: number, step: number) => Array.from({ length: Math.round((b - a) / step) }, (_, i) => a + i * step);
   return (<>
-    <Env t={f / 30} pre="dusk" clouds={7} spread={30} />
-    <fog attach="fog" args={["#5a4250", 30, 160]} />
-    {/* trench floor + banks */}
+    <Env t={f / 30} pre="dusk" clouds={6} spread={30} />
+    <fog attach="fog" args={["#6a4048", 25, 140]} />
     <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[400, 400]} /><meshLambertMaterial color={MUD2} /></mesh>
-    <Box p={[0, TOP / 2, -1.7 - 40]} s={[200, TOP, 80]} color={MUD_TOP} line={0} />
-    <Box p={[0, TOP / 2, 1.7 + 30]} s={[200, TOP, 60]} color={MUD_TOP} line={0} />
-    {/* plank revetment on the front wall */}
-    {Array.from({ length: 30 }, (_, i) => <Box key={i} p={[-22 + i * 1.5, TOP / 2, -1.66]} s={[1.4, TOP, 0.08]} color={i % 2 ? "#6a4a2a" : "#5a3e24"} line={1} />)}
-    {Array.from({ length: 30 }, (_, i) => <Box key={"b" + i} p={[-22 + i * 1.5, TOP / 2 - 0.2, 1.66]} s={[1.4, TOP * 0.8, 0.08]} color={i % 2 ? "#5a3e24" : "#4e3620"} line={1} />)}
-    {/* fire step + duckboards */}
-    <Box p={[0, 0.25, -1.25]} s={[60, 0.5, 0.8]} color="#6a4a2a" line={1} />
-    {Array.from({ length: 70 }, (_, i) => <Box key={"d" + i} p={[-24 + i * 0.7, 0.06, 0.3]} s={[0.4, 0.08, 1.4]} color="#8a6a42" line={1} />)}
-    <Sandbags x0={-24} x1={30} z={-1.95} y={TOP} rows={3} />
-    {/* no-man's land: wire, craters, dead trees, puddles, wrecked posts */}
-    <Wire x0={-30} x1={40} z={-9} y={TOP} /><Wire x0={-26} x1={44} z={-15} y={TOP} />
-    {[[-8, -24, 3], [6, -30, 4], [20, -20, 2.5], [-20, -36, 3.5], [14, -48, 5], [-4, -58, 4], [30, -40, 3], [-30, -22, 2.4], [2, -14, 1.6]].map(([x, z, r], i) => <Crater key={i} p={[x, TOP, z]} r={r} />)}
-    {[[-14, -28, 1.2, 1], [10, -38, 1.5, 2], [26, -56, 1.8, 3], [-24, -50, 1.4, 4], [2, -70, 2.0, 5], [36, -30, 1.1, 6], [-36, -64, 2.2, 7]].map(([x, z, s, sd], i) => <DeadTree key={i} p={[x, TOP, z]} s={s} seed={sd} />)}
-    {[[-2, -40], [18, -64]].map(([x, z], i) => <Blast key={i} p={[x, TOP, z]} s={i ? 1.6 : 1.2} f={f} />)}
-    <Glow p={[-16, 26, -60]} r={6} color="rgba(220,255,200,1)" o={0.85} /><Glow p={[-16, 26, -60]} r={22} color="rgba(220,255,200,1)" o={0.25} />
-    <Glow p={[30, 20, -90]} r={4} color="rgba(255,240,200,1)" o={0.8} />
-    {/* rear bank dressing */}
-    {[[-10, 6], [4, 7], [16, 5.5]].map(([x, z], i) => <Crate key={i} p={[x, TOP + 0.45, z]} color={["#7a5a32", "#6a4a2a"][i % 2]} rotY={i * 0.4} label={i === 1 ? "AMMO" : undefined} />)}
-    <Sandbags x0={-14} x1={-8} z={2.6} y={TOP} rows={2} /><Sandbags x0={18} x1={24} z={2.8} y={TOP} rows={1} />
-    {[[-4, 5.5, 1.6], [12, 6.5, 2.2], [24, 4, 1.4], [-16, 4, 1.8]].map(([x, z, r], i) => <Crater key={"rc" + i} p={[x, TOP, z]} r={r} />)}
-    {[[1, 6.4, 0.4], [20, 7, 0.9], [-7, 6.2, 1.2]].map(([x, z, r], i) => <Box key={"pl" + i} p={[x, TOP + 0.06, z]} s={[2.4, 0.1, 0.35]} color="#6a4a2a" line={1} rot={[0, r, 0]} />)}
-    {[[-12, 8], [14, 9]].map(([x, z], i) => <DeadTree key={"rt" + i} p={[x, TOP, z]} s={1.2} seed={i + 8} />)}
-    {/* soldiers */}
+    {/* mud banks either side of the cut */}
+    <Box p={[25, TOP / 2, -Z - 40]} s={[200, TOP, 80]} color={MUD_TOP} line={0} />
+    <Box p={[25, TOP / 2, Z + 40]} s={[200, TOP, 80]} color={MUD_TOP} line={0} />
+    {/* revetments: planks + posts on the front wall, corrugated iron + wattle on the back wall */}
+    {n(X0, X1, 1.3).map((x, i) => <Box key={"fw" + i} p={[x, TOP / 2 - 0.1, -Z + 0.04]} s={[1.22, TOP - 0.2, 0.08]} color={i % 3 ? "#6a4a2a" : "#5a3e24"} line={1} />)}
+    {n(X0, X1, 2.6).map((x, i) => <Box key={"fp" + i} p={[x, TOP / 2, -Z + 0.14]} s={[0.16, TOP + 0.3, 0.16]} color="#4a3220" line={1} />)}
+    {n(X0, X1, 1.6).map((x, i) => <group key={"bw" + i}>{i % 4 === 3 ? null : <Box p={[x, TOP / 2 - 0.25, Z - 0.04]} s={[1.5, TOP - 0.5, 0.06]} color={i % 2 ? "#7a7a72" : "#6a6a64"} line={1} />}
+      {i % 4 === 3 ? null : [0.3, 0.75, 1.2, 1.65, 2.1].map((y) => <Box key={y} p={[x, y, Z - 0.09]} s={[1.5, 0.05, 0.03]} color="#56564e" line={0} />)}</group>)}
+    {/* the dugout entrance in the back wall (lantern-lit) */}
+    {[4.4 * 1.6 + X0 + 1.6 * 4].map((x) => <group key="dug"><Box p={[x, 1.1, Z - 0.02]} s={[1.4, 2.2, 0.05]} color="#140e0a" line={2} /><Box p={[x, 2.3, Z - 0.1]} s={[1.8, 0.2, 0.25]} color="#5a3e24" line={2} />
+      <Glow p={[x, 1.2, Z - 0.3]} r={1.6} color="rgba(255,190,90,1)" o={0.55} /><Box p={[x - 0.3, 1.0, Z - 0.08]} s={[0.6, 1.8, 0.04]} color="#5a4a3a" line={1} /></group>)}
+    {/* sandbag parapet (front, high) + parados (back, lower) */}
+    <Sandbags x0={X0} x1={X1} z={-Z - 0.25} y={TOP - 0.1} rows={3} />
+    <Sandbags x0={X0} x1={X1} z={Z + 0.25} y={TOP - 0.1} rows={1} />
+    {/* fire-step + duckboards + puddles */}
+    <Box p={[(X0 + X1) / 2, 0.4, -Z + 0.5]} s={[X1 - X0, 0.8, 0.9]} color="#6a4a2a" line={1} />
+    {n(X0, X1, 0.65).map((x, i) => <Box key={"d" + i} p={[x, 0.07, 0.45]} s={[0.4, 0.1, 1.3]} color={i % 5 ? "#8a6a42" : "#6a5232"} line={1} rot={[0, 0, (i % 7 === 3 ? 0.05 : 0)]} />)}
+    {[[-2, 1.2], [12, 1.4], [27, 1.1], [41, 1.5]].map(([x, w], i) => <mesh key={"pu" + i} rotation={[-Math.PI / 2, 0, 0]} position={[x, 0.13, 1.25]}><circleGeometry args={[w * 0.5, 16]} /><meshLambertMaterial color="#5a6a78" /></mesh>)}
+    {/* ladders up the front wall, machine gun on the parapet, ammo crates, rifles leaning, lantern */}
+    {[3.5, 18, 33, 49].map((x) => <Ladder key={x} p={[x, 0.8, -Z + 0.45]} h={2.8} />)}
+    <MachineGun p={[9.5, TOP + 0.45, -Z - 0.1]} rotY={Math.PI / 2 + 0.1} />
+    {[[11.6, 1.3, 0.2], [14.5, 1.3, -0.3], [25, 1.2, 0.4]].map(([x, z, r], i) => <Crate key={"ac" + i} p={[x, 0.45, z]} s={[0.9, 0.6, 0.55]} color="#6a5a32" rotY={r} label={i === 1 ? "AMMO" : undefined} />)}
+    {[[6, 0.6], [6.35, 0.55], [21, 0.5]].map(([x, a], i) => <Cyl key={"rl" + i} p={[x, 1.1, Z - 0.3]} rt={0.04} h={2.1} color="#5a3a22" line={1} rot={[a * 0.5, 0, 0.1]} />)}
+    <group position={[-1, 2.2, Z - 0.25]}><Cyl p={[0, 0, 0]} rt={0.12} h={0.3} color="#ffd27a" line={2} /><Cyl p={[0, 0.2, 0]} rt={0.05} rb={0.14} h={0.1} color="#2a2a2a" line={1} /><Glow p={[0, 0, 0]} r={1.4} color="rgba(255,200,110,1)" o={0.7} /></group>
+    {/* above the lip: wire posts, dead trees, shell bursts, star-shell flares */}
+    <Wire x0={X0} x1={X1} z={-Z - 6} y={TOP} />
+    {[[14, -14, 1.2, 1], [34, -20, 1.6, 2], [52, -12, 1.4, 3], [26, 14, 1.3, 4], [60, 18, 1.8, 5]].map(([x, z, s2, sd], i) => <DeadTree key={i} p={[x, TOP, z]} s={s2} seed={sd} />)}
+    {[[24, -24, 1.5], [46, -34, 2.2], [62, -18, 1.6]].map(([x, z, k], i) => <Blast key={i} p={[x, TOP, z]} s={k} f={f + i * 20} />)}
+    <Glow p={[30, 18, -40]} r={4} color="rgba(220,255,210,1)" o={0.9} /><Glow p={[30, 18, -40]} r={16} color="rgba(220,255,210,1)" o={0.3} />
+    <Glow p={[46, 6, -34]} r={26} color="rgba(255,120,40,1)" o={0.45} /><Glow p={[24, 5, -24]} r={14} color="rgba(255,150,60,1)" o={0.4} />
+    <Glow p={[55, 22, -20]} r={3} color="rgba(255,240,200,1)" o={0.85} />
+    {/* soldiers: on the fire-step aiming over the top, ducking, waiting on the duckboards (all different) */}
     {[
-      { x: -3.2, mood: "terrified", pose: { arms: "head", armK: 1, nerv: 0.8, sweat: 0.6, lookY: 0.4 }, y: 0.1 },
-      { x: -0.6, mood: "strain", pose: { holdR: { kind: "rifle", angle: -1.1 }, armR: [0.3, 0.62], armRK: 1, armL: [0.15, 0.58], armLK: 1, lean: -0.15 }, y: 0.5 },
-      { x: 1.9, mood: "worry", pose: { holdR: { kind: "rifle", angle: 0.15 }, armR: [0.24, 0.45], armRK: 1, lookX: -0.6, hunch: 0.4 }, y: 0.1 },
-      { x: 4.4, mood: "angry", pose: { holdR: { kind: "rifle", angle: -1.2 }, armR: [0.3, 0.64], armRK: 1, armL: [0.12, 0.6], armLK: 1 }, y: 0.5 },
-      { x: 7.0, mood: "tired", pose: { hunch: 0.6, arms: "down", lookY: -0.5 }, y: 0.1 },
-      { x: 9.6, mood: "gulp", pose: { holdR: { kind: "rifle", angle: 0.2 }, armR: [0.24, 0.45], armRK: 1, nerv: 0.5, lookX: 0.6 }, y: 0.5 },
-      { x: 12.4, mood: "frustrated", pose: { arms: "chest", armK: 1, sweat: 0.3 }, y: 0.1 },
-    ].map((s, i) => <Person key={i} p={[s.x, s.y, -0.6 + (i % 2) * 0.5]} h={2.35} look={soldier(i + 1, "uk")} f={f + i * 9} pose={{ mood: s.mood as never, ...(s.pose as object) }} />)}
-    <Cam t={0} keys={[{ t: 0, pos: [-7, 6.6, 7.5], look: [3.5, 2.6, -5.5], fov: 54 }, { t: 9, pos: [-7, 6.6, 7.5], look: [3.5, 2.6, -5.5], fov: 54 }]} />
+      { x: 2.0, z: 0.9, y: 0.05, mood: "terrified", pose: { arms: "head", armK: 1, nerv: 0.9, sweat: 0.7, hunch: 0.5, lookY: 0.5 } },
+      { x: 5.0, z: -1.25, y: 0.8, mood: "strain", pose: { holdR: { kind: "rifle", angle: -1.25 }, armR: [-0.3, 0.68], armRK: 1, armL: [-0.15, 0.62], armLK: 1, lookX: -0.8 } },
+      { x: 7.6, z: 0.6, y: 0.05, mood: "worry", pose: { holdR: { kind: "rifle", angle: 0.12 }, armR: [0.24, 0.45], armRK: 1, lookX: -0.6, lookY: 0.4 } },
+      { x: 10.4, z: -1.25, y: 0.8, mood: "angry", pose: { armR: [-0.3, 0.7], armRK: 1, armL: [-0.2, 0.66], armLK: 1, lookX: -0.8 } },
+      { x: 13.2, z: 1.0, y: 0.05, mood: "tired", pose: { hunch: 0.6, arms: "down", lookY: -0.6 } },
+      { x: 16.0, z: -1.25, y: 0.8, mood: "gulp", pose: { holdR: { kind: "rifle", angle: -1.2 }, armR: [-0.3, 0.66], armRK: 1, nerv: 0.5, lookX: -0.7 } },
+      { x: 19.5, z: 0.7, y: 0.05, mood: "frustrated", pose: { arms: "chest", armK: 1, sweat: 0.3 } },
+      { x: 23.5, z: -1.25, y: 0.8, mood: "doubt", pose: { holdR: { kind: "rifle", angle: -1.2 }, armR: [-0.3, 0.66], armRK: 1, lookX: -0.8 } },
+      { x: 28, z: 0.8, y: 0.05, mood: "shock", pose: { arms: "point", armK: 1, lookX: -0.6, lookY: 0.4 } },
+    ].map((s2, i) => <Person key={i} p={[s2.x, s2.y, s2.z]} h={2.35} look={{ ...soldier(i + 1, "uk"), headdress: "brodie", headColor: ["#6a6a48", "#5e6040", "#72704e"][i % 3] }} f={f + i * 9} pose={{ mood: s2.mood as never, ...(s2.pose as object) }} />)}
+    <Cam t={0} keys={[{ t: 0, pos: [-6.5, 3.1, 0.5], look: [10, 3.3, -0.9], fov: 60 }, { t: 9, pos: [-6.5, 3.1, 0.5], look: [10, 3.3, -0.9], fov: 60 }]} />
   </>);
 };
 

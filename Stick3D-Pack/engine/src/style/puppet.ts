@@ -4,7 +4,7 @@ export type Look = {
   hair?: "none" | "short" | "bob" | "swept" | "grey" | "long" | "ponytail" | "bun" | "curly" | "afro" | "spiky" | "mohawk" | "braids" | "topknot";
   eyes?: "round" | "big" | "small" | "narrow" | "lashes" | "sleepy" | "wide"; iris?: string /* coloured iris ring */; beard?: "none" | "full" | "goatee" | "mustache" | "stubble" | "chin"; beardColor?: string;
   acc?: ("earring" | "necklace" | "headband" | "feather" | "flower" | "freckles" | "facepaint" | "bone" | "scar" | "nosering" | "beads")[]; accColor?: string; hairColor?: string; glasses?: boolean; badge?: string; hat?: string; shoe?: string;
-  bandage?: boolean /* head wrapped in bandages */; headdress?: "nemes" | "pschent" | "khepresh" | "veil" | "turban" | "helmet" | "cap" | "tophat" | "kepi" | "bicorne" | "straw" | "wizard" | "hood"; collar?: string /* broad Egyptian collar main colour */; headColor?: string;
+  bandage?: boolean /* head wrapped in bandages */; headdress?: "nemes" | "pschent" | "khepresh" | "veil" | "turban" | "helmet" | "brodie" | "pickel" | "cap" | "tophat" | "kepi" | "bicorne" | "straw" | "wizard" | "hood"; collar?: string /* broad Egyptian collar main colour */; headColor?: string;
 };
 export type Arms = "down" | "up" | "hold" | "point" | "head" | "chest" | "box" | "shrug";
 export type Pose = {
@@ -231,6 +231,17 @@ export function drawPuppet(c: CanvasRenderingContext2D, W: number, H: number, lo
       c.fillStyle = "#c9a24a"; c.fillRect(hx - hr * 1.02, hy - hr * 0.38, hr * 2.04, 12 * S); c.strokeRect(hx - hr * 1.02, hy - hr * 0.38, hr * 2.04, 12 * S);
       c.fillStyle = "#9aa3b3"; c.fillRect(hx - 6 * S + (p.lookX ?? 0) * hr * 0.09, hy - hr * 0.3, 12 * S, hr * 0.55); c.strokeRect(hx - 6 * S + (p.lookX ?? 0) * hr * 0.09, hy - hr * 0.3, 12 * S, hr * 0.55);
       c.fillStyle = "#b01c2a"; c.beginPath(); c.moveTo(hx, hy - hr * 1.4); c.quadraticCurveTo(hx + 30 * S, hy - hr * 1.75, hx + 50 * S, hy - hr * 1.5); c.quadraticCurveTo(hx + 20 * S, hy - hr * 1.5, hx, hy - hr * 1.38); c.fill(); c.stroke();
+    } else if (hd === "brodie") { // WW1 British "soup plate" steel helmet: shallow dome + wide flat brim + chin strap
+      const col = look.headColor ?? "#6a6a48";
+      c.strokeStyle = INK; c.lineWidth = 4 * S; c.beginPath(); c.moveTo(hx - hr * 0.9, hy - hr * 0.5); c.lineTo(hx - hr * 0.55, hy + hr * 0.75); c.moveTo(hx + hr * 0.9, hy - hr * 0.5); c.lineTo(hx + hr * 0.55, hy + hr * 0.75); c.stroke();
+      c.lineWidth = 6 * S; c.fillStyle = col; c.beginPath(); c.moveTo(hx - hr * 0.82, hy - hr * 0.62); c.bezierCurveTo(hx - hr * 0.8, hy - hr * 1.5, hx + hr * 0.8, hy - hr * 1.5, hx + hr * 0.82, hy - hr * 0.62); c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.ellipse(hx, hy - hr * 0.6, hr * 1.5, hr * 0.2, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = "rgba(255,255,255,.22)"; c.beginPath(); c.ellipse(hx - hr * 0.35, hy - hr * 1.05, hr * 0.25, hr * 0.1, -0.2, 0, 7); c.fill();
+    } else if (hd === "pickel") { // 1914 German Pickelhaube
+      c.fillStyle = "#1c1c22"; c.beginPath(); c.moveTo(hx - hr * 0.95, hy - hr * 0.35); c.bezierCurveTo(hx - hr * 0.95, hy - hr * 1.45, hx + hr * 0.95, hy - hr * 1.45, hx + hr * 0.95, hy - hr * 0.35); c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(hx - hr * 0.95, hy - hr * 0.35); c.lineTo(hx - hr * 0.6, hy - hr * 0.18); c.lineTo(hx + hr * 0.6, hy - hr * 0.18); c.lineTo(hx + hr * 0.95, hy - hr * 0.35); c.fill(); c.stroke();
+      c.fillStyle = "#e8c040"; c.beginPath(); c.moveTo(hx - hr * 0.12, hy - hr * 1.18); c.lineTo(hx, hy - hr * 1.75); c.lineTo(hx + hr * 0.12, hy - hr * 1.18); c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.ellipse(hx, hy - hr * 0.72, hr * 0.22, hr * 0.26, 0, 0, 7); c.fill(); c.stroke();
     } else if (hd === "cap") {
       c.fillStyle = look.headColor ?? "#8a6a42"; c.beginPath(); c.arc(hx, hy - hr * 0.2, hr * 1.02, Math.PI * 1.04, Math.PI * 1.96); c.quadraticCurveTo(hx, hy - hr * 0.5, hx - hr * 1.0, hy - hr * 0.42); c.closePath(); c.fill(); c.stroke();
       c.fillStyle = "rgba(0,0,0,.15)"; c.fillRect(hx - hr, hy - hr * 0.55, hr * 2, 10 * S);
