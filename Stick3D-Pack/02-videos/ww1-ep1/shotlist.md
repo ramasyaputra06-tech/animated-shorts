@@ -5,9 +5,11 @@ Penanda tahun/tanggal di atas layar (statis), overlay besar di atas boleh berani
 
 | # | Narasi | Jenis | Visual |
 |---|--------|-------|--------|
+| 0 | World War One. | I | Layar gelap, kilatan ledakan menerangi judul besar logam "WORLD WAR I" + "1914–1918", debu & asap |
 | 1 | Twenty million people dead | M | Parit berlumpur malam hari, langit oranye ledakan, prajurit stick figure meringkuk, hujan |
 | 2 | Four empires destroyed | B | 4 bola kekaisaran (Jerman, Austria-Hungaria, Rusia, Ottoman) retak lalu pecah satu per satu |
 | 3 | A whole generation lost in the mud | M | Kamera turun pelan ke helm di lumpur, bunga poppy merah tumbuh (no empty land) |
+| 3b | The bloodiest war the world had ever seen | P | Peta dunia dari atas, negara-negara yang berperang menyala merah satu per satu |
 | 4 | And it all started... with one wrong turn | I | Close-up mobil tua 1914 berbelok, roda berhenti, freeze — teks "ONE WRONG TURN" |
 | 5 | This is the story of World War One… | P | Globe 3D berputar ke Eropa, judul "WORLD WAR I — PART 1" |
 | 6 | In 1914, Europe ruled the world… British Empire a quarter | P | Peta dunia, wilayah Inggris menyala merah muda menyebar, tanda "1914" |
