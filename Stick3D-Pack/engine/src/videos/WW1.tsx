@@ -303,6 +303,7 @@ const S1Trench: React.FC<{ f: number }> = ({ f }) => {
     <Box p={[(X0 + X1) / 2, 0.4, -Z + 0.5]} s={[X1 - X0, 0.8, 0.9]} color="#6a4a2a" line={1} />
     {n(X0, X1, 0.65).map((x, i) => <Box key={"d" + i} p={[x, 0.07, 0.45]} s={[0.4, 0.1, 1.3]} color={i % 5 ? "#8a6a42" : "#6a5232"} line={1} rot={[0, 0, (i % 7 === 3 ? 0.05 : 0)]} />)}
     {[[-2, 1.2], [12, 1.4], [27, 1.1], [41, 1.5]].map(([x, w], i) => <mesh key={"pu" + i} rotation={[-Math.PI / 2, 0, 0]} position={[x, 0.13, 1.25]}><circleGeometry args={[w * 0.5, 16]} /><meshLambertMaterial color="#5a6a78" /></mesh>)}
+    <Splashes f={f} x0={-4} x1={40} z0={-0.2} z1={1.6} y={0.12} n={90} />
     {/* ladders up the front wall, machine gun on the parapet, ammo crates, rifles leaning, lantern */}
     {[3.5, 18, 33, 49].map((x) => <Ladder key={x} p={[x, 0.8, -Z + 0.45]} h={2.8} />)}
     <MachineGun p={[9.5, TOP + 0.45, -Z - 0.1]} rotY={Math.PI / 2 + 0.1} />
@@ -485,6 +486,21 @@ const S53Station: React.FC<{ f: number }> = ({ f }) => {
   </>);
 };
 
+// natural rain: three depth layers of short streaks (random length / brightness / thickness), slight wind slant, falls every frame
+export const Rain: React.FC<{ f: number; n?: number; wind?: number; W?: number; H?: number }> = ({ f, n = 420, wind = 0.16, W = 1280, H = 720 }) => {
+  const drops = useMemo(() => { let s = 12345; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+    return Array.from({ length: n }, () => { const z = r(), layer = z < 0.55 ? 0 : z < 0.88 ? 1 : 2; return { x: r() * (W + 200) - 100, y: r() * H, layer, len: [10, 22, 46][layer] * (0.6 + r() * 0.8), sp: [16, 26, 42][layer] * (0.85 + r() * 0.3), o: [0.16, 0.28, 0.38][layer] * (0.5 + r() * 0.7), w: [0.8, 1.3, 2.2][layer] * (0.8 + r() * 0.4) }; }); }, [n, W, H]);
+  return <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+    {drops.map((d, i) => { const y = (d.y + f * d.sp) % (H + 80) - 40, x = d.x + (y + 40) * wind; return <line key={i} x1={x} y1={y} x2={x - d.len * wind} y2={y - d.len} stroke={`rgba(215,225,255,${d.o})`} strokeWidth={d.w} strokeLinecap="round" />; })}
+  </svg>;
+};
+// rain splashes on a floor strip (3D): tiny crowns that pop and fade, staggered
+const Splashes: React.FC<{ f: number; x0: number; x1: number; z0: number; z1: number; y: number; n?: number }> = ({ f, x0, x1, z0, z1, y, n = 70 }) => {
+  const pts = useMemo(() => { let s = 777; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647); return Array.from({ length: n }, () => ({ x: x0 + r() * (x1 - x0), z: z0 + r() * (z1 - z0), ph: r() * 18 })); }, [n, x0, x1, z0, z1]);
+  const geo = useMemo(() => new THREE.RingGeometry(0.6, 1, 14), []);
+  return <>{pts.map((p, i) => { const k = ((f + p.ph) % 18) / 18; return <mesh key={i} geometry={geo} position={[p.x, y + 0.01, p.z]} rotation={[-Math.PI / 2, 0, 0]} scale={0.05 + k * 0.22}><meshBasicMaterial color="#d8e4ff" transparent opacity={0.4 * (1 - k)} depthWrite={false} /></mesh>; })}</>;
+};
+
 const BG = ["#888", "#5a4250", "#ff9a50", "#bcd8f0", "#cfe2ff", "#cfe2ff", "#cfe2ff"];
 const TITLES = ["", "1 · Parit (hook)", "10 · Tong mesiu Balkan", "22 · Rencana Schlieffen", "24-25 · Sarajevo 1914", "50 · Berlin merayakan perang", "53 · Kereta ke front"];
 export const WW1Still: React.FC<{ s?: number; label?: boolean }> = ({ s = 1, label = true }) => {
@@ -493,7 +509,7 @@ export const WW1Still: React.FC<{ s?: number; label?: boolean }> = ({ s = 1, lab
     <Scene first start={0} end={1} bg={BG[s]}>{() => <>
       {s === 1 ? <S1Trench f={f} /> : s === 2 ? <S10Keg f={f} /> : s === 3 ? <S22Map f={f} /> : s === 4 ? <S24Sarajevo f={f} /> : s === 5 ? <S50Berlin f={f} /> : <S53Station f={f} />}
     </>}</Scene>
-    {s === 1 ? <AbsoluteFill style={{ background: "repeating-linear-gradient(105deg, rgba(200,210,255,0) 0px, rgba(200,210,255,0) 22px, rgba(200,210,255,.22) 23px, rgba(200,210,255,0) 25px)", mixBlendMode: "screen" }} /> : null}
+    {s === 1 ? <AbsoluteFill><Rain f={f} /></AbsoluteFill> : null}
     {label ? <div style={{ position: "absolute", left: 18, top: 14, padding: "4px 14px", background: "rgba(10,12,26,.72)", color: "#fff", font: "800 26px Inter, Arial", borderRadius: 8 }}>{TITLES[s]}</div> : null}
   </AbsoluteFill>);
 };
