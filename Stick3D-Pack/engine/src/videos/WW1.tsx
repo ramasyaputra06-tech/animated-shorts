@@ -5,7 +5,7 @@ import React, { useMemo } from "react";
 import * as THREE from "three";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { Box, Cyl, CanvasPlane, ramp, INK } from "../style/toon";
-import { Look } from "../style/puppet";
+import { Look, Pose } from "../style/puppet";
 import { Person, Lights, V3 } from "../style/kit";
 import { Glow } from "../style/props";
 import { Cam, Extrude, Arrow3D, Building, StreetLamp } from "../style/extra";
@@ -134,56 +134,56 @@ export const NFlag: React.FC<{ p: V3; n: Nation; f?: number; h?: number; s?: num
   </group>
 );
 // hanging banner on a facade (static)
-const Banner: React.FC<{ p: V3; n: Nation; w?: number; h?: number; rotY?: number }> = ({ p, n, w = 1.2, h = 3, rotY = 0 }) => (
+export const Banner: React.FC<{ p: V3; n: Nation; w?: number; h?: number; rotY?: number }> = ({ p, n, w = 1.2, h = 3, rotY = 0 }) => (
   <CanvasPlane p={p} rot={[0, rotY, 0]} s={[w, h]} px={[120, 300]} frame={INK} draw={(c, W, H) => { c.save(); c.translate(W, 0); c.rotate(Math.PI / 2); drawFlag(c, n, 0, 0, H, W); c.restore(); }} />
 );
 
 /* ---------------- cast helpers (every person unique) ---------------- */
-const SK = ["#efc9a4", "#e2b48c", "#d6a37a", "#c89068", "#f2d2b2", "#dcae86", "#b97f58"];
+export const SK = ["#efc9a4", "#e2b48c", "#d6a37a", "#c89068", "#f2d2b2", "#dcae86", "#b97f58"];
 const HAIRS = ["short", "swept", "curly", "bob", "long", "bun", "spiky", "ponytail", "grey", "afro", "braids"] as const;
-const HCOL = ["#2a1a10", "#7a4a22", "#c88a3a", "#3b2415", "#a0522d", "#1a1010", "#d8b070", "#5a3a22"];
-const EYES = ["round", "big", "narrow", "lashes", "small", "sleepy", "wide"] as const;
-const IRIS = ["#3a7bd5", "#2fa37a", "#8a5a2a", "#5a5a6a", "#7a3ad5"];
+export const HCOL = ["#2a1a10", "#7a4a22", "#c88a3a", "#3b2415", "#a0522d", "#1a1010", "#d8b070", "#5a3a22"];
+export const EYES = ["round", "big", "narrow", "lashes", "small", "sleepy", "wide"] as const;
+export const IRIS = ["#3a7bd5", "#2fa37a", "#8a5a2a", "#5a5a6a", "#7a3ad5"];
 const BEARD = ["mustache", "none", "full", "chin", "stubble", "goatee", "none"] as const;
-const civ = (i: number, coat: string[] = ["#3a3a4a", "#6a4a3a", "#2a3a5a", "#5a5a48", "#7a3a3a", "#4a5a6a", "#8a7a5a"]): Look => ({
+export const civ = (i: number, coat: string[] = ["#3a3a4a", "#6a4a3a", "#2a3a5a", "#5a5a48", "#7a3a3a", "#4a5a6a", "#8a7a5a"]): Look => ({
   skin: SK[i % 7], body: coat[(i * 3) % coat.length], outfit: i % 3 === 0 ? "suit" : i % 3 === 1 ? "blazer" : "shirt", tie: ["#c0262e", "#1f3478", "#2a2a2a", "#e8c040"][i % 4], shirt: "#f2efe6",
   hair: HAIRS[(i * 5 + 2) % 11], hairColor: HCOL[(i * 3 + 1) % 8], eyes: EYES[(i * 2 + 1) % 7], iris: IRIS[i % 5], beard: i % 4 === 2 ? "none" : BEARD[(i * 3) % 7], beardColor: HCOL[(i * 3 + 1) % 8],
   headdress: (["tophat", "cap", "straw", undefined, "cap", "tophat", undefined, "straw"] as const)[i % 8], headColor: ["#1a1a22", "#5a4a3a", "#e8dcb0", "#2a2a3a"][i % 4], glasses: i % 6 === 4, shoe: "#2a1a10",
   acc: ([[], ["freckles"], [], ["scar"], [], ["earring"]] as Look["acc"][])[i % 6], accColor: "#e8c040" });
-const lady = (i: number): Look => ({ skin: SK[(i + 2) % 7], body: ["#f2efe6", "#c86a7a", "#6a8aba", "#e8c8a0", "#7a5a8a", "#a8c8a0"][i % 6], outfit: "shirt", hair: (["bun", "long", "ponytail", "braids", "bob", "curly"] as const)[i % 6], hairColor: HCOL[(i * 5 + 2) % 8],
+export const lady = (i: number): Look => ({ skin: SK[(i + 2) % 7], body: ["#f2efe6", "#c86a7a", "#6a8aba", "#e8c8a0", "#7a5a8a", "#a8c8a0"][i % 6], outfit: "shirt", hair: (["bun", "long", "ponytail", "braids", "bob", "curly"] as const)[i % 6], hairColor: HCOL[(i * 5 + 2) % 8],
   eyes: (["lashes", "big", "round", "lashes", "wide", "small"] as const)[i % 6], iris: IRIS[(i + 2) % 5], headdress: i % 2 ? "straw" : undefined, headColor: ["#f2efe6", "#e8c8d0", "#d8c8a0"][i % 3], shoe: "#3a2a1a", acc: ([["necklace"], ["earring"], ["flower"], ["freckles"], ["beads"], []] as Look["acc"][])[i % 6], accColor: ["#e8c040", "#c0262e", "#f2efe6"][i % 3] });
-const soldier = (i: number, army: "uk" | "de" | "fr"): Look => ({
+export const soldier = (i: number, army: "uk" | "de" | "fr"): Look => ({
   skin: SK[(i * 3) % 7], body: army === "uk" ? "#8a7a4a" : army === "de" ? "#7a7c6a" : "#3a4a8a", outfit: "shirt", hair: HAIRS[(i * 7) % 11], hairColor: HCOL[(i * 5) % 8], eyes: EYES[(i * 4 + 2) % 7], iris: IRIS[(i + 3) % 5],
   beard: (["mustache", "stubble", "none", "full", "chin", "none", "goatee"] as const)[i % 7], beardColor: HCOL[(i * 5) % 8], headdress: army === "fr" ? "kepi" : army === "de" ? "helmet" : "helmet", headColor: army === "uk" ? "#6a6a48" : army === "de" ? "#5a5c4e" : "#c0262e", shoe: "#3a2a1a",
   acc: ([[], ["scar"], ["freckles"], [], ["bone"], []] as NonNullable<Look["acc"]>[])[i % 6].filter((a) => a !== "bone"), bandage: i % 9 === 5 });
 
 /* ---------------- trench pieces ---------------- */
-const MUD = "#5a4532", MUD2 = "#4a382a", MUD_TOP = "#6a553e";
-const Sandbags: React.FC<{ x0: number; x1: number; z: number; y: number; rows?: number; rotY?: number }> = ({ x0, x1, z, y, rows = 2 }) => (
+export const MUD = "#5a4532", MUD2 = "#4a382a", MUD_TOP = "#6a553e";
+export const Sandbags: React.FC<{ x0: number; x1: number; z: number; y: number; rows?: number; rotY?: number }> = ({ x0, x1, z, y, rows = 2 }) => (
   <>{Array.from({ length: rows }, (_, r) => Array.from({ length: Math.round((x1 - x0) / 0.95) }, (_, i) => {
     const x = x0 + i * 0.95 + (r % 2) * 0.45, tone = ["#a8946a", "#9a8660", "#b4a076", "#8e7a56"][(i + r * 3) % 4];
     return <Cyl key={r + "-" + i} p={[x, y + 0.2 + r * 0.38, z + (r % 2 ? 0.08 : -0.08)]} rt={0.2} h={0.9} color={tone} line={2} rot={[0, 0.06 * ((i % 3) - 1), Math.PI / 2]} />;
   }))}</>
 );
-const Wire: React.FC<{ x0: number; x1: number; z: number; y: number }> = ({ x0, x1, z, y }) => {
+export const Wire: React.FC<{ x0: number; x1: number; z: number; y: number }> = ({ x0, x1, z, y }) => {
   const posts = Math.round((x1 - x0) / 3);
   return <>{Array.from({ length: posts + 1 }, (_, i) => <Cyl key={i} p={[x0 + i * 3, y + 0.6, z + (i % 2 ? 0.3 : -0.3)]} rt={0.06} h={1.3} color="#4a3a2a" line={2} rot={[0.15 * (i % 2 ? 1 : -1), 0, 0.1]} />)}
     {Array.from({ length: posts * 6 }, (_, i) => { const x = x0 + i * 0.5; return <mesh key={"w" + i} position={[x, y + 0.55 + Math.sin(i * 1.7) * 0.25, z]} rotation={[Math.PI / 2, i * 0.6, 0]}><torusGeometry args={[0.35, 0.02, 4, 14]} /><meshBasicMaterial color="#2a2a2a" /></mesh>; })}</>;
 };
-const DeadTree: React.FC<{ p: V3; s?: number; seed?: number }> = ({ p, s = 1, seed = 1 }) => (
+export const DeadTree: React.FC<{ p: V3; s?: number; seed?: number }> = ({ p, s = 1, seed = 1 }) => (
   <group position={p} scale={s}>
     <Cyl p={[0, 1.8, 0]} rt={0.12} rb={0.3} h={3.6} color="#3a2e26" line={2} rot={[0, 0, 0.06 * (seed % 3 - 1)]} />
     {[0, 1, 2].map((i) => <Cyl key={i} p={[(i - 1) * 0.35, 2.4 + i * 0.5, 0]} rt={0.03} rb={0.09} h={1.2 - i * 0.2} color="#3a2e26" line={1} rot={[0, (seed + i) * 1.3, (i - 1 || 0.6) * 0.9]} />)}
   </group>
 );
-const Crater: React.FC<{ p: V3; r?: number }> = ({ p, r = 2 }) => (
+export const Crater: React.FC<{ p: V3; r?: number }> = ({ p, r = 2 }) => (
   <group position={p}>
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]} receiveShadow><circleGeometry args={[r, 24]} /><meshLambertMaterial color="#2e241c" /></mesh>
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.03, 0]}><circleGeometry args={[r * 0.55, 20]} /><meshLambertMaterial color="#3a4a52" /></mesh>
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.05, 0]} castShadow receiveShadow><torusGeometry args={[r, r * 0.22, 6, 24]} /><meshToonMaterial color={MUD_TOP} gradientMap={ramp} /></mesh>
   </group>
 );
-const Blast: React.FC<{ p: V3; s?: number; f?: number }> = ({ p, s = 1, f = 0 }) => (
+export const Blast: React.FC<{ p: V3; s?: number; f?: number }> = ({ p, s = 1, f = 0 }) => (
   <group position={p} scale={s}>
     <Glow p={[0, 2, 0]} r={9} color="rgba(255,140,40,1)" o={0.55} /><Glow p={[0, 1.5, 0]} r={4} color="rgba(255,230,140,1)" o={0.9} />
     {[[0, 3, 0, 1.6], [-1.2, 4.2, 0.3, 1.3], [1.1, 4.6, -0.2, 1.4], [0.2, 6, 0, 1.8], [-0.6, 7.4, 0.2, 1.5]].map(([x, y, z, r], i) => <mesh key={i} position={[x, y + Math.sin(f * 0.05 + i) * 0.1, z]}><dodecahedronGeometry args={[r, 1]} /><meshToonMaterial color={i < 2 ? "#ff9a3a" : "#4a4248"} gradientMap={ramp} /></mesh>)}
@@ -249,36 +249,49 @@ const MapTrees: React.FC<{ seed?: number }> = ({ seed = 3 }) => {
   return <>{items.map((it, i) => it.k ? <group key={i} position={[it.x, it.y, it.z]}><mesh geometry={house} material={mats.h} position={[0, 0.17, 0]} castShadow /><mesh geometry={roof} material={mats.r} position={[0, 0.49, 0]} rotation={[0, Math.PI / 4, 0]} castShadow /></group>
     : <group key={i} position={[it.x, it.y, it.z]}><mesh geometry={trunk} material={mats.t} position={[0, 0.15, 0]} /><mesh geometry={cone} material={mats.g} position={[0, 0.65, 0]} castShadow /></group>)}</>;
 };
-export const Europe1914: React.FC = () => (
+export const Europe1914: React.FC<{ tint?: Record<string, string>; trees?: boolean }> = ({ tint = {}, trees = true }) => (
   <group>
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow><planeGeometry args={[220, 160]} /><meshLambertMaterial color="#3f86c8" /></mesh>
-    {POLY.map((P, i) => <Extrude key={i} p={[0, P.h / 2, 0]} rot={[-Math.PI / 2, 0, 0]} depth={P.h} color={P.c} line={3} pts={P.pts.map(([lo, la]) => { const [x, z] = ll(lo, la); return [x, -z] as [number, number]; })} />)}
-    <MapTrees />
+    {POLY.map((P, i) => <Extrude key={i} p={[0, P.h / 2, 0]} rot={[-Math.PI / 2, 0, 0]} depth={P.h} color={tint[P.n] ?? P.c} line={3} pts={P.pts.map(([lo, la]) => { const [x, z] = ll(lo, la); return [x, -z] as [number, number]; })} />)}
+    {trees ? <MapTrees /> : null}
   </group>
 );
 // flat arrow lying on the map from (lonA,latA) to (lonB,latB)
-const MapArrow: React.FC<{ a: LL; b: LL; y?: number; color?: string; depth?: number }> = ({ a, b, y = 1.7, color = "#7c8290", depth = 0.5 }) => {
-  const [ax, az] = ll(a[0], a[1]), [bx, bz] = ll(b[0], b[1]), dx = bx - ax, dz = bz - az, L = Math.hypot(dx, dz);
+export const MapArrow: React.FC<{ a: LL; b: LL; y?: number; color?: string; depth?: number; k?: number }> = ({ a, b, y = 1.7, color = "#7c8290", depth = 0.5, k = 1 }) => {
+  if (k < 0.08) return null;
+  const [ax, az] = ll(a[0], a[1]), [bx0, bz0] = ll(b[0], b[1]), bx = ax + (bx0 - ax) * k, bz = az + (bz0 - az) * k, dx = bx - ax, dz = bz - az, L = Math.hypot(dx, dz);
+  if (L < 2.6) return null;
   return <Arrow3D p={[(ax + bx) / 2, y, (az + bz) / 2]} rot={[-Math.PI / 2, 0, Math.atan2(-dx, -dz)]} L={L} color={color} depth={depth} />;
 };
+
+/* ================= named cast ================= */
+export const DRIVER: Look = { skin: "#efc9a4", body: "#3a3a42", outfit: "shirt", hair: "short", hairColor: "#2a1a10", beard: "mustache", beardColor: "#2a1a10", eyes: "small", iris: "#5a5a6a", headdress: "cap", headColor: "#2a2a3a", shoe: "#16161a" };
+export const FRANZ: Look = { skin: "#f0caa8", body: "#5a7aa8", outfit: "blazer", shirt: "#f2efe6", hair: "short", hairColor: "#3b2415", beard: "mustache", beardColor: "#3b2415", eyes: "narrow", iris: "#3a7bd5", headdress: "helmet", headColor: "#2f6a3a", shoe: "#16161a", acc: ["feather"], accColor: "#2f8a3a" };
+export const SOPHIE: Look = { skin: "#f2d2b2", body: "#f2efe6", outfit: "shirt", hair: "bun", hairColor: "#5a3a22", eyes: "lashes", iris: "#2fa37a", headdress: "straw", headColor: "#ffffff", shoe: "#f2efe6", acc: ["necklace", "flower"], accColor: "#c0262e" };
+export const PRINCIP: Look = { skin: "#e2b48c", body: "#2a2a30", outfit: "suit", tie: "#2a2a2a", shirt: "#e8e4d8", hair: "swept", hairColor: "#1a1010", eyes: "narrow", iris: "#5a5a6a", beard: "none", shoe: "#16161a" };
+export const GEORGE: Look = { skin: "#f0caa8", body: "#1f2a4a", outfit: "blazer", shirt: "#f2efe6", tie: "#16161a", hair: "short", hairColor: "#6a4a2a", beard: "full", beardColor: "#6a4a2a", eyes: "round", iris: "#3a7bd5", shoe: "#16161a", badge: "#e8c040" };
+export const WILLY: Look = { skin: "#efc9a4", body: "#5a6878", outfit: "blazer", shirt: "#f2efe6", tie: "#16161a", hair: "short", hairColor: "#5a4a3a", beard: "mustache", beardColor: "#3a2a1a", eyes: "narrow", iris: "#5a5a6a", headdress: "pickel", shoe: "#16161a", badge: "#e8c040" };
+export const NICKY: Look = { skin: "#f2d2b2", body: "#2e4a34", outfit: "blazer", shirt: "#f2efe6", tie: "#c0262e", hair: "swept", hairColor: "#7a5a32", beard: "full", beardColor: "#7a5a32", eyes: "big", iris: "#2fa37a", shoe: "#16161a", badge: "#e8c040" };
+export const GREY: Look = { skin: "#f0caa8", body: "#2a2a30", outfit: "suit", tie: "#1f3478", shirt: "#f2efe6", hair: "grey", eyes: "sleepy", iris: "#5a5a6a", beard: "none", shoe: "#16161a" };
+export const GENERAL = (i: number): Look => ({ skin: SK[(i * 2 + 1) % 7], body: "#5a6070", outfit: "blazer", shirt: "#f2efe6", hair: (["short", "grey", "swept", "short"] as const)[i % 4], hairColor: HCOL[(i * 3) % 8], beard: (["mustache", "full", "goatee", "mustache"] as const)[i % 4], beardColor: ["#d8d8e0", "#5a3a22", "#b4b5be", "#2a1a10"][i % 4], eyes: EYES[(i * 3 + 2) % 7], iris: IRIS[i % 5], headdress: "pickel", shoe: "#16161a", glasses: i === 2, badge: "#e8c040" });
 
 /* ================= STILL PREVIEWS ================= */
 // trench seen from INSIDE: deep mud walls on both sides, sandbag parapet, fire-step, duckboards, ladders, machine gun,
 // dugout, shell bursts + flares over the lip. Enemy side = -z (left of frame when looking down +x).
-const MachineGun: React.FC<{ p: V3; rotY?: number }> = ({ p, rotY = 0 }) => (
+export const MachineGun: React.FC<{ p: V3; rotY?: number }> = ({ p, rotY = 0 }) => (
   <group position={p} rotation={[0, rotY, 0]}>
     <Cyl p={[0, 0.35, 0]} rt={0.18} h={0.75} color="#3a3e36" rot={[0, 0, Math.PI / 2]} line={2} /><Cyl p={[0.75, 0.35, 0]} rt={0.05} h={0.8} color="#2a2a2a" rot={[0, 0, Math.PI / 2]} line={1} />
     <Box p={[-0.45, 0.35, 0]} s={[0.2, 0.25, 0.22]} color="#3a3e36" line={2} /><Box p={[0, 0.52, 0.2]} s={[0.3, 0.12, 0.28]} color="#5a4a2a" line={1} />
     {[[-0.3, 0.35], [-0.3, -0.35], [0.35, 0]].map(([x, z], i) => <Cyl key={i} p={[x * 0.6, 0.12, z * 0.6]} rt={0.03} h={0.42} color="#2a2a2a" line={1} rot={[z * 0.9, 0, -x * 0.9]} />)}
   </group>
 );
-const Ladder: React.FC<{ p: V3; h: number }> = ({ p, h }) => (
+export const Ladder: React.FC<{ p: V3; h: number }> = ({ p, h }) => (
   <group position={p} rotation={[0.22, 0, 0]}>
     {[-0.32, 0.32].map((x) => <Box key={x} p={[x, h / 2, 0]} s={[0.1, h, 0.1]} color="#7a5a32" line={1} />)}
     {Array.from({ length: Math.floor(h / 0.45) }, (_, i) => <Box key={i} p={[0, 0.35 + i * 0.45, 0]} s={[0.64, 0.07, 0.08]} color="#8a6a3a" line={1} />)}
   </group>
 );
-const S1Trench: React.FC<{ f: number }> = ({ f }) => {
+export const S1Trench: React.FC<{ f: number; cam?: React.ReactNode }> = ({ f, cam }) => {
   const TOP = 3.0, X0 = -20, X1 = 70, Z = 1.8;
   const n = (a: number, b: number, step: number) => Array.from({ length: Math.round((b - a) / step) }, (_, i) => a + i * step);
   return (<>
@@ -329,11 +342,11 @@ const S1Trench: React.FC<{ f: number }> = ({ f }) => {
       { x: 23.5, z: -1.25, y: 0.8, mood: "doubt", pose: { holdR: { kind: "rifle", angle: -1.2 }, armR: [-0.3, 0.66], armRK: 1, lookX: -0.8 } },
       { x: 28, z: 0.8, y: 0.05, mood: "shock", pose: { arms: "point", armK: 1, lookX: -0.6, lookY: 0.4 } },
     ].map((s2, i) => <Person key={i} p={[s2.x, s2.y, s2.z]} h={2.35} look={{ ...soldier(i + 1, "uk"), headdress: "brodie", headColor: ["#6a6a48", "#5e6040", "#72704e"][i % 3] }} f={f + i * 9} pose={{ mood: s2.mood as never, ...(s2.pose as object) }} />)}
-    <Cam t={0} keys={[{ t: 0, pos: [-6.5, 3.1, 0.5], look: [10, 3.3, -0.9], fov: 60 }, { t: 9, pos: [-6.5, 3.1, 0.5], look: [10, 3.3, -0.9], fov: 60 }]} />
+    {cam ?? <Cam t={0} keys={[{ t: 0, pos: [-6.5, 3.1, 0.5], look: [10, 3.3, -0.9], fov: 60 }, { t: 9, pos: [-6.5, 3.1, 0.5], look: [10, 3.3, -0.9], fov: 60 }]} />}
   </>);
 };
 
-const S10Keg: React.FC<{ f: number }> = ({ f }) => (<>
+export const S10Keg: React.FC<{ f: number; cam?: React.ReactNode }> = ({ f, cam }) => (<>
   <Env t={f / 30} pre="sunset" clouds={7} spread={26} />
   <Plain t={f / 30} pre="sunset" clear={9} n={9000} trees={110} area={[-60, 60, -80, 40]} />
   {/* the giant powder keg */}
@@ -353,10 +366,11 @@ const S10Keg: React.FC<{ f: number }> = ({ f }) => (<>
   <CountryBall n="de" p={[-6.8, 0, -0.4]} r={1.4} mood="smug" hat="pickel" f={f} rotY={0.5} lookX={0.5} />
   <CountryBall n="bg" p={[7.6, 0, 1.0]} r={0.95} mood="scared" f={f} rotY={-0.5} sweat lookX={-0.6} lookY={0.5} />
   <CountryBall n="it" p={[9.8, 0, 4.6]} r={1.0} mood="sad" hat="bersa" f={f} rotY={-0.6} lookX={-0.5} />
-  <Cam t={0} keys={[{ t: 0, pos: [0, 5.4, 21], look: [0, 3.4, 0], fov: 50 }, { t: 9, pos: [0, 5.4, 21], look: [0, 3.4, 0], fov: 50 }]} />
+  {cam ?? <Cam t={0} keys={[{ t: 0, pos: [0, 5.4, 21], look: [0, 3.4, 0], fov: 50 }, { t: 9, pos: [0, 5.4, 21], look: [0, 3.4, 0], fov: 50 }]} />}
 </>);
 
-const S24Sarajevo: React.FC<{ f: number }> = ({ f }) => {
+type CarState = { x?: number; z?: number; rotY?: number; driver?: Pose["mood"]; franz?: object; sophie?: object };
+export const S24Sarajevo: React.FC<{ f: number; cam?: React.ReactNode; car?: CarState | null; extra?: React.ReactNode; panic?: boolean; princip?: boolean }> = ({ f, cam, car, extra, panic, princip = true }) => {
   const facade = ["#e8d8b8", "#d8b890", "#f0e0c0", "#c8a888", "#e0c8a0", "#f2e6d0", "#d0b8a0"];
   return (<>
     <Env t={f / 30} pre="day" clouds={9} spread={40} />
@@ -378,22 +392,26 @@ const S24Sarajevo: React.FC<{ f: number }> = ({ f }) => {
     {/* the street (Appel Quay) */}
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, -1]} receiveShadow><planeGeometry args={[200, 12]} /><meshLambertMaterial color="#b8a888" /></mesh>
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.03, 6.5]} receiveShadow><planeGeometry args={[200, 3]} /><meshLambertMaterial color="#cfc6b4" /></mesh>
-    <Car1914 p={[1, 0, -0.6]} />
-    <Person p={[2.3, 0.6, -0.9]} h={2.3} look={{ skin: "#efc9a4", body: "#3a3a42", outfit: "shirt", hair: "short", hairColor: "#2a1a10", beard: "mustache", beardColor: "#2a1a10", eyes: "small", iris: "#5a5a6a", headdress: "cap", headColor: "#2a2a3a", shoe: "#16161a" }} f={f} pose={{ mood: "deadpan", arms: "box", armK: 1 }} />
-    <Person p={[-0.6, 0.75, -0.2]} h={2.5} look={{ skin: "#f0caa8", body: "#5a7aa8", outfit: "blazer", shirt: "#f2efe6", hair: "short", hairColor: "#3b2415", beard: "mustache", beardColor: "#3b2415", eyes: "narrow", iris: "#3a7bd5", headdress: "helmet", headColor: "#2f6a3a", shoe: "#16161a", acc: ["feather"], accColor: "#2f8a3a" }} f={f + 5} pose={{ mood: "proud", armR: [0.35, 0.8], armRK: 1, lookX: 0.4 }} />
-    <Person p={[-1.7, 0.75, -0.3]} h={2.4} look={{ skin: "#f2d2b2", body: "#f2efe6", outfit: "shirt", hair: "bun", hairColor: "#5a3a22", eyes: "lashes", iris: "#2fa37a", headdress: "straw", headColor: "#ffffff", shoe: "#f2efe6", acc: ["necklace", "flower"], accColor: "#c0262e" }} f={f + 11} pose={{ mood: "smile", armL: [-0.36, 0.84], armLK: 1, lookX: 0.5 }} />
+    {car === null ? null : <group position={[car?.x ?? 1, 0, car?.z ?? -0.6]} rotation={[0, car?.rotY ?? 0, 0]}>
+      <Car1914 p={[0, 0, 0]} />
+      <Person p={[1.3, 0.6, -0.3]} h={2.3} look={DRIVER} f={f} pose={{ mood: car?.driver ?? "deadpan", arms: "box", armK: 1 }} />
+      <Person p={[-1.6, 0.75, 0.4]} h={2.5} look={FRANZ} f={f + 5} pose={(car?.franz ?? { mood: "proud", armR: [0.35, 0.8], armRK: 1, lookX: 0.4 }) as never} />
+      <Person p={[-2.7, 0.75, 0.3]} h={2.4} look={SOPHIE} f={f + 11} pose={(car?.sophie ?? { mood: "smile", armL: [-0.36, 0.84], armLK: 1, lookX: 0.5 }) as never} />
+    </group>}
+    {extra}
     {/* crowd on both pavements (each person different + different reaction) */}
     {Array.from({ length: 12 }, (_, i) => { const x = -16 + i * 3.1 + (i % 2) * 0.6, lk = i % 3 === 1 ? lady(i) : civ(i + 4);
       const P = [{ mood: "grin", armR: [0.35, 0.85], armRK: 1 }, { mood: "smile", arms: "chest", armK: 0.8 }, { mood: "doubt", lookX: 0.6 }, { mood: "laugh", armL: [-0.3, 0.9], armLK: 1 }, { mood: "deadpan" }, { mood: "proud", armR: [0.32, 0.78], armRK: 1 }, { mood: "smile", lookY: 0.3 }, { mood: "cunning", lookX: -0.6 }][i % 8];
-      return <Person key={i} p={[x, 0.05, 6.3 + (i % 3) * 0.5]} h={2.2 + (i % 4) * 0.08} look={lk} f={f + i * 13} pose={P as never} />; })}
+      const PP = panic ? [{ mood: "terrified", arms: "head", armK: 1, nerv: 0.8 }, { mood: "shock", lookX: -0.6 }, { mood: "terrified", armR: [0.3, 0.9], armRK: 1 }, { mood: "gulp", arms: "chest", armK: 1 }][i % 4] : P;
+      return <Person key={i} p={[x, 0.05, 6.3 + (i % 3) * 0.5]} h={2.2 + (i % 4) * 0.08} look={lk} f={f + i * 13} pose={PP as never} />; })}
     {Array.from({ length: 9 }, (_, i) => <Person key={"r" + i} p={[-20 + i * 4.6, 0.05, -5.8 + (i % 2) * 0.4]} h={2.15 + (i % 3) * 0.1} look={i % 2 ? lady(i + 7) : civ(i + 20)} f={f + i * 7} pose={({ mood: (["smile", "grin", "worry", "proud", "laugh"] as const)[i % 5], ...(i % 2 ? { armR: [0.3, 0.86], armRK: 1 } : {}) }) as never} />)}
     {/* a lone figure who does not wave (the assassin's cell) */}
-    <Person p={[13.4, 0.05, 7.4]} h={2.15} look={{ skin: "#e2b48c", body: "#2a2a30", outfit: "shirt", hair: "swept", hairColor: "#1a1010", eyes: "narrow", iris: "#5a5a6a", beard: "none", shoe: "#16161a" }} f={f} pose={{ mood: "angry", arms: "chest", armK: 1, lookX: -0.7 }} />
-    <Cam t={0} keys={[{ t: 0, pos: [-13, 4.2, 16], look: [2, 1.8, -4], fov: 48 }, { t: 9, pos: [-13, 4.2, 16], look: [2, 1.8, -4], fov: 48 }]} />
+    {princip && <Person p={[13.4, 0.05, 7.4]} h={2.15} look={{ skin: "#e2b48c", body: "#2a2a30", outfit: "shirt", hair: "swept", hairColor: "#1a1010", eyes: "narrow", iris: "#5a5a6a", beard: "none", shoe: "#16161a" }} f={f} pose={{ mood: "angry", arms: "chest", armK: 1, lookX: -0.7 }} />}
+    {cam ?? <Cam t={0} keys={[{ t: 0, pos: [-13, 4.2, 16], look: [2, 1.8, -4], fov: 48 }, { t: 9, pos: [-13, 4.2, 16], look: [2, 1.8, -4], fov: 48 }]} />}
   </>);
 };
 
-const S22Map: React.FC<{ f: number }> = ({ f }) => {
+export const S22Map: React.FC<{ f: number; cam?: React.ReactNode }> = ({ f, cam }) => {
   const [px, pz] = ll(2.35, 48.85), [bx, bz] = ll(4.6, 50.7), [dx, dz] = ll(10.5, 51.5), [lx, lz] = ll(-1.5, 52.6), [ax, az] = ll(16, 47.6);
   return (<>
     <Sky top="#2a4a8a" bottom="#bcd8f0" z={-260} y={40} k={6} />
@@ -413,11 +431,11 @@ const S22Map: React.FC<{ f: number }> = ({ f }) => {
     <CountryBall n="ru" p={[ll(24, 52.5)[0], 1.0, ll(24, 52.5)[1]]} r={2.2} mood="angry" hat="papakha" f={f} rotY={-0.5} lookX={-0.7} />
     <CountryBall n="uk" p={[lx, 1.0, lz]} r={1.5} mood="worry" hat="tophat" f={f} rotY={0.4} lookX={0.6} />
     <CountryBall n="ah" p={[ax, 1.1, az]} r={1.7} mood="happy" hat="plume" f={f} rotY={-0.1} />
-    <Cam t={0} keys={[{ t: 0, pos: [-1, 21, 31], look: [-1, 0, -4], fov: 50 }, { t: 9, pos: [-1, 21, 31], look: [-1, 0, -4], fov: 50 }]} />
+    {cam ?? <Cam t={0} keys={[{ t: 0, pos: [-1, 21, 31], look: [-1, 0, -4], fov: 50 }, { t: 9, pos: [-1, 21, 31], look: [-1, 0, -4], fov: 50 }]} />}
   </>);
 };
 
-const S50Berlin: React.FC<{ f: number }> = ({ f }) => {
+export const S50Berlin: React.FC<{ f: number; cam?: React.ReactNode }> = ({ f, cam }) => {
   const facade = ["#d8c8b0", "#c8b8a0", "#e0d0b8", "#b8a890", "#d0c0a8"];
   return (<>
     <Env t={f / 30} pre="day" clouds={8} spread={40} />
@@ -445,11 +463,11 @@ const S50Berlin: React.FC<{ f: number }> = ({ f }) => {
     {[[-10, 5.5, -6], [-2, 6.4, -9], [5, 5.8, -4], [12, 6.8, -8], [-14, 6.2, -2], [16, 5.4, -1]].map(([x, y, z], i) => <group key={i} position={[x, y, z]} rotation={[0.4 * i, i, 0.3 * (i % 3)]}>{i % 2 ? <><Cyl p={[0, 0.25, 0]} rt={0.32} h={0.5} color="#16161a" line={2} /><Cyl p={[0, 0, 0]} rt={0.55} h={0.05} color="#16161a" line={2} /></> : <><Cyl p={[0, 0.12, 0]} rt={0.4} h={0.22} color="#e8dcb0" line={2} /><Cyl p={[0, 0, 0]} rt={0.62} h={0.04} color="#e8dcb0" line={2} /></>}</group>)}
     {/* paper confetti */}
     {Array.from({ length: 40 }, (_, i) => <Box key={"c" + i} p={[-20 + ((i * 37) % 40), 3 + ((i * 13) % 7), -14 + ((i * 7) % 12)]} s={[0.25, 0.02, 0.18]} color={["#f4f4f4", "#e0262a", "#16161a", "#f6d21a"][i % 4]} line={0} rot={[i, i * 2, 0]} />)}
-    <Cam t={0} keys={[{ t: 0, pos: [0, 5.5, 14], look: [0, 4.2, -14], fov: 52 }, { t: 9, pos: [0, 5.5, 14], look: [0, 4.2, -14], fov: 52 }]} />
+    {cam ?? <Cam t={0} keys={[{ t: 0, pos: [0, 5.5, 14], look: [0, 4.2, -14], fov: 52 }, { t: 9, pos: [0, 5.5, 14], look: [0, 4.2, -14], fov: 52 }]} />}
   </>);
 };
 
-const S53Station: React.FC<{ f: number }> = ({ f }) => {
+export const S53Station: React.FC<{ f: number; cam?: React.ReactNode }> = ({ f, cam }) => {
   return (<>
     <Env t={f / 30} pre="day" clouds={7} spread={40} />
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -20]} receiveShadow><planeGeometry args={[400, 300]} /><meshLambertMaterial color="#8a8478" /></mesh>
@@ -482,7 +500,7 @@ const S53Station: React.FC<{ f: number }> = ({ f }) => {
     <group position={[0, 0, -22]}><Box p={[0, 7, 0]} s={[60, 14, 6]} color="#c8a888" />{Array.from({ length: 11 }, (_, i) => <Box key={i} p={[-25 + i * 5, 7, 3.05]} s={[2, 4, 0.06]} color="#2a3550" line={2} />)}
       <CanvasPlane p={[0, 12, 3.1]} s={[16, 2]} px={[1280, 160]} frame="#f6efd9" draw={(c, W, H) => { c.fillStyle = "#1d3f8a"; c.fillRect(0, 0, W, H); c.fillStyle = "#fff"; c.font = "900 104px Inter, Arial"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("GARE DE L'EST", W / 2, H / 2 + 4); }} /></group>
     {[-16, 16].map((x, i) => <NFlag key={x} p={[x, 1, 4.2]} n="fr" f={f + i * 12} h={5} s={1.4} />)}
-    <Cam t={0} keys={[{ t: 0, pos: [-2, 7.4, 20], look: [-2, 1.6, 1], fov: 50 }, { t: 9, pos: [-2, 7.4, 20], look: [-2, 1.6, 1], fov: 50 }]} />
+    {cam ?? <Cam t={0} keys={[{ t: 0, pos: [-2, 7.4, 20], look: [-2, 1.6, 1], fov: 50 }, { t: 9, pos: [-2, 7.4, 20], look: [-2, 1.6, 1], fov: 50 }]} />}
   </>);
 };
 
@@ -495,7 +513,7 @@ export const Rain: React.FC<{ f: number; n?: number; wind?: number; W?: number; 
   </svg>;
 };
 // rain splashes on a floor strip (3D): tiny crowns that pop and fade, staggered
-const Splashes: React.FC<{ f: number; x0: number; x1: number; z0: number; z1: number; y: number; n?: number }> = ({ f, x0, x1, z0, z1, y, n = 70 }) => {
+export const Splashes: React.FC<{ f: number; x0: number; x1: number; z0: number; z1: number; y: number; n?: number }> = ({ f, x0, x1, z0, z1, y, n = 70 }) => {
   const pts = useMemo(() => { let s = 777; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647); return Array.from({ length: n }, () => ({ x: x0 + r() * (x1 - x0), z: z0 + r() * (z1 - z0), ph: r() * 18 })); }, [n, x0, x1, z0, z1]);
   const geo = useMemo(() => new THREE.RingGeometry(0.6, 1, 14), []);
   return <>{pts.map((p, i) => { const k = ((f + p.ph) % 18) / 18; return <mesh key={i} geometry={geo} position={[p.x, y + 0.01, p.z]} rotation={[-Math.PI / 2, 0, 0]} scale={0.05 + k * 0.22}><meshBasicMaterial color="#d8e4ff" transparent opacity={0.4 * (1 - k)} depthWrite={false} /></mesh>; })}</>;
