@@ -9,11 +9,42 @@ import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {LIFE, seaDrift, sway} from '../../look/life';
 import type {WW1Mats} from './mats';
+import {useThree} from '@react-three/fiber';
+import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
+
+/** v2 GRAPHICS: a soft studio environment for reflections (glossy car paint, brass, glass, water, wet stone) - set once per scene.
+ *  Only the PBR world materials use it (envMapIntensity per material); the flat 2D characters ignore it. */
+let ENV: THREE.Texture | null = null;
+export const WorldEnv: React.FC = () => {
+  const {gl, scene} = useThree();
+  if (!ENV) { const pm = new THREE.PMREMGenerator(gl); ENV = pm.fromScene(new RoomEnvironment(), 0.03).texture; pm.dispose(); }
+  if (scene.environment !== ENV) scene.environment = ENV;
+  return null;
+};
 
 type V3 = [number, number, number];
 type M = {m: WW1Mats};
-const Box: React.FC<{mat: THREE.Material; p: V3; s: V3; r?: V3; cast?: boolean}> = ({mat, p, s, r = [0, 0, 0], cast = true}) =>
-  <mesh material={mat} position={p} rotation={r} castShadow={cast} receiveShadow><boxGeometry args={s} /></mesh>;
+/** v2 GRAPHICS: world-size UVs (1 texture tile = `tile` metres on every face), so stone / cobble textures keep their real size
+ *  instead of stretching along 150 m walls (the streaky "planks" of v1) */
+const geoCache = new Map<string, THREE.BufferGeometry>();
+const boxGeo = (s: V3, tile?: number) => {
+  const k = s.join(',') + ':' + (tile ?? 0); let g = geoCache.get(k); if (g) return g;
+  g = new THREE.BoxGeometry(...s);
+  if (tile) { const uv = g.attributes.uv as THREE.BufferAttribute, dims: [number, number][] = [[s[2], s[1]], [s[2], s[1]], [s[0], s[2]], [s[0], s[2]], [s[0], s[1]], [s[0], s[1]]];
+    for (let i = 0; i < uv.count; i++) { const [du, dv] = dims[Math.floor(i / 4)]; uv.setXY(i, uv.getX(i) * du / tile, uv.getY(i) * dv / tile); } }
+  geoCache.set(k, g); return g;
+};
+const planeGeo = (w: number, h: number, tile: number) => {
+  const k = 'p' + w + ',' + h + ':' + tile; let g = geoCache.get(k); if (g) return g;
+  g = new THREE.PlaneGeometry(w, h); const uv = g.attributes.uv as THREE.BufferAttribute;
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * w / tile, uv.getY(i) * h / tile);
+  geoCache.set(k, g); return g;
+};
+const Box: React.FC<{mat: THREE.Material; p: V3; s: V3; r?: V3; cast?: boolean; tile?: number}> = ({mat, p, s, r = [0, 0, 0], cast = true, tile}) =>
+  tile ? <mesh material={mat} position={p} rotation={r} castShadow={cast} receiveShadow geometry={boxGeo(s, tile)} />
+    : <mesh material={mat} position={p} rotation={r} castShadow={cast} receiveShadow><boxGeometry args={s} /></mesh>;
+const Ground: React.FC<{mat: THREE.Material; p: V3; w: number; h: number; tile: number}> = ({mat, p, w, h, tile}) =>
+  <mesh material={mat} rotation={[-Math.PI / 2, 0, 0]} position={p} receiveShadow geometry={planeGeo(w, h, tile)} />;
 const Cyl: React.FC<{mat: THREE.Material; p: V3; rt: number; rb: number; h: number; r?: V3; seg?: number; cast?: boolean}> = ({mat, p, rt, rb, h, r = [0, 0, 0], seg = 16, cast = true}) =>
   <mesh material={mat} position={p} rotation={r} castShadow={cast} receiveShadow><cylinderGeometry args={[rt, rb, h, seg]} /></mesh>;
 const Ball: React.FC<{mat: THREE.Material; p: V3; r: number; s?: V3; cast?: boolean}> = ({mat, p, r, s = [1, 1, 1], cast = true}) =>
@@ -30,7 +61,7 @@ const backOut = (t: number) => { t = Math.min(1, Math.max(0, t)); const c = 1.7;
 const facadeCache = new Map<string, THREE.Material>();
 const facadeMat = (m: WW1Mats, i: number, w: number, h: number) => {
   const k = i + ':' + w + ':' + h; let x = facadeCache.get(k);
-  if (!x) { const b = m.facades[i % m.facades.length] as THREE.MeshToonMaterial; x = b.clone(); const t = (b.map as THREE.Texture).clone(); t.needsUpdate = true; t.repeat.set(w / 7, h / 3.6); (x as THREE.MeshToonMaterial).map = t; facadeCache.set(k, x); }
+  if (!x) { const b = m.facades[i % m.facades.length] as THREE.MeshToonMaterial; x = b.clone(); const t = (b.map as THREE.Texture).clone(); t.needsUpdate = true; t.repeat.set(w / 7, h / 3.6); (x as any).map = t; if ((x as any).bumpMap) (x as any).bumpMap = t; facadeCache.set(k, x); }
   return x;
 };
 const House: React.FC<M & {x: number; w: number; h: number; i: number; z?: number; d?: number; ry?: number}> = ({m, x, w, h, i, z = -10, d = 8, ry = 0}) => (
@@ -59,10 +90,11 @@ export const SarajevoQuay: React.FC<M> = ({m}) => {
     return out; }, []);
   seaDrift(m.water as any, LIFE.f, 0.6);
   return (<group>
+    <WorldEnv />
     {/* road, pavements, side street */}
-    <mesh material={m.cobble} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow><planeGeometry args={[150, 6]} /></mesh>
-    <Box mat={m.pave} p={[0, 0.06, -4.5]} s={[150, 0.12, 3]} cast={false} /><Box mat={m.pave} p={[0, 0.06, 3.7]} s={[150, 0.12, 1.4]} cast={false} />
-    <mesh material={m.cobble} rotation={[-Math.PI / 2, 0, 0]} position={[28.5, 0.005, -22]} receiveShadow><planeGeometry args={[9, 38]} /></mesh>
+    <Ground mat={m.cobble} p={[0, 0, 0]} w={150} h={6} tile={4.2} />
+    <Box mat={m.pave} p={[0, 0.06, -4.5]} s={[150, 0.12, 3]} cast={false} tile={2.4} /><Box mat={m.pave} p={[0, 0.06, 3.7]} s={[150, 0.12, 1.4]} cast={false} tile={2.4} />
+    <Ground mat={m.cobble} p={[28.5, 0.005, -22]} w={9} h={38} tile={4.2} />
     {/* north side facades + the side street's two rows */}
     {houses.map((b, k) => <House key={k} m={m} x={b.x} w={b.w} h={b.h} i={b.i} />)}
     {[0, 1, 2].map((k) => <House key={'sw' + k} m={m} x={20.5} z={-14 - k * 9} w={8.8} h={11 + k} i={k + 1} ry={Math.PI / 2} d={7} />)}
@@ -77,20 +109,20 @@ export const SarajevoQuay: React.FC<M> = ({m}) => {
     {houses.filter((_, k) => k % 2 === 0).map((b, k) => <Banner key={'b' + k} m={m} p={[b.x, 6.2, -5.95]} />)}
     {Array.from({length: 18}, (_, k) => -68 + k * 8).map((x) => <React.Fragment key={'q' + x}>{x % 16 === 4 ? <Lamp m={m} p={[x, 0.12, 4.0]} /> : <Pennant m={m} p={[x, 0.12, 4.0]} />}</React.Fragment>)}
     {/* river: parapet, quay walls, pebble bed, a hand-breadth of water */}
-    <Box mat={m.quay} p={[0, 0.55, 4.55]} s={[150, 0.9, 0.35]} />
-    <Box mat={m.quayD} p={[0, -1.2, 4.75]} s={[150, 2.6, 0.3]} />
-    <mesh material={m.riverbed} rotation={[-Math.PI / 2, 0, 0]} position={[0, -2.4, 13.3]} receiveShadow><planeGeometry args={[150, 17]} /></mesh>
+    <Box mat={m.quay} p={[0, 0.55, 4.55]} s={[150, 0.9, 0.35]} tile={3} />
+    <Box mat={m.quayD} p={[0, -1.2, 4.75]} s={[150, 2.6, 0.3]} tile={3} />
+    <Ground mat={m.riverbed} p={[0, -2.4, 13.3]} w={150} h={17} tile={6} />
     <mesh material={m.water} rotation={[-Math.PI / 2, 0, 0]} position={[0, -2.3, 13.3]} renderOrder={2}><planeGeometry args={[150, 17]} /></mesh>
-    <Box mat={m.quayD} p={[0, -1.2, 21.9]} s={[150, 2.6, 0.3]} /><Box mat={m.pave} p={[0, 0.06, 25]} s={[150, 0.12, 6]} cast={false} />
+    <Box mat={m.quayD} p={[0, -1.2, 21.9]} s={[150, 2.6, 0.3]} tile={3} /><Box mat={m.pave} p={[0, 0.06, 25]} s={[150, 0.12, 6]} cast={false} tile={2.4} />
     {/* far bank: low houses, trees, the hills around Sarajevo */}
     {Array.from({length: 14}, (_, k) => -64 + k * 10).map((x, k) => <House key={'fb' + k} m={m} x={x} z={33} w={8} h={7 + (k % 3) * 1.6} i={k} d={6} ry={Math.PI} />)}
     {Array.from({length: 9}, (_, k) => -60 + k * 15).map((x) => <Tree key={'t' + x} m={m} p={[x, 0.1, 27]} />)}
     {[[-60, 120, 42], [0, 140, 55], [60, 125, 46], [-20, 170, 60], [40, 180, 70]].map(([x, z, h], k) => <mesh key={'h' + k} material={k < 3 ? m.hill : m.hillFar} position={[x, h * 0.35 - 2, z]} scale={[1.6, 0.7, 1]} castShadow={false}><sphereGeometry args={[h, 20, 12]} /></mesh>)}
     {/* the Latin Bridge (x ~28.5): stone deck on two piers */}
     <group position={[28.5, 0, 13.3]}>
-      <Box mat={m.quay} p={[0, -0.25, 0]} s={[4.2, 0.5, 17.4]} />
-      {[-4.3, 4.3].map((z) => <Box key={z} mat={m.quayD} p={[0, -1.4, z]} s={[3.2, 2.2, 1.2]} />)}
-      {[-2.0, 2.0].map((x) => <Box key={x} mat={m.quay} p={[x, 0.35, 0]} s={[0.25, 0.7, 17.4]} />)}
+      <Box mat={m.quay} p={[0, -0.25, 0]} s={[4.2, 0.5, 17.4]} tile={3} />
+      {[-4.3, 4.3].map((z) => <Box key={z} mat={m.quayD} p={[0, -1.4, z]} s={[3.2, 2.2, 1.2]} tile={3} />)}
+      {[-2.0, 2.0].map((x) => <Box key={x} mat={m.quay} p={[x, 0.35, 0]} s={[0.25, 0.7, 17.4]} tile={3} />)}
     </group>
   </group>);
 };
@@ -213,8 +245,8 @@ export const EuropeMap: React.FC<M & {f: number; cam: THREE.Vector3; on: Record<
 };
 
 /** a dim general-staff room around the map table (walls, window light, hanging lamp) */
-export const WarRoom: React.FC<M> = ({m}) => (<group>
-  <mesh material={m.pave} rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.0, 0]} receiveShadow><planeGeometry args={[30, 30]} /></mesh>
+export const WarRoom: React.FC<M> = ({m}) => (<group><WorldEnv />
+  <Ground mat={m.pave} p={[0, -1.0, 0]} w={30} h={30} tile={2.4} />
   <Box mat={m.facades[2]} p={[0, 3, -7]} s={[30, 8, 0.3]} /><Box mat={m.facades[2]} p={[-9, 3, 0]} s={[0.3, 8, 30]} /><Box mat={m.facades[2]} p={[9, 3, 0]} s={[0.3, 8, 30]} />
   {[-4.5, -1.6, 1.6, 4.5].map((x) => <Box key={x} mat={m.carD} p={[x, -0.55, 0]} s={[0.3, 0.9, 0.3]} />)}
   <Cyl mat={m.iron} p={[0, 4.2, 0]} rt={0.02} rb={0.02} h={3} seg={6} /><mesh material={m.lampGlass} position={[0, 2.6, 0]} rotation={[Math.PI, 0, 0]}><coneGeometry args={[0.6, 0.4, 16, 1, true]} /></mesh>

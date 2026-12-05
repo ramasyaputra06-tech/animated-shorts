@@ -9,4 +9,4 @@ export const MOOD = (_f: number) => 0;
 export const AO_SHOT: Record<string, number> = {hook: 0.4, shots: 0.4};
 export const CHAR_LIGHT_SHOT: Record<string, {tint: string; face: Tod; lamp?: [number, number, number]}> = {};
 /** the premium-light switches measured on video 06 (08_PREMIUM_LIGHT loop) */
-export const EXP = 'cookie=0.5+fg=0.45+nohalo+fogk=1.6+ev=1.15';
+export const EXP = 'cookie=0.5+fg=0.55+nofog+nohalo+ev=1.0+sun=1.45+fill=0.6+hsat=1.5+fbrim=0.12+fao=0.08+fcast=0.45+life=1.8';

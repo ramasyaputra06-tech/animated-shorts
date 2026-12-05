@@ -4,7 +4,8 @@
 // Limbs use an ink layer + fill layer per segment (all inks below all fills) so joints read as one continuous stroke.
 import React from 'react';
 import * as THREE from 'three';
-import {WORDS_REAL} from '@story/timeline';   // v2 BEATS: characters react to the narration
+import {WORDS_REAL} from '@story/timeline';
+import {XV} from '../look/look';   // v5 LIFE: per-story liveliness   // v2 BEATS: characters react to the narration
 import {faceMaterial, type FaceDims} from './faceLight';   // FACE-AGENT
 import {CART_K, SHAPES, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, PartTex, InkFill, limbTex, handTex, footTex, bodyTex, headTex, hatTex, eyesTex, eyeFor, browsTex, mouthTex, accTex, basketTex, sweatTex, setInkFlip} from './charparts';   // LINE-AGENT: setInkFlip
 
@@ -120,8 +121,11 @@ function blend(a: Pose, b: Pose, k: number): Pose {
 
 type Ctx = {f: number; t: number; lf: number; s: number; view: View; pace: number; dir: number; pointUp: boolean; scale: number; amp?: number};
 const blinkAt = (f: number, s: number) => {
-  const per = 78 + Math.floor(hash(s * 3.1) * 64), ph = (f + Math.floor(hash(s + 9) * per)) % per, cyc = Math.floor((f + Math.floor(hash(s + 9) * per)) / per);
-  return ph < 3 || (hash(cyc * 1.7 + s) > 0.65 && ph >= 6 && ph < 8);
+  // v5: blinks at irregular gaps (1.6-4.6 s, a new gap every blink), sometimes a double blink - a fixed period read as a machine
+  let t0 = Math.floor(hash(s + 9) * 90) - 140, i = 0;
+  while (t0 + 160 < f && i < 4000) { t0 += 48 + Math.floor(hash(i * 1.37 + s * 3.1) * 90); i++; }
+  for (let k = 0; k < 4; k++) { const ph = f - t0; if (ph >= 0 && ph < 3) return true; if (hash((i + k) * 1.7 + s) > 0.72 && ph >= 6 && ph < 8) return true; t0 += 48 + Math.floor(hash((i + k) * 1.37 + s * 3.1) * 90); }
+  return false;
 };
 // hands-to-target helpers (front view, torso frame relative to hips)
 const armIK = (tx: number, ty: number, bend: 1 | -1, side: View = 'front'): Arm => {
@@ -137,19 +141,28 @@ const legFront = (ph: number, lift = 0.3): Leg => [0.035, 0, 0, lift * Math.pow(
 
 function idle(c: Ctx): Pose {
   // v3 MOTION: nothing loops - breath has an irregular period, weight shift / head drift / arms follow smooth noise (each character its own)
-  const p = base(), t = c.t, s = c.s;
+  // v5 LIFE (story switch 'life', 1 = v4): v4 held poses at ~40 % of v3 and read as stiff ("kaku"); life scales the body drift back up and
+  // adds what a person standing still really does: arms that bend and gesture now and then, a knee that gives, eyes that dart, hands that fidget
+  const p = base(), t = c.t, s = c.s, K = XV('life', 1), G = K > 1 ? Math.min(1, (K - 1) / 0.8) : 0;
   const bph = (TAU * t) / 3.4 + s + 1.3 * nz(t * 0.16, s + 1), br = Math.sin(bph);
   const ws = nz2(t * 0.21, s + 2), nod = nz2(t * 0.33, s + 3), bob = nz(t * 0.55, s + 4), sw = nz(t * 0.27, s + 5);
-  // v4: ~40 % of the v3 amplitudes - the reference HOLDS its poses (life comes from the camera, props and key-pose changes)
-  p.tsy = 1 + 0.013 * br; p.sh = 0.005 * br; p.hy = 0.004 * br + 0.0015 * bob;
-  p.x = 0.011 * ws; p.tilt = -0.018 * ws + 0.005 * sw; p.hd = 0.03 * nod + 0.015 * ws; p.y = 0.002 * pos(br);
+  p.tsy = 1 + 0.013 * K * br; p.sh = 0.005 * K * br; p.hy = (0.004 * br + 0.0015 * bob) * K;
+  p.x = 0.011 * K * ws; p.tilt = (-0.018 * ws + 0.005 * sw) * K; p.hd = (0.03 * nod + 0.015 * ws) * K; p.y = 0.002 * K * pos(br);
   const la = Math.sin(bph - 0.7), nl = nz(t * 0.38, s + 6), nr = nz(t * 0.35, s + 7);
-  p.aL = [0.1 + 0.015 * la + 0.02 * nl, 0.1 + 0.02 * la + 0.025 * nl, 0.015 * nl]; p.aR = [0.1 + 0.015 * la + 0.02 * nr, 0.1 + 0.02 * la + 0.025 * nr, 0.015 * nr];
-  p.lL = [0.035, 0, 0, 0.025 * pos(ws)]; p.lR = [0.035, 0, 0, 0.025 * pos(-ws)];
-  if (c.view === 'side') { p.lL = [0.06, -0.06, 0, 0]; p.lR = [-0.05 + 0.02 * ws, -0.04, 0, 0]; p.aL = [-0.08, 0.15, 0]; p.aR = [0.06 + 0.02 * la, 0.18, 0]; }
-  // glances at irregular moments (the 70-frame grid is warped by noise), eased over 14 frames; the head follows the eyes a little
-  const q0 = (c.f + s * 40) / 70, q = q0 + 0.33 * nz(q0 * 0.5, s + 8), g = Math.floor(q), gl = (i: number) => (hash(i + s) - 0.5) * 0.8 * (hash(i * 3 + s) > 0.5 ? 1 : 0);
-  p.look = lerp(gl(g - 1), gl(g), sm(((q - g) * 70) / 14)); p.turn = 0.3 * p.look;
+  p.aL = [0.1 + (0.015 * la + 0.02 * nl) * K, 0.1 + (0.02 * la + 0.025 * nl) * K, 0.015 * nl * K]; p.aR = [0.1 + (0.015 * la + 0.02 * nr) * K, 0.1 + (0.02 * la + 0.025 * nr) * K, 0.015 * nr * K];
+  if (G > 0) {
+    // gestures: each arm now and then lifts the forearm (hand to waist / chest height), holds, lets go; slow smooth noise, never in sync
+    const gL = sm((nz(t * 0.17, s + 11) - 0.25) / 0.3) * G, gR = sm((nz(t * 0.15, s + 13) - 0.2) / 0.3) * G;
+    p.aL = [p.aL[0] + 0.28 * gL + 0.05 * nl * G, p.aL[1] + 1.05 * gL, p.aL[2]]; p.aR = [p.aR[0] + 0.32 * gR + 0.05 * nr * G, p.aR[1] + 1.15 * gR, p.aR[2]];
+    if (gL > 0.5) p.hL = 'open'; if (gR > 0.5) p.hR = 'open';
+  }
+  const kn = 0.025 * K + 0.05 * G;
+  p.lL = [0.035, 0, 0, kn * pos(ws)]; p.lR = [0.035, 0, 0, kn * pos(-ws)];
+  if (c.view === 'side') { p.lL = [0.06, -0.06, 0, 0]; p.lR = [-0.05 + 0.02 * ws, -0.04, 0, 0]; p.aL = [-0.08, 0.15, 0]; p.aR = [0.06 + 0.02 * la, 0.18 + 0.6 * G * pos(nr), 0]; }
+  // glances at irregular moments (the grid is warped by noise), eased; the head follows the eyes a little. v5: more often + micro darts
+  const per = G > 0 ? 46 : 70, q0 = (c.f + s * 40) / per, q = q0 + 0.33 * nz(q0 * 0.5, s + 8), g = Math.floor(q), gl = (i: number) => (hash(i + s) - 0.5) * 0.8 * (hash(i * 3 + s) > (G > 0 ? 0.3 : 0.5) ? 1 : 0);
+  const ease = G > 0 ? 6 : 14, dart = G > 0 ? 0.12 * (hash(Math.floor((c.f + s * 17) / 19) + s * 7) - 0.5) : 0;
+  p.look = lerp(gl(g - 1), gl(g), sm(((q - g) * per) / ease)) + dart; p.turn = 0.3 * p.look; p.lookY = G > 0 ? 0.006 * nz(t * 0.4, s + 15) : 0;
   p.blink = blinkAt(c.f, s);
   return p;
 }
