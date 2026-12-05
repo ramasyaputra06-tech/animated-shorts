@@ -385,7 +385,9 @@ export function computePose(c: PersonP, f: number, view: View, dir: number, cam?
   return o;
 }
 function computePoseRaw(c: PersonP, f: number, view: View, dir: number, cam?: THREE.Vector3): Pose {
-  const L = LOOKS[c.who], s = c.seed ?? (c.who.length * 1.37 + c.p[0] * 3.1 + c.p[2] * 1.7);
+  // the seed picks each character's own noise / beat timing. It must stay the same while the character travels: a seed made from
+  // the current position (v1-v4) changed every frame for passengers and walkers, so all their noise was re-rolled 30x a second (= shaking)
+  const L = LOOKS[c.who], s = c.seed ?? (c.inCar || (c.spd ?? 0) > 0.01 ? c.who.length * 1.37 + [...c.who].reduce((a2, ch) => a2 + ch.charCodeAt(0) * 0.731, 0) : c.who.length * 1.37 + c.p[0] * 3.1 + c.p[2] * 1.7);
   const ctx: Ctx = {f, t: f / 30, lf: c.lf ?? f, s, view, pace: c.pace ?? 1.45, dir, pointUp: !!c.pointUp, scale: L.scale ?? 1, amp: c.spd === undefined ? 1 : 0.25 + 0.75 * sm(c.spd / 0.9)};   // v3: strides grow / shrink with the real speed
   let p = ACTS[c.act ?? 'idle'](ctx); p.expr = c.expr ?? 'neutral';
   // v3 MOTION: act changes anticipate (a small dip back), travel eased, overshoot a little and settle (11-frame fade + ~0.4 s settle)
@@ -485,6 +487,9 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
   const yaw = Math.atan2(cam.x - c.p[0], cam.z - c.p[2]);
   // ---- view from motion relative to the camera: across = side view (facing the way it moves), toward = front, away = back
   let view: View = c.view && c.view !== 'auto' ? c.view : 'front', dir = c.dir ?? 1;
+  // passengers ride, they do not walk: the car's speed must not pick their view (side/back flips every frame as the camera
+  // arcs round a moving car = shaking) nor drive a stride
+  if (c.inCar) vel = null;
   const sp = vel ? Math.hypot(vel.x, vel.z) : 0;
   if (vel && sp > 0.0015) {
     const vx = (vel.x * Math.cos(yaw) - vel.z * Math.sin(yaw)) / sp, vz = (vel.x * Math.sin(yaw) + vel.z * Math.cos(yaw)) / sp;

@@ -19,7 +19,7 @@ for (let f = 0; f < TOTAL; f++) {
   const st = stage(f), vel = velocities(f, st), cam = camAt(f / FPS).p;
   st.people.forEach((c, i) => {
     const yaw = Math.atan2(cam.x - c.p[0], cam.z - c.p[2]); let view: 'front' | 'side' | 'back' = 'front', dir: 1 | -1 = 1;
-    const v = vel[i], sp = v ? Math.hypot(v.x, v.z) : 0;
+    const v = c.inCar ? null : vel[i], sp = v ? Math.hypot(v.x, v.z) : 0;   // passengers: same rule as Character
     if (v && sp > 0.0015) { const vx = (v.x * Math.cos(yaw) - v.z * Math.sin(yaw)) / sp, vz = (v.x * Math.sin(yaw) + v.z * Math.cos(yaw)) / sp;
       view = Math.abs(vx) > 0.6 ? 'side' : vz >= 0 ? 'front' : 'back'; dir = vx >= 0 ? 1 : -1; }
     if (view !== 'side') dir = 1;

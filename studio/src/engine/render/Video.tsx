@@ -48,10 +48,11 @@ const LAMPS: V3[] = [[0, 2.95, -10], [0, 2.95, -6], [0, 2.95, -2], [0, 2.95, 1.5
 
 const Lights: React.FC<{f: number; extra: string[]; at: THREE.Vector3}> = ({f, extra, at}) => {
   const k = moodAt(f), spotT = useMemo(() => new THREE.Object3D(), []), keyT = useMemo(() => new THREE.Object3D(), []), poolT = useMemo(() => new THREE.Object3D(), []);
-  const sh = shotAt(f), wk = !!INTERIOR && INTERIOR.shots.includes(sh.name), ox = wk ? INTERIOR.centre[0] : Math.max(-40, Math.min(40, at.x)), oz = wk ? INTERIOR.centre[1] : Math.max(2, Math.min(16, at.z));
+  const sh = shotAt(f), wk = !!INTERIOR && INTERIOR.shots.includes(sh.name);
+  let oy0 = 0, ox = wk ? INTERIOR.centre[0] : Math.max(-40, Math.min(40, at.x)), oz = wk ? INTERIOR.centre[1] : Math.max(2, Math.min(16, at.z));
   const sw = extra.includes('sunsweep') ? (sh.t - 0.5) * 2 : 0;   // time-lapse: the sun swings across the street
   const P = LOOK_PREM, IN = wk ? P.interior : null;   // PREMIUM: the workshop is an interior lit by its practical lamp
-  keyT.position.set(ox, 0, oz); poolT.position.set(...(IN ? INTERIOR.pool : [2.6, 0, 2.7]) as V3);
+  poolT.position.set(...(IN ? INTERIOR.pool : [2.6, 0, 2.7]) as V3);
   const L0 = LOOK_LIGHT[todAt(f)];   // LOOK rig
   const L = {...L0, hemiI: L0.hemiI * XV('fill', 1), ambI: L0.ambI * XV('fill', 1), sunI: L0.sunI * XV('sun', 1)};   // XV: A/B overrides only
   { const ev = XV('ev', 1); L.sunI *= ev; L.hemiI *= ev; L.ambI *= ev; L.rimI *= ev; L.bounceI *= ev; }
@@ -60,7 +61,14 @@ const Lights: React.FC<{f: number; extra: string[]; at: THREE.Vector3}> = ({f, e
   // off-screen buildings / awnings / cars throw their shadows into the frame (v4: dist 0 = 13 m, +-11 m)
   const SH = P.shadow.extent, SM = P.shadow.mapSize;
   const sunD = sunOffset(L.sunOff, sw); PREM.premSunDir.value.copy(sunD).normalize();
-  const sd = PREM.premSunDir.value, sunP: V3 = P.shadow.dist > 0 ? [ox + sd.x * P.shadow.dist, sd.y * P.shadow.dist, oz + sd.z * P.shadow.dist] : [ox + sunD.x, sunD.y, oz + sunD.z];
+  const sd = PREM.premSunDir.value;
+  // the shadow map follows the camera: snap its centre to whole shadow texels (in the sun's view plane), otherwise every
+  // shadow edge crawls by a fraction of a texel per frame while the camera moves = shimmering / shaking shadows
+  { const tx = (2 * SH) / SM, d = sd.clone().normalize(), r = new THREE.Vector3(0, 1, 0).cross(d).normalize(), u = d.clone().cross(r);
+    const c = new THREE.Vector3(ox, 0, oz), cr = Math.round(c.dot(r) / tx) * tx, cu = Math.round(c.dot(u) / tx) * tx, cd = c.dot(d);
+    const q = r.multiplyScalar(cr).addScaledVector(u, cu).addScaledVector(d, cd); ox = q.x; oy0 = q.y; oz = q.z; }
+  keyT.position.set(ox, oy0, oz);
+  const sunP: V3 = P.shadow.dist > 0 ? [ox + sd.x * P.shadow.dist, oy0 + sd.y * P.shadow.dist, oz + sd.z * P.shadow.dist] : [ox + sunD.x, oy0 + sunD.y, oz + sunD.z];
   const sun = mix(L.sun, '#6d86e8', k), amb = mix(L.amb, '#4a62c8', k);
   const spot = extra.includes('spot') || extra.includes('spot2');
   spotT.position.set(...(extra.includes('spot2') ? [1.2, 0, 1.2] as V3 : [0, 0, 1.2] as V3));
