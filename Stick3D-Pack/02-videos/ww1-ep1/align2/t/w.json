@@ -1,0 +1,127 @@
+[
+ {
+  "word": "In",
+  "start": 0.0,
+  "end": 0.27
+ },
+ {
+  "word": "Berlin",
+  "start": 0.27,
+  "end": 0.66
+ },
+ {
+  "word": "Paris",
+  "start": 1.22,
+  "end": 1.67
+ },
+ {
+  "word": "and",
+  "start": 1.67,
+  "end": 1.96
+ },
+ {
+  "word": "London",
+  "start": 2.7,
+  "end": 3.29
+ },
+ {
+  "word": "huge",
+  "start": 3.68,
+  "end": 4.15
+ },
+ {
+  "word": "crowds",
+  "start": 4.32,
+  "end": 4.74
+ },
+ {
+  "word": "cheered",
+  "start": 4.74,
+  "end": 4.93
+ },
+ {
+  "word": "Young",
+  "start": 4.93,
+  "end": 5.17
+ },
+ {
+  "word": "men",
+  "start": 5.17,
+  "end": 5.42
+ },
+ {
+  "word": "rushed",
+  "start": 6.09,
+  "end": 6.53
+ },
+ {
+  "word": "to",
+  "start": 6.53,
+  "end": 7.18
+ },
+ {
+  "word": "sign",
+  "start": 7.18,
+  "end": 7.68
+ },
+ {
+  "word": "up",
+  "start": 7.68,
+  "end": 7.75
+ },
+ {
+  "word": "They",
+  "start": 8.13,
+  "end": 8.29
+ },
+ {
+  "word": "thought",
+  "start": 8.29,
+  "end": 8.89
+ },
+ {
+  "word": "war",
+  "start": 9.22,
+  "end": 9.67
+ },
+ {
+  "word": "would",
+  "start": 9.67,
+  "end": 9.83
+ },
+ {
+  "word": "be",
+  "start": 9.83,
+  "end": 9.99
+ },
+ {
+  "word": "a",
+  "start": 9.99,
+  "end": 10.04
+ },
+ {
+  "word": "great",
+  "start": 10.04,
+  "end": 10.41
+ },
+ {
+  "word": "adventure",
+  "start": 10.41,
+  "end": 11.04
+ },
+ {
+  "word": "quick",
+  "start": 11.12,
+  "end": 11.62
+ },
+ {
+  "word": "and",
+  "start": 11.62,
+  "end": 11.81
+ },
+ {
+  "word": "glorious",
+  "start": 11.81,
+  "end": 12.6
+ }
+]
