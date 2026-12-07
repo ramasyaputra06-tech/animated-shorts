@@ -1,0 +1,5303 @@
+{
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "duration": 73.5,
+ "charMode": "3d",
+ "keywords": [
+  "hadiah",
+  "ditertawakan",
+  "mengguncang",
+  "negeri",
+  "dihina",
+  "giok",
+  "emas",
+  "sutra",
+  "kotak",
+  "kayu",
+  "menumpang",
+  "gerbang",
+  "jenderal",
+  "segel",
+  "naga",
+  "kaisar",
+  "berlutut",
+  "pangeran",
+  "gelar",
+  "lulus",
+  "follow"
+ ],
+ "words": [
+  [
+   0.0,
+   "Tahukah"
+  ],
+  [
+   0.39,
+   "kamu?"
+  ],
+  [
+   0.93,
+   "Hadiah"
+  ],
+  [
+   1.4,
+   "yang"
+  ],
+  [
+   1.58,
+   "paling"
+  ],
+  [
+   2.02,
+   "ditertawakan"
+  ],
+  [
+   2.69,
+   "di pesta"
+  ],
+  [
+   3.07,
+   "ulang"
+  ],
+  [
+   3.32,
+   "tahun"
+  ],
+  [
+   3.57,
+   "Nenek"
+  ],
+  [
+   3.82,
+   "ini\u2026"
+  ],
+  [
+   4.54,
+   "justru"
+  ],
+  [
+   5.08,
+   "bisa"
+  ],
+  [
+   5.3,
+   "mengguncang"
+  ],
+  [
+   6.1,
+   "seluruh"
+  ],
+  [
+   6.45,
+   "negeri."
+  ],
+  [
+   7.01,
+   "Tiga"
+  ],
+  [
+   7.24,
+   "tahun"
+  ],
+  [
+   7.71,
+   "Chen"
+  ],
+  [
+   7.94,
+   "Yu tinggal"
+  ],
+  [
+   8.59,
+   "di rumah"
+  ],
+  [
+   8.96,
+   "keluarga"
+  ],
+  [
+   9.37,
+   "istrinya."
+  ],
+  [
+   10.11,
+   "Mencuci,"
+  ],
+  [
+   10.95,
+   "memasak,"
+  ],
+  [
+   11.61,
+   "dan"
+  ],
+  [
+   11.94,
+   "diam"
+  ],
+  [
+   12.31,
+   "saat"
+  ],
+  [
+   12.55,
+   "dihina."
+  ],
+  [
+   13.16,
+   "Malam"
+  ],
+  [
+   13.43,
+   "ini"
+  ],
+  [
+   13.75,
+   "keluarga"
+  ],
+  [
+   14.24,
+   "Lin"
+  ],
+  [
+   14.5,
+   "berpesta."
+  ],
+  [
+   15.23,
+   "Para"
+  ],
+  [
+   15.43,
+   "ipar"
+  ],
+  [
+   15.81,
+   "pamer"
+  ],
+  [
+   16.3,
+   "hadiah:"
+  ],
+  [
+   16.78,
+   "patung"
+  ],
+  [
+   17.22,
+   "giok,"
+  ],
+  [
+   17.77,
+   "emas"
+  ],
+  [
+   17.99,
+   "batangan,"
+  ],
+  [
+   18.77,
+   "sutra"
+  ],
+  [
+   19.21,
+   "langka."
+  ],
+  [
+   19.8,
+   "Lalu"
+  ],
+  [
+   20.23,
+   "Chen"
+  ],
+  [
+   20.56,
+   "Yu maju\u2026"
+  ],
+  [
+   21.37,
+   "membawa"
+  ],
+  [
+   21.91,
+   "kotak"
+  ],
+  [
+   22.47,
+   "kayu"
+  ],
+  [
+   22.72,
+   "tua."
+  ],
+  [
+   23.23,
+   "Lin"
+  ],
+  [
+   23.42,
+   "Hao"
+  ],
+  [
+   23.66,
+   "tertawa"
+  ],
+  [
+   24.33,
+   "paling"
+  ],
+  [
+   24.6,
+   "keras."
+  ],
+  [
+   25.15,
+   "\"Kotak"
+  ],
+  [
+   25.68,
+   "kayu?"
+  ],
+  [
+   26.32,
+   "Pantas"
+  ],
+  [
+   26.83,
+   "saja"
+  ],
+  [
+   27.23,
+   "kau"
+  ],
+  [
+   27.37,
+   "cuma"
+  ],
+  [
+   27.57,
+   "menumpang!\""
+  ],
+  [
+   28.42,
+   "Nenek"
+  ],
+  [
+   28.8,
+   "bahkan"
+  ],
+  [
+   29.31,
+   "tak"
+  ],
+  [
+   29.46,
+   "mau"
+  ],
+  [
+   29.74,
+   "menyentuhnya."
+  ],
+  [
+   30.58,
+   "Hanya"
+  ],
+  [
+   30.82,
+   "Lin"
+  ],
+  [
+   31.02,
+   "Xue"
+  ],
+  [
+   31.34,
+   "yang"
+  ],
+  [
+   31.58,
+   "tetap"
+  ],
+  [
+   31.93,
+   "menggenggam"
+  ],
+  [
+   32.45,
+   "tangannya."
+  ],
+  [
+   33.05,
+   "Tiba-tiba"
+  ],
+  [
+   33.78,
+   "gerbang"
+  ],
+  [
+   34.24,
+   "terbuka."
+  ],
+  [
+   34.98,
+   "Jenderal"
+  ],
+  [
+   35.46,
+   "Wei,"
+  ],
+  [
+   35.85,
+   "panglima"
+  ],
+  [
+   36.24,
+   "kerajaan,"
+  ],
+  [
+   36.96,
+   "masuk"
+  ],
+  [
+   37.36,
+   "bersama"
+  ],
+  [
+   37.71,
+   "pasukannya."
+  ],
+  [
+   38.44,
+   "Semua"
+  ],
+  [
+   38.81,
+   "mengira"
+  ],
+  [
+   39.31,
+   "ia datang"
+  ],
+  [
+   39.91,
+   "untuk"
+  ],
+  [
+   40.16,
+   "Nenek."
+  ],
+  [
+   40.62,
+   "Tapi"
+  ],
+  [
+   41.06,
+   "sang"
+  ],
+  [
+   41.33,
+   "jenderal"
+  ],
+  [
+   41.82,
+   "berjalan"
+  ],
+  [
+   42.4,
+   "melewati"
+  ],
+  [
+   42.83,
+   "semua"
+  ],
+  [
+   43.11,
+   "orang\u2026"
+  ],
+  [
+   43.68,
+   "dan"
+  ],
+  [
+   43.88,
+   "berhenti"
+  ],
+  [
+   44.52,
+   "di depan"
+  ],
+  [
+   45.08,
+   "kotak"
+  ],
+  [
+   45.34,
+   "kayu"
+  ],
+  [
+   45.58,
+   "itu."
+  ],
+  [
+   46.02,
+   "Ia membukanya."
+  ],
+  [
+   47.04,
+   "Cahaya"
+  ],
+  [
+   47.42,
+   "emas"
+  ],
+  [
+   47.89,
+   "memenuhi"
+  ],
+  [
+   48.5,
+   "aula."
+  ],
+  [
+   49.01,
+   "Segel"
+  ],
+  [
+   49.51,
+   "Naga,"
+  ],
+  [
+   50.09,
+   "milik"
+  ],
+  [
+   50.49,
+   "keluarga"
+  ],
+  [
+   50.89,
+   "Kaisar."
+  ],
+  [
+   51.58,
+   "Jenderal"
+  ],
+  [
+   52.03,
+   "Wei"
+  ],
+  [
+   52.24,
+   "berlutut."
+  ],
+  [
+   52.83,
+   "\"Hamba"
+  ],
+  [
+   53.15,
+   "menghadap,"
+  ],
+  [
+   53.66,
+   "Pangeran.\""
+  ],
+  [
+   54.4,
+   "Gelas"
+  ],
+  [
+   54.77,
+   "di tangan"
+  ],
+  [
+   55.14,
+   "Lin"
+  ],
+  [
+   55.31,
+   "Hao"
+  ],
+  [
+   55.58,
+   "jatuh."
+  ],
+  [
+   56.33,
+   "Nenek"
+  ],
+  [
+   56.72,
+   "gemetar."
+  ],
+  [
+   57.54,
+   "Chen"
+  ],
+  [
+   57.75,
+   "Yu hanya"
+  ],
+  [
+   58.23,
+   "tersenyum"
+  ],
+  [
+   58.79,
+   "pada"
+  ],
+  [
+   58.97,
+   "istrinya."
+  ],
+  [
+   59.64,
+   "\"Aku"
+  ],
+  [
+   59.9,
+   "cuma"
+  ],
+  [
+   60.1,
+   "ingin"
+  ],
+  [
+   60.39,
+   "tahu,"
+  ],
+  [
+   60.89,
+   "siapa"
+  ],
+  [
+   61.41,
+   "yang"
+  ],
+  [
+   61.59,
+   "menyayangiku"
+  ],
+  [
+   62.32,
+   "tanpa"
+  ],
+  [
+   62.63,
+   "gelar.\""
+  ],
+  [
+   63.2,
+   "Malam"
+  ],
+  [
+   63.46,
+   "itu,"
+  ],
+  [
+   63.96,
+   "hanya"
+  ],
+  [
+   64.22,
+   "satu"
+  ],
+  [
+   64.56,
+   "orang"
+  ],
+  [
+   64.93,
+   "yang"
+  ],
+  [
+   65.08,
+   "lulus"
+  ],
+  [
+   65.44,
+   "ujiannya."
+  ],
+  [
+   66.15,
+   "Hati-hati"
+  ],
+  [
+   66.76,
+   "meremehkan"
+  ],
+  [
+   67.28,
+   "orang."
+  ],
+  [
+   67.76,
+   "Siapa"
+  ],
+  [
+   68.06,
+   "tahu"
+  ],
+  [
+   68.54,
+   "dia"
+  ],
+  [
+   68.92,
+   "pangeran."
+  ],
+  [
+   69.6,
+   "Follow"
+  ],
+  [
+   69.84,
+   "dulu,"
+  ],
+  [
+   70.22,
+   "biar"
+  ],
+  [
+   70.49,
+   "nggak"
+  ],
+  [
+   70.65,
+   "ketinggalan"
+  ],
+  [
+   71.21,
+   "kisah"
+  ],
+  [
+   71.63,
+   "selanjutnya!"
+  ],
+  [
+   72.38,
+   null
+  ]
+ ],
+ "cast": [
+  {
+   "name": "chenyu",
+   "outfit": "chenyu"
+  },
+  {
+   "name": "linxue",
+   "outfit": "linxue",
+   "scale": 0.95
+  },
+  {
+   "name": "nenek",
+   "outfit": "nenek",
+   "scale": 0.9
+  },
+  {
+   "name": "linhao",
+   "outfit": "linhao"
+  },
+  {
+   "name": "ipar1",
+   "guest": 2
+  },
+  {
+   "name": "ipar2",
+   "guest": 5
+  },
+  {
+   "name": "general",
+   "outfit": "general",
+   "scale": 1.08
+  },
+  {
+   "name": "s0",
+   "outfit": "soldier",
+   "traitSeed": 40
+  },
+  {
+   "name": "s1",
+   "outfit": "soldier",
+   "traitSeed": 41
+  },
+  {
+   "name": "s2",
+   "outfit": "soldier",
+   "traitSeed": 42
+  },
+  {
+   "name": "s3",
+   "outfit": "soldier",
+   "traitSeed": 43
+  },
+  {
+   "name": "s4",
+   "outfit": "soldier",
+   "traitSeed": 44
+  },
+  {
+   "name": "s5",
+   "outfit": "soldier",
+   "traitSeed": 45
+  },
+  {
+   "name": "g0",
+   "guest": 0,
+   "scale": 0.94
+  },
+  {
+   "name": "g1",
+   "guest": 1,
+   "scale": 0.98
+  },
+  {
+   "name": "g2",
+   "guest": 3,
+   "scale": 1.02
+  },
+  {
+   "name": "g3",
+   "guest": 4,
+   "scale": 0.94
+  },
+  {
+   "name": "g4",
+   "guest": 5,
+   "scale": 0.98
+  },
+  {
+   "name": "g5",
+   "guest": 7,
+   "scale": 1.02
+  },
+  {
+   "name": "g6",
+   "guest": 8,
+   "scale": 0.94
+  },
+  {
+   "name": "g7",
+   "guest": 9,
+   "scale": 0.98
+  },
+  {
+   "name": "g8",
+   "guest": 10,
+   "scale": 1.02
+  },
+  {
+   "name": "g9",
+   "guest": 11,
+   "scale": 0.94
+  }
+ ],
+ "chars": {
+  "chenyu": [
+   {
+    "t": 0,
+    "at": [
+     0.0,
+     0,
+     2.0
+    ],
+    "pose": "carry",
+    "face": "worried",
+    "tilt": -6
+   },
+   {
+    "t": 7.0,
+    "at": [
+     -1.5,
+     0,
+     3.6
+    ],
+    "pose": "sweep",
+    "face": "side_eye_flat",
+    "tilt": -8,
+    "facing": 55
+   },
+   {
+    "t": 10.1,
+    "at": [
+     -1.5,
+     0,
+     3.6
+    ],
+    "pose": "sweep",
+    "face": "worried",
+    "tilt": -12,
+    "facing": 40
+   },
+   {
+    "t": 12.5,
+    "at": [
+     -1.5,
+     0,
+     3.6
+    ],
+    "pose": "sweep",
+    "face": "worried",
+    "tilt": -16,
+    "faceTo": "linhao"
+   },
+   {
+    "t": 13.16,
+    "at": [
+     0.9,
+     0,
+     6.5
+    ],
+    "pose": "rest",
+    "face": "worried",
+    "tilt": -4,
+    "faceTo": [
+     0,
+     -8
+    ]
+   },
+   {
+    "t": 19.8,
+    "at": [
+     1.0,
+     0.3,
+     -6.08
+    ],
+    "pose": "carry",
+    "face": "worried",
+    "tilt": -4,
+    "from": [
+     1.2,
+     0,
+     -1.2
+    ],
+    "dur": 2.35
+   },
+   {
+    "t": 22.15,
+    "at": [
+     1.0,
+     0.3,
+     -6.08
+    ],
+    "pose": "carry",
+    "face": "worried",
+    "tilt": -4,
+    "facing": 180
+   },
+   {
+    "t": 23.05,
+    "at": [
+     1.0,
+     0.3,
+     -6.08
+    ],
+    "pose": "idle",
+    "face": "worried",
+    "tilt": -10,
+    "facing": -10
+   },
+   {
+    "t": 25.1,
+    "at": [
+     1.0,
+     0.3,
+     -6.08
+    ],
+    "pose": "idle",
+    "face": "worried",
+    "tilt": -14,
+    "faceTo": "linhao"
+   },
+   {
+    "t": 28.4,
+    "at": [
+     1.0,
+     0.3,
+     -6.08
+    ],
+    "pose": "idle",
+    "face": "worried",
+    "tilt": -10,
+    "facing": 200
+   },
+   {
+    "t": 30.4,
+    "at": [
+     1.0,
+     0.3,
+     -6.08
+    ],
+    "pose": "idle",
+    "face": "worried",
+    "tilt": -6,
+    "faceTo": "linxue"
+   },
+   {
+    "t": 31.85,
+    "at": [
+     1.0,
+     0.3,
+     -6.08
+    ],
+    "pose": "idle",
+    "face": "closed_happy",
+    "tilt": 4,
+    "hold": [
+     1.31,
+     1.12,
+     -5.84
+    ],
+    "holdSide": "R"
+   },
+   {
+    "t": 33.05,
+    "at": [
+     2.6,
+     0.3,
+     -5.45
+    ],
+    "pose": "idle",
+    "face": "smug",
+    "tilt": 0,
+    "faceTo": [
+     0,
+     13.5
+    ]
+   },
+   {
+    "t": 36.0,
+    "at": [
+     2.6,
+     0.3,
+     -5.45
+    ],
+    "pose": "idle",
+    "face": "smug",
+    "tilt": 0,
+    "faceTo": "general"
+   },
+   {
+    "t": 51.6,
+    "at": [
+     2.6,
+     0.3,
+     -5.45
+    ],
+    "pose": "proud",
+    "face": "smug",
+    "tilt": 0,
+    "faceTo": "general"
+   },
+   {
+    "t": 53.6,
+    "at": [
+     2.6,
+     0.3,
+     -5.45
+    ],
+    "pose": "idle",
+    "face": "smug",
+    "tilt": 4,
+    "faceTo": "general"
+   },
+   {
+    "t": 57.4,
+    "at": [
+     2.6,
+     0.3,
+     -5.45
+    ],
+    "pose": "idle",
+    "face": "closed_happy",
+    "tilt": 6,
+    "faceTo": [
+     3.45,
+     -4.4
+    ]
+   },
+   {
+    "t": 58.2,
+    "at": [
+     2.6,
+     0.3,
+     -5.45
+    ],
+    "pose": "idle",
+    "face": "grin_teeth",
+    "tilt": 8,
+    "faceTo": [
+     3.45,
+     -4.4
+    ],
+    "hold": [
+     2.93,
+     1.12,
+     -5.43
+    ],
+    "holdSide": "R"
+   },
+   {
+    "t": 59.6,
+    "at": [
+     2.6,
+     0.3,
+     -5.45
+    ],
+    "pose": "idle",
+    "face": "grin_teeth",
+    "tilt": 6,
+    "faceTo": [
+     3.45,
+     -4.4
+    ],
+    "hold": [
+     2.93,
+     1.12,
+     -5.43
+    ],
+    "holdSide": "R",
+    "talk": true
+   },
+   {
+    "t": 63.15,
+    "at": [
+     2.6,
+     0.3,
+     -5.45
+    ],
+    "pose": "idle",
+    "face": "closed_happy",
+    "tilt": 6,
+    "faceTo": [
+     3.45,
+     -4.4
+    ],
+    "hold": [
+     2.93,
+     1.12,
+     -5.43
+    ],
+    "holdSide": "R"
+   },
+   {
+    "t": 66.15,
+    "at": [
+     -0.38,
+     0,
+     1.0
+    ],
+    "pose": "idle",
+    "face": "smug",
+    "tilt": 4
+   },
+   {
+    "t": 69.5,
+    "at": [
+     -0.38,
+     0,
+     1.0
+    ],
+    "pose": "wave",
+    "face": "grin_teeth",
+    "tilt": 6
+   },
+   {
+    "t": 71.4,
+    "at": [
+     -0.38,
+     0,
+     1.0
+    ],
+    "pose": "cheer",
+    "face": "closed_happy",
+    "tilt": 4
+   }
+  ],
+  "linxue": [
+   {
+    "t": 0,
+    "at": [
+     0,
+     -50,
+     0
+    ],
+    "hide": true,
+    "pose": "idle",
+    "face": "smug",
+    "tilt": 0
+   },
+   {
+    "t": 13.16,
+    "at": [
+     2.7,
+     0.3,
+     -5.6
+    ],
+    "pose": "rest",
+    "face": "worried",
+    "tilt": 0,
+    "faceTo": [
+     0,
+     -8.7
+    ]
+   },
+   {
+    "t": 19.8,
+    "at": [
+     2.7,
+     0.3,
+     -5.6
+    ],
+    "pose": "rest",
+    "face": "worried",
+    "tilt": 0,
+    "faceTo": "chenyu"
+   },
+   {
+    "t": 30.3,
+    "at": [
+     1.62,
+     0.3,
+     -5.84
+    ],
+    "pose": "rest",
+    "face": "worried",
+    "tilt": 0,
+    "faceTo": "chenyu",
+    "from": [
+     2.7,
+     0.3,
+     -5.6
+    ],
+    "dur": 0.98
+   },
+   {
+    "t": 31.3,
+    "at": [
+     1.62,
+     0.3,
+     -5.84
+    ],
+    "pose": "rest",
+    "face": "closed_happy",
+    "tilt": -6,
+    "faceTo": "chenyu"
+   },
+   {
+    "t": 31.85,
+    "at": [
+     1.62,
+     0.3,
+     -5.84
+    ],
+    "pose": "rest",
+    "face": "closed_happy",
+    "tilt": -8,
+    "hold": [
+     1.31,
+     1.12,
+     -5.8
+    ],
+    "holdSide": "L"
+   },
+   {
+    "t": 33.05,
+    "at": [
+     3.25,
+     0.3,
+     -5.4
+    ],
+    "pose": "worried",
+    "face": "worried",
+    "tilt": 0,
+    "faceTo": [
+     0,
+     13.5
+    ]
+   },
+   {
+    "t": 36.0,
+    "at": [
+     3.25,
+     0.3,
+     -5.4
+    ],
+    "pose": "worried",
+    "face": "worried",
+    "tilt": 0,
+    "faceTo": "general"
+   },
+   {
+    "t": 47.04,
+    "at": [
+     3.25,
+     0.3,
+     -5.4
+    ],
+    "pose": "worried",
+    "face": "shocked",
+    "tilt": 0,
+    "faceTo": [
+     1.0,
+     -6.6
+    ]
+   },
+   {
+    "t": 52.24,
+    "at": [
+     3.25,
+     0.3,
+     -5.4
+    ],
+    "pose": "worried",
+    "face": "shocked",
+    "tilt": 0,
+    "faceTo": "chenyu"
+   },
+   {
+    "t": 57.4,
+    "at": [
+     3.25,
+     0.3,
+     -5.4
+    ],
+    "pose": "rest",
+    "face": "closed_happy",
+    "tilt": -6,
+    "faceTo": [
+     2.4,
+     -4.4
+    ]
+   },
+   {
+    "t": 58.2,
+    "at": [
+     3.25,
+     0.3,
+     -5.4
+    ],
+    "pose": "rest",
+    "face": "closed_happy",
+    "tilt": -8,
+    "faceTo": [
+     2.4,
+     -4.4
+    ],
+    "hold": [
+     2.93,
+     1.12,
+     -5.43
+    ],
+    "holdSide": "L"
+   },
+   {
+    "t": 66.15,
+    "at": [
+     0.38,
+     0,
+     1.0
+    ],
+    "pose": "idle",
+    "face": "closed_happy",
+    "tilt": -6
+   },
+   {
+    "t": 69.5,
+    "at": [
+     0.38,
+     0,
+     1.0
+    ],
+    "pose": "wave",
+    "face": "grin_teeth",
+    "tilt": -4
+   },
+   {
+    "t": 71.4,
+    "at": [
+     0.38,
+     0,
+     1.0
+    ],
+    "pose": "cheer",
+    "face": "closed_happy",
+    "tilt": -4
+   }
+  ],
+  "nenek": [
+   {
+    "t": 0,
+    "at": [
+     0,
+     -50,
+     0
+    ],
+    "hide": true,
+    "pose": "idle",
+    "face": "smug",
+    "tilt": 0
+   },
+   {
+    "t": 13.16,
+    "at": [
+     0,
+     0.3,
+     -8.7
+    ],
+    "pose": "proud",
+    "face": "closed_happy",
+    "tilt": 0
+   },
+   {
+    "t": 15.2,
+    "at": [
+     0,
+     0.3,
+     -8.7
+    ],
+    "pose": "proud",
+    "face": "closed_happy",
+    "tilt": 4,
+    "facing": 0
+   },
+   {
+    "t": 17.02,
+    "at": [
+     0,
+     0.3,
+     -8.7
+    ],
+    "pose": "proud",
+    "face": "grin_teeth",
+    "tilt": 6,
+    "facing": -10
+   },
+   {
+    "t": 19.8,
+    "at": [
+     0,
+     0.3,
+     -8.7
+    ],
+    "pose": "proud",
+    "face": "smug",
+    "tilt": 0,
+    "faceTo": [
+     1.0,
+     -5
+    ]
+   },
+   {
+    "t": 23.1,
+    "at": [
+     0,
+     0.3,
+     -8.7
+    ],
+    "pose": "proud",
+    "face": "side_eye_flat",
+    "tilt": -6,
+    "faceTo": [
+     1.0,
+     -5
+    ]
+   },
+   {
+    "t": 28.6,
+    "at": [
+     0,
+     0.3,
+     -8.7
+    ],
+    "pose": "hip",
+    "face": "side_eye_flat",
+    "tilt": -10,
+    "facing": -70
+   },
+   {
+    "t": 33.05,
+    "at": [
+     0,
+     0.3,
+     -8.7
+    ],
+    "pose": "proud",
+    "face": "worried",
+    "tilt": 0,
+    "facing": 0
+   },
+   {
+    "t": 38.3,
+    "at": [
+     0,
+     0.3,
+     -8.7
+    ],
+    "pose": "wave",
+    "face": "closed_happy",
+    "tilt": 6,
+    "facing": 0
+   },
+   {
+    "t": 42.22,
+    "at": [
+     0,
+     0.3,
+     -8.7
+    ],
+    "pose": "proud",
+    "face": "grin_teeth",
+    "tilt": 4,
+    "faceTo": "general"
+   },
+   {
+    "t": 43.9,
+    "at": [
+     0,
+     0.3,
+     -8.7
+    ],
+    "pose": "worried",
+    "face": "worried",
+    "tilt": 0,
+    "faceTo": "general"
+   },
+   {
+    "t": 47.04,
+    "at": [
+     0,
+     0.3,
+     -8.7
+    ],
+    "pose": "worried",
+    "face": "shocked",
+    "tilt": 0,
+    "faceTo": [
+     1.0,
+     -6.6
+    ]
+   },
+   {
+    "t": 52.24,
+    "at": [
+     0,
+     0.3,
+     -8.7
+    ],
+    "pose": "worried",
+    "face": "shocked",
+    "tilt": 0,
+    "faceTo": "general"
+   },
+   {
+    "t": 56.23,
+    "at": [
+     0,
+     0.3,
+     -8.7
+    ],
+    "pose": "worried",
+    "face": "shocked",
+    "tilt": -4,
+    "faceTo": "chenyu",
+    "tremble": true
+   },
+   {
+    "t": 60.0,
+    "at": [
+     0,
+     0.3,
+     -8.7
+    ],
+    "pose": "worried",
+    "face": "worried",
+    "tilt": -6,
+    "faceTo": "chenyu",
+    "tremble": true
+   },
+   {
+    "t": 66.15,
+    "at": [
+     0,
+     0.3,
+     -8.7
+    ],
+    "pose": "worried",
+    "face": "worried",
+    "tilt": -6,
+    "faceTo": "chenyu"
+   }
+  ],
+  "linhao": [
+   {
+    "t": 0,
+    "at": [
+     -0.95,
+     0,
+     1.75
+    ],
+    "pose": "point",
+    "face": "squint_laugh",
+    "tilt": 8,
+    "laughBob": true,
+    "facing": 15
+   },
+   {
+    "t": 1.8,
+    "at": [
+     -0.95,
+     0,
+     1.75
+    ],
+    "pose": "laugh",
+    "face": "squint_laugh",
+    "tilt": 10,
+    "laughBob": true,
+    "facing": 20
+   },
+   {
+    "t": 7.0,
+    "at": [
+     3.0,
+     0,
+     9.0
+    ],
+    "pose": "hip",
+    "face": "smug",
+    "tilt": 0
+   },
+   {
+    "t": 10.1,
+    "at": [
+     -2.7,
+     0,
+     4.7
+    ],
+    "pose": "hip",
+    "face": "smug",
+    "tilt": 0,
+    "from": [
+     -2.4,
+     0,
+     7.5
+    ],
+    "dur": 1.85
+   },
+   {
+    "t": 12.0,
+    "at": [
+     -2.7,
+     0,
+     4.7
+    ],
+    "pose": "point",
+    "face": "smug",
+    "tilt": 6,
+    "facing": 100
+   },
+   {
+    "t": 12.6,
+    "at": [
+     -2.7,
+     0,
+     4.7
+    ],
+    "pose": "laugh",
+    "face": "squint_laugh",
+    "tilt": 8,
+    "laughBob": true,
+    "facing": 95
+   },
+   {
+    "t": 13.16,
+    "at": [
+     -0.6,
+     0.3,
+     -7.45
+    ],
+    "pose": "proud",
+    "face": "smug",
+    "tilt": 0
+   },
+   {
+    "t": 17.62,
+    "at": [
+     -0.6,
+     0.3,
+     -7.45
+    ],
+    "pose": "cheer",
+    "face": "grin_teeth",
+    "tilt": 6
+   },
+   {
+    "t": 18.77,
+    "at": [
+     -0.6,
+     0.3,
+     -7.45
+    ],
+    "pose": "proud",
+    "face": "smug",
+    "tilt": 0
+   },
+   {
+    "t": 19.8,
+    "at": [
+     -0.2,
+     0.3,
+     -5.55
+    ],
+    "pose": "hip",
+    "face": "smug",
+    "tilt": 0,
+    "faceTo": "chenyu"
+   },
+   {
+    "t": 23.66,
+    "at": [
+     -0.2,
+     0.3,
+     -5.55
+    ],
+    "pose": "laugh",
+    "face": "squint_laugh",
+    "tilt": 8,
+    "laughBob": true,
+    "facing": 25
+   },
+   {
+    "t": 25.15,
+    "at": [
+     -0.2,
+     0.3,
+     -5.55
+    ],
+    "pose": "point",
+    "face": "squint_laugh",
+    "tilt": 6,
+    "facing": 20,
+    "talk": true
+   },
+   {
+    "t": 26.32,
+    "at": [
+     -0.2,
+     0.3,
+     -5.55
+    ],
+    "pose": "point",
+    "face": "wink_evil",
+    "tilt": 8,
+    "facing": 20,
+    "talk": true
+   },
+   {
+    "t": 28.07,
+    "at": [
+     -0.2,
+     0.3,
+     -5.55
+    ],
+    "pose": "laugh",
+    "face": "squint_laugh",
+    "tilt": 10,
+    "laughBob": true,
+    "facing": 20
+   },
+   {
+    "t": 28.4,
+    "at": [
+     -0.6,
+     0.3,
+     -5.5
+    ],
+    "pose": "laugh",
+    "face": "squint_laugh",
+    "tilt": 6,
+    "faceTo": "chenyu"
+   },
+   {
+    "t": 33.05,
+    "at": [
+     -0.6,
+     0.3,
+     -5.5
+    ],
+    "pose": "cup",
+    "face": "smug",
+    "tilt": 0,
+    "faceTo": [
+     0,
+     13.5
+    ],
+    "cup": true
+   },
+   {
+    "t": 36.0,
+    "at": [
+     -0.6,
+     0.3,
+     -5.5
+    ],
+    "pose": "cup",
+    "face": "smug",
+    "tilt": 0,
+    "faceTo": "general",
+    "cup": true
+   },
+   {
+    "t": 47.04,
+    "at": [
+     -0.6,
+     0.3,
+     -5.5
+    ],
+    "pose": "cup",
+    "face": "worried",
+    "tilt": 0,
+    "faceTo": [
+     1.0,
+     -6.6
+    ],
+    "cup": true
+   },
+   {
+    "t": 52.24,
+    "at": [
+     -0.6,
+     0.3,
+     -5.5
+    ],
+    "pose": "cup",
+    "face": "shocked",
+    "tilt": 0,
+    "faceTo": "general",
+    "cup": true
+   },
+   {
+    "t": 55.108,
+    "at": [
+     -0.6,
+     0.3,
+     -5.5
+    ],
+    "pose": "worried",
+    "face": "shocked",
+    "tilt": -4,
+    "faceTo": "chenyu"
+   }
+  ],
+  "ipar1": [
+   {
+    "t": 0,
+    "at": [
+     0,
+     -50,
+     0
+    ],
+    "hide": true,
+    "pose": "idle",
+    "face": "smug",
+    "tilt": 0
+   },
+   {
+    "t": 13.16,
+    "at": [
+     -1.4,
+     0.3,
+     -7.45
+    ],
+    "pose": "proud",
+    "face": "smug",
+    "tilt": 0
+   },
+   {
+    "t": 17.07,
+    "at": [
+     -1.4,
+     0.3,
+     -7.45
+    ],
+    "pose": "cheer",
+    "face": "grin_teeth",
+    "tilt": 6
+   },
+   {
+    "t": 17.77,
+    "at": [
+     -1.4,
+     0.3,
+     -7.45
+    ],
+    "pose": "proud",
+    "face": "smug",
+    "tilt": 0
+   },
+   {
+    "t": 19.8,
+    "at": [
+     -1.25,
+     0.3,
+     -6.0
+    ],
+    "pose": "proud",
+    "face": "smug",
+    "tilt": 0,
+    "faceTo": "chenyu"
+   },
+   {
+    "t": 23.66,
+    "at": [
+     -1.25,
+     0.3,
+     -6.0
+    ],
+    "pose": "laugh",
+    "face": "squint_laugh",
+    "tilt": 8,
+    "laughBob": true,
+    "faceTo": "chenyu"
+   },
+   {
+    "t": 33.05,
+    "at": [
+     -1.25,
+     0.3,
+     -6.0
+    ],
+    "pose": "worried",
+    "face": "worried",
+    "tilt": 0,
+    "faceTo": [
+     0,
+     13.5
+    ]
+   },
+   {
+    "t": 36.0,
+    "at": [
+     -1.25,
+     0.3,
+     -6.0
+    ],
+    "pose": "worried",
+    "face": "worried",
+    "tilt": 0,
+    "faceTo": "general"
+   },
+   {
+    "t": 47.04,
+    "at": [
+     -1.25,
+     0.3,
+     -6.0
+    ],
+    "pose": "worried",
+    "face": "shocked",
+    "tilt": 0,
+    "faceTo": [
+     1.0,
+     -6.6
+    ]
+   },
+   {
+    "t": 52.24,
+    "at": [
+     -1.25,
+     0.3,
+     -6.0
+    ],
+    "pose": "worried",
+    "face": "shocked",
+    "tilt": 0,
+    "faceTo": "general"
+   }
+  ],
+  "ipar2": [
+   {
+    "t": 0,
+    "at": [
+     0,
+     -50,
+     0
+    ],
+    "hide": true,
+    "pose": "idle",
+    "face": "smug",
+    "tilt": 0
+   },
+   {
+    "t": 13.16,
+    "at": [
+     0.6,
+     0.3,
+     -7.45
+    ],
+    "pose": "proud",
+    "face": "smug",
+    "tilt": 0
+   },
+   {
+    "t": 18.62,
+    "at": [
+     0.6,
+     0.3,
+     -7.45
+    ],
+    "pose": "cheer",
+    "face": "grin_teeth",
+    "tilt": 6
+   },
+   {
+    "t": 19.8,
+    "at": [
+     -1.95,
+     0.3,
+     -5.5
+    ],
+    "pose": "hip",
+    "face": "smug",
+    "tilt": 0,
+    "faceTo": "chenyu"
+   },
+   {
+    "t": 23.66,
+    "at": [
+     -1.95,
+     0.3,
+     -5.5
+    ],
+    "pose": "laugh",
+    "face": "squint_laugh",
+    "tilt": 8,
+    "laughBob": true,
+    "faceTo": "chenyu"
+   },
+   {
+    "t": 33.05,
+    "at": [
+     -1.95,
+     0.3,
+     -5.5
+    ],
+    "pose": "worried",
+    "face": "worried",
+    "tilt": 0,
+    "faceTo": [
+     0,
+     13.5
+    ]
+   },
+   {
+    "t": 36.0,
+    "at": [
+     -1.95,
+     0.3,
+     -5.5
+    ],
+    "pose": "worried",
+    "face": "worried",
+    "tilt": 0,
+    "faceTo": "general"
+   },
+   {
+    "t": 47.04,
+    "at": [
+     -1.95,
+     0.3,
+     -5.5
+    ],
+    "pose": "worried",
+    "face": "shocked",
+    "tilt": 0,
+    "faceTo": [
+     1.0,
+     -6.6
+    ]
+   },
+   {
+    "t": 52.24,
+    "at": [
+     -1.95,
+     0.3,
+     -5.5
+    ],
+    "pose": "worried",
+    "face": "shocked",
+    "tilt": 0,
+    "faceTo": "general"
+   }
+  ],
+  "general": [
+   {
+    "t": 0,
+    "at": [
+     0,
+     -50,
+     0
+    ],
+    "hide": true,
+    "pose": "idle",
+    "face": "smug",
+    "tilt": 0
+   },
+   {
+    "t": 34.88,
+    "at": [
+     1.0,
+     0.3,
+     -6.08
+    ],
+    "pose": "rest",
+    "face": "smug",
+    "tilt": 0,
+    "facing": 180,
+    "from": [
+     0,
+     0,
+     15.8
+    ],
+    "dur": 9.7
+   },
+   {
+    "t": 44.63,
+    "at": [
+     1.0,
+     0.3,
+     -6.08
+    ],
+    "pose": "rest",
+    "face": "smug",
+    "tilt": 0,
+    "facing": 180
+   },
+   {
+    "t": 48.41,
+    "at": [
+     1.0,
+     0.3,
+     -6.08
+    ],
+    "pose": "rest",
+    "face": "smug",
+    "tilt": 4,
+    "facing": 180
+   },
+   {
+    "t": 51.42,
+    "at": [
+     1.75,
+     0.3,
+     -5.7
+    ],
+    "pose": "rest",
+    "face": "smug",
+    "tilt": 0,
+    "faceTo": "chenyu",
+    "from": [
+     1.0,
+     0.3,
+     -6.08
+    ],
+    "dur": 0.64
+   },
+   {
+    "t": 52.08,
+    "at": [
+     1.75,
+     0.3,
+     -5.7
+    ],
+    "pose": "rest",
+    "face": "closed_happy",
+    "tilt": -4,
+    "faceTo": "chenyu"
+   },
+   {
+    "t": 52.24,
+    "at": [
+     1.75,
+     0.3,
+     -5.7
+    ],
+    "pose": "rest",
+    "face": "closed_happy",
+    "tilt": -10,
+    "faceTo": "chenyu",
+    "kneel": 1
+   },
+   {
+    "t": 52.83,
+    "at": [
+     1.75,
+     0.3,
+     -5.7
+    ],
+    "pose": "rest",
+    "face": "smug",
+    "tilt": -12,
+    "faceTo": "chenyu",
+    "kneel": 1
+   }
+  ],
+  "s0": [
+   {
+    "t": 0,
+    "at": [
+     0,
+     -50,
+     0
+    ],
+    "hide": true,
+    "pose": "idle",
+    "face": "smug",
+    "tilt": 0
+   },
+   {
+    "t": 36.58,
+    "at": [
+     -1.1,
+     0,
+     9.5
+    ],
+    "pose": "rest",
+    "face": "smug",
+    "tilt": 0,
+    "from": [
+     -1.1,
+     0,
+     16.6
+    ],
+    "dur": 3.74
+   },
+   {
+    "t": 40.32,
+    "at": [
+     -1.1,
+     0,
+     9.5
+    ],
+    "pose": "rest",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "facing": 180
+   },
+   {
+    "t": 52.39,
+    "at": [
+     -1.1,
+     0,
+     9.5
+    ],
+    "pose": "rest",
+    "face": "closed_happy",
+    "tilt": -12,
+    "facing": 180,
+    "kneel": 1
+   }
+  ],
+  "s1": [
+   {
+    "t": 0,
+    "at": [
+     0,
+     -50,
+     0
+    ],
+    "hide": true,
+    "pose": "idle",
+    "face": "smug",
+    "tilt": 0
+   },
+   {
+    "t": 36.63,
+    "at": [
+     1.1,
+     0,
+     9.5
+    ],
+    "pose": "rest",
+    "face": "smug",
+    "tilt": 0,
+    "from": [
+     1.1,
+     0,
+     16.6
+    ],
+    "dur": 3.74
+   },
+   {
+    "t": 40.37,
+    "at": [
+     1.1,
+     0,
+     9.5
+    ],
+    "pose": "rest",
+    "face": "calm",
+    "tilt": 0,
+    "facing": 180
+   },
+   {
+    "t": 52.44,
+    "at": [
+     1.1,
+     0,
+     9.5
+    ],
+    "pose": "rest",
+    "face": "calm",
+    "tilt": -12,
+    "facing": 180,
+    "kneel": 1
+   }
+  ],
+  "s2": [
+   {
+    "t": 0,
+    "at": [
+     0,
+     -50,
+     0
+    ],
+    "hide": true,
+    "pose": "idle",
+    "face": "smug",
+    "tilt": 0
+   },
+   {
+    "t": 35.98,
+    "at": [
+     -1.1,
+     0,
+     7.5
+    ],
+    "pose": "rest",
+    "face": "smug",
+    "tilt": 0,
+    "from": [
+     -1.1,
+     0,
+     16.6
+    ],
+    "dur": 4.79
+   },
+   {
+    "t": 40.77,
+    "at": [
+     -1.1,
+     0,
+     7.5
+    ],
+    "pose": "rest",
+    "face": "smug",
+    "tilt": 0,
+    "facing": 180
+   },
+   {
+    "t": 52.49,
+    "at": [
+     -1.1,
+     0,
+     7.5
+    ],
+    "pose": "rest",
+    "face": "side_eye_flat",
+    "tilt": -12,
+    "facing": 180,
+    "kneel": 1
+   }
+  ],
+  "s3": [
+   {
+    "t": 0,
+    "at": [
+     0,
+     -50,
+     0
+    ],
+    "hide": true,
+    "pose": "idle",
+    "face": "smug",
+    "tilt": 0
+   },
+   {
+    "t": 36.03,
+    "at": [
+     1.1,
+     0,
+     7.5
+    ],
+    "pose": "rest",
+    "face": "smug",
+    "tilt": 0,
+    "from": [
+     1.1,
+     0,
+     16.6
+    ],
+    "dur": 4.79
+   },
+   {
+    "t": 40.82,
+    "at": [
+     1.1,
+     0,
+     7.5
+    ],
+    "pose": "rest",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "facing": 180
+   },
+   {
+    "t": 52.54,
+    "at": [
+     1.1,
+     0,
+     7.5
+    ],
+    "pose": "rest",
+    "face": "closed_happy",
+    "tilt": -12,
+    "facing": 180,
+    "kneel": 1
+   }
+  ],
+  "s4": [
+   {
+    "t": 0,
+    "at": [
+     0,
+     -50,
+     0
+    ],
+    "hide": true,
+    "pose": "idle",
+    "face": "smug",
+    "tilt": 0
+   },
+   {
+    "t": 35.38,
+    "at": [
+     -1.1,
+     0,
+     5.5
+    ],
+    "pose": "rest",
+    "face": "smug",
+    "tilt": 0,
+    "from": [
+     -1.1,
+     0,
+     16.6
+    ],
+    "dur": 5.84
+   },
+   {
+    "t": 41.22,
+    "at": [
+     -1.1,
+     0,
+     5.5
+    ],
+    "pose": "rest",
+    "face": "calm",
+    "tilt": 0,
+    "facing": 180
+   },
+   {
+    "t": 52.59,
+    "at": [
+     -1.1,
+     0,
+     5.5
+    ],
+    "pose": "rest",
+    "face": "calm",
+    "tilt": -12,
+    "facing": 180,
+    "kneel": 1
+   }
+  ],
+  "s5": [
+   {
+    "t": 0,
+    "at": [
+     0,
+     -50,
+     0
+    ],
+    "hide": true,
+    "pose": "idle",
+    "face": "smug",
+    "tilt": 0
+   },
+   {
+    "t": 35.43,
+    "at": [
+     1.1,
+     0,
+     5.5
+    ],
+    "pose": "rest",
+    "face": "smug",
+    "tilt": 0,
+    "from": [
+     1.1,
+     0,
+     16.6
+    ],
+    "dur": 5.84
+   },
+   {
+    "t": 41.27,
+    "at": [
+     1.1,
+     0,
+     5.5
+    ],
+    "pose": "rest",
+    "face": "smug",
+    "tilt": 0,
+    "facing": 180
+   },
+   {
+    "t": 52.64,
+    "at": [
+     1.1,
+     0,
+     5.5
+    ],
+    "pose": "rest",
+    "face": "side_eye_flat",
+    "tilt": -12,
+    "facing": 180,
+    "kneel": 1
+   }
+  ],
+  "g0": [
+   {
+    "t": 0,
+    "at": [
+     -2.85,
+     0,
+     -0.2
+    ],
+    "pose": "laugh",
+    "face": "squint_laugh",
+    "tilt": 6,
+    "laughBob": true,
+    "faceTo": [
+     0,
+     2.0
+    ]
+   },
+   {
+    "t": 7.0,
+    "at": [
+     0,
+     -50,
+     0
+    ],
+    "hide": true,
+    "pose": "idle",
+    "face": "smug",
+    "tilt": 0
+   },
+   {
+    "t": 13.16,
+    "at": [
+     -2.85,
+     0,
+     -0.2
+    ],
+    "pose": "cheer",
+    "face": "closed_happy",
+    "tilt": -5,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 14.5,
+    "at": [
+     -2.85,
+     0,
+     -0.2
+    ],
+    "pose": "laugh",
+    "face": "grin_teeth",
+    "tilt": -5,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 16.0,
+    "at": [
+     -2.85,
+     0,
+     -0.2
+    ],
+    "pose": "wave",
+    "face": "squint_laugh",
+    "tilt": -5,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 17.6,
+    "at": [
+     -2.85,
+     0,
+     -0.2
+    ],
+    "pose": "rest",
+    "face": "calm",
+    "tilt": -5,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 19.8,
+    "at": [
+     -2.85,
+     0,
+     -0.2
+    ],
+    "pose": "rest",
+    "face": "smug",
+    "tilt": 0,
+    "faceTo": [
+     1.0,
+     -5.9
+    ]
+   },
+   {
+    "t": 23.3,
+    "at": [
+     -2.85,
+     0,
+     -0.2
+    ],
+    "pose": "laugh",
+    "face": "squint_laugh",
+    "tilt": -8,
+    "laughBob": true,
+    "faceTo": [
+     1.0,
+     -5.9
+    ]
+   },
+   {
+    "t": 30.6,
+    "at": [
+     -2.85,
+     0,
+     -0.2
+    ],
+    "pose": "rest",
+    "face": "smug",
+    "tilt": 0,
+    "faceTo": [
+     1.0,
+     -5.9
+    ]
+   },
+   {
+    "t": 33.98,
+    "at": [
+     -2.85,
+     0,
+     -0.2
+    ],
+    "pose": "worried",
+    "face": "shocked",
+    "tilt": 0,
+    "faceTo": [
+     0,
+     13.5
+    ]
+   },
+   {
+    "t": 36.4,
+    "at": [
+     -2.85,
+     0,
+     -0.2
+    ],
+    "pose": "worried",
+    "face": "worried",
+    "tilt": 0,
+    "faceTo": "general"
+   },
+   {
+    "t": 47.04,
+    "at": [
+     -2.85,
+     0,
+     -0.2
+    ],
+    "pose": "worried",
+    "face": "shocked",
+    "tilt": 0,
+    "faceTo": [
+     1.0,
+     -6.6
+    ]
+   },
+   {
+    "t": 52.44,
+    "at": [
+     -2.85,
+     0,
+     -0.2
+    ],
+    "pose": "worried",
+    "face": "shocked",
+    "tilt": 6,
+    "faceTo": "general"
+   }
+  ],
+  "g1": [
+   {
+    "t": 0,
+    "at": [
+     2.85,
+     0,
+     -0.2
+    ],
+    "pose": "laugh",
+    "face": "squint_laugh",
+    "tilt": 6,
+    "laughBob": true,
+    "faceTo": [
+     0,
+     2.0
+    ]
+   },
+   {
+    "t": 7.0,
+    "at": [
+     0,
+     -50,
+     0
+    ],
+    "hide": true,
+    "pose": "idle",
+    "face": "smug",
+    "tilt": 0
+   },
+   {
+    "t": 13.16,
+    "at": [
+     2.85,
+     0,
+     -0.2
+    ],
+    "pose": "laugh",
+    "face": "squint_laugh",
+    "tilt": 2,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 14.63,
+    "at": [
+     2.85,
+     0,
+     -0.2
+    ],
+    "pose": "wave",
+    "face": "calm",
+    "tilt": 2,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 16.13,
+    "at": [
+     2.85,
+     0,
+     -0.2
+    ],
+    "pose": "rest",
+    "face": "smug",
+    "tilt": 2,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 17.73,
+    "at": [
+     2.85,
+     0,
+     -0.2
+    ],
+    "pose": "cheer",
+    "face": "closed_happy",
+    "tilt": 2,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 19.9,
+    "at": [
+     2.85,
+     0,
+     -0.2
+    ],
+    "pose": "hip",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "faceTo": [
+     1.0,
+     -5.9
+    ]
+   },
+   {
+    "t": 23.42,
+    "at": [
+     2.85,
+     0,
+     -0.2
+    ],
+    "pose": "point",
+    "face": "grin_teeth",
+    "tilt": 8,
+    "laughBob": true,
+    "faceTo": [
+     1.0,
+     -5.9
+    ]
+   },
+   {
+    "t": 30.6,
+    "at": [
+     2.85,
+     0,
+     -0.2
+    ],
+    "pose": "hip",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "faceTo": [
+     1.0,
+     -5.9
+    ]
+   },
+   {
+    "t": 34.13,
+    "at": [
+     2.85,
+     0,
+     -0.2
+    ],
+    "pose": "rest",
+    "face": "worried",
+    "tilt": 0,
+    "faceTo": [
+     0,
+     13.5
+    ]
+   },
+   {
+    "t": 36.5,
+    "at": [
+     2.85,
+     0,
+     -0.2
+    ],
+    "pose": "rest",
+    "face": "shocked",
+    "tilt": 0,
+    "faceTo": "general"
+   },
+   {
+    "t": 47.14,
+    "at": [
+     2.85,
+     0,
+     -0.2
+    ],
+    "pose": "worried",
+    "face": "shocked",
+    "tilt": 0,
+    "faceTo": [
+     1.0,
+     -6.6
+    ]
+   },
+   {
+    "t": 52.44,
+    "at": [
+     2.85,
+     0,
+     -0.2
+    ],
+    "pose": "worried",
+    "face": "worried",
+    "tilt": -6,
+    "faceTo": "general"
+   }
+  ],
+  "g2": [
+   {
+    "t": 0,
+    "at": [
+     0,
+     -50,
+     0
+    ],
+    "hide": true,
+    "pose": "idle",
+    "face": "smug",
+    "tilt": 0
+   },
+   {
+    "t": 13.16,
+    "at": [
+     -3.73,
+     0,
+     1.32
+    ],
+    "pose": "wave",
+    "face": "smug",
+    "tilt": -2,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 14.76,
+    "at": [
+     -3.73,
+     0,
+     1.32
+    ],
+    "pose": "rest",
+    "face": "closed_happy",
+    "tilt": -2,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 16.26,
+    "at": [
+     -3.73,
+     0,
+     1.32
+    ],
+    "pose": "cheer",
+    "face": "grin_teeth",
+    "tilt": -2,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 17.86,
+    "at": [
+     -3.73,
+     0,
+     1.32
+    ],
+    "pose": "laugh",
+    "face": "squint_laugh",
+    "tilt": -2,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 20.0,
+    "at": [
+     -3.73,
+     0,
+     1.32
+    ],
+    "pose": "proud",
+    "face": "calm",
+    "tilt": 0,
+    "faceTo": [
+     1.0,
+     -5.9
+    ]
+   },
+   {
+    "t": 23.54,
+    "at": [
+     -3.73,
+     0,
+     1.32
+    ],
+    "pose": "laugh",
+    "face": "wink_evil",
+    "tilt": -8,
+    "laughBob": true,
+    "faceTo": [
+     1.0,
+     -5.9
+    ]
+   },
+   {
+    "t": 30.6,
+    "at": [
+     -3.73,
+     0,
+     1.32
+    ],
+    "pose": "rest",
+    "face": "calm",
+    "tilt": 0,
+    "faceTo": [
+     1.0,
+     -5.9
+    ]
+   },
+   {
+    "t": 34.28,
+    "at": [
+     -3.73,
+     0,
+     1.32
+    ],
+    "pose": "worried",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "faceTo": [
+     0,
+     13.5
+    ]
+   },
+   {
+    "t": 36.6,
+    "at": [
+     -3.73,
+     0,
+     1.32
+    ],
+    "pose": "proud",
+    "face": "calm",
+    "tilt": 0,
+    "faceTo": "general"
+   },
+   {
+    "t": 47.24,
+    "at": [
+     -3.73,
+     0,
+     1.32
+    ],
+    "pose": "worried",
+    "face": "shocked",
+    "tilt": 0,
+    "faceTo": [
+     1.0,
+     -6.6
+    ]
+   },
+   {
+    "t": 52.44,
+    "at": [
+     -3.73,
+     0,
+     1.32
+    ],
+    "pose": "rest",
+    "face": "shocked",
+    "tilt": 6,
+    "faceTo": "general"
+   }
+  ],
+  "g3": [
+   {
+    "t": 0,
+    "at": [
+     0,
+     -50,
+     0
+    ],
+    "hide": true,
+    "pose": "idle",
+    "face": "smug",
+    "tilt": 0
+   },
+   {
+    "t": 13.16,
+    "at": [
+     3.73,
+     0,
+     1.32
+    ],
+    "pose": "rest",
+    "face": "grin_teeth",
+    "tilt": 5,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 14.5,
+    "at": [
+     3.73,
+     0,
+     1.32
+    ],
+    "pose": "cheer",
+    "face": "squint_laugh",
+    "tilt": 5,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 16.0,
+    "at": [
+     3.73,
+     0,
+     1.32
+    ],
+    "pose": "laugh",
+    "face": "calm",
+    "tilt": 5,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 17.6,
+    "at": [
+     3.73,
+     0,
+     1.32
+    ],
+    "pose": "wave",
+    "face": "smug",
+    "tilt": 5,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 20.1,
+    "at": [
+     3.73,
+     0,
+     1.32
+    ],
+    "pose": "rest",
+    "face": "wink_evil",
+    "tilt": 0,
+    "faceTo": [
+     1.0,
+     -5.9
+    ]
+   },
+   {
+    "t": 23.3,
+    "at": [
+     3.73,
+     0,
+     1.32
+    ],
+    "pose": "hip",
+    "face": "smug",
+    "tilt": 8,
+    "laughBob": false,
+    "faceTo": [
+     1.0,
+     -5.9
+    ]
+   },
+   {
+    "t": 30.6,
+    "at": [
+     3.73,
+     0,
+     1.32
+    ],
+    "pose": "hip",
+    "face": "smug",
+    "tilt": 0,
+    "faceTo": [
+     1.0,
+     -5.9
+    ]
+   },
+   {
+    "t": 34.43,
+    "at": [
+     3.73,
+     0,
+     1.32
+    ],
+    "pose": "rest",
+    "face": "shocked",
+    "tilt": 0,
+    "faceTo": [
+     0,
+     13.5
+    ]
+   },
+   {
+    "t": 36.4,
+    "at": [
+     3.73,
+     0,
+     1.32
+    ],
+    "pose": "worried",
+    "face": "smug",
+    "tilt": 0,
+    "faceTo": "general"
+   },
+   {
+    "t": 47.04,
+    "at": [
+     3.73,
+     0,
+     1.32
+    ],
+    "pose": "worried",
+    "face": "shocked",
+    "tilt": 0,
+    "faceTo": [
+     1.0,
+     -6.6
+    ]
+   },
+   {
+    "t": 52.44,
+    "at": [
+     3.73,
+     0,
+     1.32
+    ],
+    "pose": "worried",
+    "face": "shocked",
+    "tilt": -6,
+    "faceTo": "general"
+   }
+  ],
+  "g4": [
+   {
+    "t": 0,
+    "at": [
+     0,
+     -50,
+     0
+    ],
+    "hide": true,
+    "pose": "idle",
+    "face": "smug",
+    "tilt": 0
+   },
+   {
+    "t": 13.16,
+    "at": [
+     -2.85,
+     0,
+     5.2
+    ],
+    "pose": "cheer",
+    "face": "calm",
+    "tilt": 1,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 14.63,
+    "at": [
+     -2.85,
+     0,
+     5.2
+    ],
+    "pose": "laugh",
+    "face": "smug",
+    "tilt": 1,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 16.13,
+    "at": [
+     -2.85,
+     0,
+     5.2
+    ],
+    "pose": "wave",
+    "face": "closed_happy",
+    "tilt": 1,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 17.73,
+    "at": [
+     -2.85,
+     0,
+     5.2
+    ],
+    "pose": "rest",
+    "face": "grin_teeth",
+    "tilt": 1,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 19.8,
+    "at": [
+     -2.85,
+     0,
+     5.2
+    ],
+    "pose": "hip",
+    "face": "smug",
+    "tilt": 0,
+    "faceTo": [
+     1.0,
+     -5.9
+    ]
+   },
+   {
+    "t": 23.42,
+    "at": [
+     -2.85,
+     0,
+     5.2
+    ],
+    "pose": "laugh",
+    "face": "squint_laugh",
+    "tilt": -8,
+    "laughBob": true,
+    "faceTo": [
+     1.0,
+     -5.9
+    ]
+   },
+   {
+    "t": 30.6,
+    "at": [
+     -2.85,
+     0,
+     5.2
+    ],
+    "pose": "rest",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "faceTo": [
+     1.0,
+     -5.9
+    ]
+   },
+   {
+    "t": 33.98,
+    "at": [
+     -2.85,
+     0,
+     5.2
+    ],
+    "pose": "worried",
+    "face": "worried",
+    "tilt": 0,
+    "faceTo": [
+     0,
+     13.5
+    ]
+   },
+   {
+    "t": 36.5,
+    "at": [
+     -2.85,
+     0,
+     5.2
+    ],
+    "pose": "rest",
+    "face": "worried",
+    "tilt": 0,
+    "faceTo": "general"
+   },
+   {
+    "t": 47.14,
+    "at": [
+     -2.85,
+     0,
+     5.2
+    ],
+    "pose": "worried",
+    "face": "shocked",
+    "tilt": 0,
+    "faceTo": [
+     1.0,
+     -6.6
+    ]
+   },
+   {
+    "t": 52.44,
+    "at": [
+     -2.85,
+     0,
+     5.2
+    ],
+    "pose": "worried",
+    "face": "worried",
+    "tilt": 6,
+    "faceTo": "general"
+   }
+  ],
+  "g5": [
+   {
+    "t": 0,
+    "at": [
+     0,
+     -50,
+     0
+    ],
+    "hide": true,
+    "pose": "idle",
+    "face": "smug",
+    "tilt": 0
+   },
+   {
+    "t": 13.16,
+    "at": [
+     2.85,
+     0,
+     5.2
+    ],
+    "pose": "laugh",
+    "face": "closed_happy",
+    "tilt": -3,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 14.76,
+    "at": [
+     2.85,
+     0,
+     5.2
+    ],
+    "pose": "wave",
+    "face": "grin_teeth",
+    "tilt": -3,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 16.26,
+    "at": [
+     2.85,
+     0,
+     5.2
+    ],
+    "pose": "rest",
+    "face": "squint_laugh",
+    "tilt": -3,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 17.86,
+    "at": [
+     2.85,
+     0,
+     5.2
+    ],
+    "pose": "cheer",
+    "face": "calm",
+    "tilt": -3,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 19.9,
+    "at": [
+     2.85,
+     0,
+     5.2
+    ],
+    "pose": "proud",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "faceTo": [
+     1.0,
+     -5.9
+    ]
+   },
+   {
+    "t": 23.54,
+    "at": [
+     2.85,
+     0,
+     5.2
+    ],
+    "pose": "point",
+    "face": "squint_laugh",
+    "tilt": 8,
+    "laughBob": true,
+    "faceTo": [
+     1.0,
+     -5.9
+    ]
+   },
+   {
+    "t": 30.6,
+    "at": [
+     2.85,
+     0,
+     5.2
+    ],
+    "pose": "hip",
+    "face": "calm",
+    "tilt": 0,
+    "faceTo": [
+     1.0,
+     -5.9
+    ]
+   },
+   {
+    "t": 34.13,
+    "at": [
+     2.85,
+     0,
+     5.2
+    ],
+    "pose": "rest",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "faceTo": [
+     0,
+     13.5
+    ]
+   },
+   {
+    "t": 36.6,
+    "at": [
+     2.85,
+     0,
+     5.2
+    ],
+    "pose": "proud",
+    "face": "shocked",
+    "tilt": 0,
+    "faceTo": "general"
+   },
+   {
+    "t": 47.24,
+    "at": [
+     2.85,
+     0,
+     5.2
+    ],
+    "pose": "worried",
+    "face": "shocked",
+    "tilt": 0,
+    "faceTo": [
+     1.0,
+     -6.6
+    ]
+   },
+   {
+    "t": 52.44,
+    "at": [
+     2.85,
+     0,
+     5.2
+    ],
+    "pose": "rest",
+    "face": "shocked",
+    "tilt": -6,
+    "faceTo": "general"
+   }
+  ],
+  "g6": [
+   {
+    "t": 0,
+    "at": [
+     0,
+     -50,
+     0
+    ],
+    "hide": true,
+    "pose": "idle",
+    "face": "smug",
+    "tilt": 0
+   },
+   {
+    "t": 13.16,
+    "at": [
+     -3.73,
+     0,
+     3.68
+    ],
+    "pose": "wave",
+    "face": "squint_laugh",
+    "tilt": 4,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 14.5,
+    "at": [
+     -3.73,
+     0,
+     3.68
+    ],
+    "pose": "rest",
+    "face": "calm",
+    "tilt": 4,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 16.0,
+    "at": [
+     -3.73,
+     0,
+     3.68
+    ],
+    "pose": "cheer",
+    "face": "smug",
+    "tilt": 4,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 17.6,
+    "at": [
+     -3.73,
+     0,
+     3.68
+    ],
+    "pose": "laugh",
+    "face": "closed_happy",
+    "tilt": 4,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 20.0,
+    "at": [
+     -3.73,
+     0,
+     3.68
+    ],
+    "pose": "rest",
+    "face": "calm",
+    "tilt": 0,
+    "faceTo": [
+     1.0,
+     -5.9
+    ]
+   },
+   {
+    "t": 23.3,
+    "at": [
+     -3.73,
+     0,
+     3.68
+    ],
+    "pose": "laugh",
+    "face": "grin_teeth",
+    "tilt": -8,
+    "laughBob": true,
+    "faceTo": [
+     1.0,
+     -5.9
+    ]
+   },
+   {
+    "t": 30.6,
+    "at": [
+     -3.73,
+     0,
+     3.68
+    ],
+    "pose": "rest",
+    "face": "smug",
+    "tilt": 0,
+    "faceTo": [
+     1.0,
+     -5.9
+    ]
+   },
+   {
+    "t": 34.28,
+    "at": [
+     -3.73,
+     0,
+     3.68
+    ],
+    "pose": "worried",
+    "face": "shocked",
+    "tilt": 0,
+    "faceTo": [
+     0,
+     13.5
+    ]
+   },
+   {
+    "t": 36.4,
+    "at": [
+     -3.73,
+     0,
+     3.68
+    ],
+    "pose": "worried",
+    "face": "calm",
+    "tilt": 0,
+    "faceTo": "general"
+   },
+   {
+    "t": 47.04,
+    "at": [
+     -3.73,
+     0,
+     3.68
+    ],
+    "pose": "worried",
+    "face": "shocked",
+    "tilt": 0,
+    "faceTo": [
+     1.0,
+     -6.6
+    ]
+   },
+   {
+    "t": 52.44,
+    "at": [
+     -3.73,
+     0,
+     3.68
+    ],
+    "pose": "worried",
+    "face": "shocked",
+    "tilt": 6,
+    "faceTo": "general"
+   }
+  ],
+  "g7": [
+   {
+    "t": 0,
+    "at": [
+     0,
+     -50,
+     0
+    ],
+    "hide": true,
+    "pose": "idle",
+    "face": "smug",
+    "tilt": 0
+   },
+   {
+    "t": 13.16,
+    "at": [
+     3.73,
+     0,
+     3.68
+    ],
+    "pose": "rest",
+    "face": "smug",
+    "tilt": 0,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 14.63,
+    "at": [
+     3.73,
+     0,
+     3.68
+    ],
+    "pose": "cheer",
+    "face": "closed_happy",
+    "tilt": 0,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 16.13,
+    "at": [
+     3.73,
+     0,
+     3.68
+    ],
+    "pose": "laugh",
+    "face": "grin_teeth",
+    "tilt": 0,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 17.73,
+    "at": [
+     3.73,
+     0,
+     3.68
+    ],
+    "pose": "wave",
+    "face": "squint_laugh",
+    "tilt": 0,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 20.1,
+    "at": [
+     3.73,
+     0,
+     3.68
+    ],
+    "pose": "hip",
+    "face": "wink_evil",
+    "tilt": 0,
+    "faceTo": [
+     1.0,
+     -5.9
+    ]
+   },
+   {
+    "t": 23.42,
+    "at": [
+     3.73,
+     0,
+     3.68
+    ],
+    "pose": "hip",
+    "face": "wink_evil",
+    "tilt": 8,
+    "laughBob": false,
+    "faceTo": [
+     1.0,
+     -5.9
+    ]
+   },
+   {
+    "t": 30.6,
+    "at": [
+     3.73,
+     0,
+     3.68
+    ],
+    "pose": "hip",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "faceTo": [
+     1.0,
+     -5.9
+    ]
+   },
+   {
+    "t": 34.43,
+    "at": [
+     3.73,
+     0,
+     3.68
+    ],
+    "pose": "rest",
+    "face": "worried",
+    "tilt": 0,
+    "faceTo": [
+     0,
+     13.5
+    ]
+   },
+   {
+    "t": 36.5,
+    "at": [
+     3.73,
+     0,
+     3.68
+    ],
+    "pose": "rest",
+    "face": "smug",
+    "tilt": 0,
+    "faceTo": "general"
+   },
+   {
+    "t": 47.14,
+    "at": [
+     3.73,
+     0,
+     3.68
+    ],
+    "pose": "worried",
+    "face": "shocked",
+    "tilt": 0,
+    "faceTo": [
+     1.0,
+     -6.6
+    ]
+   },
+   {
+    "t": 52.44,
+    "at": [
+     3.73,
+     0,
+     3.68
+    ],
+    "pose": "worried",
+    "face": "worried",
+    "tilt": -6,
+    "faceTo": "general"
+   }
+  ],
+  "g8": [
+   {
+    "t": 0,
+    "at": [
+     0,
+     -50,
+     0
+    ],
+    "hide": true,
+    "pose": "idle",
+    "face": "smug",
+    "tilt": 0
+   },
+   {
+    "t": 13.16,
+    "at": [
+     -4.4,
+     0.3,
+     -7.6
+    ],
+    "pose": "cheer",
+    "face": "grin_teeth",
+    "tilt": -4,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 14.76,
+    "at": [
+     -4.4,
+     0.3,
+     -7.6
+    ],
+    "pose": "laugh",
+    "face": "squint_laugh",
+    "tilt": -4,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 16.26,
+    "at": [
+     -4.4,
+     0.3,
+     -7.6
+    ],
+    "pose": "wave",
+    "face": "calm",
+    "tilt": -4,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 17.86,
+    "at": [
+     -4.4,
+     0.3,
+     -7.6
+    ],
+    "pose": "rest",
+    "face": "smug",
+    "tilt": -4,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 19.8,
+    "at": [
+     -4.4,
+     0.3,
+     -7.6
+    ],
+    "pose": "proud",
+    "face": "smug",
+    "tilt": 0,
+    "faceTo": [
+     1.0,
+     -5.9
+    ]
+   },
+   {
+    "t": 23.54,
+    "at": [
+     -4.4,
+     0.3,
+     -7.6
+    ],
+    "pose": "laugh",
+    "face": "smug",
+    "tilt": -8,
+    "laughBob": true,
+    "faceTo": [
+     1.0,
+     -5.9
+    ]
+   },
+   {
+    "t": 30.6,
+    "at": [
+     -4.4,
+     0.3,
+     -7.6
+    ],
+    "pose": "rest",
+    "face": "calm",
+    "tilt": 0,
+    "faceTo": [
+     1.0,
+     -5.9
+    ]
+   },
+   {
+    "t": 33.98,
+    "at": [
+     -4.4,
+     0.3,
+     -7.6
+    ],
+    "pose": "worried",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "faceTo": [
+     0,
+     13.5
+    ]
+   },
+   {
+    "t": 36.6,
+    "at": [
+     -4.4,
+     0.3,
+     -7.6
+    ],
+    "pose": "proud",
+    "face": "worried",
+    "tilt": 0,
+    "faceTo": "general"
+   },
+   {
+    "t": 47.24,
+    "at": [
+     -4.4,
+     0.3,
+     -7.6
+    ],
+    "pose": "worried",
+    "face": "shocked",
+    "tilt": 0,
+    "faceTo": [
+     1.0,
+     -6.6
+    ]
+   },
+   {
+    "t": 52.44,
+    "at": [
+     -4.4,
+     0.3,
+     -7.6
+    ],
+    "pose": "rest",
+    "face": "shocked",
+    "tilt": 6,
+    "faceTo": "general"
+   }
+  ],
+  "g9": [
+   {
+    "t": 0,
+    "at": [
+     0,
+     -50,
+     0
+    ],
+    "hide": true,
+    "pose": "idle",
+    "face": "smug",
+    "tilt": 0
+   },
+   {
+    "t": 13.16,
+    "at": [
+     4.4,
+     0.3,
+     -7.6
+    ],
+    "pose": "laugh",
+    "face": "calm",
+    "tilt": 3,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 14.5,
+    "at": [
+     4.4,
+     0.3,
+     -7.6
+    ],
+    "pose": "wave",
+    "face": "smug",
+    "tilt": 3,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 16.0,
+    "at": [
+     4.4,
+     0.3,
+     -7.6
+    ],
+    "pose": "rest",
+    "face": "closed_happy",
+    "tilt": 3,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 17.6,
+    "at": [
+     4.4,
+     0.3,
+     -7.6
+    ],
+    "pose": "cheer",
+    "face": "grin_teeth",
+    "tilt": 3,
+    "faceTo": [
+     0,
+     -6
+    ]
+   },
+   {
+    "t": 19.9,
+    "at": [
+     4.4,
+     0.3,
+     -7.6
+    ],
+    "pose": "rest",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "faceTo": [
+     1.0,
+     -5.9
+    ]
+   },
+   {
+    "t": 23.3,
+    "at": [
+     4.4,
+     0.3,
+     -7.6
+    ],
+    "pose": "point",
+    "face": "squint_laugh",
+    "tilt": 8,
+    "laughBob": true,
+    "faceTo": [
+     1.0,
+     -5.9
+    ]
+   },
+   {
+    "t": 30.6,
+    "at": [
+     4.4,
+     0.3,
+     -7.6
+    ],
+    "pose": "hip",
+    "face": "smug",
+    "tilt": 0,
+    "faceTo": [
+     1.0,
+     -5.9
+    ]
+   },
+   {
+    "t": 34.13,
+    "at": [
+     4.4,
+     0.3,
+     -7.6
+    ],
+    "pose": "rest",
+    "face": "shocked",
+    "tilt": 0,
+    "faceTo": [
+     0,
+     13.5
+    ]
+   },
+   {
+    "t": 36.4,
+    "at": [
+     4.4,
+     0.3,
+     -7.6
+    ],
+    "pose": "worried",
+    "face": "shocked",
+    "tilt": 0,
+    "faceTo": "general"
+   },
+   {
+    "t": 47.04,
+    "at": [
+     4.4,
+     0.3,
+     -7.6
+    ],
+    "pose": "worried",
+    "face": "shocked",
+    "tilt": 0,
+    "faceTo": [
+     1.0,
+     -6.6
+    ]
+   },
+   {
+    "t": 52.44,
+    "at": [
+     4.4,
+     0.3,
+     -7.6
+    ],
+    "pose": "worried",
+    "face": "shocked",
+    "tilt": -6,
+    "faceTo": "general"
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "S01",
+   "start": 0,
+   "end": 3.625,
+   "transition_in": "none",
+   "lighting": "night",
+   "fov": 42,
+   "path": [
+    [
+     0.3,
+     1.45,
+     4.7
+    ],
+    [
+     0.15,
+     1.42,
+     3.85
+    ]
+   ],
+   "look": [
+    [
+     -0.35,
+     1.15,
+     2.0
+    ],
+    [
+     -0.3,
+     1.2,
+     2.0
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": "chenyu",
+   "note": "hook: Chen Yu holds the old box, Lin Hao laughs"
+  },
+  {
+   "id": "S02",
+   "start": 3.375,
+   "end": 7.0,
+   "transition_in": "dissolve_0.25",
+   "lighting": "night",
+   "fov": 50,
+   "path": [
+    [
+     0,
+     2.2,
+     10.4
+    ],
+    [
+     0,
+     6.2,
+     9.4
+    ]
+   ],
+   "look": [
+    [
+     0,
+     1.3,
+     -1.0
+    ],
+    [
+     0,
+     1.0,
+     -6.0
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": 12,
+   "note": "crane up: the mansion at night"
+  },
+  {
+   "id": "S03",
+   "start": 7.0,
+   "end": 10.1,
+   "transition_in": "none",
+   "lighting": "day",
+   "fov": 46,
+   "path": [
+    [
+     0.1,
+     0.9,
+     6.3
+    ],
+    [
+     -0.4,
+     1.1,
+     5.5
+    ]
+   ],
+   "look": [
+    [
+     -1.5,
+     0.7,
+     3.6
+    ],
+    [
+     -1.5,
+     0.85,
+     3.6
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": "chenyu",
+   "note": "day: three years sweeping"
+  },
+  {
+   "id": "S04",
+   "start": 10.1,
+   "end": 13.16,
+   "transition_in": "none",
+   "lighting": "day",
+   "fov": 50,
+   "path": [
+    [
+     -1.6,
+     1.45,
+     8.7
+    ],
+    [
+     -1.9,
+     1.4,
+     8.1
+    ]
+   ],
+   "look": [
+    [
+     -2.1,
+     1.05,
+     4.1
+    ],
+    [
+     -2.1,
+     1.1,
+     4.1
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": "chenyu",
+   "note": "Lin Hao sneers"
+  },
+  {
+   "id": "S05",
+   "start": 13.16,
+   "end": 15.23,
+   "transition_in": "none",
+   "lighting": "night",
+   "fov": 48,
+   "path": [
+    [
+     -6.4,
+     2.4,
+     8.6
+    ],
+    [
+     -3.0,
+     2.6,
+     9.2
+    ]
+   ],
+   "look": [
+    [
+     -1.0,
+     1.2,
+     0.0
+    ],
+    [
+     0.0,
+     1.2,
+     -2.5
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": 10,
+   "note": "party wide"
+  },
+  {
+   "id": "S06",
+   "start": 15.23,
+   "end": 19.8,
+   "transition_in": "none",
+   "lighting": "night",
+   "fov": 46,
+   "path": [
+    [
+     -0.9,
+     1.75,
+     -4.3
+    ],
+    [
+     0.4,
+     1.7,
+     -4.45
+    ]
+   ],
+   "look": [
+    [
+     -1.0,
+     1.3,
+     -7.1
+    ],
+    [
+     0.2,
+     1.3,
+     -7.2
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": 2.8,
+   "note": "relatives show off their gifts"
+  },
+  {
+   "id": "S07",
+   "start": 19.8,
+   "end": 23.2,
+   "transition_in": "none",
+   "lighting": "night",
+   "fov": 50,
+   "path": [
+    [
+     -0.35,
+     1.6,
+     -4.4
+    ],
+    [
+     -0.3,
+     1.55,
+     -4.3
+    ]
+   ],
+   "look": [
+    [
+     1.15,
+     1.1,
+     -1.4
+    ],
+    [
+     1.12,
+     1.15,
+     -3.2
+    ],
+    [
+     1.0,
+     1.25,
+     -5.4
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": "chenyu",
+   "arrive": 22.3,
+   "note": "Chen Yu brings the old wooden box"
+  },
+  {
+   "id": "S08",
+   "start": 23.2,
+   "end": 28.4,
+   "transition_in": "none",
+   "lighting": "night",
+   "fov": 42,
+   "path": [
+    [
+     0.3,
+     1.55,
+     -2.3
+    ],
+    [
+     0.45,
+     1.5,
+     -2.75
+    ]
+   ],
+   "look": [
+    [
+     0.45,
+     1.2,
+     -5.7
+    ],
+    [
+     0.45,
+     1.25,
+     -5.7
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": "linhao",
+   "note": "Lin Hao mocks"
+  },
+  {
+   "id": "S09",
+   "start": 28.4,
+   "end": 30.58,
+   "transition_in": "none",
+   "lighting": "night",
+   "fov": 40,
+   "path": [
+    [
+     0.75,
+     1.78,
+     -5.0
+    ],
+    [
+     0.62,
+     1.72,
+     -5.35
+    ]
+   ],
+   "look": [
+    [
+     0,
+     1.3,
+     -8.7
+    ],
+    [
+     0,
+     1.35,
+     -8.7
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": "nenek",
+   "note": "grandmother won't touch it"
+  },
+  {
+   "id": "S10",
+   "start": 30.58,
+   "end": 33.05,
+   "transition_in": "none",
+   "lighting": "night",
+   "fov": 40,
+   "path": [
+    [
+     0.95,
+     1.5,
+     -2.6
+    ],
+    [
+     1.05,
+     1.42,
+     -3.0
+    ]
+   ],
+   "look": [
+    [
+     1.33,
+     1.3,
+     -5.85
+    ],
+    [
+     1.33,
+     1.25,
+     -5.85
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": "linxue",
+   "note": "only Lin Xue holds his hand"
+  },
+  {
+   "id": "S11",
+   "start": 33.05,
+   "end": 34.98,
+   "transition_in": "none",
+   "lighting": "night",
+   "fov": 46,
+   "path": [
+    [
+     0.4,
+     0.9,
+     4.0
+    ],
+    [
+     0.3,
+     1.0,
+     5.0
+    ]
+   ],
+   "look": [
+    [
+     0,
+     2.0,
+     13.5
+    ],
+    [
+     0,
+     1.9,
+     13.5
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": 9,
+   "note": "the gate opens"
+  },
+  {
+   "id": "S12",
+   "start": 34.98,
+   "end": 38.44,
+   "transition_in": "none",
+   "lighting": "night",
+   "fov": 42,
+   "path": [
+    [
+     0.0,
+     1.1,
+     7.2
+    ],
+    [
+     0.0,
+     1.25,
+     4.6
+    ]
+   ],
+   "look": [
+    [
+     0,
+     1.5,
+     13.0
+    ],
+    [
+     0,
+     1.5,
+     9.6
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": "general",
+   "note": "General Wei marches in with his soldiers"
+  },
+  {
+   "id": "S13",
+   "start": 38.44,
+   "end": 40.62,
+   "transition_in": "none",
+   "lighting": "night",
+   "fov": 42,
+   "path": [
+    [
+     0.65,
+     1.72,
+     -5.0
+    ],
+    [
+     0.55,
+     1.68,
+     -5.3
+    ]
+   ],
+   "look": [
+    [
+     0,
+     1.35,
+     -8.7
+    ],
+    [
+     0,
+     1.4,
+     -8.7
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": "nenek",
+   "note": "everyone thinks he came for Grandmother"
+  },
+  {
+   "id": "S14",
+   "start": 40.62,
+   "end": 45.9,
+   "transition_in": "none",
+   "lighting": "night",
+   "fov": 44,
+   "path": [
+    [
+     -0.9,
+     1.62,
+     -7.65
+    ],
+    [
+     -0.75,
+     1.6,
+     -7.6
+    ]
+   ],
+   "look": [
+    [
+     0.2,
+     1.4,
+     2.5
+    ],
+    [
+     1.0,
+     1.45,
+     -5.95
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": "general",
+   "arrive": 44.2,
+   "note": "he walks past everyone to the box"
+  },
+  {
+   "id": "S15",
+   "start": 45.9,
+   "end": 49.0,
+   "transition_in": "none",
+   "lighting": "night",
+   "fov": 44,
+   "path": [
+    [
+     0.0,
+     1.65,
+     -7.75
+    ],
+    [
+     0.3,
+     1.55,
+     -7.55
+    ]
+   ],
+   "look": [
+    [
+     1.0,
+     1.3,
+     -6.5
+    ],
+    [
+     1.0,
+     1.4,
+     -6.4
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": 1.6,
+   "note": "he opens it: golden light"
+  },
+  {
+   "id": "S16",
+   "start": 49.0,
+   "end": 51.58,
+   "transition_in": "none",
+   "lighting": "night",
+   "fov": 50,
+   "path": [
+    [
+     0.4,
+     1.25,
+     -7.7
+    ],
+    [
+     0.6,
+     1.2,
+     -7.5
+    ]
+   ],
+   "look": [
+    [
+     1.0,
+     1.7,
+     -6.2
+    ],
+    [
+     1.0,
+     1.75,
+     -6.2
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": "general",
+   "note": "the Dragon Seal, raised"
+  },
+  {
+   "id": "S17",
+   "start": 51.58,
+   "end": 54.4,
+   "transition_in": "none",
+   "lighting": "night",
+   "fov": 50,
+   "path": [
+    [
+     0.1,
+     1.62,
+     -4.95
+    ],
+    [
+     0.3,
+     1.58,
+     -5.0
+    ]
+   ],
+   "look": [
+    [
+     2.6,
+     1.25,
+     -5.5
+    ],
+    [
+     2.6,
+     1.2,
+     -5.5
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": "general",
+   "note": "the general kneels: Prince"
+  },
+  {
+   "id": "S18",
+   "start": 54.4,
+   "end": 56.2,
+   "transition_in": "none",
+   "lighting": "night",
+   "fov": 42,
+   "path": [
+    [
+     1.35,
+     1.6,
+     -3.3
+    ],
+    [
+     1.2,
+     1.5,
+     -3.5
+    ]
+   ],
+   "look": [
+    [
+     -0.55,
+     1.2,
+     -5.5
+    ],
+    [
+     -0.5,
+     0.8,
+     -5.4
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": "linhao",
+   "note": "the cup falls"
+  },
+  {
+   "id": "S19",
+   "start": 56.2,
+   "end": 57.54,
+   "transition_in": "none",
+   "lighting": "night",
+   "fov": 36,
+   "path": [
+    [
+     0.55,
+     1.68,
+     -5.25
+    ],
+    [
+     0.45,
+     1.62,
+     -5.55
+    ]
+   ],
+   "look": [
+    [
+     0,
+     1.3,
+     -8.7
+    ],
+    [
+     0,
+     1.32,
+     -8.7
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": "nenek",
+   "note": "grandmother trembles"
+  },
+  {
+   "id": "S20",
+   "start": 57.54,
+   "end": 63.325,
+   "transition_in": "none",
+   "lighting": "night",
+   "fov": 40,
+   "path": [
+    [
+     3.0,
+     1.6,
+     -2.7
+    ],
+    [
+     2.95,
+     1.58,
+     -3.1
+    ]
+   ],
+   "look": [
+    [
+     2.92,
+     1.55,
+     -5.45
+    ],
+    [
+     2.92,
+     1.55,
+     -5.45
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": "chenyu",
+   "note": "he smiles at his wife"
+  },
+  {
+   "id": "S21",
+   "start": 63.075,
+   "end": 66.15,
+   "transition_in": "dissolve_0.25",
+   "lighting": "night",
+   "fov": 46,
+   "path": [
+    [
+     2.0,
+     1.8,
+     -3.0
+    ],
+    [
+     0.0,
+     5.5,
+     6.0
+    ]
+   ],
+   "look": [
+    [
+     2.4,
+     1.3,
+     -5.4
+    ],
+    [
+     0.5,
+     1.0,
+     -4.0
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": 8,
+   "note": "pull back: only one passed the test"
+  },
+  {
+   "id": "S22",
+   "start": 66.15,
+   "end": 73.5,
+   "transition_in": "none",
+   "lighting": "night",
+   "fov": 44,
+   "path": [
+    [
+     0,
+     1.45,
+     3.7
+    ],
+    [
+     0,
+     1.5,
+     3.25
+    ]
+   ],
+   "look": [
+    [
+     0,
+     1.25,
+     1.0
+    ],
+    [
+     0,
+     1.25,
+     1.0
+    ]
+   ],
+   "ease": "easeOutCubic",
+   "focus": "chenyu",
+   "note": "outro: follow"
+  }
+ ],
+ "box": [
+  {
+   "t": 0,
+   "mode": "carry",
+   "by": "chenyu"
+  },
+  {
+   "t": 7.0,
+   "mode": "hide"
+  },
+  {
+   "t": 19.8,
+   "mode": "carry",
+   "by": "chenyu"
+  },
+  {
+   "t": 22.3,
+   "mode": "table",
+   "from": "chenyu"
+  }
+ ],
+ "boxRest": [
+  1.0,
+  1.08,
+  -6.56
+ ],
+ "seal": {
+  "open": 46.24,
+  "glow": 47.04,
+  "lift": 48.26,
+  "present": 51.94
+ },
+ "cup": {
+  "drop": 55.108,
+  "fall": 0.452
+ },
+ "gateOpen": 33.68,
+ "shakes": [
+  [
+   52.690000000000005,
+   0.018,
+   0.3
+  ],
+  [
+   55.58,
+   0.012,
+   0.25
+  ]
+ ],
+ "blinks": [
+  1.3,
+  4.4,
+  7.5,
+  10.6,
+  13.7,
+  16.8,
+  19.9,
+  23.0,
+  26.1,
+  29.2,
+  32.3,
+  35.4,
+  38.5,
+  41.6,
+  44.7,
+  47.8,
+  50.9,
+  54.0,
+  57.1,
+  60.2,
+  63.3,
+  66.4,
+  69.5,
+  72.6
+ ],
+ "sealLightI": 2.2,
+ "sfx": [
+  {
+   "t": 0.0,
+   "sfx": "whoosh_deep",
+   "db": -2
+  },
+  {
+   "t": 3.45,
+   "sfx": "whoosh_soft",
+   "db": -6
+  },
+  {
+   "t": 6.9,
+   "sfx": "whoosh_soft",
+   "db": -4
+  },
+  {
+   "t": 7.6,
+   "sfx": "sand",
+   "db": -12
+  },
+  {
+   "t": 9.0,
+   "sfx": "sand",
+   "db": -12
+  },
+  {
+   "t": 12.55,
+   "sfx": "slash",
+   "db": -10
+  },
+  {
+   "t": 13.05,
+   "sfx": "chime",
+   "db": -4
+  },
+  {
+   "t": 17.22,
+   "sfx": "sparkle",
+   "db": -8
+  },
+  {
+   "t": 17.77,
+   "sfx": "sparkle",
+   "db": -8
+  },
+  {
+   "t": 18.77,
+   "sfx": "sparkle",
+   "db": -8
+  },
+  {
+   "t": 22.85,
+   "sfx": "knock_hollow",
+   "db": -2
+  },
+  {
+   "t": 25.15,
+   "sfx": "pop",
+   "db": -8
+  },
+  {
+   "t": 33.68,
+   "sfx": "wheel_creak",
+   "db": -2
+  },
+  {
+   "t": 35.08,
+   "sfx": "impact",
+   "db": -6
+  },
+  {
+   "t": 34.88,
+   "sfx": "stampthud",
+   "db": -14
+  },
+  {
+   "t": 35.3,
+   "sfx": "stampthud",
+   "db": -14
+  },
+  {
+   "t": 35.72,
+   "sfx": "stampthud",
+   "db": -14
+  },
+  {
+   "t": 36.14,
+   "sfx": "stampthud",
+   "db": -14
+  },
+  {
+   "t": 36.56,
+   "sfx": "stampthud",
+   "db": -14
+  },
+  {
+   "t": 36.98,
+   "sfx": "stampthud",
+   "db": -14
+  },
+  {
+   "t": 37.4,
+   "sfx": "stampthud",
+   "db": -14
+  },
+  {
+   "t": 41.0,
+   "sfx": "whoosh_soft",
+   "db": -8
+  },
+  {
+   "t": 46.19,
+   "sfx": "lock",
+   "db": -3
+  },
+  {
+   "t": 46.44,
+   "sfx": "riser",
+   "db": -4
+  },
+  {
+   "t": 47.04,
+   "sfx": "sparkle",
+   "db": 0
+  },
+  {
+   "t": 47.09,
+   "sfx": "success",
+   "db": -6
+  },
+  {
+   "t": 49.01,
+   "sfx": "ding",
+   "db": -3
+  },
+  {
+   "t": 52.69,
+   "sfx": "stampthud",
+   "db": -1
+  },
+  {
+   "t": 52.84,
+   "sfx": "stampthud",
+   "db": -8
+  },
+  {
+   "t": 55.53,
+   "sfx": "glass",
+   "db": 0
+  },
+  {
+   "t": 56.72,
+   "sfx": "heart",
+   "db": -4
+  },
+  {
+   "t": 59.64,
+   "sfx": "chime",
+   "db": -12
+  },
+  {
+   "t": 63.1,
+   "sfx": "whoosh_soft",
+   "db": -6
+  },
+  {
+   "t": 69.6,
+   "sfx": "pop",
+   "db": -2
+  },
+  {
+   "t": 71.6,
+   "sfx": "success",
+   "db": -6
+  }
+ ],
+ "crowd": [
+  [
+   13.3,
+   19.4
+  ],
+  [
+   23.4,
+   28.3
+  ]
+ ],
+ "music": {
+  "bpm": 76,
+  "root": 57,
+  "mood": "tense"
+ }
+}

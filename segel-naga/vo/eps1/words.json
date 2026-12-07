@@ -1,0 +1,857 @@
+[
+ {
+  "word": "Tahukah",
+  "start": 0.0,
+  "end": 0.39
+ },
+ {
+  "word": "kamu",
+  "start": 0.39,
+  "end": 0.8
+ },
+ {
+  "word": "Hadiah",
+  "start": 0.93,
+  "end": 1.4
+ },
+ {
+  "word": "yang",
+  "start": 1.4,
+  "end": 1.58
+ },
+ {
+  "word": "paling",
+  "start": 1.58,
+  "end": 2.02
+ },
+ {
+  "word": "ditertawakan",
+  "start": 2.02,
+  "end": 2.69
+ },
+ {
+  "word": "di",
+  "start": 2.69,
+  "end": 2.77
+ },
+ {
+  "word": "pesta",
+  "start": 2.77,
+  "end": 3.07
+ },
+ {
+  "word": "ulang",
+  "start": 3.07,
+  "end": 3.32
+ },
+ {
+  "word": "tahun",
+  "start": 3.32,
+  "end": 3.57
+ },
+ {
+  "word": "Nenek",
+  "start": 3.57,
+  "end": 3.82
+ },
+ {
+  "word": "ini",
+  "start": 3.82,
+  "end": 4.33
+ },
+ {
+  "word": "justru",
+  "start": 4.54,
+  "end": 5.08
+ },
+ {
+  "word": "bisa",
+  "start": 5.08,
+  "end": 5.3
+ },
+ {
+  "word": "mengguncang",
+  "start": 5.3,
+  "end": 6.1
+ },
+ {
+  "word": "seluruh",
+  "start": 6.1,
+  "end": 6.45
+ },
+ {
+  "word": "negeri",
+  "start": 6.45,
+  "end": 6.87
+ },
+ {
+  "word": "Tiga",
+  "start": 7.01,
+  "end": 7.24
+ },
+ {
+  "word": "tahun",
+  "start": 7.24,
+  "end": 7.71
+ },
+ {
+  "word": "Chen",
+  "start": 7.71,
+  "end": 7.94
+ },
+ {
+  "word": "Yu",
+  "start": 7.94,
+  "end": 8.16
+ },
+ {
+  "word": "tinggal",
+  "start": 8.16,
+  "end": 8.59
+ },
+ {
+  "word": "di",
+  "start": 8.59,
+  "end": 8.72
+ },
+ {
+  "word": "rumah",
+  "start": 8.72,
+  "end": 8.96
+ },
+ {
+  "word": "keluarga",
+  "start": 8.96,
+  "end": 9.37
+ },
+ {
+  "word": "istrinya",
+  "start": 9.37,
+  "end": 9.91
+ },
+ {
+  "word": "Mencuci",
+  "start": 10.11,
+  "end": 10.95
+ },
+ {
+  "word": "memasak",
+  "start": 10.95,
+  "end": 11.61
+ },
+ {
+  "word": "dan",
+  "start": 11.61,
+  "end": 11.94
+ },
+ {
+  "word": "diam",
+  "start": 11.94,
+  "end": 12.31
+ },
+ {
+  "word": "saat",
+  "start": 12.31,
+  "end": 12.55
+ },
+ {
+  "word": "dihina",
+  "start": 12.55,
+  "end": 12.98
+ },
+ {
+  "word": "Malam",
+  "start": 13.16,
+  "end": 13.43
+ },
+ {
+  "word": "ini",
+  "start": 13.43,
+  "end": 13.75
+ },
+ {
+  "word": "keluarga",
+  "start": 13.75,
+  "end": 14.24
+ },
+ {
+  "word": "Lin",
+  "start": 14.24,
+  "end": 14.5
+ },
+ {
+  "word": "berpesta",
+  "start": 14.5,
+  "end": 15.14
+ },
+ {
+  "word": "Para",
+  "start": 15.23,
+  "end": 15.43
+ },
+ {
+  "word": "ipar",
+  "start": 15.43,
+  "end": 15.81
+ },
+ {
+  "word": "pamer",
+  "start": 15.81,
+  "end": 16.3
+ },
+ {
+  "word": "hadiah",
+  "start": 16.3,
+  "end": 16.78
+ },
+ {
+  "word": "patung",
+  "start": 16.78,
+  "end": 17.22
+ },
+ {
+  "word": "giok",
+  "start": 17.22,
+  "end": 17.6
+ },
+ {
+  "word": "emas",
+  "start": 17.77,
+  "end": 17.99
+ },
+ {
+  "word": "batangan",
+  "start": 17.99,
+  "end": 18.77
+ },
+ {
+  "word": "sutra",
+  "start": 18.77,
+  "end": 19.21
+ },
+ {
+  "word": "langka",
+  "start": 19.21,
+  "end": 19.65
+ },
+ {
+  "word": "Lalu",
+  "start": 19.8,
+  "end": 20.23
+ },
+ {
+  "word": "Chen",
+  "start": 20.23,
+  "end": 20.56
+ },
+ {
+  "word": "Yu",
+  "start": 20.56,
+  "end": 20.73
+ },
+ {
+  "word": "maju",
+  "start": 20.73,
+  "end": 21.23
+ },
+ {
+  "word": "membawa",
+  "start": 21.37,
+  "end": 21.91
+ },
+ {
+  "word": "kotak",
+  "start": 21.91,
+  "end": 22.47
+ },
+ {
+  "word": "kayu",
+  "start": 22.47,
+  "end": 22.72
+ },
+ {
+  "word": "tua",
+  "start": 22.72,
+  "end": 23.0
+ },
+ {
+  "word": "Lin",
+  "start": 23.23,
+  "end": 23.42
+ },
+ {
+  "word": "Hao",
+  "start": 23.42,
+  "end": 23.66
+ },
+ {
+  "word": "tertawa",
+  "start": 23.66,
+  "end": 24.33
+ },
+ {
+  "word": "paling",
+  "start": 24.33,
+  "end": 24.6
+ },
+ {
+  "word": "keras",
+  "start": 24.6,
+  "end": 25.15
+ },
+ {
+  "word": "Kotak",
+  "start": 25.15,
+  "end": 25.68
+ },
+ {
+  "word": "kayu",
+  "start": 25.68,
+  "end": 26.32
+ },
+ {
+  "word": "Pantas",
+  "start": 26.32,
+  "end": 26.83
+ },
+ {
+  "word": "saja",
+  "start": 26.83,
+  "end": 27.23
+ },
+ {
+  "word": "kau",
+  "start": 27.23,
+  "end": 27.37
+ },
+ {
+  "word": "cuma",
+  "start": 27.37,
+  "end": 27.57
+ },
+ {
+  "word": "menumpang",
+  "start": 27.57,
+  "end": 28.26
+ },
+ {
+  "word": "Nenek",
+  "start": 28.42,
+  "end": 28.8
+ },
+ {
+  "word": "bahkan",
+  "start": 28.8,
+  "end": 29.31
+ },
+ {
+  "word": "tak",
+  "start": 29.31,
+  "end": 29.46
+ },
+ {
+  "word": "mau",
+  "start": 29.46,
+  "end": 29.74
+ },
+ {
+  "word": "menyentuhnya",
+  "start": 29.74,
+  "end": 30.33
+ },
+ {
+  "word": "Hanya",
+  "start": 30.58,
+  "end": 30.82
+ },
+ {
+  "word": "Lin",
+  "start": 30.82,
+  "end": 31.02
+ },
+ {
+  "word": "Xue",
+  "start": 31.02,
+  "end": 31.34
+ },
+ {
+  "word": "yang",
+  "start": 31.34,
+  "end": 31.58
+ },
+ {
+  "word": "tetap",
+  "start": 31.58,
+  "end": 31.93
+ },
+ {
+  "word": "menggenggam",
+  "start": 31.93,
+  "end": 32.45
+ },
+ {
+  "word": "tangannya",
+  "start": 32.45,
+  "end": 32.85
+ },
+ {
+  "word": "Tiba-tiba",
+  "start": 33.05,
+  "end": 33.66
+ },
+ {
+  "word": "gerbang",
+  "start": 33.78,
+  "end": 34.24
+ },
+ {
+  "word": "terbuka",
+  "start": 34.24,
+  "end": 34.78
+ },
+ {
+  "word": "Jenderal",
+  "start": 34.98,
+  "end": 35.46
+ },
+ {
+  "word": "Wei",
+  "start": 35.46,
+  "end": 35.85
+ },
+ {
+  "word": "panglima",
+  "start": 35.85,
+  "end": 36.24
+ },
+ {
+  "word": "kerajaan",
+  "start": 36.24,
+  "end": 36.96
+ },
+ {
+  "word": "masuk",
+  "start": 36.96,
+  "end": 37.36
+ },
+ {
+  "word": "bersama",
+  "start": 37.36,
+  "end": 37.71
+ },
+ {
+  "word": "pasukannya",
+  "start": 37.71,
+  "end": 38.29
+ },
+ {
+  "word": "Semua",
+  "start": 38.44,
+  "end": 38.81
+ },
+ {
+  "word": "mengira",
+  "start": 38.81,
+  "end": 39.31
+ },
+ {
+  "word": "ia",
+  "start": 39.31,
+  "end": 39.53
+ },
+ {
+  "word": "datang",
+  "start": 39.53,
+  "end": 39.91
+ },
+ {
+  "word": "untuk",
+  "start": 39.91,
+  "end": 40.16
+ },
+ {
+  "word": "Nenek",
+  "start": 40.16,
+  "end": 40.62
+ },
+ {
+  "word": "Tapi",
+  "start": 40.62,
+  "end": 41.06
+ },
+ {
+  "word": "sang",
+  "start": 41.06,
+  "end": 41.33
+ },
+ {
+  "word": "jenderal",
+  "start": 41.33,
+  "end": 41.82
+ },
+ {
+  "word": "berjalan",
+  "start": 41.82,
+  "end": 42.4
+ },
+ {
+  "word": "melewati",
+  "start": 42.4,
+  "end": 42.83
+ },
+ {
+  "word": "semua",
+  "start": 42.83,
+  "end": 43.11
+ },
+ {
+  "word": "orang",
+  "start": 43.11,
+  "end": 43.49
+ },
+ {
+  "word": "dan",
+  "start": 43.68,
+  "end": 43.88
+ },
+ {
+  "word": "berhenti",
+  "start": 43.88,
+  "end": 44.52
+ },
+ {
+  "word": "di",
+  "start": 44.52,
+  "end": 44.65
+ },
+ {
+  "word": "depan",
+  "start": 44.65,
+  "end": 45.08
+ },
+ {
+  "word": "kotak",
+  "start": 45.08,
+  "end": 45.34
+ },
+ {
+  "word": "kayu",
+  "start": 45.34,
+  "end": 45.58
+ },
+ {
+  "word": "itu",
+  "start": 45.58,
+  "end": 45.89
+ },
+ {
+  "word": "Ia",
+  "start": 46.02,
+  "end": 46.24
+ },
+ {
+  "word": "membukanya",
+  "start": 46.24,
+  "end": 46.86
+ },
+ {
+  "word": "Cahaya",
+  "start": 47.04,
+  "end": 47.42
+ },
+ {
+  "word": "emas",
+  "start": 47.42,
+  "end": 47.89
+ },
+ {
+  "word": "memenuhi",
+  "start": 47.89,
+  "end": 48.5
+ },
+ {
+  "word": "aula",
+  "start": 48.5,
+  "end": 48.89
+ },
+ {
+  "word": "Segel",
+  "start": 49.01,
+  "end": 49.51
+ },
+ {
+  "word": "Naga",
+  "start": 49.51,
+  "end": 49.95
+ },
+ {
+  "word": "milik",
+  "start": 50.09,
+  "end": 50.49
+ },
+ {
+  "word": "keluarga",
+  "start": 50.49,
+  "end": 50.89
+ },
+ {
+  "word": "Kaisar",
+  "start": 50.89,
+  "end": 51.39
+ },
+ {
+  "word": "Jenderal",
+  "start": 51.58,
+  "end": 52.03
+ },
+ {
+  "word": "Wei",
+  "start": 52.03,
+  "end": 52.24
+ },
+ {
+  "word": "berlutut",
+  "start": 52.24,
+  "end": 52.83
+ },
+ {
+  "word": "Hamba",
+  "start": 52.83,
+  "end": 53.15
+ },
+ {
+  "word": "menghadap",
+  "start": 53.15,
+  "end": 53.66
+ },
+ {
+  "word": "Pangeran",
+  "start": 53.66,
+  "end": 54.24
+ },
+ {
+  "word": "Gelas",
+  "start": 54.4,
+  "end": 54.77
+ },
+ {
+  "word": "di",
+  "start": 54.77,
+  "end": 54.87
+ },
+ {
+  "word": "tangan",
+  "start": 54.87,
+  "end": 55.14
+ },
+ {
+  "word": "Lin",
+  "start": 55.14,
+  "end": 55.31
+ },
+ {
+  "word": "Hao",
+  "start": 55.31,
+  "end": 55.58
+ },
+ {
+  "word": "jatuh",
+  "start": 55.58,
+  "end": 56.09
+ },
+ {
+  "word": "Nenek",
+  "start": 56.33,
+  "end": 56.72
+ },
+ {
+  "word": "gemetar",
+  "start": 56.72,
+  "end": 57.34
+ },
+ {
+  "word": "Chen",
+  "start": 57.54,
+  "end": 57.75
+ },
+ {
+  "word": "Yu",
+  "start": 57.75,
+  "end": 58.0
+ },
+ {
+  "word": "hanya",
+  "start": 58.0,
+  "end": 58.23
+ },
+ {
+  "word": "tersenyum",
+  "start": 58.23,
+  "end": 58.79
+ },
+ {
+  "word": "pada",
+  "start": 58.79,
+  "end": 58.97
+ },
+ {
+  "word": "istrinya",
+  "start": 58.97,
+  "end": 59.42
+ },
+ {
+  "word": "Aku",
+  "start": 59.64,
+  "end": 59.9
+ },
+ {
+  "word": "cuma",
+  "start": 59.9,
+  "end": 60.1
+ },
+ {
+  "word": "ingin",
+  "start": 60.1,
+  "end": 60.39
+ },
+ {
+  "word": "tahu",
+  "start": 60.39,
+  "end": 60.71
+ },
+ {
+  "word": "siapa",
+  "start": 60.89,
+  "end": 61.41
+ },
+ {
+  "word": "yang",
+  "start": 61.41,
+  "end": 61.59
+ },
+ {
+  "word": "menyayangiku",
+  "start": 61.59,
+  "end": 62.32
+ },
+ {
+  "word": "tanpa",
+  "start": 62.32,
+  "end": 62.63
+ },
+ {
+  "word": "gelar",
+  "start": 62.63,
+  "end": 62.97
+ },
+ {
+  "word": "Malam",
+  "start": 63.2,
+  "end": 63.46
+ },
+ {
+  "word": "itu",
+  "start": 63.46,
+  "end": 63.96
+ },
+ {
+  "word": "hanya",
+  "start": 63.96,
+  "end": 64.22
+ },
+ {
+  "word": "satu",
+  "start": 64.22,
+  "end": 64.56
+ },
+ {
+  "word": "orang",
+  "start": 64.56,
+  "end": 64.93
+ },
+ {
+  "word": "yang",
+  "start": 64.93,
+  "end": 65.08
+ },
+ {
+  "word": "lulus",
+  "start": 65.08,
+  "end": 65.44
+ },
+ {
+  "word": "ujiannya",
+  "start": 65.44,
+  "end": 65.95
+ },
+ {
+  "word": "Hati-hati",
+  "start": 66.15,
+  "end": 66.76
+ },
+ {
+  "word": "meremehkan",
+  "start": 66.76,
+  "end": 67.28
+ },
+ {
+  "word": "orang",
+  "start": 67.28,
+  "end": 67.61
+ },
+ {
+  "word": "Siapa",
+  "start": 67.76,
+  "end": 68.06
+ },
+ {
+  "word": "tahu",
+  "start": 68.06,
+  "end": 68.54
+ },
+ {
+  "word": "dia",
+  "start": 68.54,
+  "end": 68.92
+ },
+ {
+  "word": "pangeran",
+  "start": 68.92,
+  "end": 69.49
+ },
+ {
+  "word": "Follow",
+  "start": 69.6,
+  "end": 69.84
+ },
+ {
+  "word": "dulu",
+  "start": 69.84,
+  "end": 70.22
+ },
+ {
+  "word": "biar",
+  "start": 70.22,
+  "end": 70.49
+ },
+ {
+  "word": "nggak",
+  "start": 70.49,
+  "end": 70.65
+ },
+ {
+  "word": "ketinggalan",
+  "start": 70.65,
+  "end": 71.21
+ },
+ {
+  "word": "kisah",
+  "start": 71.21,
+  "end": 71.63
+ },
+ {
+  "word": "selanjutnya",
+  "start": 71.63,
+  "end": 72.26
+ }
+]

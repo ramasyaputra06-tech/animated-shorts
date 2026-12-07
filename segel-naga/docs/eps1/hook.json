@@ -1,0 +1,10 @@
+{
+  "font": "project/fonts/Montserrat.ttf",
+  "headline": [ {"text": "HADIAHNYA DIHINA", "size": 116, "color": "#FFFFFF", "y": 190, "at": 0},
+                {"text": "TERNYATA SEGEL KAISAR?!", "size": 112, "color": "#FFD232", "y": 330, "rot": 3, "at": 0, "maxw": 1000} ],
+  "tags":     [ {"text": "SEGEL NAGA", "color": "#C8302A", "icon": "v", "x": 800, "y": 600, "arrow": [[760, 660], [570, 860]]},
+                {"text": "KOTAK KAYU TUA", "color": "#7A5230", "icon": "x", "size": 52, "x": 720, "y": 1330, "arrow": [[540, 1380], [330, 1250]]} ],
+  "question": {"lines": ["Siapa sebenarnya", "menantu miskin ini?"], "y": 1590, "teaser_y": 1290, "at": 0.9},
+  "teaser":   {"from_frame": 2830, "to_frame": 2990, "fps": 60, "audio_from": 47.17},
+  "cover_tags_in_teaser": false
+}
