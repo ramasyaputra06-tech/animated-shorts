@@ -2,15 +2,15 @@
  "font": "project/fonts/Montserrat.ttf",
  "headline": [
   {
-   "text": "NENEK YANG MENGHINA",
-   "size": 116,
+   "text": "NENEK TERNYATA",
+   "size": 124,
    "color": "#FFFFFF",
    "y": 190,
    "at": 0
   },
   {
-   "text": "PUNYA SIMBOL PEMANAH?!",
-   "size": 112,
+   "text": "MANTAN PEMBUNUH?!",
+   "size": 118,
    "color": "#FFD232",
    "y": 330,
    "rot": 3,
@@ -18,39 +18,21 @@
    "maxw": 1000
   }
  ],
- "tags": [
-  {
-   "text": "PANAH HITAM",
-   "color": "#2A2230",
-   "icon": "v",
-   "x": 720,
-   "y": 1340,
-   "arrow": [
-    [
-     640,
-     1290
-    ],
-    [
-     505,
-     1110
-    ]
-   ]
-  }
- ],
+ "tags": [],
  "question": {
   "lines": [
-   "Siapa sebenarnya",
-   "Nenek?"
+   "Kenapa dia menyelamatkan",
+   "sang pangeran?"
   ],
   "y": 1590,
-  "teaser_y": 1835,
+  "teaser_y": 1590,
   "at": 0.9
  },
  "teaser": {
-  "from_frame": 4560,
-  "to_frame": 4740,
+  "from_frame": 1058,
+  "to_frame": 1238,
   "fps": 60,
-  "audio_from": 76.0
+  "audio_from": 17.63
  },
  "cover_tags_in_teaser": false
 }

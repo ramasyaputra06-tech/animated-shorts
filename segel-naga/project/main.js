@@ -227,7 +227,7 @@ function walkState(cur, t, s) { if (!cur.from) return; const dur = cur.dur ?? 1.
 function charPose(list, t) { const { cur, prev } = charState(list, t); const s = { ...cur, kt: cur.t, kfPrev: prev && prev !== cur ? prev : null }; if (s.kfPrev && (cur.cut || V.len(V.sub(cur.from || cur.at, s.kfPrev.at)) > 0.6)) s.snapTurn = true; // teleport (cut) -> no turning blend
   poseBlend(list, t, s); smoothNum(list, t, s, "tilt", 0.3); smoothNum(list, t, s, "kneel", 0.6); smoothNum(list, t, s, "sit", cur.sitDur ?? 0.7); walkState(cur, t, s); if (cur.sit) s.walk = null; if (s.snapTurn) { s.kneel = cur.kneel || 0; s.sit = cur.sit || 0; s.tilt = (cur.tilt || 0); } // after a cut: already in the new posture
   if (cur.tremble) { s.tilt += 5 * Math.sin(t * 41) + 3 * Math.sin(t * 27); s.roll = 0.025 * Math.sin(t * 35); }
-  if (cur.laughBob) s.roll = 0.03 * Math.sin(t * 17); return s; }
+  if (cur.laughBob) s.roll = 0.03 * Math.sin(t * 17); s.lie = cur.lie || 0; return s; }
 
 // ---- speech + reactions ----
 const KEYW = new Set((Array.isArray(STORY.keywords) ? STORY.keywords || [] : Object.keys(STORY.keywords || {})).map((w) => w.toLowerCase()));
@@ -271,11 +271,15 @@ function resolveChar(C, pos, hintY, others) {
   { let ys = 0; for (const [ox, oz] of [[0, 0], [0.13, 0], [-0.13, 0], [0, 0.13], [0, -0.13], [0.07, 0.07], [-0.07, 0.07], [0.07, -0.07], [-0.07, -0.07]]) ys += groundAt(x + ox, z + oz, feet + 0.2); // eased step-up (no 15 cm pops)
     return [x, ys / 9, z]; }
 }
+// lying (kf.lie = 1): the body is pitched back (face up), a little short of flat so the big head, the back and the heels all rest on the floor
+const LIE_PITCH = Math.PI / 2 - 0.08;
+const _ey = (m) => Math.hypot(m.matrixWorld.elements[1], m.matrixWorld.elements[5], m.matrixWorld.elements[9]); // half-height of a scaled sphere mesh in world y
+function lowestOf(C) { let lo = 1e9; for (const m of [C.S.head.children[0], C.S.footL, C.S.footR]) { const p = m.getWorldPosition(new THREE.Vector3()); lo = Math.min(lo, p.y - _ey(m)); } return lo; }
 const angLerp = (a, b, k) => { let d = b - a; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return a + d * k; };
 // per-character prop hooks: run after the body is placed, before the rig is posed (they set st.reach and move the props)
 const HOOKS = {};
 function updateChar(C, st, t, camPos, others = CHARS) {
-  const pos = st.hide ? st.at : st.roof ? [st.at[0], gateRoofY(st.at[0], st.at[2]) - (st.roofDy || 0), st.at[2]] : (st.sit || 0) > 0.001 ? [...st.at] : resolveChar(C, st.at, st.at[1], others);
+  const pos = st.hide ? st.at : st.roof ? [st.at[0], gateRoofY(st.at[0], st.at[2]) - (st.roofDy || 0), st.at[2]] : (st.sit || 0) > 0.001 || st.lie ? [...st.at] : resolveChar(C, st.at, st.at[1], others);
   C.pos = pos;
   if (st.hide) { C.mesh.visible = false; C.blob.visible = false; return pos; }
   C.mesh.visible = true;
@@ -283,18 +287,20 @@ function updateChar(C, st, t, camPos, others = CHARS) {
   const camYaw = Math.atan2(camPos[0] - pos[0], camPos[2] - pos[2]);
   const yawOf = (k) => { if (!k) return camYaw; if (k.faceTo) { const ft = typeof k.faceTo === "string" ? (CH[k.faceTo].pos || [0, 0, 0]) : k.faceTo; return Math.atan2(ft[0] - pos[0], (ft.length === 3 ? ft[2] : ft[1]) - pos[2]); }
     if (k.facing != null) return k.facing * Math.PI / 180; return camYaw; };
-  const walkYawOf = (k) => { if (!k || !k.from) return null; const d = k.dest || k.at; return Math.atan2(d[0] - k.from[0], d[2] - k.from[2]); };
-  const kfYaw = (k, dt) => { if (!k.from) return yawOf(k); const wy = walkYawOf(k), dur = k.dur ?? 1.6; return dt < dur - 0.45 ? wy : angLerp(wy, yawOf({ ...k, from: null }), sstep((dt - dur + 0.45) / 0.6)); };
+  const walkYawOf = (k) => { if (!k || !k.from || k.keepYaw) return null; const d = k.dest || k.at; return Math.atan2(d[0] - k.from[0], d[2] - k.from[2]); };
+  const kfYaw = (k, dt) => { if (!k.from || k.keepYaw) return yawOf(k); const wy = walkYawOf(k), dur = k.dur ?? 1.6; return dt < dur - 0.45 ? wy : angLerp(wy, yawOf({ ...k, from: null }), sstep((dt - dur + 0.45) / 0.6)); };
   // yaw through the keyframe chain: each keyframe turns from wherever the previous one actually was (recursive, unwrapped: no snaps, no direction flips)
   const KL = STORY.chars[C.name]; let ci = KL.length - 1; while (ci > 0 && KL[ci].t > st.kt + 1e-6) ci--;
   const yawK = (i, time, depth) => { const k = KL[i], inner = kfYaw(k, time - k.t); if (i === 0 || depth === 0) return inner; const pk = KL[i - 1];
     if (pk.hide || k.cut || V.len(V.sub(k.from || k.at, pk.at)) > 0.6) return inner;
-    const ref = k.from ? walkYawOf(k) : inner, y0 = angLerp(ref, yawK(i - 1, k.t, depth - 1), 1), dA = Math.min(Math.PI, Math.abs(inner - y0));
+    const ref = k.from && !k.keepYaw ? walkYawOf(k) : inner, y0 = angLerp(ref, yawK(i - 1, k.t, depth - 1), 1), dA = Math.min(Math.PI, Math.abs(inner - y0));
     return y0 + (inner - y0) * sstep((time - k.t) / (0.32 + 0.4 * dA / Math.PI)); };
   let yaw = KL[ci] && Math.abs(KL[ci].t - st.kt) < 1e-6 ? yawK(ci, st.t, 4) : kfYaw(st, st.t - st.kt);
-  C.blob.visible = true; C.blob.position.set(pos[0], pos[1] + 0.012, pos[2]); C.blob.rotation.z = -yaw;
+  C.blob.visible = true; C.blob.position.set(pos[0], pos[1] + 0.012, pos[2]); C.blob.rotation.z = -yaw; C.blob.scale.set(1, 1, 1);
+  if (st.lie) { const mid = lw(pos, yaw, [0, 0, -0.72 * (C.S.P.scale || 1)]); C.blob.position.set(mid[0], pos[1] + 0.012, mid[2]); C.blob.scale.set(1.0, 4.6, 1); }
   C.yaw = yaw; if (HOOKS[C.name]) HOOKS[C.name](C, st, pos, yaw, t); else holdHook(C, st);
-  C.S.root.position.set(...pos); C.S.root.rotation.set(0, yaw, st.roll || 0); C.S.update(st); C.S.root.updateMatrixWorld(true);
+  C.S.root.position.set(...pos); C.S.root.rotation.set(st.lie ? -LIE_PITCH * st.lie : 0, yaw, st.roll || 0, "YXZ"); C.S.update(st); C.S.root.updateMatrixWorld(true);
+  if (st.lie) { const lift = pos[1] - lowestOf(C); C.S.root.position.y += lift; C.S.update(st); C.S.root.updateMatrixWorld(true); }
   return pos;
 }
 // hands: kf.holdL / kf.holdR = [x,y,z] world points (blend from the previous keyframe's points, so held hands never snap)
@@ -356,7 +362,7 @@ HOOKS.general = (C, st, pos, yaw, t) => {
 };
 const CUPL = [0.26, 1.02, 0.2];
 HOOKS.linhao = (C, st, pos, yaw, t) => {
-  cupG.visible = !!st.cup || (CUP.drop != null && t >= CUP.drop && C.pos); for (const s of SHARDS) s.visible = false;
+  cupG.visible = !!st.cup || (CUP.drop != null && t >= CUP.drop && C.pos); if (CUP.drop != null) for (const s of SHARDS) s.visible = false;
   if (!cupG.visible) return;
   const hold = lw(pos, yaw, CUPL);
   if (CUP.drop == null || t < CUP.drop) { cupG.position.set(hold[0], hold[1] - 0.02, hold[2]); cupG.rotation.set(0, 0, 0); st.reach = { R: [hold[0], hold[1] + 0.015, hold[2]], w: 1 }; return; }
@@ -498,7 +504,7 @@ const glintTex = (() => { const c = document.createElement("canvas"); c.width = 
   const t = new THREE.CanvasTexture(c); return t; })();
 const glint = new THREE.Sprite(new THREE.SpriteMaterial({ map: glintTex, color: new THREE.Color(2.2, 1.9, 1.3), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: false })); glint.visible = false; scene.add(glint);
 function pinPose(t) { // on the stones, or in Lin Xue's right hand (the hook moves it there)
-  if (!PIN || t < (PIN.from ?? -1e9)) { pinG.visible = false; glint.visible = false; return; }
+  if (!PIN || t < (PIN.from ?? -1e9) || t >= (PIN.to ?? 1e9)) { pinG.visible = false; glint.visible = false; return; }
   pinG.visible = true; if (t < PIN.pick) { pinG.position.set(...PIN.rest); pinG.rotation.set(0, PIN.restYaw || 0, 0); pinG.position.y = groundAt(PIN.rest[0], PIN.rest[2]) + 0.0035; }
   let gl = 0; for (const [a, b] of PIN.glints || []) if (t >= a && t < b) gl = Math.max(gl, Math.sin(Math.PI * (t - a) / (b - a)));
   glint.visible = gl > 0.01; if (glint.visible) { const p = pinG.localToWorld(new THREE.Vector3(0, 0.012, 0)); glint.position.copy(p); glint.scale.setScalar(0.03 + 0.16 * gl); glint.material.rotation = t * 1.5; glint.material.opacity = gl; } }
@@ -550,14 +556,14 @@ HOOKS.bibirong = (C, st, pos, yaw, t) => { holdHook(C, st); if (!TEA) return; po
     if (streamMesh) { streamMesh.geometry.dispose(); } const curve = new THREE.QuadraticBezierCurve3(new THREE.Vector3(...a), new THREE.Vector3(...m), new THREE.Vector3(...b));
     if (!streamMesh) { streamMesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 12, 0.004, 6), streamMat); scene.add(streamMesh); } else streamMesh.geometry = new THREE.TubeGeometry(curve, 12, 0.004, 6); streamMesh.visible = true; } };
 // Nenek: holds the tea cup with both hands in her lap once seated (TEA.cupFrom); the cup trembles in TEA.tremble windows
-function nenekCup(t) { const C = CH.nenek, k = TEA.cupLocal || [0, 0.36, 0.34]; let p = lw(C.pos, (TEA.cupYaw ?? 0) * Math.PI / 180, k); let tr = 0; for (const [a, b] of TEA.tremble || []) if (t >= a && t < b) tr = Math.max(tr, sstep((t - a) / 0.3) * (1 - sstep((t - b + 0.3) / 0.3)));
+function nenekCup(t) { const C = CH.nenek, k = TEA.cupK ? cupKAt(t).l : TEA.cupLocal || [0, 0.36, 0.34]; let p = lw(C.pos, (TEA.cupYaw ?? 0) * Math.PI / 180, k); let tr = 0; for (const [a, b] of TEA.tremble || []) if (t >= a && t < b) tr = Math.max(tr, sstep((t - a) / 0.3) * (1 - sstep((t - b + 0.3) / 0.3)));
   if (tr) p = V.add(p, [0.004 * tr * Math.sin(t * 61), 0.003 * tr * Math.sin(t * 47 + 1), 0.004 * tr * Math.sin(t * 53 + 2)]); return p; }
 HOOKS.nenek = (C, st, pos, yaw, t) => { holdHook(C, st); if (!TEA || t < (TEA.cupFrom ?? 1e9)) return; const cp = nenekCup(t); cupG2.visible = true; cupG2.position.set(...cp); cupG2.rotation.set(0, yaw, 0);
   const lv = teaLevel(t); teaSurf.visible = lv > 0.02; teaSurf.position.y = 0.006 + 0.042 * lv; teaSurf.scale.setScalar(0.029 + 0.0085 * lv);
   const side = (s) => lw(cp, yaw, [s * 0.066, 0.03, 0]); st.reach = { ...(st.reach || {}), L: side(-1), R: side(1), wL: 1, wR: 1 }; };
 // Lin Xue: wrist marks; the hairpin is in her right hand from PIN.pick (follows her right-hand target)
 HOOKS.linxue = (C, st, pos, yaw, t) => { holdHook(C, st);
-  if (PIN && t >= PIN.pick && st.reach && st.reach.R) { const tgt = st.reach.R, up = sstep((t - PIN.pick - 0.25) / 0.6); pinG.position.set(...tgt);
+  if (PIN && t >= PIN.pick && t < (PIN.to ?? 1e9) && st.reach && st.reach.R) { const tgt = st.reach.R, up = sstep((t - PIN.pick - 0.25) / 0.6); pinG.position.set(...tgt);
     const flatQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, PIN.restYaw || 0, 0)), heldQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(PIN.heldPitch ?? -1.1, yaw + (PIN.heldYaw ?? 0.6), 0, "YXZ"));
     pinG.quaternion.slerpQuaternions(flatQ, heldQ, up); pinG.position.add(new THREE.Vector3(0, 0, 0.075).applyQuaternion(pinG.quaternion)); } }; // the hand grips mid-shaft; head + emblem stick out
 // the general (Eps 2): keeps the seal raised until it is stowed (SEAL.stow, at a cut); later pulls the arrow out of the box and reads the letter
@@ -572,6 +578,68 @@ HOOKS.general = (C, st, pos, yaw, t) => { if (!AR) return HOOK_GENERAL_EP1(C, st
       setArrow(V.add(grip, V.mul(dir, gr)), dir); st.reach = { R: grip, wR: 1 }; } }
   if (LETTER && t >= LETTER.t0 && t < LETTER.t1) { const c = lw(pos, yaw, LETTER.local || [0, 1.2, 0.4]); letterG.visible = true; letterG.position.set(...c); letterG.rotation.set(LETTER.tilt ?? -0.5, yaw + (LETTER.out ? 0 : Math.PI), 0, "YXZ"); // out: the written side faces the one he shows it to
     letterG.updateMatrixWorld(true); const e = (s) => letterG.localToWorld(new THREE.Vector3(s * (LET_W / 2 + 0.005), -0.02, -0.03)).toArray(); st.reach = { L: e(1), R: e(-1), wL: 1, wR: 1 }; } };
+
+
+// ===== Segel Naga Eps 3: General Wei's jian (scabbard on the left hip, drawn into the right hand), Nenek's cup (lowered, refilled, drunk, shattered in the dark), the blackout =====
+const SW = STORY.sword || null, TEA3 = TEA && TEA.cupK ? TEA : null, BLK = STORY.blackout || null, SHAT = STORY.shatter || null;
+const swordG = new THREE.Group(), scabG = new THREE.Group(); swordG.visible = scabG.visible = false; scene.add(swordG, scabG);
+const BLADE = 0.62; // blade length (guard to tip); local frame: grip centre at the origin, blade along +z, flat of the blade in the xz plane
+{ const steel = pm("#EEF2F7", { rough: 0.2, metal: 0.8 }), wrap = pm("#3A2418", { rough: 0.85 }), lac = pm("#241214", { rough: 0.3, phys: { clearcoat: 0.9, clearcoatRoughness: 0.15 } });
+  bm(new THREE.CylinderGeometry(0.0145, 0.016, 0.13, 12), wrap, [0, 0, 0], swordG).rotation.x = Math.PI / 2;            // grip (cord-wrapped)
+  bm(new THREE.SphereGeometry(0.019, 12, 8), goldMat, [0, 0, -0.077], swordG);                                         // pommel
+  bm(new THREE.BoxGeometry(0.1, 0.024, 0.022), goldMat, [0, 0, 0.074], swordG);                                         // guard
+  const bl = bm(new THREE.BoxGeometry(0.044, 0.008, BLADE - 0.07), steel, [0, 0, 0.085 + (BLADE - 0.07) / 2], swordG); void bl;
+  const tip = bm(new THREE.ConeGeometry(0.031, 0.07, 4), steel, [0, 0, 0.085 + BLADE - 0.07 + 0.035], swordG); tip.rotation.x = Math.PI / 2; tip.scale.set(0.71, 1, 0.125);
+  bm(new THREE.BoxGeometry(0.006, 0.0075, BLADE - 0.12), pm("#9AA3AE", { rough: 0.2, metal: 1 }), [0, 0, 0.09 + (BLADE - 0.12) / 2], swordG);   // fuller ridge
+  // scabbard: origin at the mouth, body along -z; black lacquer with gold throat, bands and chape
+  bm(new THREE.CylinderGeometry(0.021, 0.017, BLADE + 0.02, 14), lac, [0, 0, -(BLADE + 0.02) / 2], scabG).rotation.x = Math.PI / 2;
+  for (const [z, r, h] of [[-0.02, 0.025, 0.04], [-0.2, 0.0235, 0.018], [-0.42, 0.022, 0.018], [-BLADE + 0.01, 0.02, 0.05]]) bm(new THREE.CylinderGeometry(r, r, h, 14), goldMat, [0, 0, z], scabG).rotation.x = Math.PI / 2; }
+const SW_MOUTH = SW?.mouth || [-0.27, 0.92, 0.14], SW_A = V.norm(SW?.axis || [0.35, 0.6, 0.72]); // in the general's local frame; A points from the scabbard tip to its mouth
+const SW_UP = { g: SW?.up?.g || [0.2, 1.14, 0.4], d: V.norm(SW?.up?.d || [0.05, 0.62, 0.8]) }, SW_LOW = { g: SW?.low?.g || [0.25, 0.98, 0.27], d: V.norm(SW?.low?.d || [0.22, -0.5, 0.84]) };
+const swState = (t) => { let cur = null, prev = null; for (const k of SW.k) if (t >= k[0]) { prev = cur; cur = k; } return { cur, prev }; };
+const slerpDir = (a, b, u) => { const q = qFromTo([0, 0, 1], a).slerp(qFromTo([0, 0, 1], b), u); return new THREE.Vector3(0, 0, 1).applyQuaternion(q).toArray(); };
+function swordLocal(t) { // -> { g: grip centre (local), d: blade direction (local), w: right-hand weight }
+  const { cur, prev } = swState(t); const sheathG = V.add(SW_MOUTH, V.mul(SW_A, 0.08)), sheath = { g: sheathG, d: V.mul(SW_A, -1), w: 0 };
+  if (!cur || cur[1] === "sheath") return sheath;
+  const P = { up: SW_UP, low: SW_LOW, draw: SW_UP }; const d = t - cur[0];
+  if (cur[1] === "draw") { const R = SW.drawDur || [0.32, 0.45, 0.5]; // reach the hilt -> slide out along the scabbard -> swing out to the side and up into guard
+    const s0 = R[0] * 0.55; // the blade starts to slide out while the hand closes on the hilt (the hilt meets the hand halfway)
+    if (d < s0) return { ...sheath, w: sstep(d / R[0]) };
+    if (d < R[0] + R[1]) { const u = sstep((d - s0) / (R[0] + R[1] - s0)); return { g: V.add(sheathG, V.mul(SW_A, BLADE * 1.02 * u)), d: sheath.d, w: sstep(Math.min(1, d / R[0])) }; }
+    const u = sstep((d - R[0] - R[1]) / R[2]), out = V.add(sheathG, V.mul(SW_A, BLADE * 1.02)), side = V.norm([0.95, 0.25, 0.2]);
+    return { g: V.lerp(out, SW_UP.g, u), d: u < 0.5 ? slerpDir(sheath.d, side, u * 2) : slerpDir(side, SW_UP.d, u * 2 - 1), w: 1 }; }
+  const B = P[cur[1]], A = prev && P[prev[1]] && !cur[2] ? P[prev[1]] : B, u = sstep(d / (cur[3] ?? 0.6)); // cur[2] = snap (a cut)
+  return { g: V.lerp(A.g, B.g, u), d: slerpDir(A.d, B.d, u), w: 1 }; }
+const HOOK_GENERAL_EP2 = HOOKS.general;
+HOOKS.general = (C, st, pos, yaw, t) => { HOOK_GENERAL_EP2(C, st, pos, yaw, t); if (!SW) return;
+  const dirW = (d) => V.sub(lw(pos, yaw, d), lw(pos, yaw, [0, 0, 0])); scabG.visible = swordG.visible = true;
+  scabG.position.set(...lw(pos, yaw, SW_MOUTH)); scabG.quaternion.copy(qFromTo([0, 0, 1], dirW(SW_A)));
+  const L = swordLocal(t), g = lw(pos, yaw, L.g); swordG.position.set(...g); swordG.quaternion.copy(qFromTo([0, 0, 1], dirW(L.d)));
+  if (L.w > 0) { const R = { ...(st.reach || {}) }; R.R = g; R.wR = L.w; st.reach = R; } };
+
+// Nenek's cup on a keyframed path in her own frame (TEA.cupK: { t, l:[x,y,z], tilt, dur }); both hands on it until TEA.oneHand, then the right hand only
+function cupKAt(t) { const K = TEA3.cupK; let i = 0; while (i + 1 < K.length && t >= K[i + 1].t) i++; const c = K[i], p = i > 0 ? K[i - 1] : c, u = i ? sstep((t - c.t) / (c.dur ?? 0.6)) : 1;
+  return { l: V.lerp(p.l, c.l, u), tilt: (p.tilt ?? 0) + ((c.tilt ?? 0) - (p.tilt ?? 0)) * u }; }
+const HOOK_NENEK_EP2 = HOOKS.nenek;
+HOOKS.nenek = (C, st, pos, yaw, t) => { if (!TEA3) return HOOK_NENEK_EP2(C, st, pos, yaw, t);
+  holdHook(C, st); const SH = TEA3.shatter ?? 1e9, FALL = 0.4; if (st.lie || t >= SH + FALL) return;
+  const tc = Math.min(t, SH - 1e-3), k = cupKAt(tc), cp = nenekCup(tc); cupG2.visible = true; cupG2.position.set(...cp); cupG2.rotation.set(-k.tilt, yaw, 0, "YXZ"); cupG2.updateMatrixWorld(true);
+  const lv = teaLevel(t) * (1 - sstep((t - (TEA3.drunk ?? 1e9)) / 0.5)); teaSurf.visible = lv > 0.02 && k.tilt < 0.2; teaSurf.position.y = 0.006 + 0.042 * lv; teaSurf.scale.setScalar(0.029 + 0.0085 * lv);
+  const side = (s) => cupG2.localToWorld(new THREE.Vector3(s * 0.066, 0.03, 0)).toArray(), R = { ...(st.reach || {}) }; R.R = side(1); R.wR = 1;
+  const one = TEA3.oneHand ?? 1e9; if (t < one) { R.L = side(-1); R.wL = 1; } else if (st.holdL) { R.L = V.lerp(side(-1), st.holdL, sstep((t - one) / 0.5)); R.wL = 1; } // the left hand goes from the cup straight to what it grabs (never via the rest pose)
+  if (t >= SH) { const f = 1 - sstep((t - SH) / FALL); R.wR = f; if (t < one) R.wL = f; cupG2.visible = false; teaSurf.visible = false; } // the cup slips: the hands sink back over FALL s
+  st.reach = R; };
+
+// the blackout: hall + yard lamps flicker out, near-black moonlit hall, then they flicker back on
+function lampK(t) { if (!BLK) return 1; const fl = (a) => 0.55 + 0.45 * Math.sin(t * 83) * Math.sin(t * 37 + 1.3);
+  if (t < BLK.off) return 1; if (t < BLK.dark) { const u = (t - BLK.off) / (BLK.dark - BLK.off); return (1 - sstep(u)) * (u < 0.85 ? fl() : 0.3); }
+  if (t < BLK.on) return 0; return Math.min(1, sstep((t - BLK.on) / 0.35) * (t < BLK.on + 0.3 ? fl() : 1)); }
+// porcelain shards + a little spilt tea on the floor where the cup fell (STORY.shatter = { t, at:[x,y,z] })
+const puddle = bm(new THREE.CircleGeometry(1, 28), teaMat, [0, -9, 0], scene); puddle.rotation.x = -Math.PI / 2; puddle.visible = false; puddle.receiveShadow = true; puddle.castShadow = false;
+function placeEps3(t) { swordG.visible = scabG.visible = false; puddle.visible = false;
+  if (SHAT) { const on = t >= SHAT.t; for (const s of SHARDS) s.visible = false; if (on) { srand(733); const [x, y, z] = SHAT.at; const fy = groundAt(x, z, y + 0.3);
+      for (const [i, sh] of SHARDS.entries()) { const a = rr(0, Math.PI * 2), r = i < 2 ? rr(0.02, 0.06) : rr(0.08, 0.38); sh.visible = true; sh.position.set(x + Math.cos(a) * r, fy + 0.0035, z + Math.sin(a) * r); sh.rotation.set(0, a * 3, 0); }
+      const u = sstep((t - SHAT.t) / 1.2); puddle.visible = true; puddle.position.set(x + 0.03, fy + 0.0012, z - 0.02); puddle.scale.set(0.07 + 0.09 * u, 0.05 + 0.07 * u, 1); } } }
 
 // ---- FX: golden motes from the seal, porcelain glints when the cup shatters ----
 const NSP = 600, spPos = new Float32Array(NSP * 3), spCol = new Float32Array(NSP * 3), spSize = new Float32Array(NSP);
@@ -593,6 +661,8 @@ function updFX(t, camPos) {
     for (let k = 0; k < 14; k++) { const tk = SEAL.glow + k * 0.35; const per = 4.9; const d = ((t - tk) % per + per) % per; if (t < tk) continue; emit(700 + k * 13, V.add(c, [0, 0.08, 0]), d, 2.4, 9, [0.15, 0.6], [5 * f, 3.6 * f, 1.2 * f], [0.5, 1], [0, 0.25, 0], [0.012, 0.03], -0.02, -9); } }
   if (CUP.drop != null && CH.linhao?.pos) { const d = t - CUP.drop - (CUP.fall ?? 0.42); if (d > 0 && d < 0.8) { const p = CH.linhao.pos; const land = lw(p, CH.linhao.yaw || 0, [CUPL[0], 0, CUPL[2]]);
     emit(4040, [land[0] + 0.1, p[1] + 0.05, land[2] + 0.15], d, 0.6, 50, [1, 2.6], [3.2, 3.2, 3.4], [0.3, 0.9], [0, 0, 0], [0.012, 0.026], 4.9, p[1] + 0.01); } }
+  if (SHAT) { const d = t - SHAT.t; if (d > 0 && d < 0.7) { const [x, y, z] = SHAT.at; emit(5150, [x, y + 0.05, z], d, 0.6, 46, [0.8, 2.2], [3.4, 3.4, 3.6], [0.3, 0.9], [0, 0, 0], [0.012, 0.026], 4.9, y + 0.01); } }
+  if (SW && SW.glint != null) { const d = t - SW.glint; if (d > 0 && d < 0.5 && swordG.visible) { const p = swordG.localToWorld(new THREE.Vector3(0, 0.004, BLADE * 0.8)).toArray(); emit(5260, p, d, 0.45, 10, [0.05, 0.3], [5, 4.6, 3.8], [0.2, 1], [0, 0, 0], [0.02, 0.05], 0, -9); } }
   for (; nsp < NSP; nsp++) { spPos[nsp * 3 + 1] = -99; spCol.fill(0, nsp * 3, nsp * 3 + 3); }
   spGeo.attributes.position.needsUpdate = spGeo.attributes.color.needsUpdate = spGeo.attributes.size.needsUpdate = true;
 }
@@ -623,7 +693,7 @@ const copyQ = new FullScreenQuad(new THREE.ShaderMaterial({ uniforms: { t: { val
 const mixQ = new FullScreenQuad(new THREE.ShaderMaterial({ uniforms: { a: { value: rtA.texture }, b: { value: rtB.texture }, k: { value: 0 } }, vertexShader: FS_QUAD_VS, fragmentShader: "uniform sampler2D a,b; uniform float k; varying vec2 vUv; void main(){ gl_FragColor=vec4(mix(texture2D(a,vUv).rgb,texture2D(b,vUv).rgb,k),1.); }" }));
 
 // ---- lighting preset per shot ----
-function applyLight(P, center) {
+function applyLight(P, center, t = 0) {
   renderer.toneMappingExposure = P.exposure; sky.material.uniforms.uExp.value = P.exposure;
   sun.color.set(P.sun); sun.intensity = P.sunI; hemi.color.set(P.hemiSky); hemi.groundColor.set(P.hemiGnd);
   scene.fog.color.set(P.fog[0]); scene.fog.near = P.fog[1]; scene.fog.far = P.fog[2];
@@ -640,6 +710,9 @@ function applyLight(P, center) {
   faceFill.intensity = n ? (STORY.fillI ?? 5) : 1.2; faceFill.position.copy(camera.position).add(new THREE.Vector3(0, 0.45, 0));
   for (const l of SPOTS) { l.intensity = n * (STORY.spotI ?? 38); l.castShadow = n > 0; }
   lanternMat.emissiveIntensity = n ? 1.3 : 0.05; bannerM.material.emissiveIntensity = n ? 0.25 : 0.08;
+  const k = lampK(t); if (k < 1) { PRACT.forEach((l) => (l.intensity *= k)); for (const l of SPOTS) { l.intensity *= k; l.castShadow = l.castShadow && k > 0.05; }
+    faceFill.intensity *= 0.1 + 0.9 * k; lanternMat.emissiveIntensity *= 0.03 + 0.97 * k; bannerM.material.emissiveIntensity *= 0.2 + 0.8 * k;
+    scene.environmentIntensity *= 0.3 + 0.7 * k; hemi.intensity *= 0.35 + 0.65 * k; sun.intensity *= 0.55 + 0.45 * k; bloom.strength *= 0.5 + 0.5 * k; }
 }
 
 // ---- camera direction ----
@@ -781,12 +854,14 @@ const footPts = (C) => () => [C.S.footL, C.S.footR].map((f) => f.getWorldPositio
 if (CH.archer) GROUNDED.push({ name: "archer-feet", on: () => CH.archer.mesh.visible, pts: footPts(CH.archer), gnd: gateRoofY });
 if (CH.nenek) GROUNDED.push({ name: "nenek-feet-seated", on: () => CH.nenek.mesh.visible && (STORY.chars.nenek.some((k) => k.sit) && CH.nenek.S.root.position.y > 0.6), pts: footPts(CH.nenek) });
 GROUNDED.push({ name: "hairpin", on: () => pinG.visible && PIN && QA.now < PIN.pick, pts: () => [pinG.localToWorld(new THREE.Vector3(0, -0.0035, -0.16)), pinG.localToWorld(new THREE.Vector3(0, -0.0035, 0))] });
+GROUNDED.push({ name: "lying-body", on: () => CHARS.some((C) => C.mesh.visible && C.S.root.rotation.x < -0.5), pts: () => { const C = CHARS.find((C) => C.mesh.visible && C.S.root.rotation.x < -0.5); const y = lowestOf(C), p = C.S.root.position; return [new THREE.Vector3(p.x, y, p.z)]; } });
+GROUNDED.push({ name: "shards", on: () => SHAT && QA.now >= SHAT.t, pts: () => SHARDS.map((s) => s.position.clone().add(new THREE.Vector3(0, -0.003, 0))) });
 // GROUNDED.push({ name: "cart", on: () => cart.visible, pts: () => [...wheel contact points] }); // add animals / vehicles / standing props here
 function renderShot(sh, t, out, dry = false) {
   const P = PRESETS[sh.lighting || "night"];
   QA.now = t; const { pos, look } = camAt(sh, t);
   camera.position.set(...pos); camera.fov = sh.fov; camera.updateProjectionMatrix(); camera.lookAt(...look); sky.position.copy(camera.position); SKY_U.uTime.value = t; stars.position.copy(camera.position);
-  placeBoxRest(t); placeEps2(t);
+  placeBoxRest(t); placeEps2(t); placeEps3(t);
   const R = reactAt(t), Mo = mouthAt(t);
   const STS = new Map(); for (const C of CHARS) { const list = STORY.chars[C.name]; const st = list && list.length ? charPose(list, t) : { hide: true };
     STS.set(C, st); C.pos = st.hide ? null : [...st.at]; if (st.hide) C.mesh.visible = C.blob.visible = false; } // pre-pass: everyone's target spot (for faceTo + collisions)
@@ -796,7 +871,7 @@ function renderShot(sh, t, out, dry = false) {
   wristFX(CH.linxue, t);
   if (dry) qaGround();
   const center = V.lerp(look, pos, 0.25);
-  applyLight(P, center);
+  applyLight(P, center, t);
   updFX(t, pos); sparks.material.uniforms.uH.value = H / 2 / Math.tan(sh.fov * Math.PI / 360);
   const fc = typeof sh.focus === "string" && CH[sh.focus]?.pos ? V.add(CH[sh.focus].pos, [0, 1.3, 0]) : null;
   bokeh.uniforms.focus.value = fc ? V.len(V.sub(pos, fc)) : (typeof sh.focus === "number" ? sh.focus : V.len(V.sub(pos, look)));
@@ -819,5 +894,5 @@ window.scanFrame = (n) => { const t = n / FPS; updateWorld(t); const act = STORY
   const o = { shot: sh.id }; const v = new THREE.Vector3(); for (const C of CHARS) { if (!C.mesh.visible) continue; C.S.handR.getWorldPosition(v); const hr = v.toArray(); C.S.handL.getWorldPosition(v);
     o[C.name] = [...C.pos.map((x) => +x.toFixed(3)), +(C.yaw || 0).toFixed(3), ...hr.map((x) => +x.toFixed(3)), ...v.toArray().map((x) => +x.toFixed(3))]; } return o; };
 window.READY = true;
-window.camAt = camAt; window.CAM = camera; window.CHARS = CHARS; window.DBG = { crescent, scratch, pinG, arrowG, letterG, potG, cupG2, bowG }; window.THREE_V = THREE.Vector3; window.THREE_Q = THREE.Quaternion; window.SOLIDS_DBG = ENV.SOLIDS; window.STORY = STORY; window.CH = CH;
+window.camAt = camAt; window.CAM = camera; window.CHARS = CHARS; window.DBG = { swordG, scabG, crescent, scratch, pinG, arrowG, letterG, potG, cupG2, bowG }; window.THREE_V = THREE.Vector3; window.THREE_Q = THREE.Quaternion; window.SOLIDS_DBG = ENV.SOLIDS; window.STORY = STORY; window.CH = CH;
 window.TOTAL_FRAMES = Math.round(STORY.duration * FPS);

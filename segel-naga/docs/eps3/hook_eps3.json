@@ -1,0 +1,38 @@
+{
+ "font": "project/fonts/Montserrat.ttf",
+ "headline": [
+  {
+   "text": "NENEK TERNYATA",
+   "size": 124,
+   "color": "#FFFFFF",
+   "y": 190,
+   "at": 0
+  },
+  {
+   "text": "MANTAN PEMBUNUH?!",
+   "size": 118,
+   "color": "#FFD232",
+   "y": 330,
+   "rot": 3,
+   "at": 0,
+   "maxw": 1000
+  }
+ ],
+ "tags": [],
+ "question": {
+  "lines": [
+   "Kenapa dia menyelamatkan",
+   "sang pangeran?"
+  ],
+  "y": 1590,
+  "teaser_y": 1590,
+  "at": 0.9
+ },
+ "teaser": {
+  "from_frame": 1058,
+  "to_frame": 1238,
+  "fps": 60,
+  "audio_from": 17.63
+ },
+ "cover_tags_in_teaser": false
+}

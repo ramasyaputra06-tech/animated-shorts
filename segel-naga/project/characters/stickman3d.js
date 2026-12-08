@@ -268,6 +268,7 @@ function updateStick(C, st) {
   const W = st.walk || { phase: 0, amt: 0 }, KN = Math.max(0, Math.min(1, st.kneel || 0)), KD = 0.3 * KN; // kneel: body drops KD, right knee on the floor, left foot planted forward
   const L3 = (a, b) => a.clone().lerp(b, KN);
   // sitting: the body (and robe hem) drops HEM_Y so the hem rests on the seat; legs go forward over the seat edge and down to the floor (SH below the seat, local units)
+  const LIE = Math.max(0, Math.min(1, st.lie || 0));
   const SIT = Math.max(0, Math.min(1, st.sit || 0)), SH = (st.sitH || 0.5) / (C.P.scale || 1), SD = 0.2 * SIT;
   for (const [sd, tube, foot] of [[-1, C.legL, C.footL], [1, C.legR, C.footR]]) {
     const ph = W.phase + (sd > 0 ? Math.PI : 0), sw = Math.sin(ph) * 0.2 * W.amt, lift = Math.max(0, Math.cos(ph)) * 0.07 * W.amt;
@@ -276,6 +277,7 @@ function updateStick(C, st) {
       knee = L3(knee, kneeK); ank = L3(ank, ankK); fp = L3(fp, fpK); }
     if (SIT > 0) { const kneeS = V3(sd * 0.1, SD + 0.02, 0.36), ankS = V3(sd * 0.1, SD - SH + 0.06, 0.4), fpS = V3(sd * 0.105, SD - SH + 0.03, 0.47);
       knee = knee.clone().lerp(kneeS, SIT); ank = ank.clone().lerp(ankS, SIT); fp = fp.clone().lerp(fpS, SIT); }
+    if (LIE > 0) { const lz = (v) => { v.z += (-0.08 * v.y - 0.035 - v.z) * LIE; return v; }; knee = lz(knee.clone()); ank = lz(ank.clone()); fp = lz(fp.clone()); fp.z -= 0.02 * LIE; } // lying (body pitched back by main.js): legs rest flat on the floor line
     tube.set(quad(hip, knee, ank, tube.n), LIMB_R * 1.15, LIMB_R); foot.position.copy(fp); foot.rotation.x = -Math.sin(ph) * 0.25 * W.amt + (sd > 0 ? 0.9 * KN : 0);
   }
   C.body.position.y = (W.amt ? Math.abs(Math.sin(W.phase)) * 0.025 * W.amt : 0) - KD - SD;
