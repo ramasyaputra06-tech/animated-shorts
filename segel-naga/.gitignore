@@ -7,3 +7,4 @@ vo/out/
 vo/src/
 *.mp4
 *.zip
+__pycache__/
