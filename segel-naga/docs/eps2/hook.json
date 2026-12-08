@@ -2,14 +2,14 @@
  "font": "../../project/fonts/Montserrat.ttf",
  "headline": [
   {
-   "text": "TUSUK KONDE NENEK",
+   "text": "NENEK YANG MENGHINA",
    "size": 116,
    "color": "#FFFFFF",
    "y": 190,
    "at": 0
   },
   {
-   "text": "ADA SIMBOL PEMANAH?!",
+   "text": "PUNYA SIMBOL PEMANAH?!",
    "size": 112,
    "color": "#FFD232",
    "y": 330,
@@ -43,7 +43,7 @@
    "Nenek?"
   ],
   "y": 1590,
-  "teaser_y": 1290,
+  "teaser_y": 1835,
   "at": 0.9
  },
  "teaser": {
