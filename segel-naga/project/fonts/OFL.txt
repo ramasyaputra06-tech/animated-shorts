@@ -91,3 +91,6 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+----
+Lilita One (fonts/LilitaOne-Regular.ttf) and Fredoka (fonts/Fredoka.ttf) are also licensed under the SIL Open Font License 1.1
+(sources: github.com/google/fonts, ofl/lilitaone and ofl/fredoka).

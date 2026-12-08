@@ -1,0 +1,9 @@
+# hasil render & file besar (tidak disimpan di GitHub)
+frames_*/
+export/
+render_w*.log
+vo/mix.wav
+vo/out/
+vo/src/
+*.mp4
+*.zip

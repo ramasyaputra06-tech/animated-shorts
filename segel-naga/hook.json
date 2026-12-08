@@ -1,0 +1,56 @@
+{
+ "font": "project/fonts/Montserrat.ttf",
+ "headline": [
+  {
+   "text": "TUSUK KONDE NENEK",
+   "size": 116,
+   "color": "#FFFFFF",
+   "y": 190,
+   "at": 0
+  },
+  {
+   "text": "ADA SIMBOL PEMANAH?!",
+   "size": 112,
+   "color": "#FFD232",
+   "y": 330,
+   "rot": 3,
+   "at": 0,
+   "maxw": 1000
+  }
+ ],
+ "tags": [
+  {
+   "text": "PANAH HITAM",
+   "color": "#2A2230",
+   "icon": "v",
+   "x": 720,
+   "y": 1340,
+   "arrow": [
+    [
+     640,
+     1290
+    ],
+    [
+     505,
+     1110
+    ]
+   ]
+  }
+ ],
+ "question": {
+  "lines": [
+   "Siapa sebenarnya",
+   "Nenek?"
+  ],
+  "y": 1590,
+  "teaser_y": 1290,
+  "at": 0.9
+ },
+ "teaser": {
+  "from_frame": 4560,
+  "to_frame": 4740,
+  "fps": 60,
+  "audio_from": 76.0
+ },
+ "cover_tags_in_teaser": false
+}

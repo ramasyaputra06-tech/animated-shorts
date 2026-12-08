@@ -117,6 +117,26 @@ function buildHat(H, grp) {
       add(new THREE.SphereGeometry(1, 24, 12, 0, Math.PI * 2, 0, Math.PI * 0.5), m, [0, top + 0.09, -0.1], null, [0.15, 0.12, 0.13]);
       for (const sd of [-1, 1]) { add(new THREE.BoxGeometry(0.42 * sc, 0.055, 0.012), m, [sd * (0.21 * sc + 0.17), top + 0.03, -0.17]); add(new THREE.SphereGeometry(0.03, 10, 8), m, [sd * (0.42 * sc + 0.17), top + 0.03, -0.17], null, [1, 0.95, 0.5]); }
       add(new THREE.TorusGeometry(0.235, 0.012, 8, 32), MAT.metal("#B8893A"), [0, top - 0.05, -0.06], [Math.PI / 2, 0, 0]); break; }
+    case "scarf": { const m = MAT.felt(H.col); // cook's cloth head wrap: covers the hair, folded band at the brow, knot + two tails at the back
+      add(new THREE.SphereGeometry(1, 36, 18, 0, Math.PI * 2, 0, Math.PI * 0.52), m, [0, 0.0, -0.012], null, [0.312, 0.305, 0.292]);
+      add(new THREE.TorusGeometry(0.296, 0.022, 10, 40), m, [0, 0.06, -0.01], [Math.PI / 2 - 0.12, 0, 0], [1, 0.97, 1]);
+      add(new THREE.SphereGeometry(0.06, 14, 10), MAT.felt(H.knot || H.col), [0, 0.15, -0.29], null, [1.1, 0.8, 0.8]);
+      for (const sd of [-1, 1]) add(new THREE.BoxGeometry(0.05, 0.16, 0.012), MAT.felt(H.knot || H.col), [sd * 0.04, 0.06, -0.31], [0.25, 0, sd * 0.3]); break; }
+    case "mianguan": { const m = MAT.felt(H.col), gold = MAT.metal(H.gold || "#E2B84A"); // emperor's crown: hair cap, crown body, flat board with bead strings front + back
+      add(new THREE.SphereGeometry(1, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.45), m, [0, 0.015, -0.01], null, [0.305, 0.29, 0.28]);
+      add(new THREE.CylinderGeometry(0.13, 0.15, 0.14, 24), m, [0, top + 0.04, -0.03]);
+      add(new THREE.TorusGeometry(0.15, 0.012, 8, 28), gold, [0, top - 0.02, -0.03], [Math.PI / 2, 0, 0]);
+      add(new THREE.BoxGeometry(0.34, 0.022, 0.5), m, [0, top + 0.12, -0.03], [0.06, 0, 0]);
+      add(new THREE.BoxGeometry(0.35, 0.008, 0.51), gold, [0, top + 0.133, -0.03], [0.06, 0, 0]);
+      const bead = MAT.glossy(H.bead || "#C8302A"), jade = MAT.glossy("#3CB4A0");
+      for (const zs of [1, -1]) for (let i = 0; i < 7; i++) { const x = -0.15 + i * 0.05, z0 = -0.03 + zs * 0.25;
+        add(new THREE.CylinderGeometry(0.003, 0.003, 0.13, 4), gold, [x, top + 0.05, z0]);
+        for (let k = 0; k < 3; k++) add(new THREE.SphereGeometry(0.011, 8, 6), (i + k) % 2 ? jade : bead, [x, top + 0.1 - k * 0.04, z0]); }
+      add(new THREE.CylinderGeometry(0.008, 0.008, 0.42, 8), gold, [0, top + 0.03, -0.03], [0, 0, Math.PI / 2]); break; }
+    case "hood": { const m = MAT.felt(H.col); // assassin hood: deep cowl over the head, drapes onto the shoulders
+      add(new THREE.SphereGeometry(1, 36, 20, 0, Math.PI * 2, 0, Math.PI * 0.62), m, [0, 0.0, -0.03], null, [0.33, 0.33, 0.32]);
+      add(new THREE.TorusGeometry(0.27, 0.035, 10, 36, Math.PI * 1.25), m, [0, -0.02, 0.11], [0.35, 0, -Math.PI * 0.125 - Math.PI / 2 + Math.PI * 0.0], [1, 1.05, 1]);
+      add(new THREE.ConeGeometry(0.36, 0.3, 28, 1, true), m, [0, -0.3, -0.04]); break; }
     case "bow": { const m = MAT.glossy(H.col); for (const s of [-1, 1]) add(new THREE.SphereGeometry(1, 20, 12), m, [s * 0.1, top + 0.01, 0.06], [0, 0, s * 0.5], [0.095, 0.06, 0.05]);
       add(new THREE.SphereGeometry(0.035, 16, 10), m, [0, top + 0.01, 0.07]); break; }
   }
@@ -220,13 +240,15 @@ function updateStick(C, st) {
   // If a target is out of arm's reach the character BENDS from the hips toward it (a real person leans in to take a hand),
   // instead of the hand stopping short in the air. The bend is solved continuously (bisection), so it never pops.
   const RCH = st.reach, KN0 = Math.max(0, Math.min(1, st.kneel || 0)), W0 = st.walk || { phase: 0, amt: 0 };
-  C.body.position.y = (W0.amt ? Math.abs(Math.sin(W0.phase)) * 0.025 * W0.amt : 0) - 0.3 * KN0;
+  C.body.position.y = (W0.amt ? Math.abs(Math.sin(W0.phase)) * 0.025 * W0.amt : 0) - 0.3 * KN0 - 0.2 * Math.max(0, Math.min(1, st.sit || 0)); // (same drop as the legs below, so held hands land on target when seated)
   const HIPY = cy(660), uBase = C.upper.position.clone(); let bend = (st.nod || 0) * 0.2;
   if (RCH) { C.root.updateWorldMatrix(true, false); const by = C.body.position.y;
     for (const [i, nm] of [[0, "L"], [1, "R"]]) { const tw = RCH[nm]; if (!tw) continue; const w = RCH["w" + nm] ?? RCH.w ?? 1; if (w <= 0) continue;
       const tg = C.root.worldToLocal(V3(...tw)); tg.y -= by; if (Math.hypot(tg.x, tg.z) > 2.0) continue; /* a target left at another set (cut) is ignored */ const s0 = toL(A[i][0], 0), L = s0.distanceTo(toL(A[i][1], 1)) + toL(A[i][1], 1).distanceTo(toL(A[i][2], 2));
       const dist = (th) => { const c = Math.cos(th), sn = Math.sin(th), y = s0.y - HIPY, z = s0.z; return Math.hypot(s0.x + uBase.x - tg.x, HIPY + y * c - z * sn + uBase.y - tg.y, y * sn + z * c + uBase.z - tg.z); };
-      let need = 0; if (dist(0) > L * 0.96) { let lo = 0, hi = BEND_MAX; if (dist(hi) > L * 0.96) need = hi; else { for (let it = 0; it < 16; it++) { const m = (lo + hi) / 2; if (dist(m) > L * 0.96) lo = m; else hi = m; } need = hi; } }
+      let need = 0; if (dist(0) > L * 0.96) { let lo = 0, hi = st.bendMax ?? BEND_MAX; const B = hi; let bi = 0, bd = dist(0), hit = -1; // dist(bend) is not monotonic (a high target moves away again past the best bend): scan, then bisect the first crossing
+        for (let s = 1; s <= 24; s++) { const m = B * s / 24, dm = dist(m); if (dm <= L * 0.96) { hit = s; break; } if (dm < bd - 1e-4) { bd = dm; bi = m; } }
+        if (hit < 0) need = bi; else { lo = B * (hit - 1) / 24; hi = B * hit / 24; for (let it = 0; it < 12; it++) { const m = (lo + hi) / 2; if (dist(m) > L * 0.96) lo = m; else hi = m; } need = hi; } }
       bend = Math.max(bend, need * w); } }
   C.upper.rotation.x = bend; C.upper.position.set(uBase.x, uBase.y + HIPY * (1 - Math.cos(bend)), uBase.z - HIPY * Math.sin(bend));
   C.headPivot.rotation.x -= (bend - (st.nod || 0) * 0.2) * 0.7; // leaning in, a person keeps the head up (eyes on what they hold / the camera), so the face stays visible
@@ -239,20 +261,24 @@ function updateStick(C, st) {
       const el = mid.addScaledVector(side.sub(d.clone().multiplyScalar(side.dot(d))).normalize(), bend);
       a[1].lerp(el, w); a[2].lerp(hand2, w); }
     const pts = quad(a[0], a[1], a[2], tube.n).map((p, j) => outside(C.prof, p, LIMB_R, sstep((j / (tube.n - 1) - 0.12) / 0.3), 0));
-    tube.set(pts, LIMB_R * 1.08, LIMB_R * 0.92); hand.position.copy(outside(C.prof, a[2].clone(), HAND_R));
+    tube.set(pts, LIMB_R * 1.08, LIMB_R * 0.92); (C.armPts || (C.armPts = []))[i] = pts; hand.position.copy(outside(C.prof, a[2].clone(), HAND_R)); // armPts: arm centre line (upper-local), read by props on the wrist
     const gw = tw ? (RCH[i ? "wR" : "wL"] ?? RCH.w ?? 1) : 0, sq = gw * (1 + 0.06 * Math.sin(t * 2.1 + i * 1.3)); // holding: a cupped palm (wider, flatter), with a slow gentle squeeze
     hand.scale.set(1 + 0.32 * sq, 1 - 0.34 * sq, 1 + 0.22 * sq); hand.rotation.x = -bend * gw; }
   // legs + feet (walk cycle when st.walk = {phase, amt})
   const W = st.walk || { phase: 0, amt: 0 }, KN = Math.max(0, Math.min(1, st.kneel || 0)), KD = 0.3 * KN; // kneel: body drops KD, right knee on the floor, left foot planted forward
   const L3 = (a, b) => a.clone().lerp(b, KN);
+  // sitting: the body (and robe hem) drops HEM_Y so the hem rests on the seat; legs go forward over the seat edge and down to the floor (SH below the seat, local units)
+  const SIT = Math.max(0, Math.min(1, st.sit || 0)), SH = (st.sitH || 0.5) / (C.P.scale || 1), SD = 0.2 * SIT;
   for (const [sd, tube, foot] of [[-1, C.legL, C.footL], [1, C.legR, C.footR]]) {
     const ph = W.phase + (sd > 0 ? Math.PI : 0), sw = Math.sin(ph) * 0.2 * W.amt, lift = Math.max(0, Math.cos(ph)) * 0.07 * W.amt;
     let hip = V3(sd * 0.053, cy(660)), knee = V3(sd * (0.08 + kb / PX), cy(860) + lift * 0.5, sw * 0.5 + 0.03 + lift * 0.4), ank = V3(sd * 0.09, cy(1060) + lift, sw), fp = V3(sd * 0.105, 0.03 + lift, sw + 0.04);
     if (KN > 0) { const kneeK = sd > 0 ? V3(sd * 0.1, KD + 0.045, 0.02) : V3(sd * 0.1, KD + 0.47, 0.4), ankK = sd > 0 ? V3(sd * 0.1, KD + 0.05, -0.36) : V3(sd * 0.1, KD + 0.05, 0.42), fpK = sd > 0 ? V3(sd * 0.1, KD + 0.03, -0.4) : V3(sd * 0.105, KD + 0.03, 0.46);
       knee = L3(knee, kneeK); ank = L3(ank, ankK); fp = L3(fp, fpK); }
+    if (SIT > 0) { const kneeS = V3(sd * 0.1, SD + 0.02, 0.36), ankS = V3(sd * 0.1, SD - SH + 0.06, 0.4), fpS = V3(sd * 0.105, SD - SH + 0.03, 0.47);
+      knee = knee.clone().lerp(kneeS, SIT); ank = ank.clone().lerp(ankS, SIT); fp = fp.clone().lerp(fpS, SIT); }
     tube.set(quad(hip, knee, ank, tube.n), LIMB_R * 1.15, LIMB_R); foot.position.copy(fp); foot.rotation.x = -Math.sin(ph) * 0.25 * W.amt + (sd > 0 ? 0.9 * KN : 0);
   }
-  C.body.position.y = (W.amt ? Math.abs(Math.sin(W.phase)) * 0.025 * W.amt : 0) - KD;
+  C.body.position.y = (W.amt ? Math.abs(Math.sin(W.phase)) * 0.025 * W.amt : 0) - KD - SD;
   // props
   const R = C.PRP; for (const o of [R.hammer, R.torch, R.wallet, R.moth]) o.visible = false; C.tip = null;
   const place = (grip, end, zg) => { // hammer from canvas grip/end
