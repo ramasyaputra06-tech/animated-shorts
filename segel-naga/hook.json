@@ -2,15 +2,15 @@
  "font": "project/fonts/Montserrat.ttf",
  "headline": [
   {
-   "text": "NENEK TERNYATA",
+   "text": "\"AKU DIJEBAK!\"",
    "size": 124,
    "color": "#FFFFFF",
    "y": 190,
    "at": 0
   },
   {
-   "text": "MANTAN PEMBUNUH?!",
-   "size": 118,
+   "text": "SIAPA PERACUN NENEK?",
+   "size": 108,
    "color": "#FFD232",
    "y": 330,
    "rot": 3,
@@ -21,18 +21,18 @@
  "tags": [],
  "question": {
   "lines": [
-   "Kenapa dia menyelamatkan",
-   "sang pangeran?"
+   "Siapa yang menyuruh",
+   "Lin Hao?"
   ],
   "y": 1590,
   "teaser_y": 1590,
   "at": 0.9
  },
  "teaser": {
-  "from_frame": 1058,
-  "to_frame": 1238,
+  "from_frame": 3856,
+  "to_frame": 4040,
   "fps": 60,
-  "audio_from": 17.63
+  "audio_from": 64.26
  },
  "cover_tags_in_teaser": false
 }

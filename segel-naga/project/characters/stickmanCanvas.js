@@ -103,6 +103,10 @@ function drawFace(g, face, blink, mustache, o = {}) {
   if (face === "closed_happy") { bezLine(g, [[L - 18, EY + 8], [L, EY - 8], [L + 18, EY + 8]], 8); bezLine(g, [[R - 18, EY + 8], [R, EY - 8], [R + 18, EY + 8]], 8); B([[L - 18, -34], [L + 16, -38]], 8); B([[R - 16, -38], [R + 18, -34]], 8);
     mouth(() => closedLip(g, [[-40 * MW, 60 + MY], [0, 90 + MY], [40 * MW, 60 + MY]], 8));
     g.fillStyle = rgbaS(230, 110, 110, 0.3); g.beginPath(); g.ellipse(L - 30, 40, 22, 12, 0, 0, 7); g.ellipse(R + 30, 40, 22, 12, 0, 0, 7); g.fill(); }
+  if (face === "faint_blue") { closedEyes(); B([[L - 20, -30], [L + 18, -34]], 8); B([[R - 18, -34], [R + 20, -30]], 8); // poisoned: eyes shut, bluish-purple lips, a cold shadow round the mouth
+    g.fillStyle = "rgba(96,112,190,0.22)"; g.beginPath(); g.ellipse(0, 70 + MY, 46 * MW, 24, 0, 0, 7); g.fill();
+    g.fillStyle = "#6A6FB4"; g.strokeStyle = "#343A78"; g.lineWidth = 5; g.lineJoin = "round"; g.beginPath(); g.moveTo(-24 * MW, 66 + MY); g.quadraticCurveTo(0, 56 + MY, 24 * MW, 66 + MY); g.quadraticCurveTo(0, 82 + MY, -24 * MW, 66 + MY); g.closePath(); g.fill(); g.stroke();
+    g.strokeStyle = "#2A2C5A"; g.lineWidth = 3; g.beginPath(); g.moveTo(-17 * MW, 67 + MY); g.quadraticCurveTo(0, 70 + MY, 17 * MW, 67 + MY); g.stroke(); }
   if (face === "faint") { closedEyes(); B([[L - 20, -30], [L + 18, -34]], 8); B([[R - 18, -34], [R + 20, -30]], 8); openMouth(g, 64 + MY, 22 * MW, 14, 0); } // unconscious: eyes shut, slack brows, lips slightly parted
   if (mustache) { g.fillStyle = INK; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(0, 30); g.bezierCurveTo(s * 28, 14, s * 64, 20, s * 80, 36); g.bezierCurveTo(s * 92, 20, s * 104, 22, s * 106, 30); g.bezierCurveTo(s * 96, 50, s * 50, 50, 0, 44); g.closePath(); g.fill(); } }
 }

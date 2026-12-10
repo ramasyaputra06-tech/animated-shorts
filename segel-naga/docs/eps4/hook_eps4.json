@@ -1,0 +1,38 @@
+{
+ "font": "project/fonts/Montserrat.ttf",
+ "headline": [
+  {
+   "text": "\"AKU DIJEBAK!\"",
+   "size": 124,
+   "color": "#FFFFFF",
+   "y": 190,
+   "at": 0
+  },
+  {
+   "text": "SIAPA PERACUN NENEK?",
+   "size": 108,
+   "color": "#FFD232",
+   "y": 330,
+   "rot": 3,
+   "at": 0,
+   "maxw": 1000
+  }
+ ],
+ "tags": [],
+ "question": {
+  "lines": [
+   "Siapa yang menyuruh",
+   "Lin Hao?"
+  ],
+  "y": 1590,
+  "teaser_y": 1590,
+  "at": 0.9
+ },
+ "teaser": {
+  "from_frame": 3856,
+  "to_frame": 4040,
+  "fps": 60,
+  "audio_from": 64.26
+ },
+ "cover_tags_in_teaser": false
+}

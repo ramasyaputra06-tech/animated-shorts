@@ -280,7 +280,7 @@ const angLerp = (a, b, k) => { let d = b - a; while (d > Math.PI) d -= 2 * Math.
 const HOOKS = {};
 function updateChar(C, st, t, camPos, others = CHARS) {
   const pos = st.hide ? st.at : st.roof ? [st.at[0], gateRoofY(st.at[0], st.at[2]) - (st.roofDy || 0), st.at[2]] : (st.sit || 0) > 0.001 || st.lie ? [...st.at] : resolveChar(C, st.at, st.at[1], others);
-  C.pos = pos;
+  C.pos = pos; C.st = st;
   if (st.hide) { C.mesh.visible = false; C.blob.visible = false; return pos; }
   C.mesh.visible = true;
   st.blink = STORY.blinks.some((b) => t >= b + C.name.length * 0.07 && t < b + C.name.length * 0.07 + 0.1); st.breathe = 0.014 * Math.sin(t * Math.PI * 2 * 0.8 + C.name.length); st.t = t;
@@ -304,8 +304,9 @@ function updateChar(C, st, t, camPos, others = CHARS) {
   return pos;
 }
 // hands: kf.holdL / kf.holdR = [x,y,z] world points (blend from the previous keyframe's points, so held hands never snap)
+const rH = (q) => { if (!q || Array.isArray(q) || !q.on) return q; const O = CH[q.on]; return O && O.pos && O.mesh.visible ? lw(O.pos, O.yaw ?? 0, q.l) : null; }; // {on: name, l: [x,y,z]} = a point on another (already updated) character
 function holdHook(C, st) { const t = st.t, u = sstep((t - st.kt) / 0.45), P = st.kfPrev; let any = false; const R = { ...(st.reach || {}) };
-  const near = (q) => q && Math.hypot(q[0] - st.at[0], q[2] - st.at[2]) < 2.0 ? q : null; // a target left behind at another set (cut/teleport) is never reached for
+  const near = (q0) => { const q = rH(q0); return q && Math.hypot(q[0] - st.at[0], q[2] - st.at[2]) < 2.0 ? q : null; }; // a target left behind at another set (cut/teleport) is never reached for
   for (const sd of ["L", "R"]) { const c = near(st["hold" + sd] || (st.hold && (st.holdSide || "R") === sd ? st.hold : null)), p = near(P && (P["hold" + sd] || (P.hold && (P.holdSide || "R") === sd ? P.hold : null)));
     if (st.snapTurn) { if (c) { R[sd] = c; R["w" + sd] = 1; any = true; } continue; } // a cut/teleport: hands are already where they belong (never fly in, never trail the old set)
     if (c && p && V.len(V.sub(c, p)) > 1.0) { R[sd] = c; R["w" + sd] = 1; any = true; } // a big jump of the target: snap, never fly across the set
@@ -363,7 +364,7 @@ HOOKS.general = (C, st, pos, yaw, t) => {
 const CUPL = [0.26, 1.02, 0.2];
 HOOKS.linhao = (C, st, pos, yaw, t) => {
   cupG.visible = !!st.cup || (CUP.drop != null && t >= CUP.drop && C.pos); if (CUP.drop != null) for (const s of SHARDS) s.visible = false;
-  if (!cupG.visible) return;
+  if (!cupG.visible) return holdHook(C, st); // (Eps 4: his palm holds and the arm-grabs by others use plain holds)
   const hold = lw(pos, yaw, CUPL);
   if (CUP.drop == null || t < CUP.drop) { cupG.position.set(hold[0], hold[1] - 0.02, hold[2]); cupG.rotation.set(0, 0, 0); st.reach = { R: [hold[0], hold[1] + 0.015, hold[2]], w: 1 }; return; }
   const d = t - CUP.drop, floor = groundAt(hold[0], hold[2], pos[1]) + 0.001, fall = Math.sqrt(2 * (hold[1] - floor) / 9.8);
@@ -641,6 +642,41 @@ function placeEps3(t) { swordG.visible = scabG.visible = false; puddle.visible =
       for (const [i, sh] of SHARDS.entries()) { const a = rr(0, Math.PI * 2), r = i < 2 ? rr(0.02, 0.06) : rr(0.08, 0.38); sh.visible = true; sh.position.set(x + Math.cos(a) * r, fy + 0.0035, z + Math.sin(a) * r); sh.rotation.set(0, a * 3, 0); }
       const u = sstep((t - SHAT.t) / 1.2); puddle.visible = true; puddle.position.set(x + 0.03, fy + 0.0012, z - 0.02); puddle.scale.set(0.07 + 0.09 * u, 0.05 + 0.07 * u, 1); } } }
 
+// ===== Eps 4: a lacquered tea table (Bibi's teapot rests on it), props held in a hand (powder heap, palace pill, porcelain shard) =====
+const E4 = STORY.eps4 || null;
+const ttG = new THREE.Group(); ttG.visible = false; scene.add(ttG); const TT_LEGS = [];
+if (E4 && E4.teaTable) { const { at, yaw = 0 } = E4.teaTable, TW = 0.74, TD = 0.5, TH = 0.62, lac = pm("#7E1C17", { rough: 0.32, phys: { clearcoat: 0.8, clearcoatRoughness: 0.18 } }), wood = pm("#3B2014", { rough: 0.6 });
+  bm(new THREE.BoxGeometry(TW, 0.035, TD), lac, [0, TH - 0.0175, 0], ttG); bm(new THREE.BoxGeometry(TW - 0.08, 0.07, TD - 0.08), lac, [0, TH - 0.07, 0], ttG);
+  for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { const p = [sx * (TW / 2 - 0.06), (TH - 0.035) / 2, sz * (TD / 2 - 0.06)]; bm(new THREE.BoxGeometry(0.05, TH - 0.035, 0.05), lac, p, ttG); TT_LEGS.push([p[0], 0, p[2]]);
+    bm(new THREE.BoxGeometry(0.062, 0.03, 0.062), goldMat, [p[0], 0.015, p[2]], ttG); }
+  for (const s of [-1, 1]) { bm(new THREE.BoxGeometry(TW + 0.004, 0.008, 0.01), goldMat, [0, TH - 0.012, s * (TD / 2)], ttG); bm(new THREE.BoxGeometry(0.01, 0.008, TD + 0.004), goldMat, [s * (TW / 2), TH - 0.012, 0], ttG); }
+  bm(new THREE.BoxGeometry(0.46, 0.014, 0.3), wood, [0.08, TH + 0.007, 0], ttG); // tea tray
+  for (const [x, z] of [[0.22, -0.08], [0.2, 0.08]]) { const c = cupG2.clone(true); c.visible = true; c.position.set(x, TH + 0.014, z); ttG.add(c); }
+  ttG.position.set(...at); ttG.rotation.y = yaw * Math.PI / 180; ttG.visible = true; ttG.updateMatrixWorld(true);
+  const r = Math.max(TW, TD) / 2; addSolidE4([at[0] - (yaw ? TD / 2 : TW / 2), at[1], at[2] - (yaw ? TW / 2 : TD / 2)], [at[0] + (yaw ? TD / 2 : TW / 2), at[1] + TH, at[2] + (yaw ? TW / 2 : TD / 2)]); void r;
+  E4.potRest = E4.potRest || { at: ttG.localToWorld(new THREE.Vector3(-0.12, TH + 0.014, 0)).toArray(), yaw: yaw + 200 }; }
+function addSolidE4(min, max) { ENV.SOLIDS.push({ min, max, tag: "teatable" }); }
+const HOOK_BR3 = HOOKS.bibirong;
+HOOKS.bibirong = (C, st, pos, yaw, t) => { if (!E4 || !E4.potRest) return HOOK_BR3(C, st, pos, yaw, t); holdHook(C, st);
+  potG.visible = true; potG.quaternion.copy(potQ(E4.potRest.yaw * Math.PI / 180, 0)); potG.position.set(...E4.potRest.at); potG.updateMatrixWorld(true); };
+// held props: base meshes (cloned per use)
+const powderMat = pm("#F5F3EE", { rough: 0.95 });
+function mkProp(kind) { const g = new THREE.Group();
+  if (kind === "powder") { const m = bm(new THREE.SphereGeometry(0.026, 18, 8, 0, Math.PI * 2, 0, Math.PI / 2), powderMat, [0, 0, 0], g); m.scale.set(1, 0.42, 0.85);
+    srand(91); for (let i = 0; i < 16; i++) { const a = rr(0, 6.28), r = rr(0.015, 0.036); bm(new THREE.SphereGeometry(rr(0.0022, 0.0042), 6, 4), powderMat, [Math.cos(a) * r, 0.001, Math.sin(a) * r * 0.85], g); } }
+  if (kind === "pill") { bm(new THREE.SphereGeometry(0.015, 24, 16), pm("#8A1E19", { rough: 0.22, phys: { clearcoat: 1, clearcoatRoughness: 0.08 } }), [0, 0, 0], g);
+    srand(57); for (let i = 0; i < 9; i++) { const a = rr(0, 6.28), b = rr(-1.2, 1.2), r = 0.0148; bm(new THREE.SphereGeometry(0.0016, 6, 4), goldMat, [Math.cos(a) * Math.cos(b) * r, Math.sin(b) * r, Math.sin(a) * Math.cos(b) * r], g); } }
+  if (kind === "shard") { const w = pm("#F3F0EA", { rough: 0.12, phys: { clearcoat: 1, clearcoatRoughness: 0.05 } }); w.side = THREE.DoubleSide;
+    const c = bm(new THREE.CylinderGeometry(0.04, 0.034, 0.042, 10, 1, true, 0, 1.15), w, [0, 0, 0], g); c.position.set(0, 0, -0.037);
+    const rim = bm(new THREE.TorusGeometry(0.04, 0.0035, 6, 10, 1.15), pm("#2F5FA8", { rough: 0.2 }), [0, 0.021, -0.037], g); rim.rotation.x = Math.PI / 2; rim.rotation.z = -Math.PI / 2 + 0.0; rim.rotation.set(Math.PI / 2, 0, Math.PI / 2 - 1.15 + Math.PI); }
+  g.visible = false; scene.add(g); return g; }
+const HELD = (E4?.held || []).map((e) => ({ ...e, g: mkProp(e.p) }));
+const _hv = new THREE.Vector3();
+function placeEps4(t) { for (const e of HELD) { const C = CH[e.who]; e.g.visible = false; if (!C || !C.mesh.visible) continue;
+    if (e.rest && t >= (e.restFrom ?? -1e9) && t < e.t0) { e.g.visible = true; e.g.position.set(...e.rest); e.g.rotation.set(0, (e.restYaw ?? 0) * Math.PI / 180, 0); continue; }
+    if (t < e.t0 || t >= e.t1) continue; (e.side === "L" ? C.S.handL : C.S.handR).getWorldPosition(_hv); const yaw = C.yaw || 0, o = e.off || [0, 0.03, 0];
+    const p = lw(_hv.toArray(), yaw, o); e.g.position.set(...p); e.g.rotation.set(e.rx || 0, yaw + (e.ry || 0) * Math.PI / 180, e.rz || 0, "YXZ"); e.g.visible = true; } }
+
 // ---- FX: golden motes from the seal, porcelain glints when the cup shatters ----
 const NSP = 600, spPos = new Float32Array(NSP * 3), spCol = new Float32Array(NSP * 3), spSize = new Float32Array(NSP);
 const spGeo = new THREE.BufferGeometry(); spGeo.setAttribute("position", new THREE.BufferAttribute(spPos, 3)); spGeo.setAttribute("color", new THREE.BufferAttribute(spCol, 3)); spGeo.setAttribute("size", new THREE.BufferAttribute(spSize, 1));
@@ -663,6 +699,7 @@ function updFX(t, camPos) {
     emit(4040, [land[0] + 0.1, p[1] + 0.05, land[2] + 0.15], d, 0.6, 50, [1, 2.6], [3.2, 3.2, 3.4], [0.3, 0.9], [0, 0, 0], [0.012, 0.026], 4.9, p[1] + 0.01); } }
   if (SHAT) { const d = t - SHAT.t; if (d > 0 && d < 0.7) { const [x, y, z] = SHAT.at; emit(5150, [x, y + 0.05, z], d, 0.6, 46, [0.8, 2.2], [3.4, 3.4, 3.6], [0.3, 0.9], [0, 0, 0], [0.012, 0.026], 4.9, y + 0.01); } }
   if (SW && SW.glint != null) { const d = t - SW.glint; if (d > 0 && d < 0.5 && swordG.visible) { const p = swordG.localToWorld(new THREE.Vector3(0, 0.004, BLADE * 0.8)).toArray(); emit(5260, p, d, 0.45, 10, [0.05, 0.3], [5, 4.6, 3.8], [0.2, 1], [0, 0, 0], [0.02, 0.05], 0, -9); } }
+  if (E4 && E4.spill) { const d = t - E4.spill.t; if (d > 0 && d < 1.0) emit(6060, E4.spill.at, d, 0.9, 36, [0.05, 0.35], [1.4, 1.4, 1.45], [-0.3, 0.3], [0, 0, 0], [0.006, 0.013], 4.9, 0.31); }
   for (; nsp < NSP; nsp++) { spPos[nsp * 3 + 1] = -99; spCol.fill(0, nsp * 3, nsp * 3 + 3); }
   spGeo.attributes.position.needsUpdate = spGeo.attributes.color.needsUpdate = spGeo.attributes.size.needsUpdate = true;
 }
@@ -856,6 +893,8 @@ if (CH.nenek) GROUNDED.push({ name: "nenek-feet-seated", on: () => CH.nenek.mesh
 GROUNDED.push({ name: "hairpin", on: () => pinG.visible && PIN && QA.now < PIN.pick, pts: () => [pinG.localToWorld(new THREE.Vector3(0, -0.0035, -0.16)), pinG.localToWorld(new THREE.Vector3(0, -0.0035, 0))] });
 GROUNDED.push({ name: "lying-body", on: () => CHARS.some((C) => C.mesh.visible && C.S.root.rotation.x < -0.5), pts: () => { const C = CHARS.find((C) => C.mesh.visible && C.S.root.rotation.x < -0.5); const y = lowestOf(C), p = C.S.root.position; return [new THREE.Vector3(p.x, y, p.z)]; } });
 GROUNDED.push({ name: "shards", on: () => SHAT && QA.now >= SHAT.t, pts: () => SHARDS.map((s) => s.position.clone().add(new THREE.Vector3(0, -0.003, 0))) });
+if (E4 && E4.teaTable) GROUNDED.push({ name: "tea-table", on: () => ttG.visible, pts: () => TT_LEGS.map((p) => ttG.localToWorld(new THREE.Vector3(...p))) });
+for (const e of HELD) if (e.rest) GROUNDED.push({ name: e.p + "-on-floor", on: () => e.g.visible && QA.now < e.t0, pts: () => [e.g.localToWorld(new THREE.Vector3(0, -0.021, -0.037))] });
 // GROUNDED.push({ name: "cart", on: () => cart.visible, pts: () => [...wheel contact points] }); // add animals / vehicles / standing props here
 function renderShot(sh, t, out, dry = false) {
   const P = PRESETS[sh.lighting || "night"];
@@ -868,7 +907,7 @@ function renderShot(sh, t, out, dry = false) {
   for (const C of CHARS) { const st = STS.get(C); if (st.hide) continue; if (st.talk) st.mouth = Mo; { const tw = talkW(st, t), foc = sh.focus === C.name ? 1 : 0, dr = headDrift(t, CHARS.indexOf(C), Math.max(tw, foc * 0.6));
       st.nod = R.nod * tw + dr.pitch + (st.nods ? yesNods(t - st.kt, st.nods) : 0); st.look = (st.look || 0) + dr.yaw; if (tw > 0 || foc) st.brow = R.brow * Math.max(tw, foc); }
     updateChar(C, st, t, pos); if (dry) qaReach(C, st); }
-  wristFX(CH.linxue, t);
+  wristFX(CH.linxue, t); placeEps4(t);
   if (dry) qaGround();
   const center = V.lerp(look, pos, 0.25);
   applyLight(P, center, t);
