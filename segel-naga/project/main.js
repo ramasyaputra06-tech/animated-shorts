@@ -677,6 +677,89 @@ function placeEps4(t) { for (const e of HELD) { const C = CH[e.who]; e.g.visible
     if (t < e.t0 || t >= e.t1) continue; (e.side === "L" ? C.S.handL : C.S.handR).getWorldPosition(_hv); const yaw = C.yaw || 0, o = e.off || [0, 0.03, 0];
     const p = lw(_hv.toArray(), yaw, o); e.g.position.set(...p); e.g.rotation.set(e.rx || 0, yaw + (e.ry || 0) * Math.PI / 180, e.rz || 0, "YXZ"); e.g.visible = true; } }
 
+// ===== Eps 5: the Dragon Seal lifted, weighed in Gao's palm, tapped on the table and split (gilded brass inside), the general's badge, spears, the rope, Bibi's pour =====
+const E5 = STORY.eps5 || null;
+const brassMat = pm("#8E6E2A", { rough: 0.48, metal: 0.8 }), sealDull = pm("#E9B848", { rough: 0.24, metal: 1 });
+// a seal half: gold shell with peeled patches + a dull brass core face; group origin = its bottom OUTER edge (it tips over that edge)
+function mkHalf(s) { const g = new THREE.Group(), q = (x) => -s * x;
+  bm(new THREE.BoxGeometry(0.058, 0.07, 0.12), sealDull, [q(0.031), 0.035, 0], g);
+  bm(new THREE.BoxGeometry(0.004, 0.066, 0.114), brassMat, [q(0.0595), 0.035, 0], g); // the cracked face: brass all through
+  for (const [w, h, d, x, y, z] of [[0.022, 0.02, 0.003, 0.026, 0.042, 0.0605], [0.028, 0.003, 0.034, 0.036, 0.0705, -0.02], [0.016, 0.026, 0.003, 0.04, 0.03, -0.0605]]) bm(new THREE.BoxGeometry(w, h, d), brassMat, [q(x), y, z], g); // gold peeled off
+  if (s < 0) { bm(new THREE.TorusGeometry(0.038, 0.014, 10, 24), sealDull, [0.06, 0.1, 0], g).rotation.y = 0.4; bm(new THREE.SphereGeometry(0.03, 16, 12), sealDull, [0.07, 0.13, 0.015], g);
+    bm(new THREE.ConeGeometry(0.012, 0.05, 8), sealDull, [0.04, 0.15, 0.0], g).rotation.z = 0.5; }
+  g.visible = false; scene.add(g); return g; }
+const HALVES = E5 ? [mkHalf(-1), mkHalf(1)] : [];
+const FLAKES = []; if (E5) for (let i = 0; i < 9; i++) { const m = bm(new THREE.BoxGeometry(0.011, 0.0012, 0.008), goldMat, [0, -9, 0], scene); m.visible = false; FLAKES.push(m); }
+// the general's badge: gold disc (tiger emblem), red cord
+const badgeG = new THREE.Group(); badgeG.visible = false; scene.add(badgeG);
+{ const d = bm(new THREE.CylinderGeometry(0.034, 0.034, 0.006, 28), goldMat, [0, 0, 0], badgeG); d.rotation.x = Math.PI / 2;
+  const em = bm(new THREE.CylinderGeometry(0.022, 0.022, 0.003, 6), pm("#B8312A", { rough: 0.35, phys: { clearcoat: 0.8 } }), [0, 0, 0.0035], badgeG); em.rotation.x = Math.PI / 2;
+  const cord = bm(new THREE.CylinderGeometry(0.003, 0.003, 0.05, 6), pm("#B8312A", { rough: 0.7 }), [0, -0.055, 0], badgeG); void cord; }
+// spears: ash shaft, iron head, red tassel
+function mkSpear() { const g = new THREE.Group(); const L = 2.15;
+  bm(new THREE.CylinderGeometry(0.014, 0.016, L, 10), pm("#7A5232", { rough: 0.6 }), [0, L / 2, 0], g);
+  bm(new THREE.ConeGeometry(0.026, 0.2, 4), pm("#C9CED6", { rough: 0.25, metal: 1 }), [0, L + 0.1, 0], g);
+  bm(new THREE.CylinderGeometry(0.02, 0.02, 0.04, 10), pm("#3A3A40", { rough: 0.4, metal: 0.9 }), [0, L - 0.01, 0], g);
+  const ts = bm(new THREE.ConeGeometry(0.045, 0.1, 10), pm("#C0262A", { rough: 0.85 }), [0, L - 0.09, 0], g); ts.rotation.x = Math.PI;
+  g.visible = false; scene.add(g); return g; }
+const SPEARS = (E5?.spears || []).map((s) => ({ ...s, g: mkSpear() }));
+// the rope round Chen Yu's wrists
+const ropeG = new THREE.Group(); ropeG.visible = false; scene.add(ropeG);
+{ const rm = pm("#B79A62", { rough: 0.95 }); for (let i = 0; i < 4; i++) bm(new THREE.TorusGeometry(0.05, 0.0075, 8, 22), rm, [0, 0, (i - 1.5) * 0.017], ropeG);
+  const tail = bm(new THREE.CylinderGeometry(0.0065, 0.0065, 0.16, 6), rm, [0.02, -0.085, 0.0], ropeG); tail.rotation.z = 0.25; }
+// seal path: E5.sealK = [{ t, p:[x,y,z], yaw (deg), h: { who, L:[off]|null, R:[off]|null } }] (offsets in the seal's frame)
+const rotY = (o, yaw) => [o[0] * Math.cos(yaw) + o[2] * Math.sin(yaw), o[1], -o[0] * Math.sin(yaw) + o[2] * Math.cos(yaw)];
+function sealAt(t) { const K = E5.sealK; if (!K || t < K[0].t) return null; let i = 0; while (i < K.length - 1 && t >= K[i + 1].t) i++;
+  const A = K[i], B = K[i + 1]; if (!B) return { p: A.p, yaw: A.yaw * Math.PI / 180, A, B: null, u: 1 };
+  const u = sstep((t - A.t) / (B.t - A.t)); return { p: V.lerp(A.p, B.p, u), yaw: angLerp(A.yaw * Math.PI / 180, B.yaw * Math.PI / 180, u), A, B, u }; }
+function sealReach(C, st, t) { const K = E5.sealK; if (!K || t >= (E5.crack ?? 1e9) + 0.6) return; let s = sealAt(t), R = { ...(st.reach || {}) }, any = false;
+  if (!s) { const K0 = K[0]; if (K0.h?.who !== C.name || t < K0.t - 0.45) return; const w = sstep((t - K0.t + 0.45) / 0.45);
+    for (const sd of ["L", "R"]) if (K0.h[sd]) { R[sd] = V.add(K0.p, rotY(K0.h[sd], K0.yaw * Math.PI / 180)); R["w" + sd] = w; any = true; } if (any) st.reach = R; return; }
+  const { A, B, u, p, yaw } = s;
+  for (const sd of ["L", "R"]) { const a = A.h?.who === C.name ? A.h[sd] : null, b = B && B.h?.who === C.name ? B.h[sd] : null; let off = null, w = 0;
+    if (a && b) { off = V.lerp(a, b, u); w = 1; } else if (a) { off = a; w = B ? 1 - sstep((u - 0.5) / 0.5) : 1; } else if (b) { off = b; w = sstep(u / 0.5); }
+    if (off && w > 0) { R[sd] = V.add(p, rotY(off, yaw)); R["w" + sd] = w; any = true; } }
+  if (t >= (E5.crack ?? 1e9)) for (const sd of ["L", "R"]) if (R["w" + sd] != null && A.h?.who === C.name) R["w" + sd] *= 1 - sstep((t - E5.crack - 0.1) / 0.45); // let go after the crack
+  if (any) st.reach = R; }
+const TAPY = () => E5.tableY ?? 1.08;
+function placeEps5Pre(t) { if (!E5) return; for (const h of HALVES) h.visible = false; for (const f of FLAKES) f.visible = false;
+  const s = sealAt(t);
+  if (s && t < (E5.crack ?? 1e9)) { sealG.visible = true; sealG.position.set(...s.p); sealG.rotation.set(0, s.yaw, 0); sealLight.position.set(s.p[0], s.p[1] + 0.3, s.p[2] + 0.2); }
+  if (t >= (E5.crack ?? 1e9)) { sealG.visible = false; sealLight.intensity = 0; sealMat.emissiveIntensity = 0; const K = E5.sealK.at(-1), yaw = K.yaw * Math.PI / 180, u = sstep((t - E5.crack) / 0.28);
+    for (const [i, h] of HALVES.entries()) { const sg = i ? 1 : -1, tilt = (i ? 0.5 : 0.3) * u, slide = sg * (0.004 + 0.018 * u); h.visible = true;
+      h.position.set(...V.add(K.p, rotY([sg * 0.06 + slide, 0, 0], yaw))); h.rotation.set(0, yaw, -sg * tilt, "YXZ"); }
+    srand(5151); for (const f of FLAKES) { const a = rr(0, 6.28), r = rr(0.05, 0.13) * u + 0.01; f.visible = true; f.position.set(K.p[0] + Math.cos(a) * r, TAPY() + 0.0008 + 0.03 * Math.sin(Math.PI * u) * (u < 1 ? 1 : 0), K.p[2] + Math.sin(a) * r * 0.7); f.rotation.set(0, a * 2, 0); } }
+  else if (t > (E5.glowOff ?? 1e9)) { const k = 1 - sstep((t - E5.glowOff) / 0.8); sealMat.emissiveIntensity *= k; sealLight.intensity *= k; } }
+const _v5 = new THREE.Vector3(), _q5 = new THREE.Quaternion();
+let BADGE_L = null; // anchor on the general's chest (upper-body local), measured from his torso mesh once
+function placeEps5Post(t) { if (!E5) return; badgeG.visible = false; ropeG.visible = false;
+  const B = E5.badge; if (B && CH[B.who]?.mesh.visible) { const C = CH[B.who]; C.S.upper.updateMatrixWorld(true);
+    if (!BADGE_L) BADGE_L = new THREE.Vector3(...(B.anchor || [0.075, 0.3, 0.16]));
+    if (t < B.pick) { badgeG.position.copy(C.S.upper.localToWorld(BADGE_L.clone())); C.S.upper.getWorldQuaternion(_q5); badgeG.quaternion.copy(_q5); }
+    else { C.S.handR.getWorldPosition(_v5); const yaw = C.yaw || 0; badgeG.position.set(...lw(_v5.toArray(), yaw, B.inHand || [0, 0.02, 0.035])); badgeG.rotation.set(-0.35, yaw, 0, "YXZ"); }
+    badgeG.visible = t < (B.gone ?? 1e9); }
+  for (const S of SPEARS) { const C = CH[S.who]; S.g.visible = false; if (!C || !C.mesh.visible) continue; C.S.handR.getWorldPosition(_v5); const hand = _v5.toArray(), yaw = C.yaw || 0;
+    let w = 0; for (const [a, b] of S.cross || []) w = Math.max(w, sstep((t - a) / 0.5) * (1 - sstep((t - b) / 0.5)));
+    const up = V.norm(rotY([0, 1, 0.08], yaw)), cr = S.tip ? V.norm(V.sub(S.tip, hand)) : up, d = V.norm(V.lerp(up, cr, w)); const butt = V.sub(hand, V.mul(d, S.below ?? 0.85));
+    S.g.position.set(...butt); S.g.quaternion.copy(qFromTo([0, 1, 0], d)); S.g.visible = true; }
+  const R = E5.rope; if (R && t >= R.t0 && t < (R.t1 ?? 1e9) && CH[R.who]?.mesh.visible) { const C = CH[R.who]; const a = C.S.handL.getWorldPosition(new THREE.Vector3()), b = C.S.handR.getWorldPosition(new THREE.Vector3());
+    const u = sstep((t - R.t0) / 0.35); ropeG.visible = true; ropeG.position.copy(a).lerp(b, 0.5); ropeG.quaternion.copy(qFromTo([0, 0, 1], V.norm(V.sub(b.toArray(), a.toArray())))); ropeG.scale.set(1, 1, Math.max(0.05, u)); } }
+if (E5) { for (const n of ["chenyu", "gao"]) { const orig = HOOKS[n] || ((C, st) => holdHook(C, st)); HOOKS[n] = (C, st, pos, yaw, t) => { orig(C, st, pos, yaw, t); sealReach(C, st, t); }; }
+  HOOKS.general = (C, st) => holdHook(C, st);
+  // Bibi Rong: the teapot rests on the tea table; from E5.carryFrom it is in her right hand; pours into the cup on the table in E5.pour
+  HOOKS.bibirong = (C, st, pos, yaw, t) => { holdHook(C, st); potG.visible = true; const P = E5.pour, cup = E5.cupAt;
+    cupG2.visible = true; cupG2.position.set(...cup); cupG2.rotation.set(0, 0, 0); const lv = P ? sstep((t - P[0] - 0.25) / (P[1] - P[0])) : 0; teaSurf.visible = lv > 0.02; teaSurf.position.y = 0.006 + 0.042 * lv; teaSurf.scale.setScalar(0.029 + 0.0085 * lv);
+    if (t < (E5.carryFrom ?? 1e9) && E4?.potRest) { potG.quaternion.copy(potQ(E4.potRest.yaw * Math.PI / 180, 0)); potG.position.set(...E4.potRest.at); potG.updateMatrixWorld(true); return; }
+    const pw = P ? sstep((t - P[0] + 0.6) / 0.6) * (1 - sstep((t - P[1] - 0.2) / 0.6)) : 0; const carryGrip = lw(pos, yaw, E5.carry || [0.24, 0.92, 0.22]); let q = potQ(yaw, 0), gripW = carryGrip;
+    if (pw > 0) { const toCup = Math.atan2(cup[0] - pos[0], cup[2] - pos[2]), tilt = 0.62 * sstep((t - P[0] + 0.1) / 0.75) * (1 - sstep((t - P[1] + 0.2) / 0.75));
+      const qp = potQ(toCup, tilt); potG.quaternion.copy(qp); potG.position.set(0, 0, 0); potG.updateMatrixWorld(true); const spoutOff = potPt(POT.spout), tipT = V.add(cup, [0, 0.12, 0]);
+      potG.position.set(...V.sub(tipT, spoutOff)); potG.updateMatrixWorld(true); gripW = V.lerp(carryGrip, potPt(POT.handle), pw); q = new THREE.Quaternion().slerpQuaternions(potQ(yaw, 0), qp, pw); }
+    potG.quaternion.copy(q); potG.position.set(0, 0, 0); potG.updateMatrixWorld(true); const hOff = potPt(POT.handle); potG.position.set(...V.sub(gripW, hOff)); potG.updateMatrixWorld(true);
+    const R = { ...(st.reach || {}) }; R.R = potPt(POT.handle); R.wR = sstep((t - E5.carryFrom) / 0.01); st.reach = R;
+    if (P && t >= P[0] + 0.25 && t < P[1] + 0.1) { const a = potPt(POT.spout), b = V.add(cup, [0, 0.01 + 0.04 * lv, 0]), m = V.add(V.lerp(a, b, 0.5), [0.0, 0.03, 0]);
+      const curve = new THREE.QuadraticBezierCurve3(new THREE.Vector3(...a), new THREE.Vector3(...m), new THREE.Vector3(...b));
+      if (!streamMesh) { streamMesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 12, 0.004, 6), streamMat); scene.add(streamMesh); } else { streamMesh.geometry.dispose(); streamMesh.geometry = new THREE.TubeGeometry(curve, 12, 0.004, 6); } streamMesh.visible = true; } }; }
+
 // ---- FX: golden motes from the seal, porcelain glints when the cup shatters ----
 const NSP = 600, spPos = new Float32Array(NSP * 3), spCol = new Float32Array(NSP * 3), spSize = new Float32Array(NSP);
 const spGeo = new THREE.BufferGeometry(); spGeo.setAttribute("position", new THREE.BufferAttribute(spPos, 3)); spGeo.setAttribute("color", new THREE.BufferAttribute(spCol, 3)); spGeo.setAttribute("size", new THREE.BufferAttribute(spSize, 1));
@@ -700,6 +783,7 @@ function updFX(t, camPos) {
   if (SHAT) { const d = t - SHAT.t; if (d > 0 && d < 0.7) { const [x, y, z] = SHAT.at; emit(5150, [x, y + 0.05, z], d, 0.6, 46, [0.8, 2.2], [3.4, 3.4, 3.6], [0.3, 0.9], [0, 0, 0], [0.012, 0.026], 4.9, y + 0.01); } }
   if (SW && SW.glint != null) { const d = t - SW.glint; if (d > 0 && d < 0.5 && swordG.visible) { const p = swordG.localToWorld(new THREE.Vector3(0, 0.004, BLADE * 0.8)).toArray(); emit(5260, p, d, 0.45, 10, [0.05, 0.3], [5, 4.6, 3.8], [0.2, 1], [0, 0, 0], [0.02, 0.05], 0, -9); } }
   if (E4 && E4.spill) { const d = t - E4.spill.t; if (d > 0 && d < 1.0) emit(6060, E4.spill.at, d, 0.9, 36, [0.05, 0.35], [1.4, 1.4, 1.45], [-0.3, 0.3], [0, 0, 0], [0.006, 0.013], 4.9, 0.31); }
+  if (E5 && E5.crack != null) { const d = t - E5.crack, K = E5.sealK.at(-1); if (d > 0 && d < 0.9) emit(7070, V.add(K.p, [0, 0.05, 0]), d, 0.8, 40, [0.4, 1.3], [5, 3.8, 1.4], [0.4, 1], [0, 0, 0], [0.01, 0.026], 4.9, (E5.tableY ?? 1.08) + 0.005); }
   for (; nsp < NSP; nsp++) { spPos[nsp * 3 + 1] = -99; spCol.fill(0, nsp * 3, nsp * 3 + 3); }
   spGeo.attributes.position.needsUpdate = spGeo.attributes.color.needsUpdate = spGeo.attributes.size.needsUpdate = true;
 }
@@ -771,7 +855,7 @@ function camRaw(sh, t) {
 // Fully deterministic (pure function of t), so parallel render workers agree frame by frame.
 let _qaLog = true;
 function camAt(sh, t) {
-  const raw = camRaw(sh, t); let best = [0, 0, 0], bw = 0; _qaLog = false;
+  _clrShot = sh; const raw = camRaw(sh, t); let best = [0, 0, 0], bw = 0; _qaLog = false;
   for (let k = -8; k <= 8; k++) { const r = k === 0 ? raw : camRaw(sh, t + k / 30), f = V.sub(camClear(camRepel(r.pos, r.look), r.look), r.pos), m = Math.hypot(...f);
     if (m < 1e-4) continue; const w = Math.exp(-((k / 5) ** 2)); bw = Math.max(bw, w * m);
     for (let c = 0; c < 3; c++) if (Math.abs(w * f[c]) > Math.abs(best[c])) best[c] = w * f[c]; } // per-axis envelope: continuous in t
@@ -794,8 +878,9 @@ function camRepel(pos, look) { let [x, y, z] = pos; let lift = 0, push = [0, 0],
 // with a blurry plank. Lift the camera just enough that the sight line clears the object's top (smoothly faded in by distance).
 function rayBox(o, d, S) { let t0 = 0, t1 = 1; for (let k = 0; k < 3; k++) { if (Math.abs(d[k]) < 1e-9) { if (o[k] < S.min[k] || o[k] > S.max[k]) return -1; continue; }
   let a = (S.min[k] - o[k]) / d[k], b = (S.max[k] - o[k]) / d[k]; if (a > b) [a, b] = [b, a]; t0 = Math.max(t0, a); t1 = Math.min(t1, b); if (t0 > t1) return -1; } return t0; }
+let _clrShot = null; // shot.noClear: table-top close-ups keep their height (only the centre ray is checked)
 function camClear(pos, look, reportOnly = false) { let y = pos[1], what = "";
-  for (const [tgt, R] of [[look, 3.2], [V.add(look, [0, -0.75, 0]), 1.5]]) { const d = V.sub(tgt, pos), D = Math.hypot(d[0], d[2]); if (D < 0.3) continue; // centre + lower frame
+  for (const [tgt, R] of (_clrShot && _clrShot.noClear ? [[look, 3.2]] : [[look, 3.2], [V.add(look, [0, -0.75, 0]), 1.5]])) { const d = V.sub(tgt, pos), D = Math.hypot(d[0], d[2]); if (D < 0.3) continue; // centre + lower frame
   for (const S of ENV.SOLIDS) { const t = rayBox(pos, d, S); if (t < 0 || t > 0.85) continue; const s = t * D; if (s > R) continue;
     const top = S.max[1] + 0.08; if (top - pos[1] > 1.3) { if (reportOnly) QA.occl.push([+QA.now.toFixed(3), S.tag, +s.toFixed(2)]); continue; } // tall occluder: report only
     const f = Math.min(0.9, s / D), need = Math.min(pos[1] + 1.1, (top - tgt[1] * f) / (1 - f)), w = sstep((R - s) / (R * 0.4)); const ny = pos[1] + Math.max(0, need - pos[1]) * w; if (ny > y) { y = ny; what = S.tag; } } }
@@ -895,19 +980,20 @@ GROUNDED.push({ name: "lying-body", on: () => CHARS.some((C) => C.mesh.visible &
 GROUNDED.push({ name: "shards", on: () => SHAT && QA.now >= SHAT.t, pts: () => SHARDS.map((s) => s.position.clone().add(new THREE.Vector3(0, -0.003, 0))) });
 if (E4 && E4.teaTable) GROUNDED.push({ name: "tea-table", on: () => ttG.visible, pts: () => TT_LEGS.map((p) => ttG.localToWorld(new THREE.Vector3(...p))) });
 for (const e of HELD) if (e.rest) GROUNDED.push({ name: e.p + "-on-floor", on: () => e.g.visible && QA.now < e.t0, pts: () => [e.g.localToWorld(new THREE.Vector3(0, -0.021, -0.037))] });
+if (E5) GROUNDED.push({ name: "seal-halves", on: () => HALVES[0].visible && QA.now > E5.crack + 0.3, gnd: () => E5.tableY ?? 1.08, pts: () => HALVES.map((h) => h.position.clone()) });
 // GROUNDED.push({ name: "cart", on: () => cart.visible, pts: () => [...wheel contact points] }); // add animals / vehicles / standing props here
 function renderShot(sh, t, out, dry = false) {
   const P = PRESETS[sh.lighting || "night"];
   QA.now = t; const { pos, look } = camAt(sh, t);
   camera.position.set(...pos); camera.fov = sh.fov; camera.updateProjectionMatrix(); camera.lookAt(...look); sky.position.copy(camera.position); SKY_U.uTime.value = t; stars.position.copy(camera.position);
-  placeBoxRest(t); placeEps2(t); placeEps3(t);
+  placeBoxRest(t); placeEps2(t); placeEps3(t); placeEps5Pre(t);
   const R = reactAt(t), Mo = mouthAt(t);
   const STS = new Map(); for (const C of CHARS) { const list = STORY.chars[C.name]; const st = list && list.length ? charPose(list, t) : { hide: true };
     STS.set(C, st); C.pos = st.hide ? null : [...st.at]; if (st.hide) C.mesh.visible = C.blob.visible = false; } // pre-pass: everyone's target spot (for faceTo + collisions)
   for (const C of CHARS) { const st = STS.get(C); if (st.hide) continue; if (st.talk) st.mouth = Mo; { const tw = talkW(st, t), foc = sh.focus === C.name ? 1 : 0, dr = headDrift(t, CHARS.indexOf(C), Math.max(tw, foc * 0.6));
       st.nod = R.nod * tw + dr.pitch + (st.nods ? yesNods(t - st.kt, st.nods) : 0); st.look = (st.look || 0) + dr.yaw; if (tw > 0 || foc) st.brow = R.brow * Math.max(tw, foc); }
     updateChar(C, st, t, pos); if (dry) qaReach(C, st); }
-  wristFX(CH.linxue, t); placeEps4(t);
+  wristFX(CH.linxue, t); placeEps4(t); placeEps5Post(t);
   if (dry) qaGround();
   const center = V.lerp(look, pos, 0.25);
   applyLight(P, center, t);
@@ -933,5 +1019,5 @@ window.scanFrame = (n) => { const t = n / FPS; updateWorld(t); const act = STORY
   const o = { shot: sh.id }; const v = new THREE.Vector3(); for (const C of CHARS) { if (!C.mesh.visible) continue; C.S.handR.getWorldPosition(v); const hr = v.toArray(); C.S.handL.getWorldPosition(v);
     o[C.name] = [...C.pos.map((x) => +x.toFixed(3)), +(C.yaw || 0).toFixed(3), ...hr.map((x) => +x.toFixed(3)), ...v.toArray().map((x) => +x.toFixed(3))]; } return o; };
 window.READY = true;
-window.camAt = camAt; window.CAM = camera; window.CHARS = CHARS; window.DBG = { swordG, scabG, crescent, scratch, pinG, arrowG, letterG, potG, cupG2, bowG }; window.THREE_V = THREE.Vector3; window.THREE_Q = THREE.Quaternion; window.SOLIDS_DBG = ENV.SOLIDS; window.STORY = STORY; window.CH = CH;
+window.camAt = camAt; window.CAM = camera; window.CHARS = CHARS; window.DBG = { badgeG, ropeG, HALVES, swordG, scabG, crescent, scratch, pinG, arrowG, letterG, potG, cupG2, bowG }; window.THREE_V = THREE.Vector3; window.THREE_Q = THREE.Quaternion; window.SOLIDS_DBG = ENV.SOLIDS; window.STORY = STORY; window.CH = CH;
 window.TOTAL_FRAMES = Math.round(STORY.duration * FPS);

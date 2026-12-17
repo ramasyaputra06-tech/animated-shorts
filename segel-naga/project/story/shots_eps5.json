@@ -1,0 +1,4386 @@
+{
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "duration": 83.04,
+ "charMode": "3d",
+ "capStyle": "phrase",
+ "cap": {
+  "scale": 0.8,
+  "cx": 0.5,
+  "cy": 0.5
+ },
+ "keywords": {
+  "lin": "info",
+  "hao": "info",
+  "menukar": "bahaya",
+  "kotak": "emosi",
+  "pagi": "info",
+  "utusan": "info",
+  "istana": "info",
+  "perdana": "ancaman",
+  "menteri": "ancaman",
+  "gao": "ancaman",
+  "ramah": "bahaya",
+  "kaisar": "info",
+  "bukti": "ancaman",
+  "segel": "emosi",
+  "naga": "emosi",
+  "emas": "harapan",
+  "berkilau": "harapan",
+  "napas": "info",
+  "jenderal": "info",
+  "wei": "info",
+  "berlutut": "emosi",
+  "menimang": "bahaya",
+  "mengetuknya": "bahaya",
+  "krak": "ancaman",
+  "retak": "ancaman",
+  "mengelupas": "bahaya",
+  "kuningan": "bahaya",
+  "murahan": "bahaya",
+  "palsu": "ancaman",
+  "menantu": "emosi",
+  "miskin": "emosi",
+  "pangeran": "emosi",
+  "seseorang": "bahaya",
+  "menukarnya": "bahaya",
+  "ditangkap": "ancaman",
+  "menipu": "ancaman",
+  "dicopot": "ancaman",
+  "lencananya": "emosi",
+  "gemetar": "emosi",
+  "setia": "harapan",
+  "bibi": "info",
+  "rong": "info",
+  "teh": "bahaya",
+  "tipis": "bahaya",
+  "mengikat": "ancaman",
+  "menyeretnya": "ancaman",
+  "xue": "info",
+  "tombak": "ancaman",
+  "chen": "info",
+  "yu": "info",
+  "nenek": "emosi",
+  "kosong": "bahaya",
+  "komentar": "info",
+  "episode": "emosi",
+  "subscribe": "harapan",
+  "notifikasi": "harapan"
+ },
+ "words": [
+  [
+   0.0,
+   "Sebelumnya\u2026"
+  ],
+  [
+   1.17,
+   "Lin"
+  ],
+  [
+   1.36,
+   "Hao"
+  ],
+  [
+   1.57,
+   "berteriak,"
+  ],
+  [
+   2.26,
+   "ada"
+  ],
+  [
+   2.5,
+   "yang"
+  ],
+  [
+   2.65,
+   "menyuruhnya"
+  ],
+  [
+   3.17,
+   "menukar"
+  ],
+  [
+   3.62,
+   "isi"
+  ],
+  [
+   3.95,
+   "kotak"
+  ],
+  [
+   4.27,
+   "kayu"
+  ],
+  [
+   4.49,
+   "semalam"
+  ],
+  [
+   4.97,
+   "sebelum"
+  ],
+  [
+   5.33,
+   "pesta."
+  ],
+  [
+   5.95,
+   "Pagi"
+  ],
+  [
+   6.25,
+   "itu,"
+  ],
+  [
+   6.73,
+   "utusan"
+  ],
+  [
+   7.14,
+   "istana"
+  ],
+  [
+   7.54,
+   "tiba"
+  ],
+  [
+   7.93,
+   "di"
+  ],
+  [
+   8.08,
+   "rumah"
+  ],
+  [
+   8.32,
+   "keluarga"
+  ],
+  [
+   8.71,
+   "Lin."
+  ],
+  [
+   9.15,
+   "Perdana"
+  ],
+  [
+   9.49,
+   "Menteri"
+  ],
+  [
+   9.81,
+   "Gao"
+  ],
+  [
+   10.15,
+   "tersenyum"
+  ],
+  [
+   10.67,
+   "ramah."
+  ],
+  [
+   11.28,
+   "\"Kaisar"
+  ],
+  [
+   11.69,
+   "ingin"
+  ],
+  [
+   11.96,
+   "bukti."
+  ],
+  [
+   12.52,
+   "Tunjukkan"
+  ],
+  [
+   12.97,
+   "Segel"
+  ],
+  [
+   13.26,
+   "Naga"
+  ],
+  [
+   13.5,
+   "itu,"
+  ],
+  [
+   13.92,
+   "Chen"
+  ],
+  [
+   14.12,
+   "Yu.\""
+  ],
+  [
+   14.5,
+   "Chen"
+  ],
+  [
+   14.73,
+   "Yu"
+  ],
+  [
+   14.89,
+   "membuka"
+  ],
+  [
+   15.32,
+   "kotak"
+  ],
+  [
+   15.64,
+   "kayu"
+  ],
+  [
+   15.88,
+   "tua"
+  ],
+  [
+   16.09,
+   "itu."
+  ],
+  [
+   16.53,
+   "Segel"
+  ],
+  [
+   16.93,
+   "emas"
+  ],
+  [
+   17.31,
+   "berkilau"
+  ],
+  [
+   18.0,
+   "di"
+  ],
+  [
+   18.1,
+   "tangannya."
+  ],
+  [
+   18.75,
+   "Semua"
+  ],
+  [
+   19.1,
+   "orang"
+  ],
+  [
+   19.61,
+   "menahan"
+  ],
+  [
+   19.95,
+   "napas."
+  ],
+  [
+   20.74,
+   "Jenderal"
+  ],
+  [
+   21.2,
+   "Wei"
+  ],
+  [
+   21.51,
+   "berlutut."
+  ],
+  [
+   22.36,
+   "Gao"
+  ],
+  [
+   22.66,
+   "menimang"
+  ],
+  [
+   23.21,
+   "segel"
+  ],
+  [
+   23.5,
+   "itu\u2026"
+  ],
+  [
+   23.95,
+   "lalu"
+  ],
+  [
+   24.47,
+   "mengetuknya"
+  ],
+  [
+   25.11,
+   "pelan"
+  ],
+  [
+   25.56,
+   "ke"
+  ],
+  [
+   25.67,
+   "meja."
+  ],
+  [
+   26.26,
+   "Krak!"
+  ],
+  [
+   26.82,
+   "Segel"
+  ],
+  [
+   27.23,
+   "itu"
+  ],
+  [
+   27.44,
+   "retak."
+  ],
+  [
+   28.1,
+   "Lapisan"
+  ],
+  [
+   28.52,
+   "emasnya"
+  ],
+  [
+   28.98,
+   "mengelupas."
+  ],
+  [
+   29.92,
+   "Isinya\u2026"
+  ],
+  [
+   30.71,
+   "kuningan"
+  ],
+  [
+   31.28,
+   "murahan."
+  ],
+  [
+   32.01,
+   "\"Palsu!\""
+  ],
+  [
+   32.63,
+   "seru"
+  ],
+  [
+   32.92,
+   "Gao."
+  ],
+  [
+   33.4,
+   "\"Kau"
+  ],
+  [
+   33.6,
+   "hanya"
+  ],
+  [
+   33.83,
+   "menantu"
+  ],
+  [
+   34.2,
+   "miskin"
+  ],
+  [
+   34.63,
+   "yang"
+  ],
+  [
+   34.76,
+   "mengaku-ngaku"
+  ],
+  [
+   35.41,
+   "pangeran!\""
+  ],
+  [
+   36.05,
+   "Chen"
+  ],
+  [
+   36.26,
+   "Yu"
+  ],
+  [
+   36.43,
+   "menatap"
+  ],
+  [
+   36.9,
+   "pecahan"
+  ],
+  [
+   37.31,
+   "itu."
+  ],
+  [
+   37.7,
+   "Kata-kata"
+  ],
+  [
+   38.17,
+   "Lin"
+  ],
+  [
+   38.37,
+   "Hao"
+  ],
+  [
+   38.63,
+   "terngiang."
+  ],
+  [
+   39.39,
+   "Seseorang"
+  ],
+  [
+   40.08,
+   "sudah"
+  ],
+  [
+   40.56,
+   "menukarnya."
+  ],
+  [
+   41.3,
+   "\"Atas"
+  ],
+  [
+   41.6,
+   "nama"
+  ],
+  [
+   41.81,
+   "Kaisar,"
+  ],
+  [
+   42.43,
+   "Chen"
+  ],
+  [
+   42.64,
+   "Yu"
+  ],
+  [
+   42.77,
+   "ditangkap"
+  ],
+  [
+   43.34,
+   "karena"
+  ],
+  [
+   43.58,
+   "menipu"
+  ],
+  [
+   44.0,
+   "istana."
+  ],
+  [
+   44.61,
+   "Dan"
+  ],
+  [
+   44.8,
+   "Jenderal"
+  ],
+  [
+   45.2,
+   "Wei\u2026"
+  ],
+  [
+   45.61,
+   "dicopot"
+  ],
+  [
+   46.18,
+   "dari"
+  ],
+  [
+   46.37,
+   "jabatannya.\""
+  ],
+  [
+   47.12,
+   "Jenderal"
+  ],
+  [
+   47.57,
+   "Wei"
+  ],
+  [
+   47.74,
+   "melepas"
+  ],
+  [
+   48.16,
+   "lencananya"
+  ],
+  [
+   48.77,
+   "dengan"
+  ],
+  [
+   49.06,
+   "tangan"
+  ],
+  [
+   49.47,
+   "gemetar."
+  ],
+  [
+   50.05,
+   "\"Hamba"
+  ],
+  [
+   50.59,
+   "tetap"
+  ],
+  [
+   50.85,
+   "setia"
+  ],
+  [
+   51.34,
+   "pada"
+  ],
+  [
+   51.55,
+   "Pangeran.\""
+  ],
+  [
+   52.23,
+   "Di"
+  ],
+  [
+   52.32,
+   "sudut"
+  ],
+  [
+   52.64,
+   "aula,"
+  ],
+  [
+   53.21,
+   "Bibi"
+  ],
+  [
+   53.52,
+   "Rong"
+  ],
+  [
+   53.67,
+   "menuangkan"
+  ],
+  [
+   54.27,
+   "teh"
+  ],
+  [
+   54.55,
+   "untuk"
+  ],
+  [
+   54.83,
+   "sang"
+  ],
+  [
+   55.09,
+   "Perdana"
+  ],
+  [
+   55.43,
+   "Menteri."
+  ],
+  [
+   55.97,
+   "Gao"
+  ],
+  [
+   56.35,
+   "tersenyum"
+  ],
+  [
+   56.91,
+   "tipis."
+  ],
+  [
+   57.53,
+   "Prajurit"
+  ],
+  [
+   57.99,
+   "mengikat"
+  ],
+  [
+   58.43,
+   "tangan"
+  ],
+  [
+   58.69,
+   "Chen"
+  ],
+  [
+   58.89,
+   "Yu"
+  ],
+  [
+   59.08,
+   "dan"
+  ],
+  [
+   59.23,
+   "menyeretnya"
+  ],
+  [
+   59.82,
+   "keluar."
+  ],
+  [
+   60.33,
+   "Lin"
+  ],
+  [
+   60.53,
+   "Xue"
+  ],
+  [
+   60.82,
+   "berlari"
+  ],
+  [
+   61.27,
+   "mengejar,"
+  ],
+  [
+   61.85,
+   "tapi"
+  ],
+  [
+   62.2,
+   "tombak"
+  ],
+  [
+   62.67,
+   "para"
+  ],
+  [
+   62.85,
+   "penjaga"
+  ],
+  [
+   63.3,
+   "menghadang."
+  ],
+  [
+   63.99,
+   "\"Chen"
+  ],
+  [
+   64.21,
+   "Yu!\""
+  ],
+  [
+   64.68,
+   "Chen"
+  ],
+  [
+   64.88,
+   "Yu"
+  ],
+  [
+   65.03,
+   "menoleh"
+  ],
+  [
+   65.48,
+   "sekali."
+  ],
+  [
+   66.02,
+   "\"Jaga"
+  ],
+  [
+   66.29,
+   "Nenek\u2026"
+  ],
+  [
+   66.73,
+   "dan"
+  ],
+  [
+   66.96,
+   "jaga"
+  ],
+  [
+   67.32,
+   "kotak"
+  ],
+  [
+   67.63,
+   "itu.\""
+  ],
+  [
+   68.06,
+   "Kotaknya"
+  ],
+  [
+   68.49,
+   "sudah"
+  ],
+  [
+   68.76,
+   "kosong\u2026"
+  ],
+  [
+   69.41,
+   "lalu"
+  ],
+  [
+   69.6,
+   "kenapa"
+  ],
+  [
+   70.04,
+   "Chen"
+  ],
+  [
+   70.25,
+   "Yu"
+  ],
+  [
+   70.37,
+   "masih"
+  ],
+  [
+   70.64,
+   "ingin"
+  ],
+  [
+   70.8,
+   "menjaganya?"
+  ],
+  [
+   71.54,
+   "Siapa"
+  ],
+  [
+   71.97,
+   "yang"
+  ],
+  [
+   72.13,
+   "menukar"
+  ],
+  [
+   72.42,
+   "segelnya?"
+  ],
+  [
+   73.04,
+   "Tulis"
+  ],
+  [
+   73.29,
+   "tebakanmu"
+  ],
+  [
+   73.78,
+   "di"
+  ],
+  [
+   73.85,
+   "komentar."
+  ],
+  [
+   74.52,
+   "Jawabannya"
+  ],
+  [
+   75.14,
+   "di"
+  ],
+  [
+   75.44,
+   "Episode"
+  ],
+  [
+   76.19,
+   "6."
+  ],
+  [
+   76.22,
+   "Subscribe"
+  ],
+  [
+   76.69,
+   "dan"
+  ],
+  [
+   76.89,
+   "nyalakan"
+  ],
+  [
+   77.3,
+   "notifikasi,"
+  ],
+  [
+   78.07,
+   "biar"
+  ],
+  [
+   78.27,
+   "kamu"
+  ],
+  [
+   78.58,
+   "nggak"
+  ],
+  [
+   78.73,
+   "ketinggalan!"
+  ],
+  [
+   79.54,
+   null
+  ]
+ ],
+ "cast": [
+  {
+   "name": "chenyu",
+   "outfit": "chenyu"
+  },
+  {
+   "name": "linxue",
+   "outfit": "linxue",
+   "scale": 0.95
+  },
+  {
+   "name": "nenek",
+   "outfit": "nenek",
+   "scale": 0.9
+  },
+  {
+   "name": "linhao",
+   "outfit": "linhao"
+  },
+  {
+   "name": "general",
+   "outfit": "general",
+   "scale": 1.08
+  },
+  {
+   "name": "bibirong",
+   "outfit": "bibirong",
+   "scale": 0.93
+  },
+  {
+   "name": "gao",
+   "outfit": "gao",
+   "scale": 1.0
+  },
+  {
+   "name": "archer",
+   "outfit": "archer",
+   "scale": 0.98
+  },
+  {
+   "name": "s0",
+   "outfit": "soldier",
+   "traitSeed": 40
+  },
+  {
+   "name": "s1",
+   "outfit": "soldier",
+   "traitSeed": 41
+  },
+  {
+   "name": "s2",
+   "outfit": "soldier",
+   "traitSeed": 42
+  },
+  {
+   "name": "s3",
+   "outfit": "soldier",
+   "traitSeed": 43
+  }
+ ],
+ "chars": {
+  "linhao": [
+   {
+    "t": 0,
+    "at": [
+     -0.65,
+     0.3,
+     -5.55
+    ],
+    "pose": "worried",
+    "face": "worried",
+    "tilt": 0,
+    "facing": 154.0,
+    "talk": true,
+    "tremble": true
+   },
+   {
+    "t": 5.95,
+    "at": [
+     0,
+     -50,
+     0
+    ],
+    "hide": true,
+    "pose": "idle",
+    "face": "smug",
+    "tilt": 0
+   }
+  ],
+  "chenyu": [
+   {
+    "t": 0,
+    "at": [
+     0,
+     -50,
+     0
+    ],
+    "hide": true,
+    "pose": "idle",
+    "face": "smug",
+    "tilt": 0
+   },
+   {
+    "t": 5.95,
+    "at": [
+     1.45,
+     0.3,
+     -6.04
+    ],
+    "pose": "rest",
+    "face": "calm",
+    "tilt": 0,
+    "cut": true,
+    "faceTo": [
+     0.55,
+     -2.55
+    ]
+   },
+   {
+    "t": 9.15,
+    "at": [
+     1.45,
+     0.3,
+     -6.04
+    ],
+    "pose": "rest",
+    "face": "calm",
+    "tilt": 0,
+    "faceTo": "gao"
+   },
+   {
+    "t": 13.32,
+    "at": [
+     1.45,
+     0.3,
+     -6.04
+    ],
+    "pose": "idle",
+    "face": "calm",
+    "tilt": 0,
+    "facing": 180
+   },
+   {
+    "t": 14.54,
+    "at": [
+     1.45,
+     0.3,
+     -6.04
+    ],
+    "pose": "idle",
+    "face": "calm",
+    "tilt": 0,
+    "holdR": [
+     1.0,
+     1.33,
+     -6.41
+    ],
+    "bendMax": 1.0,
+    "facing": 180
+   },
+   {
+    "t": 15.34,
+    "at": [
+     1.45,
+     0.3,
+     -6.04
+    ],
+    "pose": "idle",
+    "face": "calm",
+    "tilt": 0,
+    "bendMax": 1.0,
+    "facing": 180
+   },
+   {
+    "t": 15.93,
+    "at": [
+     1.45,
+     0.3,
+     -6.04
+    ],
+    "pose": "idle",
+    "face": "calm",
+    "tilt": 0,
+    "bendMax": 1.5,
+    "facing": 180
+   },
+   {
+    "t": 18.75,
+    "at": [
+     1.45,
+     0.3,
+     -6.04
+    ],
+    "pose": "idle",
+    "face": "calm",
+    "tilt": 0,
+    "facing": 180
+   },
+   {
+    "t": 22.36,
+    "at": [
+     1.45,
+     0.3,
+     -6.04
+    ],
+    "pose": "idle",
+    "face": "calm",
+    "tilt": 0,
+    "faceTo": "gao"
+   },
+   {
+    "t": 26.26,
+    "at": [
+     1.45,
+     0.3,
+     -6.04
+    ],
+    "pose": "idle",
+    "face": "shocked",
+    "tilt": 0,
+    "faceTo": [
+     0.6,
+     -6.52
+    ]
+   },
+   {
+    "t": 32.01,
+    "at": [
+     1.45,
+     0.3,
+     -6.04
+    ],
+    "pose": "idle",
+    "face": "shocked",
+    "tilt": 0,
+    "faceTo": "gao"
+   },
+   {
+    "t": 36.05,
+    "at": [
+     1.45,
+     0.3,
+     -6.04
+    ],
+    "pose": "idle",
+    "face": "worried",
+    "tilt": -3,
+    "faceTo": [
+     0.6,
+     -6.52
+    ]
+   },
+   {
+    "t": 39.39,
+    "at": [
+     1.45,
+     0.3,
+     -6.04
+    ],
+    "pose": "idle",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "faceTo": [
+     0.6,
+     -6.52
+    ]
+   },
+   {
+    "t": 41.3,
+    "at": [
+     1.45,
+     0.3,
+     -6.04
+    ],
+    "pose": "idle",
+    "face": "worried",
+    "tilt": 0,
+    "faceTo": "gao"
+   },
+   {
+    "t": 43.57,
+    "at": [
+     1.45,
+     0.3,
+     -6.04
+    ],
+    "pose": "idle",
+    "face": "worried",
+    "tilt": 0,
+    "facing": 180
+   },
+   {
+    "t": 47.12,
+    "at": [
+     1.45,
+     0.3,
+     -6.04
+    ],
+    "pose": "idle",
+    "face": "worried",
+    "tilt": -3,
+    "facing": 180
+   },
+   {
+    "t": 52.23,
+    "at": [
+     1.45,
+     0.3,
+     -6.04
+    ],
+    "pose": "idle",
+    "face": "worried",
+    "tilt": 0,
+    "facing": 180
+   },
+   {
+    "t": 57.53,
+    "at": [
+     0.45,
+     0.3,
+     -5.35
+    ],
+    "pose": "rest",
+    "face": "worried",
+    "tilt": 0,
+    "cut": true,
+    "facing": 0
+   },
+   {
+    "t": 58.09,
+    "at": [
+     0.45,
+     0.3,
+     -5.35
+    ],
+    "pose": "idle",
+    "face": "worried",
+    "tilt": 0,
+    "facing": 0,
+    "holdL": {
+     "on": "chenyu",
+     "l": [
+      -0.045,
+      0.98,
+      0.3
+     ]
+    },
+    "holdR": {
+     "on": "chenyu",
+     "l": [
+      0.045,
+      0.98,
+      0.3
+     ]
+    }
+   },
+   {
+    "t": 59.23,
+    "at": [
+     0.45,
+     0.0,
+     -2.15
+    ],
+    "pose": "idle",
+    "face": "worried",
+    "tilt": 0,
+    "facing": 0,
+    "holdL": {
+     "on": "chenyu",
+     "l": [
+      -0.045,
+      0.98,
+      0.3
+     ]
+    },
+    "holdR": {
+     "on": "chenyu",
+     "l": [
+      0.045,
+      0.98,
+      0.3
+     ]
+    },
+    "from": [
+     0.45,
+     0.3,
+     -5.35
+    ],
+    "dur": 2.35
+   },
+   {
+    "t": 65.03,
+    "at": [
+     0.45,
+     0.0,
+     -2.15
+    ],
+    "pose": "idle",
+    "face": "worried",
+    "tilt": 0,
+    "facing": 180,
+    "holdL": {
+     "on": "chenyu",
+     "l": [
+      -0.045,
+      0.98,
+      0.3
+     ]
+    },
+    "holdR": {
+     "on": "chenyu",
+     "l": [
+      0.045,
+      0.98,
+      0.3
+     ]
+    }
+   },
+   {
+    "t": 66.02,
+    "at": [
+     0.45,
+     0.0,
+     -2.15
+    ],
+    "pose": "idle",
+    "face": "worried",
+    "tilt": 0,
+    "facing": 180,
+    "talk": true,
+    "holdL": {
+     "on": "chenyu",
+     "l": [
+      -0.045,
+      0.98,
+      0.3
+     ]
+    },
+    "holdR": {
+     "on": "chenyu",
+     "l": [
+      0.045,
+      0.98,
+      0.3
+     ]
+    }
+   },
+   {
+    "t": 68.06,
+    "at": [
+     0.45,
+     0.0,
+     -2.15
+    ],
+    "pose": "idle",
+    "face": "calm",
+    "tilt": 0,
+    "facing": 180,
+    "holdL": {
+     "on": "chenyu",
+     "l": [
+      -0.045,
+      0.98,
+      0.3
+     ]
+    },
+    "holdR": {
+     "on": "chenyu",
+     "l": [
+      0.045,
+      0.98,
+      0.3
+     ]
+    }
+   }
+  ],
+  "gao": [
+   {
+    "t": 0,
+    "at": [
+     0,
+     -50,
+     0
+    ],
+    "hide": true,
+    "pose": "idle",
+    "face": "smug",
+    "tilt": 0
+   },
+   {
+    "t": 5.95,
+    "at": [
+     0.55,
+     0.0,
+     -2.55
+    ],
+    "pose": "rest",
+    "face": "smug",
+    "tilt": 0,
+    "cut": true,
+    "facing": 180
+   },
+   {
+    "t": 6.63,
+    "at": [
+     0.8,
+     0.3,
+     -5.98
+    ],
+    "pose": "rest",
+    "face": "smug",
+    "tilt": 0,
+    "faceTo": "chenyu",
+    "from": [
+     0.55,
+     0.0,
+     -2.55
+    ],
+    "dur": 2.6
+   },
+   {
+    "t": 11.28,
+    "at": [
+     0.8,
+     0.3,
+     -5.98
+    ],
+    "pose": "rest",
+    "face": "smug",
+    "tilt": 0,
+    "faceTo": "chenyu",
+    "talk": true
+   },
+   {
+    "t": 13.72,
+    "at": [
+     0.8,
+     0.3,
+     -5.98
+    ],
+    "pose": "rest",
+    "face": "smug",
+    "tilt": 0,
+    "faceTo": "chenyu"
+   },
+   {
+    "t": 14.89,
+    "at": [
+     0.8,
+     0.3,
+     -5.98
+    ],
+    "pose": "rest",
+    "face": "smug",
+    "tilt": 0,
+    "faceTo": [
+     1.0,
+     -6.56
+    ]
+   },
+   {
+    "t": 21.41,
+    "at": [
+     0.8,
+     0.3,
+     -5.98
+    ],
+    "pose": "idle",
+    "face": "smug",
+    "tilt": 0,
+    "facing": 180,
+    "bendMax": 0.9
+   },
+   {
+    "t": 26.66,
+    "at": [
+     0.8,
+     0.3,
+     -5.98
+    ],
+    "pose": "idle",
+    "face": "shocked",
+    "tilt": 0,
+    "facing": 180
+   },
+   {
+    "t": 32.01,
+    "at": [
+     0.8,
+     0.3,
+     -5.98
+    ],
+    "pose": "point",
+    "face": "grin_teeth",
+    "tilt": 0,
+    "faceTo": "chenyu",
+    "talk": true
+   },
+   {
+    "t": 35.75,
+    "at": [
+     0.8,
+     0.3,
+     -5.98
+    ],
+    "pose": "rest",
+    "face": "smug",
+    "tilt": 0,
+    "faceTo": "chenyu"
+   },
+   {
+    "t": 39.99,
+    "at": [
+     0.05,
+     0.3,
+     -5.5
+    ],
+    "pose": "rest",
+    "face": "smug",
+    "tilt": 0,
+    "faceTo": "chenyu",
+    "from": [
+     0.8,
+     0.3,
+     -5.98
+    ],
+    "dur": 0.95
+   },
+   {
+    "t": 41.3,
+    "at": [
+     0.05,
+     0.3,
+     -5.5
+    ],
+    "pose": "rest",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "faceTo": "chenyu",
+    "talk": true
+   },
+   {
+    "t": 44.61,
+    "at": [
+     0.05,
+     0.3,
+     -5.5
+    ],
+    "pose": "rest",
+    "face": "smug",
+    "tilt": 0,
+    "faceTo": "general",
+    "talk": true
+   },
+   {
+    "t": 51.05,
+    "at": [
+     0.05,
+     0.3,
+     -5.5
+    ],
+    "pose": "rest",
+    "face": "smug",
+    "tilt": 0,
+    "faceTo": "general"
+   },
+   {
+    "t": 53.21,
+    "at": [
+     0.05,
+     0.3,
+     -5.5
+    ],
+    "pose": "rest",
+    "face": "smug",
+    "tilt": 0,
+    "faceTo": "bibirong"
+   },
+   {
+    "t": 56.41,
+    "at": [
+     0.05,
+     0.3,
+     -5.5
+    ],
+    "pose": "rest",
+    "face": "wink_evil",
+    "tilt": 0,
+    "faceTo": "bibirong"
+   },
+   {
+    "t": 57.53,
+    "at": [
+     -0.75,
+     0.3,
+     -5.85
+    ],
+    "pose": "rest",
+    "face": "smug",
+    "tilt": 0,
+    "cut": true,
+    "faceTo": [
+     0.45,
+     -5.35
+    ]
+   },
+   {
+    "t": 59.73,
+    "at": [
+     -0.75,
+     0.3,
+     -5.85
+    ],
+    "pose": "rest",
+    "face": "smug",
+    "tilt": 0,
+    "faceTo": [
+     0.45,
+     -2.15
+    ]
+   },
+   {
+    "t": 71.54,
+    "at": [
+     -0.75,
+     0.3,
+     -5.85
+    ],
+    "pose": "rest",
+    "face": "wink_evil",
+    "tilt": 0,
+    "faceTo": [
+     0.6,
+     -6.52
+    ]
+   }
+  ],
+  "linxue": [
+   {
+    "t": 0,
+    "at": [
+     0,
+     -50,
+     0
+    ],
+    "hide": true,
+    "pose": "idle",
+    "face": "smug",
+    "tilt": 0
+   },
+   {
+    "t": 5.95,
+    "at": [
+     2.45,
+     0.3,
+     -5.3
+    ],
+    "pose": "worried",
+    "face": "calm",
+    "tilt": 0,
+    "cut": true,
+    "faceTo": [
+     0.55,
+     -2.55
+    ]
+   },
+   {
+    "t": 9.15,
+    "at": [
+     2.45,
+     0.3,
+     -5.3
+    ],
+    "pose": "worried",
+    "face": "worried",
+    "tilt": 0,
+    "faceTo": "gao"
+   },
+   {
+    "t": 14.5,
+    "at": [
+     2.45,
+     0.3,
+     -5.3
+    ],
+    "pose": "worried",
+    "face": "calm",
+    "tilt": 0,
+    "faceTo": [
+     1.0,
+     -6.56
+    ]
+   },
+   {
+    "t": 26.26,
+    "at": [
+     2.45,
+     0.3,
+     -5.3
+    ],
+    "pose": "worried",
+    "face": "shocked",
+    "tilt": 0,
+    "faceTo": [
+     0.6,
+     -6.52
+    ]
+   },
+   {
+    "t": 32.31,
+    "at": [
+     2.45,
+     0.3,
+     -5.3
+    ],
+    "pose": "worried",
+    "face": "shocked",
+    "tilt": 0,
+    "faceTo": "gao"
+   },
+   {
+    "t": 36.05,
+    "at": [
+     2.45,
+     0.3,
+     -5.3
+    ],
+    "pose": "worried",
+    "face": "worried",
+    "tilt": 0,
+    "faceTo": "chenyu"
+   },
+   {
+    "t": 42.77,
+    "at": [
+     2.6,
+     0.3,
+     -4.95
+    ],
+    "pose": "worried",
+    "face": "shocked",
+    "tilt": 0,
+    "faceTo": "chenyu",
+    "from": [
+     2.45,
+     0.3,
+     -5.3
+    ],
+    "dur": 0.5
+   },
+   {
+    "t": 47.12,
+    "at": [
+     2.6,
+     0.3,
+     -4.95
+    ],
+    "pose": "worried",
+    "face": "worried",
+    "tilt": 0,
+    "faceTo": "general"
+   },
+   {
+    "t": 52.23,
+    "at": [
+     2.6,
+     0.3,
+     -4.95
+    ],
+    "pose": "worried",
+    "face": "worried",
+    "tilt": 0,
+    "faceTo": "chenyu"
+   },
+   {
+    "t": 57.53,
+    "at": [
+     1.4,
+     0.3,
+     -5.8
+    ],
+    "pose": "worried",
+    "face": "shocked",
+    "tilt": 0,
+    "cut": true,
+    "faceTo": "chenyu"
+   },
+   {
+    "t": 60.77,
+    "at": [
+     0.95,
+     0.3,
+     -5.15
+    ],
+    "pose": "worried",
+    "face": "shocked",
+    "tilt": 0,
+    "faceTo": [
+     0.45,
+     -2.15
+    ],
+    "from": [
+     1.4,
+     0.3,
+     -5.8
+    ],
+    "dur": 0.6
+   },
+   {
+    "t": 61.27,
+    "at": [
+     0.68,
+     0.3,
+     -4.36
+    ],
+    "pose": "worried",
+    "face": "shocked",
+    "tilt": 0,
+    "faceTo": [
+     0.45,
+     -2.15
+    ],
+    "from": [
+     0.95,
+     0.3,
+     -5.15
+    ],
+    "dur": 0.5
+   },
+   {
+    "t": 61.67,
+    "at": [
+     0.45,
+     0.15,
+     -3.98
+    ],
+    "pose": "worried",
+    "face": "shocked",
+    "tilt": 0,
+    "faceTo": [
+     0.45,
+     -2.15
+    ],
+    "from": [
+     0.68,
+     0.3,
+     -4.36
+    ],
+    "dur": 0.4
+   },
+   {
+    "t": 63.99,
+    "at": [
+     0.45,
+     0.15,
+     -3.98
+    ],
+    "pose": "up",
+    "face": "shocked",
+    "tilt": 0,
+    "faceTo": [
+     0.45,
+     -2.15
+    ],
+    "talk": true
+   },
+   {
+    "t": 64.68,
+    "at": [
+     0.45,
+     0.15,
+     -3.98
+    ],
+    "pose": "worried",
+    "face": "worried",
+    "tilt": 0,
+    "faceTo": [
+     0.45,
+     -2.15
+    ]
+   }
+  ],
+  "general": [
+   {
+    "t": 0,
+    "at": [
+     -1.065,
+     0.3,
+     -5.886
+    ],
+    "pose": "rest",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "faceTo": "linhao",
+    "holdR": {
+     "on": "linhao",
+     "l": [
+      0.21,
+      1.2,
+      0.0
+     ]
+    }
+   },
+   {
+    "t": 5.95,
+    "at": [
+     3.4,
+     0.3,
+     -6.1
+    ],
+    "pose": "rest",
+    "face": "calm",
+    "tilt": 0,
+    "cut": true,
+    "faceTo": [
+     0.55,
+     -2.55
+    ]
+   },
+   {
+    "t": 9.15,
+    "at": [
+     3.4,
+     0.3,
+     -6.1
+    ],
+    "pose": "rest",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "faceTo": "gao"
+   },
+   {
+    "t": 14.5,
+    "at": [
+     3.4,
+     0.3,
+     -6.1
+    ],
+    "pose": "rest",
+    "face": "calm",
+    "tilt": 0,
+    "faceTo": [
+     1.45,
+     -6.04
+    ]
+   },
+   {
+    "t": 21.46,
+    "at": [
+     3.4,
+     0.3,
+     -6.1
+    ],
+    "pose": "rest",
+    "face": "calm",
+    "tilt": 0,
+    "faceTo": [
+     1.45,
+     -6.04
+    ],
+    "kneel": 1
+   },
+   {
+    "t": 26.26,
+    "at": [
+     3.4,
+     0.3,
+     -6.1
+    ],
+    "pose": "rest",
+    "face": "shocked",
+    "tilt": 0,
+    "faceTo": [
+     1.45,
+     -6.04
+    ],
+    "kneel": 1
+   },
+   {
+    "t": 32.01,
+    "at": [
+     3.4,
+     0.3,
+     -6.1
+    ],
+    "pose": "rest",
+    "face": "shocked",
+    "tilt": 0,
+    "kneel": 1,
+    "faceTo": "gao"
+   },
+   {
+    "t": 44.61,
+    "at": [
+     3.4,
+     0.3,
+     -6.1
+    ],
+    "pose": "rest",
+    "face": "shocked",
+    "tilt": 0,
+    "kneel": 1,
+    "faceTo": "gao"
+   },
+   {
+    "t": 47.44,
+    "at": [
+     3.4,
+     0.3,
+     -6.1
+    ],
+    "pose": "rest",
+    "face": "worried",
+    "tilt": 0,
+    "holdR": [
+     3.203,
+     1.27,
+     -6.014
+    ],
+    "faceTo": [
+     1.45,
+     -6.04
+    ],
+    "kneel": 1
+   },
+   {
+    "t": 48.29,
+    "at": [
+     3.4,
+     0.3,
+     -6.1
+    ],
+    "pose": "rest",
+    "face": "worried",
+    "tilt": -4,
+    "holdR": [
+     3.004,
+     1.16,
+     -5.948
+    ],
+    "tremble": true,
+    "faceTo": [
+     1.45,
+     -6.04
+    ],
+    "kneel": 1
+   },
+   {
+    "t": 50.05,
+    "at": [
+     3.4,
+     0.3,
+     -6.1
+    ],
+    "pose": "rest",
+    "face": "worried",
+    "tilt": 0,
+    "talk": true,
+    "holdR": [
+     3.004,
+     1.16,
+     -5.948
+    ],
+    "faceTo": [
+     1.45,
+     -6.04
+    ],
+    "kneel": 1
+   },
+   {
+    "t": 52.23,
+    "at": [
+     3.4,
+     0.3,
+     -6.1
+    ],
+    "pose": "rest",
+    "face": "worried",
+    "tilt": 0,
+    "holdR": [
+     3.004,
+     1.16,
+     -5.948
+    ],
+    "faceTo": [
+     1.45,
+     -6.04
+    ],
+    "kneel": 1
+   },
+   {
+    "t": 57.53,
+    "at": [
+     3.4,
+     0.3,
+     -6.1
+    ],
+    "pose": "rest",
+    "face": "worried",
+    "tilt": 0,
+    "kneel": 1,
+    "faceTo": [
+     0.45,
+     -5.35
+    ],
+    "holdR": [
+     3.004,
+     1.16,
+     -5.948
+    ]
+   }
+  ],
+  "bibirong": [
+   {
+    "t": 0,
+    "at": [
+     0,
+     -50,
+     0
+    ],
+    "hide": true,
+    "pose": "idle",
+    "face": "smug",
+    "tilt": 0
+   },
+   {
+    "t": 5.95,
+    "at": [
+     -3.35,
+     0.3,
+     -7.86
+    ],
+    "pose": "rest",
+    "face": "calm",
+    "tilt": 0,
+    "cut": true,
+    "faceTo": [
+     0.55,
+     -2.55
+    ]
+   },
+   {
+    "t": 9.15,
+    "at": [
+     -3.35,
+     0.3,
+     -7.86
+    ],
+    "pose": "rest",
+    "face": "calm",
+    "tilt": 0,
+    "faceTo": "gao"
+   },
+   {
+    "t": 16.53,
+    "at": [
+     -3.35,
+     0.3,
+     -7.86
+    ],
+    "pose": "rest",
+    "face": "calm",
+    "tilt": 0,
+    "faceTo": [
+     1.45,
+     -6.4
+    ]
+   },
+   {
+    "t": 26.26,
+    "at": [
+     -3.35,
+     0.3,
+     -7.86
+    ],
+    "pose": "rest",
+    "face": "shocked",
+    "tilt": 0,
+    "faceTo": [
+     0.6,
+     -6.52
+    ]
+   },
+   {
+    "t": 32.41,
+    "at": [
+     -3.35,
+     0.3,
+     -7.86
+    ],
+    "pose": "rest",
+    "face": "worried",
+    "tilt": 0,
+    "faceTo": "gao"
+   },
+   {
+    "t": 52.18,
+    "at": [
+     -3.35,
+     0.3,
+     -7.86
+    ],
+    "pose": "rest",
+    "face": "calm",
+    "tilt": 0,
+    "facing": -175.53284093861075
+   },
+   {
+    "t": 56.91,
+    "at": [
+     -3.35,
+     0.3,
+     -7.86
+    ],
+    "pose": "rest",
+    "face": "smug",
+    "tilt": 0,
+    "facing": -175.53284093861075
+   },
+   {
+    "t": 57.53,
+    "at": [
+     -3.35,
+     0.3,
+     -7.86
+    ],
+    "pose": "rest",
+    "face": "calm",
+    "tilt": 0,
+    "faceTo": [
+     0.45,
+     -5.35
+    ]
+   },
+   {
+    "t": 71.54,
+    "at": [
+     -3.35,
+     0.3,
+     -7.86
+    ],
+    "pose": "rest",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "faceTo": [
+     0.6,
+     -6.52
+    ]
+   }
+  ],
+  "nenek": [
+   {
+    "t": 0,
+    "at": [
+     0,
+     -50,
+     0
+    ],
+    "hide": true,
+    "pose": "idle",
+    "face": "smug",
+    "tilt": 0
+   }
+  ],
+  "archer": [
+   {
+    "t": 0,
+    "at": [
+     0,
+     -50,
+     0
+    ],
+    "hide": true,
+    "pose": "idle",
+    "face": "smug",
+    "tilt": 0
+   }
+  ],
+  "s0": [
+   {
+    "t": 0,
+    "at": [
+     -0.161,
+     0.3,
+     -5.367
+    ],
+    "pose": "rest",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "facing": 154.0,
+    "holdR": {
+     "on": "linhao",
+     "l": [
+      -0.21,
+      1.2,
+      0.0
+     ]
+    }
+   },
+   {
+    "t": 5.95,
+    "at": [
+     -0.35,
+     0.3,
+     -5.05
+    ],
+    "pose": "rest",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "cut": true,
+    "facing": 180
+   },
+   {
+    "t": 9.15,
+    "at": [
+     -0.35,
+     0.3,
+     -5.05
+    ],
+    "pose": "rest",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "faceTo": "chenyu"
+   },
+   {
+    "t": 42.67,
+    "at": [
+     0.5,
+     0.3,
+     -5.0
+    ],
+    "pose": "rest",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "faceTo": "chenyu",
+    "from": [
+     -0.35,
+     0.3,
+     -5.05
+    ],
+    "dur": 0.8
+   },
+   {
+    "t": 43.52,
+    "at": [
+     0.95,
+     0.3,
+     -6.04
+    ],
+    "pose": "rest",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "faceTo": "chenyu",
+    "from": [
+     0.5,
+     0.3,
+     -5.0
+    ],
+    "dur": 0.95
+   },
+   {
+    "t": 44.52,
+    "at": [
+     0.95,
+     0.3,
+     -6.04
+    ],
+    "pose": "rest",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "facing": 180,
+    "holdL": {
+     "on": "chenyu",
+     "l": [
+      0.21,
+      1.2,
+      0.0
+     ]
+    },
+    "bendMax": 1.2
+   },
+   {
+    "t": 57.53,
+    "at": [
+     0.95,
+     0.3,
+     -5.35
+    ],
+    "pose": "rest",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "cut": true,
+    "facing": 0,
+    "holdL": {
+     "on": "chenyu",
+     "l": [
+      0.21,
+      1.2,
+      0.0
+     ]
+    },
+    "bendMax": 1.2
+   },
+   {
+    "t": 59.23,
+    "at": [
+     0.95,
+     0.0,
+     -2.15
+    ],
+    "pose": "rest",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "facing": 0,
+    "holdL": {
+     "on": "chenyu",
+     "l": [
+      0.21,
+      1.2,
+      0.0
+     ]
+    },
+    "bendMax": 1.2,
+    "from": [
+     0.95,
+     0.3,
+     -5.35
+    ],
+    "dur": 2.35
+   },
+   {
+    "t": 64.78,
+    "at": [
+     0.95,
+     0.0,
+     -2.15
+    ],
+    "pose": "rest",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "facing": 0
+   },
+   {
+    "t": 65.43,
+    "at": [
+     0.95,
+     0.0,
+     -2.15
+    ],
+    "pose": "rest",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "faceTo": "chenyu"
+   }
+  ],
+  "s1": [
+   {
+    "t": 0,
+    "at": [
+     0,
+     -50,
+     0
+    ],
+    "hide": true,
+    "pose": "idle",
+    "face": "smug",
+    "tilt": 0
+   },
+   {
+    "t": 5.95,
+    "at": [
+     2.95,
+     0.3,
+     -5.55
+    ],
+    "pose": "rest",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "cut": true,
+    "facing": 200
+   },
+   {
+    "t": 9.15,
+    "at": [
+     2.95,
+     0.3,
+     -5.55
+    ],
+    "pose": "rest",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "faceTo": "chenyu"
+   },
+   {
+    "t": 43.37,
+    "at": [
+     1.95,
+     0.3,
+     -6.04
+    ],
+    "pose": "rest",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "faceTo": "chenyu",
+    "from": [
+     2.95,
+     0.3,
+     -5.55
+    ],
+    "dur": 1.0
+   },
+   {
+    "t": 44.52,
+    "at": [
+     1.95,
+     0.3,
+     -6.04
+    ],
+    "pose": "rest",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "facing": 180,
+    "holdR": {
+     "on": "chenyu",
+     "l": [
+      -0.21,
+      1.2,
+      0.0
+     ]
+    },
+    "bendMax": 1.2
+   },
+   {
+    "t": 57.53,
+    "at": [
+     -0.05,
+     0.3,
+     -5.35
+    ],
+    "pose": "rest",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "cut": true,
+    "facing": 0,
+    "holdR": {
+     "on": "chenyu",
+     "l": [
+      -0.21,
+      1.2,
+      0.0
+     ]
+    },
+    "bendMax": 1.2
+   },
+   {
+    "t": 57.89,
+    "at": [
+     -0.05,
+     0.3,
+     -5.35
+    ],
+    "pose": "rest",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "faceTo": "chenyu",
+    "holdL": {
+     "on": "chenyu",
+     "l": [
+      -0.045,
+      0.98,
+      0.3
+     ]
+    },
+    "holdR": {
+     "on": "chenyu",
+     "l": [
+      0.045,
+      0.98,
+      0.3
+     ]
+    },
+    "bendMax": 0.8
+   },
+   {
+    "t": 58.89,
+    "at": [
+     -0.05,
+     0.3,
+     -5.35
+    ],
+    "pose": "rest",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "facing": 0,
+    "holdR": {
+     "on": "chenyu",
+     "l": [
+      -0.21,
+      1.2,
+      0.0
+     ]
+    },
+    "bendMax": 1.2
+   },
+   {
+    "t": 59.23,
+    "at": [
+     -0.05,
+     0.0,
+     -2.15
+    ],
+    "pose": "rest",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "facing": 0,
+    "holdR": {
+     "on": "chenyu",
+     "l": [
+      -0.21,
+      1.2,
+      0.0
+     ]
+    },
+    "bendMax": 1.2,
+    "from": [
+     -0.05,
+     0.3,
+     -5.35
+    ],
+    "dur": 2.35
+   },
+   {
+    "t": 64.78,
+    "at": [
+     -0.05,
+     0.0,
+     -2.15
+    ],
+    "pose": "rest",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "facing": 0
+   },
+   {
+    "t": 65.43,
+    "at": [
+     -0.05,
+     0.0,
+     -2.15
+    ],
+    "pose": "rest",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "faceTo": "chenyu"
+   }
+  ],
+  "s2": [
+   {
+    "t": 0,
+    "at": [
+     0,
+     -50,
+     0
+    ],
+    "hide": true,
+    "pose": "idle",
+    "face": "smug",
+    "tilt": 0
+   },
+   {
+    "t": 5.95,
+    "at": [
+     -0.9,
+     0.0,
+     -3.3
+    ],
+    "pose": "rest",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "cut": true,
+    "facing": 180,
+    "holdR": [
+     -1.14,
+     1.02,
+     -3.52
+    ]
+   },
+   {
+    "t": 61.75,
+    "at": [
+     -0.9,
+     0.0,
+     -3.3
+    ],
+    "pose": "rest",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "facing": 180,
+    "holdR": [
+     -0.85,
+     1.12,
+     -3.62
+    ]
+   }
+  ],
+  "s3": [
+   {
+    "t": 0,
+    "at": [
+     0,
+     -50,
+     0
+    ],
+    "hide": true,
+    "pose": "idle",
+    "face": "smug",
+    "tilt": 0
+   },
+   {
+    "t": 5.95,
+    "at": [
+     1.7,
+     0.0,
+     -3.3
+    ],
+    "pose": "rest",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "cut": true,
+    "facing": 180,
+    "holdR": [
+     1.46,
+     1.02,
+     -3.52
+    ]
+   },
+   {
+    "t": 61.75,
+    "at": [
+     1.7,
+     0.0,
+     -3.3
+    ],
+    "pose": "rest",
+    "face": "side_eye_flat",
+    "tilt": 0,
+    "facing": 180,
+    "holdR": [
+     1.65,
+     1.12,
+     -3.62
+    ]
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "S01",
+   "start": 0,
+   "end": 5.95,
+   "transition_in": "none",
+   "lighting": "night",
+   "fov": 54,
+   "path": [
+    [
+     0.277,
+     1.7,
+     -7.034
+    ],
+    [
+     0.092,
+     1.7,
+     -6.737
+    ]
+   ],
+   "look": [
+    [
+     -0.65,
+     1.68,
+     -5.55
+    ],
+    [
+     -0.65,
+     1.68,
+     -5.55
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": "linhao",
+   "note": "recap: 'I was framed!'"
+  },
+  {
+   "id": "S02",
+   "start": 5.95,
+   "end": 9.15,
+   "transition_in": "none",
+   "lighting": "day",
+   "fov": 50,
+   "path": [
+    [
+     1.9,
+     2.3,
+     -8.6
+    ],
+    [
+     1.7,
+     2.15,
+     -8.3
+    ]
+   ],
+   "look": [
+    [
+     0.6,
+     1.25,
+     -3.6
+    ],
+    [
+     0.75,
+     1.3,
+     -5.2
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": 3.6,
+   "note": "morning: the Prime Minister walks into the hall"
+  },
+  {
+   "id": "S03",
+   "start": 9.15,
+   "end": 11.28,
+   "transition_in": "none",
+   "lighting": "day",
+   "fov": 46,
+   "path": [
+    [
+     1.42,
+     1.8,
+     -7.5
+    ],
+    [
+     1.36,
+     1.78,
+     -7.34
+    ]
+   ],
+   "look": [
+    [
+     0.8,
+     1.62,
+     -5.98
+    ],
+    [
+     0.8,
+     1.62,
+     -5.98
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": "gao",
+   "note": "Prime Minister Gao smiles kindly"
+  },
+  {
+   "id": "S04",
+   "start": 11.28,
+   "end": 14.5,
+   "transition_in": "none",
+   "lighting": "day",
+   "fov": 48,
+   "path": [
+    [
+     1.95,
+     1.95,
+     -7.55
+    ],
+    [
+     1.8,
+     1.9,
+     -7.4
+    ]
+   ],
+   "look": [
+    [
+     1.05,
+     1.6,
+     -6.0
+    ],
+    [
+     1.05,
+     1.6,
+     -6.0
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": "gao",
+   "note": "'The Emperor wants proof' (over Chen Yu's shoulder)"
+  },
+  {
+   "id": "S05",
+   "start": 14.5,
+   "end": 16.53,
+   "transition_in": "none",
+   "lighting": "day",
+   "fov": 46,
+   "path": [
+    [
+     0.3,
+     1.95,
+     -6.25
+    ],
+    [
+     0.4,
+     1.9,
+     -6.3
+    ]
+   ],
+   "look": [
+    [
+     1.0,
+     1.2200000000000002,
+     -6.56
+    ],
+    [
+     1.0,
+     1.2200000000000002,
+     -6.56
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": 1.6,
+   "note": "Chen Yu opens the old wooden box"
+  },
+  {
+   "id": "S06",
+   "start": 16.53,
+   "end": 18.75,
+   "transition_in": "none",
+   "lighting": "day",
+   "fov": 44,
+   "path": [
+    [
+     1.8,
+     1.75,
+     -7.24
+    ],
+    [
+     1.75,
+     1.75,
+     -7.04
+    ]
+   ],
+   "look": [
+    [
+     1.45,
+     1.54,
+     -6.4
+    ],
+    [
+     1.45,
+     1.52,
+     -6.4
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": 1.1,
+   "note": "the gold seal shines in his hands"
+  },
+  {
+   "id": "S07",
+   "start": 18.75,
+   "end": 20.74,
+   "transition_in": "none",
+   "lighting": "day",
+   "fov": 54,
+   "path": [
+    [
+     1.2,
+     2.35,
+     -7.6
+    ],
+    [
+     1.05,
+     2.3,
+     -7.45
+    ]
+   ],
+   "look": [
+    [
+     1.6,
+     1.2,
+     -5.5
+    ],
+    [
+     1.6,
+     1.25,
+     -5.55
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": 2.2,
+   "note": "everyone holds their breath (from behind the table)"
+  },
+  {
+   "id": "S08",
+   "start": 20.74,
+   "end": 22.36,
+   "transition_in": "none",
+   "lighting": "day",
+   "fov": 46,
+   "path": [
+    [
+     1.947,
+     1.5,
+     -7.617
+    ],
+    [
+     1.956,
+     1.45,
+     -7.411
+    ]
+   ],
+   "look": [
+    [
+     3.4,
+     1.42,
+     -6.1
+    ],
+    [
+     3.4,
+     1.42,
+     -6.1
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": "general",
+   "note": "General Wei kneels"
+  },
+  {
+   "id": "S09",
+   "start": 22.36,
+   "end": 25.91,
+   "transition_in": "none",
+   "lighting": "day",
+   "fov": 48,
+   "path": [
+    [
+     0.25,
+     1.75,
+     -7.55
+    ],
+    [
+     0.3,
+     1.68,
+     -7.45
+    ]
+   ],
+   "look": [
+    [
+     0.73,
+     1.55,
+     -6.34
+    ],
+    [
+     0.65,
+     1.282,
+     -6.52
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": 1.4,
+   "note": "Gao weighs the seal ... knocks it on the table"
+  },
+  {
+   "id": "S10",
+   "start": 25.91,
+   "end": 28.1,
+   "transition_in": "none",
+   "lighting": "day",
+   "fov": 34,
+   "path": [
+    [
+     0.15,
+     1.45,
+     -5.85
+    ],
+    [
+     0.2,
+     1.4,
+     -5.95
+    ]
+   ],
+   "look": [
+    [
+     0.6,
+     1.112,
+     -6.52
+    ],
+    [
+     0.6,
+     1.112,
+     -6.52
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": 0.8,
+   "noClear": true,
+   "note": "Krak! the seal cracks"
+  },
+  {
+   "id": "S11",
+   "start": 28.1,
+   "end": 32.01,
+   "transition_in": "none",
+   "lighting": "day",
+   "fov": 30,
+   "path": [
+    [
+     0.25,
+     1.382,
+     -6.07
+    ],
+    [
+     0.32,
+     1.332,
+     -6.16
+    ]
+   ],
+   "look": [
+    [
+     0.6,
+     1.112,
+     -6.52
+    ],
+    [
+     0.6,
+     1.112,
+     -6.52
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": 0.55,
+   "noClear": true,
+   "note": "the gold peels away: cheap brass inside"
+  },
+  {
+   "id": "S12",
+   "start": 32.01,
+   "end": 36.05,
+   "transition_in": "none",
+   "lighting": "day",
+   "fov": 52,
+   "path": [
+    [
+     1.996,
+     1.66,
+     -7.583
+    ],
+    [
+     2.007,
+     1.64,
+     -7.382
+    ]
+   ],
+   "look": [
+    [
+     0.8,
+     1.62,
+     -5.98
+    ],
+    [
+     0.8,
+     1.62,
+     -5.98
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": "gao",
+   "note": "'Fake!' cries Gao"
+  },
+  {
+   "id": "S13",
+   "start": 36.05,
+   "end": 41.3,
+   "transition_in": "none",
+   "lighting": "day",
+   "fov": 50,
+   "path": [
+    [
+     0.5,
+     1.6,
+     -7.685
+    ],
+    [
+     0.705,
+     1.6,
+     -7.568
+    ]
+   ],
+   "look": [
+    [
+     1.45,
+     1.62,
+     -6.04
+    ],
+    [
+     1.45,
+     1.62,
+     -6.04
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": "chenyu",
+   "note": "Chen Yu stares at the pieces"
+  },
+  {
+   "id": "S14",
+   "start": 41.3,
+   "end": 44.61,
+   "transition_in": "none",
+   "lighting": "day",
+   "fov": 52,
+   "path": [
+    [
+     0.6,
+     1.9,
+     -4.4
+    ],
+    [
+     0.75,
+     1.85,
+     -4.6
+    ]
+   ],
+   "look": [
+    [
+     1.1,
+     1.3,
+     -5.9
+    ],
+    [
+     1.3,
+     1.3,
+     -5.95
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": 1.9,
+   "note": "'In the Emperor's name, Chen Yu is arrested'"
+  },
+  {
+   "id": "S15",
+   "start": 44.61,
+   "end": 47.12,
+   "transition_in": "none",
+   "lighting": "day",
+   "fov": 50,
+   "path": [
+    [
+     1.64,
+     1.65,
+     -5.36
+    ],
+    [
+     1.55,
+     1.65,
+     -5.38
+    ]
+   ],
+   "look": [
+    [
+     0.05,
+     1.62,
+     -5.5
+    ],
+    [
+     0.05,
+     1.62,
+     -5.5
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": "gao",
+   "note": "'and General Wei ... stripped of his rank'"
+  },
+  {
+   "id": "S16",
+   "start": 47.12,
+   "end": 50.05,
+   "transition_in": "none",
+   "lighting": "day",
+   "fov": 44,
+   "path": [
+    [
+     2.239,
+     1.25,
+     -5.515
+    ],
+    [
+     2.347,
+     1.22,
+     -5.637
+    ]
+   ],
+   "look": [
+    [
+     3.004,
+     1.26,
+     -5.948
+    ],
+    [
+     3.004,
+     1.28,
+     -5.948
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": 1.1,
+   "note": "he takes off his badge, hand trembling"
+  },
+  {
+   "id": "S17",
+   "start": 50.05,
+   "end": 52.23,
+   "transition_in": "none",
+   "lighting": "day",
+   "fov": 50,
+   "path": [
+    [
+     1.908,
+     1.45,
+     -7.276
+    ],
+    [
+     1.953,
+     1.42,
+     -7.085
+    ]
+   ],
+   "look": [
+    [
+     3.4,
+     1.42,
+     -6.1
+    ],
+    [
+     3.4,
+     1.42,
+     -6.1
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": "general",
+   "note": "'I stay loyal to the Prince'"
+  },
+  {
+   "id": "S18",
+   "start": 52.23,
+   "end": 55.97,
+   "transition_in": "none",
+   "lighting": "day",
+   "fov": 48,
+   "path": [
+    [
+     -3.1,
+     1.6,
+     -9.65
+    ],
+    [
+     -3.15,
+     1.55,
+     -9.5
+    ]
+   ],
+   "look": [
+    [
+     -3.38,
+     1.2,
+     -8.2
+    ],
+    [
+     -3.38,
+     1.18,
+     -8.25
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": 1.6,
+   "note": "in the corner Bibi Rong pours tea for the Prime Minister"
+  },
+  {
+   "id": "S19",
+   "start": 55.97,
+   "end": 57.53,
+   "transition_in": "none",
+   "lighting": "day",
+   "fov": 46,
+   "path": [
+    [
+     -1.822,
+     1.65,
+     -5.822
+    ],
+    [
+     -1.608,
+     1.65,
+     -5.876
+    ]
+   ],
+   "look": [
+    [
+     0.05,
+     1.62,
+     -5.5
+    ],
+    [
+     0.05,
+     1.62,
+     -5.5
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": "gao",
+   "note": "Gao's thin smile"
+  },
+  {
+   "id": "S20",
+   "start": 57.53,
+   "end": 60.33,
+   "transition_in": "none",
+   "lighting": "day",
+   "fov": 50,
+   "path": [
+    [
+     -0.15,
+     1.85,
+     -3.45
+    ],
+    [
+     0.05,
+     1.9,
+     -2.75
+    ]
+   ],
+   "look": [
+    [
+     0.45,
+     1.4,
+     -5.1
+    ],
+    [
+     0.45,
+     1.5,
+     -4.05
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": 2.0,
+   "note": "soldiers tie his hands and drag him out"
+  },
+  {
+   "id": "S21",
+   "start": 60.33,
+   "end": 63.99,
+   "transition_in": "none",
+   "lighting": "day",
+   "fov": 50,
+   "path": [
+    [
+     2.5,
+     2.25,
+     -0.95
+    ],
+    [
+     2.35,
+     2.15,
+     -1.1
+    ]
+   ],
+   "look": [
+    [
+     0.6,
+     1.3,
+     -4.1
+    ],
+    [
+     0.55,
+     1.3,
+     -3.9
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": 2.6,
+   "note": "Lin Xue runs after him; the spears block her"
+  },
+  {
+   "id": "S22",
+   "start": 63.99,
+   "end": 64.68,
+   "transition_in": "none",
+   "lighting": "day",
+   "fov": 50,
+   "path": [
+    [
+     1.0,
+     1.55,
+     -2.85
+    ],
+    [
+     0.95,
+     1.55,
+     -2.95
+    ]
+   ],
+   "look": [
+    [
+     0.45,
+     1.45,
+     -3.98
+    ],
+    [
+     0.45,
+     1.45,
+     -3.98
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": "linxue",
+   "note": "'Chen Yu!' (through the crossed spears)"
+  },
+  {
+   "id": "S23",
+   "start": 64.68,
+   "end": 68.06,
+   "transition_in": "none",
+   "lighting": "day",
+   "fov": 46,
+   "path": [
+    [
+     0.95,
+     1.85,
+     -3.6
+    ],
+    [
+     0.95,
+     1.82,
+     -3.5
+    ]
+   ],
+   "look": [
+    [
+     0.45,
+     1.45,
+     -2.15
+    ],
+    [
+     0.45,
+     1.45,
+     -2.15
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": "chenyu",
+   "note": "he looks back once: 'Look after Grandma ... and the box'"
+  },
+  {
+   "id": "S24",
+   "start": 68.06,
+   "end": 71.54,
+   "transition_in": "none",
+   "lighting": "day",
+   "fov": 36,
+   "path": [
+    [
+     1.45,
+     1.6,
+     -5.95
+    ],
+    [
+     1.3,
+     1.5,
+     -6.05
+    ]
+   ],
+   "look": [
+    [
+     1.0,
+     1.2200000000000002,
+     -6.56
+    ],
+    [
+     1.0,
+     1.18,
+     -6.56
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": 0.9,
+   "noClear": true,
+   "note": "the box is empty"
+  },
+  {
+   "id": "S25",
+   "start": 71.54,
+   "end": 73.04,
+   "transition_in": "none",
+   "lighting": "day",
+   "fov": 50,
+   "path": [
+    [
+     -1.654,
+     1.45,
+     -7.749
+    ],
+    [
+     -1.86,
+     1.45,
+     -7.684
+    ]
+   ],
+   "look": [
+    [
+     -3.35,
+     1.5,
+     -7.86
+    ],
+    [
+     -3.35,
+     1.5,
+     -7.86
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": "bibirong",
+   "note": "who swapped the seal? (Bibi Rong)"
+  },
+  {
+   "id": "S26",
+   "start": 73.04,
+   "end": 74.52,
+   "transition_in": "none",
+   "lighting": "day",
+   "fov": 48,
+   "path": [
+    [
+     0.435,
+     1.65,
+     -7.335
+    ],
+    [
+     0.379,
+     1.65,
+     -7.121
+    ]
+   ],
+   "look": [
+    [
+     -0.75,
+     1.62,
+     -5.85
+    ],
+    [
+     -0.75,
+     1.62,
+     -5.85
+    ]
+   ],
+   "ease": "easeInOutCubic",
+   "focus": "gao",
+   "note": "Gao smiles"
+  },
+  {
+   "id": "S27",
+   "start": 74.52,
+   "end": 83.04,
+   "transition_in": "none",
+   "lighting": "day",
+   "fov": 52,
+   "path": [
+    [
+     1.0,
+     2.5,
+     -5.3
+    ],
+    [
+     1.0,
+     3.3,
+     -5.2
+    ]
+   ],
+   "look": [
+    [
+     0.8,
+     1.1,
+     -6.5
+    ],
+    [
+     0.8,
+     1.0,
+     -6.5
+    ]
+   ],
+   "ease": "easeOutCubic",
+   "focus": 2.4,
+   "note": "crane up over the broken seal: answer in Episode 6"
+  }
+ ],
+ "box": [
+  {
+   "t": 0,
+   "mode": "table"
+  }
+ ],
+ "boxRest": [
+  1.0,
+  1.08,
+  -6.56
+ ],
+ "seal": {
+  "open": 14.94,
+  "glow": 15.49
+ },
+ "sealLightI": 5,
+ "eps4": {
+  "teaTable": {
+   "at": [
+    -3.45,
+    0.3,
+    -8.5
+   ],
+   "yaw": 0
+  },
+  "held": []
+ },
+ "eps5": {
+  "sealK": [
+   {
+    "t": 16.38,
+    "p": [
+     1.0,
+     1.106,
+     -6.56
+    ],
+    "yaw": 180,
+    "h": {
+     "who": "chenyu",
+     "L": [
+      -0.085,
+      0.03,
+      0.0
+     ],
+     "R": [
+      0.085,
+      0.03,
+      0.0
+     ]
+    }
+   },
+   {
+    "t": 17.13,
+    "p": [
+     1.45,
+     1.44,
+     -6.4
+    ],
+    "yaw": 180,
+    "h": {
+     "who": "chenyu",
+     "L": [
+      -0.085,
+      0.03,
+      0.0
+     ],
+     "R": [
+      0.085,
+      0.03,
+      0.0
+     ]
+    }
+   },
+   {
+    "t": 21.91,
+    "p": [
+     1.45,
+     1.44,
+     -6.4
+    ],
+    "yaw": 180,
+    "h": {
+     "who": "chenyu",
+     "L": [
+      -0.085,
+      0.03,
+      0.0
+     ],
+     "R": [
+      0.085,
+      0.03,
+      0.0
+     ]
+    }
+   },
+   {
+    "t": 22.51,
+    "p": [
+     0.63,
+     1.43,
+     -6.34
+    ],
+    "yaw": 180,
+    "h": {
+     "who": "gao",
+     "L": null,
+     "R": [
+      0.0,
+      -0.022,
+      0.0
+     ]
+    }
+   },
+   {
+    "t": 22.96,
+    "p": [
+     0.63,
+     1.48,
+     -6.34
+    ],
+    "yaw": 180,
+    "h": {
+     "who": "gao",
+     "L": null,
+     "R": [
+      0.0,
+      -0.022,
+      0.0
+     ]
+    }
+   },
+   {
+    "t": 23.26,
+    "p": [
+     0.63,
+     1.43,
+     -6.34
+    ],
+    "yaw": 180,
+    "h": {
+     "who": "gao",
+     "L": null,
+     "R": [
+      0.0,
+      -0.022,
+      0.0
+     ]
+    }
+   },
+   {
+    "t": 23.56,
+    "p": [
+     0.63,
+     1.48,
+     -6.34
+    ],
+    "yaw": 180,
+    "h": {
+     "who": "gao",
+     "L": null,
+     "R": [
+      0.0,
+      -0.022,
+      0.0
+     ]
+    }
+   },
+   {
+    "t": 23.86,
+    "p": [
+     0.63,
+     1.43,
+     -6.34
+    ],
+    "yaw": 180,
+    "h": {
+     "who": "gao",
+     "L": null,
+     "R": [
+      0.0,
+      -0.022,
+      0.0
+     ]
+    }
+   },
+   {
+    "t": 24.2,
+    "p": [
+     0.63,
+     1.46,
+     -6.34
+    ],
+    "yaw": 180,
+    "h": {
+     "who": "gao",
+     "L": null,
+     "R": [
+      0.0,
+      0.165,
+      0.0
+     ]
+    }
+   },
+   {
+    "t": 24.82,
+    "p": [
+     0.6,
+     1.082,
+     -6.52
+    ],
+    "yaw": 180,
+    "h": {
+     "who": "gao",
+     "L": null,
+     "R": [
+      0.0,
+      0.165,
+      0.0
+     ]
+    }
+   },
+   {
+    "t": 25.07,
+    "p": [
+     0.6,
+     1.152,
+     -6.52
+    ],
+    "yaw": 180,
+    "h": {
+     "who": "gao",
+     "L": null,
+     "R": [
+      0.0,
+      0.165,
+      0.0
+     ]
+    }
+   },
+   {
+    "t": 25.32,
+    "p": [
+     0.6,
+     1.082,
+     -6.52
+    ],
+    "yaw": 180,
+    "h": {
+     "who": "gao",
+     "L": null,
+     "R": [
+      0.0,
+      0.165,
+      0.0
+     ]
+    }
+   },
+   {
+    "t": 25.67,
+    "p": [
+     0.6,
+     1.212,
+     -6.52
+    ],
+    "yaw": 180,
+    "h": {
+     "who": "gao",
+     "L": null,
+     "R": [
+      0.0,
+      0.165,
+      0.0
+     ]
+    }
+   },
+   {
+    "t": 26.28,
+    "p": [
+     0.6,
+     1.082,
+     -6.52
+    ],
+    "yaw": 180,
+    "h": {
+     "who": "gao",
+     "L": null,
+     "R": [
+      0.0,
+      0.165,
+      0.0
+     ]
+    }
+   }
+  ],
+  "crack": 26.28,
+  "tableY": 1.08,
+  "glowOff": 22.36,
+  "spears": [
+   {
+    "who": "s2",
+    "cross": [
+     [
+      61.75,
+      1000000000.0
+     ]
+    ],
+    "tip": [
+     1.65,
+     2.05,
+     -3.6199999999999997
+    ]
+   },
+   {
+    "who": "s3",
+    "cross": [
+     [
+      61.75,
+      1000000000.0
+     ]
+    ],
+    "tip": [
+     -0.85,
+     2.05,
+     -3.6199999999999997
+    ]
+   }
+  ],
+  "rope": {
+   "who": "chenyu",
+   "t0": 58.44
+  },
+  "badge": {
+   "who": "general",
+   "pick": 47.79,
+   "inHand": [
+    0,
+    0.025,
+    0.03
+   ]
+  },
+  "pour": [
+   53.77,
+   55.33
+  ],
+  "cupAt": [
+   -3.4,
+   0.9339999999999999,
+   -8.5
+  ],
+  "carryFrom": 52.21
+ },
+ "recap": [
+  0.0,
+  5.95
+ ],
+ "cool": [
+  [
+   37.7,
+   41.3,
+   0.35
+  ],
+  [
+   71.54,
+   74.52,
+   0.25
+  ]
+ ],
+ "overlays": [
+  {
+   "type": "recap",
+   "t0": 0.0,
+   "t1": 5.85,
+   "text": "SEBELUMNYA\u2026"
+  },
+  {
+   "type": "badge",
+   "t0": 6.25,
+   "t1": 11.28,
+   "text": "EPS 5"
+  },
+  {
+   "type": "end",
+   "t0": 79.74,
+   "t1": 84.04,
+   "text": "EPISODE 6",
+   "sub": "SEGERA",
+   "y": 0.2
+  }
+ ],
+ "gateOpen": -10,
+ "shakes": [
+  [
+   26.28,
+   0.012,
+   0.3
+  ],
+  [
+   32.01,
+   0.008,
+   0.3
+  ],
+  [
+   62.300000000000004,
+   0.008,
+   0.3
+  ]
+ ],
+ "blinks": [
+  1.3,
+  4.4,
+  7.5,
+  10.6,
+  13.7,
+  16.8,
+  19.9,
+  23.0,
+  26.1,
+  29.2,
+  32.3,
+  35.4,
+  38.5,
+  41.6,
+  44.7,
+  47.8,
+  50.9,
+  54.0,
+  57.1,
+  60.2,
+  63.3,
+  66.4,
+  69.5,
+  72.6,
+  75.7,
+  78.8,
+  81.9,
+  85.0,
+  88.1,
+  91.2
+ ],
+ "sfx": [
+  {
+   "t": 0.0,
+   "sfx": "whoosh_deep",
+   "db": -4
+  },
+  {
+   "t": 1.57,
+   "sfx": "impact",
+   "db": -8
+  },
+  {
+   "t": 5.75,
+   "sfx": "whoosh_soft",
+   "db": -6
+  },
+  {
+   "t": 6.15,
+   "sfx": "chime",
+   "db": -14
+  },
+  {
+   "t": 7.03,
+   "sfx": "step_wood",
+   "db": -12
+  },
+  {
+   "t": 7.53,
+   "sfx": "step_wood",
+   "db": -12
+  },
+  {
+   "t": 9.15,
+   "sfx": "riser",
+   "db": -12
+  },
+  {
+   "t": 11.28,
+   "sfx": "heart",
+   "db": -8
+  },
+  {
+   "t": 12.52,
+   "sfx": "whoosh_fast",
+   "db": -8
+  },
+  {
+   "t": 14.89,
+   "sfx": "lantern_creak",
+   "db": -6
+  },
+  {
+   "t": 16.53,
+   "sfx": "sparkle",
+   "db": -4
+  },
+  {
+   "t": 17.31,
+   "sfx": "chime",
+   "db": -10
+  },
+  {
+   "t": 18.75,
+   "sfx": "heart",
+   "db": -6
+  },
+  {
+   "t": 21.51,
+   "sfx": "step_wood",
+   "db": -8
+  },
+  {
+   "t": 22.66,
+   "sfx": "heart",
+   "db": -8
+  },
+  {
+   "t": 24.82,
+   "sfx": "knock_hollow",
+   "db": -6
+  },
+  {
+   "t": 25.32,
+   "sfx": "knock_hollow",
+   "db": -6
+  },
+  {
+   "t": 26.28,
+   "sfx": "glass",
+   "db": -2
+  },
+  {
+   "t": 26.31,
+   "sfx": "impact",
+   "db": -4
+  },
+  {
+   "t": 27.44,
+   "sfx": "whoosh_deep",
+   "db": -6
+  },
+  {
+   "t": 28.1,
+   "sfx": "sparkle",
+   "db": -10
+  },
+  {
+   "t": 30.71,
+   "sfx": "heart",
+   "db": -4
+  },
+  {
+   "t": 32.01,
+   "sfx": "impact",
+   "db": -4
+  },
+  {
+   "t": 32.11,
+   "sfx": "whoosh_fast",
+   "db": -6
+  },
+  {
+   "t": 37.7,
+   "sfx": "riser",
+   "db": -12
+  },
+  {
+   "t": 39.39,
+   "sfx": "heart",
+   "db": -4
+  },
+  {
+   "t": 41.3,
+   "sfx": "whoosh_deep",
+   "db": -6
+  },
+  {
+   "t": 42.77,
+   "sfx": "impact",
+   "db": -8
+  },
+  {
+   "t": 43.17,
+   "sfx": "step_wood",
+   "db": -10
+  },
+  {
+   "t": 43.67,
+   "sfx": "step_wood",
+   "db": -12
+  },
+  {
+   "t": 45.61,
+   "sfx": "heart",
+   "db": -6
+  },
+  {
+   "t": 48.04,
+   "sfx": "knock_hollow",
+   "db": -16
+  },
+  {
+   "t": 50.05,
+   "sfx": "chime",
+   "db": -14
+  },
+  {
+   "t": 53.67,
+   "sfx": "chug",
+   "db": -12
+  },
+  {
+   "t": 56.91,
+   "sfx": "heart",
+   "db": -10
+  },
+  {
+   "t": 57.99,
+   "sfx": "swing",
+   "db": -8
+  },
+  {
+   "t": 59.23,
+   "sfx": "step_wood",
+   "db": -8
+  },
+  {
+   "t": 59.73,
+   "sfx": "step_wood",
+   "db": -8
+  },
+  {
+   "t": 60.23,
+   "sfx": "step_wood",
+   "db": -10
+  },
+  {
+   "t": 60.82,
+   "sfx": "step_wood",
+   "db": -8
+  },
+  {
+   "t": 61.12,
+   "sfx": "step_wood",
+   "db": -8
+  },
+  {
+   "t": 62.0,
+   "sfx": "swing",
+   "db": -4
+  },
+  {
+   "t": 62.3,
+   "sfx": "impact",
+   "db": -6
+  },
+  {
+   "t": 63.99,
+   "sfx": "whoosh_deep",
+   "db": -4
+  },
+  {
+   "t": 65.03,
+   "sfx": "heart",
+   "db": -6
+  },
+  {
+   "t": 66.96,
+   "sfx": "chime",
+   "db": -14
+  },
+  {
+   "t": 68.06,
+   "sfx": "whoosh_soft",
+   "db": -8
+  },
+  {
+   "t": 71.54,
+   "sfx": "whoosh_fast",
+   "db": -6
+  },
+  {
+   "t": 73.04,
+   "sfx": "heart",
+   "db": -8
+  },
+  {
+   "t": 74.52,
+   "sfx": "riser",
+   "db": -8
+  },
+  {
+   "t": 76.22,
+   "sfx": "pop",
+   "db": -2
+  },
+  {
+   "t": 79.74,
+   "sfx": "ding",
+   "db": -2
+  },
+  {
+   "t": 79.89,
+   "sfx": "chime",
+   "db": -4
+  },
+  {
+   "t": 81.09,
+   "sfx": "ding",
+   "db": -8
+  }
+ ],
+ "music": {
+  "bpm": 64,
+  "root": 50,
+  "mood": "tense"
+ }
+}

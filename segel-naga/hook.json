@@ -2,14 +2,14 @@
  "font": "project/fonts/Montserrat.ttf",
  "headline": [
   {
-   "text": "\"AKU DIJEBAK!\"",
+   "text": "\"KRAK!\"",
    "size": 124,
    "color": "#FFFFFF",
    "y": 190,
    "at": 0
   },
   {
-   "text": "SIAPA PERACUN NENEK?",
+   "text": "SEGEL NAGA PALSU?",
    "size": 108,
    "color": "#FFD232",
    "y": 330,
@@ -21,18 +21,18 @@
  "tags": [],
  "question": {
   "lines": [
-   "Siapa yang menyuruh",
-   "Lin Hao?"
+   "Siapa yang menukar",
+   "segelnya?"
   ],
   "y": 1590,
   "teaser_y": 1590,
   "at": 0.9
  },
  "teaser": {
-  "from_frame": 3856,
-  "to_frame": 4040,
+  "from_frame": 1560,
+  "to_frame": 1745,
   "fps": 60,
-  "audio_from": 64.26
+  "audio_from": 26.0
  },
  "cover_tags_in_teaser": false
 }
