@@ -8,3 +8,6 @@ vo/src/
 *.mp4
 *.zip
 __pycache__/
+stills*/
+qa*.txt
+motion*.txt
